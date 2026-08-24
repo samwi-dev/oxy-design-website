@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oxy Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f5f4;
+  --surface:#ecebe9;
+  --ink:#131313;
+  --ink-soft:#5d5d5b;
+  --ink-faint:#9a9a97;
+  --rule:#d5d4d1;
+  --accent:#d4552f;
+  --sans:"Geist","Geist Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  --mono:"Geist Mono","SF Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0d0d0d;
+    --surface:#171717;
+    --ink:#f0efed;
+    --ink-soft:#a3a29f;
+    --ink-faint:#6b6b68;
+    --rule:#2a2a29;
+    --accent:#f0673d;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0d0d0d;
+  --surface:#171717;
+  --ink:#f0efed;
+  --ink-soft:#a3a29f;
+  --ink-faint:#6b6b68;
+  --rule:#2a2a29;
+  --accent:#f0673d;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-weight:400;
+  font-size:16px;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+
+.wrap{max-width:1360px;margin:0 auto;padding:0 32px}
+@media(max-width:720px){.wrap{padding:0 20px}}
+
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:32px}
+@media(max-width:900px){.grid{gap:20px}}
+
+.eyebrow{
+  font-family:var(--mono);
+  font-size:11px;
+  font-weight:500;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  color:var(--ink-faint);
+}
+
+/* ---------- nav ---------- */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  height:68px;display:flex;align-items:center;
+  background:color-mix(in srgb,var(--bg) 82%,transparent);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid transparent;
+  transition:border-color .3s ease;
+}
+.nav.stuck{border-bottom-color:var(--rule)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;width:100%}
+.mark{font-size:19px;font-weight:600;letter-spacing:-0.03em}
+.mark span{color:var(--accent)}
+.navlinks{display:flex;gap:30px;font-size:13.5px;color:var(--ink-soft)}
+.navlinks a{position:relative;padding-bottom:2px;transition:color .2s ease}
+.navlinks a::after{
+  content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;
+  background:currentColor;transform:scaleX(0);transform-origin:right;
+  transition:transform .32s cubic-bezier(.22,.61,.36,1);
+}
+.navlinks a:hover{color:var(--ink)}
+.navlinks a:hover::after{transform:scaleX(1);transform-origin:left}
+@media(max-width:620px){.navlinks{gap:18px;font-size:12.5px}}
+
+/* ---------- hero ---------- */
+.hero{padding:190px 0 110px}
+@media(max-width:900px){.hero{padding:132px 0 72px}}
+.hero-copy{grid-column:1/8}
+.hero-shot{grid-column:8/13;align-self:end}
+@media(max-width:900px){
+  .hero-copy{grid-column:1/13}
+  .hero-shot{grid-column:1/13;margin-top:44px}
+}
+h1{
+  margin:22px 0 0;
+  font-size:clamp(44px,7.2vw,104px);
+  font-weight:500;
+  letter-spacing:-0.045em;
+  line-height:0.96;
+}
+h1 em{font-style:italic;font-weight:400;line-height:1.1;display:inline-block;padding-bottom:.06em}
+.hero-sub{
+  margin:36px 0 0;
+  max-width:44ch;
+  font-size:clamp(15px,1.35vw,18px);
+  color:var(--ink-soft);
+  line-height:1.62;
+}
+.hero-meta{
+  margin-top:52px;display:flex;gap:40px;flex-wrap:wrap;
+  padding-top:22px;border-top:1px solid var(--rule);
+}
+.hero-meta div{font-family:var(--mono);font-size:12px;color:var(--ink-faint);letter-spacing:.02em}
+.hero-meta strong{display:block;font-family:var(--sans);font-size:15px;font-weight:500;color:var(--ink);letter-spacing:0;margin-top:5px}
+.hero-shot img{width:100%;mix-blend-mode:multiply}
+:root[data-theme="dark"] .hero-shot img,
+:root[data-theme="dark"] .work-fig img,
+:root[data-theme="dark"] .det img{mix-blend-mode:normal;opacity:1;filter:brightness(.86) contrast(1.04)}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .hero-shot img,
+  :root:not([data-theme="light"]) .work-fig img,
+  :root:not([data-theme="light"]) .det img{mix-blend-mode:normal;opacity:1;filter:brightness(.86) contrast(1.04)}
+}
+
+/* ---------- section head ---------- */
+.sec{padding:120px 0}
+@media(max-width:900px){.sec{padding:78px 0}}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:24px;padding-bottom:26px;border-bottom:1px solid var(--rule)}
+.sec-head h2{
+  margin:0;font-size:clamp(26px,3vw,40px);font-weight:500;letter-spacing:-0.035em;line-height:1.05;
+}
+.sec-head .count{font-family:var(--mono);font-size:12px;color:var(--ink-faint)}
+
+/* ---------- work ---------- */
+.work-grid{margin-top:64px;row-gap:104px}
+@media(max-width:900px){.work-grid{row-gap:56px;margin-top:40px}}
+.w1{grid-column:1/8}
+.w2{grid-column:9/13;padding-top:88px}
+.w3{grid-column:2/7;padding-top:0}
+.w4{grid-column:7/13;padding-top:120px}
+@media(max-width:900px){
+  .w1,.w2,.w3,.w4{grid-column:1/13;padding-top:0}
+}
+.work-fig{overflow:hidden;background:var(--surface)}
+.work-fig img{width:100%;transition:transform 1.1s cubic-bezier(.22,.61,.36,1)}
+.work:hover .work-fig img{transform:scale(1.035)}
+.w1 .work-fig img{aspect-ratio:4/3;object-fit:cover}
+.w2 .work-fig img{aspect-ratio:3/4;object-fit:cover}
+.w3 .work-fig img{aspect-ratio:3/4;object-fit:cover}
+.w4 .work-fig img{aspect-ratio:5/4;object-fit:cover}
+.work-cap{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:16px}
+.work-cap h3{margin:0;font-size:19px;font-weight:500;letter-spacing:-0.02em}
+.work-cap span{font-family:var(--mono);font-size:11.5px;color:var(--ink-faint);text-align:right;flex:none}
+
+/* ---------- studio ---------- */
+.studio-left{grid-column:1/5}
+.studio-right{grid-column:6/13}
+@media(max-width:900px){.studio-left,.studio-right{grid-column:1/13}}
+.studio-left .sticky{position:sticky;top:120px}
+.studio-left h2{margin:0;font-size:clamp(28px,3.4vw,46px);font-weight:500;letter-spacing:-0.04em;line-height:1.02}
+.block{padding:44px 0;border-top:1px solid var(--rule)}
+.block:first-of-type{border-top:0;padding-top:0}
+.block h3{margin:0 0 14px;font-size:clamp(20px,2vw,26px);font-weight:500;letter-spacing:-0.025em}
+.block p{margin:0;color:var(--ink-soft);max-width:58ch;line-height:1.65}
+.block .idx{font-family:var(--mono);font-size:11.5px;color:var(--accent);letter-spacing:.1em;display:block;margin-bottom:12px}
+.dets{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:52px}
+@media(max-width:640px){.dets{grid-template-columns:1fr;gap:10px}}
+.det{background:var(--surface);overflow:hidden}
+.det img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.det-note{margin-top:24px;font-family:var(--mono);font-size:11.5px;color:var(--ink-faint);letter-spacing:.02em}
+
+/* ---------- clients ---------- */
+.clients{padding:118px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+@media(max-width:900px){.clients{padding:72px 0}}
+.clients-h{margin:0;font-size:clamp(26px,3vw,40px);font-weight:500;letter-spacing:-0.035em;line-height:1.05}
+.client-list{display:flex;flex-wrap:wrap;gap:14px 46px;margin-top:40px}
+.client-list li{
+  list-style:none;
+  font-size:clamp(24px,3.6vw,52px);
+  font-weight:400;
+  letter-spacing:-0.035em;
+  color:var(--ink);
+  line-height:1.18;
+}
+.client-list li:nth-child(even){color:var(--ink-faint)}
+.clients-foot{margin-top:44px;font-size:15px;color:var(--ink-soft);max-width:52ch}
+
+/* ---------- contact ---------- */
+.contact{padding:140px 0 96px}
+@media(max-width:900px){.contact{padding:86px 0 64px}}
+.contact-big{grid-column:1/8}
+.contact-side{grid-column:9/13;align-self:end}
+@media(max-width:900px){.contact-big,.contact-side{grid-column:1/13}.contact-side{margin-top:48px}}
+.contact-big h2{margin:0;font-size:clamp(36px,5.6vw,78px);font-weight:500;letter-spacing:-0.045em;line-height:0.98}
+.cta{
+  display:inline-flex;align-items:center;gap:12px;white-space:nowrap;
+  margin-top:44px;padding:15px 28px;
+  background:var(--ink);color:var(--bg);
+  font-size:14.5px;font-weight:500;letter-spacing:.01em;
+  border-radius:0;
+  transition:transform .18s ease,background-color .25s ease;
+}
+.cta:hover{background:var(--accent);color:#fff}
+.cta:active{transform:translateY(1px)}
+.cta .arw{font-family:var(--mono);font-size:13px}
+.contact-side dl{margin:0;display:grid;gap:26px}
+.contact-side dt{font-family:var(--mono);font-size:12px;letter-spacing:.02em;color:var(--ink-faint);margin-bottom:6px}
+.contact-side dd{margin:0;font-size:15px;line-height:1.55;color:var(--ink)}
+.contact-side a:hover{color:var(--accent)}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--rule);padding:30px 0 44px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer p{margin:0;font-family:var(--mono);font-size:11.5px;color:var(--ink-faint);letter-spacing:.02em}
+
+/* ---------- motion ---------- */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .85s cubic-bezier(.22,.61,.36,1),transform .85s cubic-bezier(.22,.61,.36,1)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}
+.rv.d2{transition-delay:.16s}
+.rv.d3{transition-delay:.24s}
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  .work-fig img,.navlinks a::after,.cta{transition:none}
+  *{scroll-behavior:auto}
+}
+html{scroll-behavior:smooth}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" class="mark">oxy<span>.</span></a>
+    <div class="navlinks">
+      <a href="#work">Work</a>
+      <a href="#studio">Studio</a>
+      <a href="#clients">Clients</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap grid">
+      <div class="hero-copy">
+        <p class="eyebrow rv">Taipei, Taiwan</p>
+        <h1 class="rv d1">Carry, engineered from the <em>seam</em> out.</h1>
+        <p class="hero-sub rv d2">Oxy Design is a bag design and development studio. We take carry products from first sketch through pattern, sampling and factory handover, for brands that need the thing to hold up long after the launch photos.</p>
+        <div class="hero-meta rv d3">
+          <div>Founded<strong>2020</strong></div>
+          <div>Discipline<strong>Bag design and development</strong></div>
+          <div>Scope<strong>Concept to production</strong></div>
+        </div>
+      </div>
+      <div class="hero-shot rv d2">
+        <img src="{{IMG_HERO}}" alt="Code Blade sling shown flat with everyday carry contents laid out beside it">
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section class="sec" id="work">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <h2>Selected work</h2>
+        <span class="count">Oxy Collection, 4 pieces</span>
+      </div>
+      <div class="grid work-grid">
+        <article class="work w1 rv">
+          <div class="work-fig"><img src="{{IMG_W1}}" alt="Code Blade sling bag, front three quarter view"></div>
+          <div class="work-cap"><h3>Code Blade</h3><span>Sling</span></div>
+        </article>
+        <article class="work w2 rv">
+          <div class="work-fig"><img src="{{IMG_W2}}" alt="T1 Backpack seen from the harness side"></div>
+          <div class="work-cap"><h3>T1 Backpack</h3><span>Clamshell pack</span></div>
+        </article>
+        <article class="work w3 rv">
+          <div class="work-fig"><img src="{{IMG_W3}}" alt="T1 Code Air phone sling worn across the body"></div>
+          <div class="work-cap"><h3>T1 Code Air</h3><span>Phone sling</span></div>
+        </article>
+        <article class="work w4 rv">
+          <div class="work-fig"><img src="{{IMG_W4}}" alt="T1 Tote carried over the shoulder"></div>
+          <div class="work-cap"><h3>T1 Tote</h3><span>Utility tote</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- STUDIO -->
+  <section class="sec" id="studio">
+    <div class="wrap grid">
+      <div class="studio-left">
+        <div class="sticky rv">
+          <h2>How the work runs.</h2>
+        </div>
+      </div>
+      <div class="studio-right">
+        <div class="block rv">
+          <span class="idx">01</span>
+          <h3>Bag design expertise</h3>
+          <p>Structure before styling. Every piece starts as a pattern problem: where the load sits, how the panel wants to fold, which seam takes the stress. Materials, hardware and construction are chosen against that answer, not the other way round.</p>
+        </div>
+        <div class="block rv">
+          <span class="idx">02</span>
+          <h3>From zero to one hundred</h3>
+          <p>Sketch, 3D pattern, paper mock, first sample, revision, production sample. We stay on the file the whole way, so the sample the factory sews is the sample you approved, and the details survive the handover.</p>
+        </div>
+        <div class="block rv">
+          <span class="idx">03</span>
+          <h3>Back to reality</h3>
+          <p>A design that cannot be costed or sewn at volume is a drawing. We work inside real tooling, real minimums and real lead times, and we tell you which detail is worth the extra operation and which one is not.</p>
+        </div>
+        <div class="dets rv">
+          <div class="det"><img src="{{IMG_D1}}" alt="Interior organisation of the T1 Backpack, opened flat"></div>
+          <div class="det"><img src="{{IMG_D2}}" alt="Webbing and hardware detail on a strap"></div>
+          <div class="det"><img src="{{IMG_D3}}" alt="T1 Code Air laid out with strap, wallet and phone"></div>
+        </div>
+        <p class="det-note">Detail, hardware and interior construction, Oxy Collection.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLIENTS -->
+  <section class="clients" id="clients">
+    <div class="wrap">
+      <h2 class="clients-h rv">Selected clients</h2>
+      <ul class="client-list rv d1">
+        <li>Uphill Brigade</li>
+        <li>UNOVOYAGE</li>
+        <li>GearLab Outdoors</li>
+        <li>AORUS</li>
+        <li>ITRI</li>
+        <li>MONOTETE</li>
+      </ul>
+      <p class="clients-foot rv d2">Development and sampling work runs under client brands, so most of it ships without our name on it. Product imagery on this page is our own collection.</p>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="wrap grid">
+      <div class="contact-big">
+        <h2 class="rv">Got something that needs to be carried?</h2>
+        <a class="cta rv d2" href="mailto:samwi@oxydesigns.com">Start a project <span class="arw">-&gt;</span></a>
+      </div>
+      <div class="contact-side rv d2">
+        <dl>
+          <div><dt>email</dt><dd><a href="mailto:samwi@oxydesigns.com">samwi@oxydesigns.com</a></dd></div>
+          <div><dt>studio</dt><dd>1F, No. 140, Lequn Rd.<br>Banqiao Dist., New Taipei City<br>Taiwan</dd></div>
+          <div><dt>works with</dt><dd>Outdoor, tech accessory and lifestyle brands</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Oxy Design LTD</p>
+    <p>Bag design and development, Taipei</p>
+    <p>&copy; 2026</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav');
+  var onScroll=function(){ nav.classList.toggle('stuck', window.scrollY>12); };
+  onScroll();
+  window.addEventListener('scroll',onScroll,{passive:true});
+
+  var items=document.querySelectorAll('.rv');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce||!('IntersectionObserver' in window)){
+    items.forEach(function(el){el.classList.add('in');});
+    return;
+  }
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  },{rootMargin:'0px 0px -8% 0px',threshold:0.08});
+  items.forEach(function(el){io.observe(el);});
+})();
+</script>
+
+</body>
+</html>
