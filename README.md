@@ -2,7 +2,7 @@
 
 氧氣設計有限公司（Oxy Design LTD）公司作品集單頁。
 
-線上版：<https://samwi-dev.github.io/oxy-design-portfolio/>
+線上版：<https://samwi-dev.github.io/oxy-design-website/>
 
 ## 檔案結構
 
