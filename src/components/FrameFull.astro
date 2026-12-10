@@ -12,7 +12,7 @@ const hasOverlay = Astro.slots.has('default');
 const style = image?.src ? `--focus:${image.focus || '50% 50%'};${image.focus_mobile ? `--focus-m:${image.focus_mobile};` : ''}` : undefined;
 ---
 {image?.src ? (
-  <figure class:list={['frame-full', { shade }, cls]} style={style}>
+  <figure class:list={['frame-full', { shade }, cls]} style={style} data-reveal={cls.includes('reveal-frame') ? '' : undefined}>
     <picture>
       {image.src_mobile && <source media="(max-width: 800px)" srcset={image.src_mobile} />}
       <img src={image.src} alt={image.alt ?? ''} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} decoding="async" />
@@ -20,7 +20,7 @@ const style = image?.src ? `--focus:${image.focus || '50% 50%'};${image.focus_mo
     {hasOverlay && <div class="overlay"><slot /></div>}
   </figure>
 ) : hasOverlay ? (
-  <div class:list={['frame-full', 'is-empty', cls]} data-surface="dark">
+  <div class:list={['frame-full', 'is-empty', cls]} data-surface="dark" data-reveal={cls.includes('reveal-frame') ? '' : undefined}>
     <div class="overlay"><slot /></div>
   </div>
 ) : null}

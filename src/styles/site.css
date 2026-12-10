@@ -315,18 +315,36 @@ time[data-taipei] { font-family: var(--font-mono); font-variant-numeric: tabular
 @keyframes reveal-rise { from { opacity: 0; translate: 0 1.5rem; } }
 @keyframes frame-in { from { opacity: 0; scale: 1.05; } }
 @supports (animation-timeline: view()) {
-  :is(.statement, .selected-head, .band, .meta, .sheet, .archive li, .journal-list li, .model, .prevnext) {
+  :is(.statement, .selected-head, .band, .meta, .sheet, .archive li, .journal-list li, .model, .prevnext):not([data-reveal]) {
     animation: reveal-fade linear backwards;
     animation-timeline: view();
     animation-range: entry 0% entry 70%;
   }
   /* Full-bleed work images: fade + slight scale, no parallax. */
   figure.frame-full { overflow: clip; }
-  .frame-full img { animation: reveal-fade linear backwards; animation-timeline: view(); animation-range: entry 0% cover 35%; }
+  .frame-full:not([data-reveal]) img { animation: reveal-fade linear backwards; animation-timeline: view(); animation-range: entry 0% cover 35%; }
   @media (prefers-reduced-motion: no-preference) {
-    :is(.statement, .selected-head, .band, .meta, .sheet, .archive li, .journal-list li, .model, .prevnext) { animation-name: reveal-rise; }
-    .frame-full img { animation-name: frame-in; }
+    :is(.statement, .selected-head, .band, .meta, .sheet, .archive li, .journal-list li, .model, .prevnext):not([data-reveal]) { animation-name: reveal-rise; }
+    .frame-full:not([data-reveal]) img { animation-name: frame-in; }
   }
+}
+
+/* Homepage: calm reveals. Hidden states apply only once site.ts has set
+   html.reveal-ready (JS ran) and only without reduced motion, so content is
+   never left hidden if JS fails. */
+.hero-lines > span { display: block; }
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes line-in { from { opacity: 0; translate: 0 0.4em; } }
+  @keyframes cue { 50% { opacity: .35; translate: 0 3px; } }
+  .hero-lines > span { animation: line-in .9s cubic-bezier(0.22, 1, 0.36, 1) backwards; animation-delay: calc(.15s + var(--i, 0) * .12s); }
+  .scroll-cue { animation: cue var(--dur-pulse) ease-in-out 1.2s infinite; }
+  .reveal-ready [data-reveal] { transition: opacity .8s cubic-bezier(0.22, 1, 0.36, 1), translate .8s cubic-bezier(0.22, 1, 0.36, 1); transition-delay: calc(var(--i, 0) * .1s); }
+  .reveal-ready [data-reveal]:not(.in) { opacity: 0; translate: 0 24px; }
+  .reveal-ready .reveal-frame[data-reveal] { translate: none; transition: clip-path .9s cubic-bezier(0.22, 1, 0.36, 1); }
+  .reveal-ready .reveal-frame[data-reveal]:not(.in) { opacity: 1; clip-path: inset(6% 4% 0 4%); }
+  .reveal-ready .reveal-frame img { transition: scale 1.2s cubic-bezier(0.22, 1, 0.36, 1); }
+  .reveal-ready .reveal-frame:not(.in) img { scale: 1.06; }
+  .process article[data-reveal] { transition-property: opacity, translate; }
 }
 
 /* Lenis (from lenis/dist/lenis.css) */

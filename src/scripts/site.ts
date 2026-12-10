@@ -194,6 +194,20 @@ function initWorkIndex() {
 // GSAP + Lenis and <model-viewer> are separate chunks, imported only on pages
 // that use them. Motion is torn down before each swap and rebuilt after it.
 let motionCleanup: (() => void) | null = null;
+let revealObs: IntersectionObserver | null = null;
+
+// Homepage fade-ups: [data-reveal] gets .in once it enters the viewport.
+function initReveal() {
+  const els = document.querySelectorAll<HTMLElement>('[data-reveal]');
+  if (!els.length || reduced() || !('IntersectionObserver' in window)) return;
+  revealObs = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in');
+    revealObs?.unobserve(e.target);
+  }), { rootMargin: '0px 0px -10% 0px' });
+  els.forEach((el) => revealObs!.observe(el));
+  document.documentElement.classList.add('reveal-ready');
+}
 let gen = 0;
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -203,6 +217,7 @@ document.addEventListener('astro:page-load', () => {
   document.querySelectorAll<HTMLFormElement>('[data-inquiry-form]').forEach(initForm);
   if (location.hash === '#inquiry') openModal(false);
   initWorkIndex();
+  initReveal();
 
   if (document.querySelector('[data-split], [data-pin], [data-panel]')) {
     import('./motion').then((m) => { if (g === gen) motionCleanup = m.init(); });
@@ -217,6 +232,8 @@ document.addEventListener('astro:before-swap', () => {
   gen++;
   motionCleanup?.();
   motionCleanup = null;
+  revealObs?.disconnect();
+  revealObs = null;
 });
 
 export {};

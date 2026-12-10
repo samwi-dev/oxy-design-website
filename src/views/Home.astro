@@ -14,21 +14,21 @@ const n = featured.length;
   {(
     <FrameFull image={page.hero} eager shade class="hero">
       <div class="hero-row">
-        <h1 class="display" data-split>{page.headline}</h1>
-        <span class="lbl">{t(lang, 'scroll')} ↓</span>
+        <h1 class="display hero-lines">{page.headline.split('\n').map((l, i) => <span style={`--i:${i}`}>{l}</span>)}</h1>
+        <span class="lbl scroll-cue">{t(lang, 'scroll')} ↓</span>
       </div>
     </FrameFull>
   )}
 
   <section class="section wrap">
-    <div class="statement">
+    <div class="statement" data-reveal>
       <p class="lbl brk">{page.statement_label}</p>
       <h2>{page.statement_lead} <span class="tail">{page.statement_tail}</span></h2>
       <p>{page.statement_body}</p>
     </div>
-    <div class="process" data-pin>
+    <div class="process">
       {page.process?.map((p, i) => (
-        <article>
+        <article data-reveal style={`--i:${i}`}>
           <FrameInline size="s" src={p.image?.src} alt={p.image?.alt} focus={p.image?.focus} />
           <p class="lbl">{pad(i + 1)}</p>
           <h3>{p.title}</h3>
@@ -39,7 +39,7 @@ const n = featured.length;
   </section>
 
   <section data-surface="dark" aria-labelledby="sel-h">
-    <div class="wrap selected-head">
+    <div class="wrap selected-head" data-reveal>
       <div>
         <p class="lbl brk">{t(lang, 'selectedWork')} · {n}</p>
         <h2 id="sel-h">{lang === 'zh' ? '最近完成的幾件事。' : 'Recent things we made.'}</h2>
@@ -51,7 +51,7 @@ const n = featured.length;
       </ol>
     </div>
     {featured.map((w, i) => (
-      <FrameFull image={w.data.cover} shade>
+      <FrameFull image={w.data.cover} shade class="reveal-frame">
         <div class="panel-caption" data-panel id={`w-${slugOf(w)}`}>
           <div class="chip">
             <span class="lbl xs">[ {pad(i + 1)} / {pad(n)} · {w.data.year} · {catLabel(w.data.category, lang)} ]</span>
@@ -64,7 +64,7 @@ const n = featured.length;
   </section>
 
   <div class="wrap">
-    <div class="band">
+    <div class="band" data-reveal>
       <div>
         <p class="lbl brk">{t(lang, 'inquiry')}</p>
         <h2>{t(lang, 'inquiryBand')}</h2>
