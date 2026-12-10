@@ -1,0 +1,103 @@
+---
+import Base from '../layouts/Base.astro';
+import FrameFull from '../components/FrameFull.astro';
+import FrameInline from '../components/FrameInline.astro';
+import { t, href, CATEGORIES, type Lang } from '../lib/i18n';
+import { getWorks, slugOf, pad, splitSections, type Work } from '../lib/works';
+export interface Props { lang: Lang; work: Work }
+const { lang, work } = Astro.props;
+const d = work.data;
+const all = await getWorks(lang);
+const idx = all.findIndex((w) => w.id === work.id);
+const prev = all[(idx - 1 + all.length) % all.length];
+const next = all[(idx + 1) % all.length];
+
+const sections = splitSections(work.rendered?.html ?? '');
+const headings = (work.rendered?.metadata?.headings ?? []).filter((h: { depth: number }) => h.depth === 2);
+type G = (typeof d.gallery)[number];
+
+// Build the reading sequence: paper chunks of text + explanatory figures,
+// broken by full-bleed showcase frames. Two consecutive inline-s = a pair.
+type Item = { html: string } | { fig: G } | { pair: [G, G] };
+type Chunk = { kind: 'paper'; items: Item[] } | { kind: 'full'; g: G };
+const chunks: Chunk[] = [];
+const paper = () => {
+  const last = chunks.at(-1);
+  if (last?.kind === 'paper') return last.items;
+  const c: Chunk = { kind: 'paper', items: [] };
+  chunks.push(c);
+  return c.items;
+};
+const lastSection = Math.max(sections.length - 1, 0);
+sections.forEach((html, i) => {
+  if (html.trim()) paper().push({ html });
+  const figs = d.gallery.filter((g) => Math.min(g.after, lastSection) === i);
+  for (let k = 0; k < figs.length; k++) {
+    const g = figs[k];
+    if (g.slot === 'full') chunks.push({ kind: 'full', g });
+    else if (g.slot === 'inline-s' && figs[k + 1]?.slot === 'inline-s') paper().push({ pair: [g, figs[++k]] });
+    else paper().push({ fig: g });
+  }
+});
+if (!chunks.length || chunks[0].kind !== 'paper') chunks.unshift({ kind: 'paper', items: [] });
+---
+<Base lang={lang} title={d.title} description={d.summary} image={d.cover.src}>
+  <FrameFull image={d.cover} eager shade class="case-hero">
+    <p class="lbl brk" style="color:rgb(244 242 232 / .72)">{t(lang, 'case')} {pad(d.order)} · {CATEGORIES[d.category][lang]}</p>
+    <h1>{d.title}</h1>
+  </FrameFull>
+
+  <div class="wrap">
+    <dl class="meta">
+      <div><dt class="lbl">{t(lang, 'client')}</dt><dd>{d.client}</dd></div>
+      <div><dt class="lbl">{t(lang, 'year')}</dt><dd>{d.year}</dd></div>
+      <div><dt class="lbl">{t(lang, 'role')}</dt><dd>{d.role}</dd></div>
+      <div><dt class="lbl">{t(lang, 'services')}</dt><dd>{d.services.join(' · ')}</dd></div>
+    </dl>
+  </div>
+
+  <div class="case-body">
+    {chunks.map((c, ci) =>
+      c.kind === 'full' ? (
+        <FrameFull image={c.g} shade={!!c.g.caption}>
+          {c.g.caption && <div><span class="chip"><span class="lbl xs">{c.g.caption}</span></span></div>}
+        </FrameFull>
+      ) : (
+        <section class="sheet" data-surface="paper">
+          <div class="wrap">
+            <div class="measure prose">
+              {ci === 0 && (
+                <>
+                  {d.summary && <p style="font-size:var(--text-h4)">{d.summary}</p>}
+                  {headings.length > 1 && (
+                    <details class="toc" open>
+                      <summary><span class="lbl">{t(lang, 'contents')}</span><span class="lbl">{headings.length} {t(lang, 'sections')}</span></summary>
+                      <ol>{headings.map((h: { slug: string; text: string }) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+                    </details>
+                  )}
+                </>
+              )}
+              {c.items.map((it) =>
+                'html' in it ? <Fragment set:html={it.html} />
+                : 'pair' in it ? (
+                  <div class="frame-pair">
+                    {it.pair.map((g) => <FrameInline size="s" src={g.src} alt={g.alt} focus={g.focus} fit={g.fit} caption={g.caption} />)}
+                  </div>
+                ) : (
+                  <FrameInline size={it.fig.slot === 'inline-s' ? 's' : 'm'} src={it.fig.src} alt={it.fig.alt} focus={it.fig.focus} fit={it.fig.fit} caption={it.fig.caption} />
+                )
+              )}
+            </div>
+          </div>
+        </section>
+      )
+    )}
+  </div>
+
+  {all.length > 1 && (
+    <nav class="prevnext" data-surface="dark" aria-label={lang === 'zh' ? '其他作品' : 'More work'}>
+      <a href={href(lang, `/work/${slugOf(prev)}/`)}><span class="lbl">← {t(lang, 'previous')}</span><span class="t">{prev.data.title}</span></a>
+      <a href={href(lang, `/work/${slugOf(next)}/`)}><span class="lbl">{t(lang, 'next')} →</span><span class="t">{next.data.title}</span></a>
+    </nav>
+  )}
+</Base>

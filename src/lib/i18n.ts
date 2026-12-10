@@ -1,0 +1,81 @@
+export type Lang = 'zh' | 'en';
+export const LANGS: Lang[] = ['zh', 'en'];
+
+export const prefix = (lang: Lang) => (lang === 'en' ? '/en' : '');
+export const href = (lang: Lang, path: string) => `${prefix(lang)}${path}`;
+
+/** Map the current path to the equivalent page in the other language. */
+export function switchPath(pathname: string, to: Lang): string {
+  const bare = pathname.replace(/^\/en(?=\/|$)/, '') || '/';
+  return to === 'en' ? `/en${bare === '/' ? '/' : bare}` : bare;
+}
+
+export const CATEGORIES = {
+  carry: { zh: '背負', en: 'Carry' },
+  'soft-goods': { zh: '軟件', en: 'Soft goods' },
+  brand: { zh: '品牌', en: 'Brand' },
+  oem: { zh: 'OEM', en: 'OEM' },
+} as const;
+
+export const INQUIRY_TYPES = [
+  { value: 'product', zh: '產品設計', en: 'Product design' },
+  { value: 'brand', zh: '品牌', en: 'Brand' },
+  { value: 'oem-odm', zh: 'OEM / ODM', en: 'OEM / ODM' },
+  { value: 'press', zh: '媒體', en: 'Press' },
+  { value: 'other', zh: '其他', en: 'Other' },
+] as const;
+
+const dict = {
+  work: { zh: '作品', en: 'Work' },
+  studio: { zh: '工作室', en: 'Studio' },
+  inquiry: { zh: '洽詢', en: 'Inquiry' },
+  menu: { zh: '選單', en: 'Menu' },
+  close: { zh: '關閉', en: 'Close' },
+  taipei: { zh: '台北', en: 'Taipei' },
+  scroll: { zh: '往下', en: 'Scroll' },
+  selectedWork: { zh: '精選作品', en: 'Selected work' },
+  viewCase: { zh: '看案例', en: 'View case' },
+  allWork: { zh: '全部作品', en: 'All work' },
+  startInquiry: { zh: '開始洽詢', en: 'Start an inquiry' },
+  inquiryBand: { zh: '有產品想做出來？', en: 'Have something to make?' },
+  projects: { zh: '個專案', en: 'projects' },
+  all: { zh: '全部', en: 'All' },
+  grid: { zh: '格狀', en: 'Grid' },
+  list: { zh: '列表', en: 'List' },
+  archive: { zh: '更多作品', en: 'Archive' },
+  case: { zh: '案例', en: 'Case' },
+  client: { zh: '客戶', en: 'Client' },
+  year: { zh: '年份', en: 'Year' },
+  role: { zh: '角色', en: 'Role' },
+  services: { zh: '服務', en: 'Services' },
+  contents: { zh: '目錄', en: 'Contents' },
+  sections: { zh: '段', en: 'sections' },
+  previous: { zh: '上一個', en: 'Previous' },
+  next: { zh: '下一個', en: 'Next' },
+  discover: { zh: '探索', en: 'Discover' },
+  social: { zh: '社群', en: 'Social' },
+  language: { zh: '語言', en: 'Language' },
+  contact: { zh: '聯絡', en: 'Contact' },
+  back: { zh: '返回', en: 'Back' },
+  name: { zh: '姓名', en: 'Name' },
+  email: { zh: '電子郵件', en: 'Email' },
+  company: { zh: '公司', en: 'Company' },
+  inquiryType: { zh: '需求類型', en: 'Inquiry type' },
+  message: { zh: '訊息', en: 'Message' },
+  optional: { zh: '選填', en: 'Optional' },
+  send: { zh: '送出洽詢', en: 'Send inquiry' },
+  sending: { zh: '傳送中', en: 'Sending' },
+  sent: { zh: '已送出', en: 'Sent' },
+  sentBody: { zh: '謝謝，我們會在兩個工作天內回覆。', en: 'Thank you. We reply within two working days.' },
+  errRequired: { zh: '必填', en: 'Required' },
+  errEmail: { zh: 'Email 格式不正確', en: 'Check the email address' },
+  errGeneric: { zh: '送出失敗，請稍後再試或直接寄信給我們。', en: 'Could not send. Try again, or email us directly.' },
+  errTurnstile: { zh: '請完成驗證', en: 'Please complete the check' },
+  notFound: { zh: '找不到這一頁', en: 'Page not found' },
+  notFoundBody: { zh: '這個網址不存在，或已經搬家了。', en: 'This address does not exist, or it has moved.' },
+  home: { zh: '首頁', en: 'Home' },
+  placeholderNote: { zh: '目前作品與圖片為範例佔位內容。', en: 'Works and images are placeholders for now.' },
+} as const;
+
+export type Key = keyof typeof dict;
+export const t = (lang: Lang, key: Key) => dict[key][lang];

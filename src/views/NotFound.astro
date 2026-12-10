@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import { t, href, type Lang } from '../lib/i18n';
+export interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<Base lang={lang} title="404">
+  <div class="wrap nf">
+    <p class="lbl brk">404</p>
+    <h1>{t(lang, 'notFound')}</h1>
+    <p style="color:var(--color-fg-2)">{t(lang, 'notFoundBody')}</p>
+    <p style="display:flex;gap:var(--space-2);flex-wrap:wrap">
+      <a class="btn solid" href={href(lang, '/')}>{t(lang, 'home')}<span class="ar">→</span></a>
+      <a class="btn solid" href={href(lang, '/work/')}>{t(lang, 'work')}<span class="ar">→</span></a>
+    </p>
+  </div>
+</Base>

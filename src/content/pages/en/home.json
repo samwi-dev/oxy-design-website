@@ -1,0 +1,20 @@
+{
+  "tagline": "Product design studio · Taipei",
+  "headline": "Objects built\nto be carried.",
+  "hero": {
+    "src": "/images/home/hero.jpg",
+    "src_mobile": "/images/home/hero-portrait.jpg",
+    "alt": "Sample hero (placeholder)",
+    "focus": "66% 42%",
+    "focus_mobile": "50% 40%"
+  },
+  "statement_label": "Studio",
+  "statement_lead": "We design the things you carry,",
+  "statement_tail": "and we see them made.",
+  "statement_body": "Oxy design is a product design studio in Taipei. Research, development and production stay with one team, so decisions on paper hold up on the factory floor.",
+  "process": [
+    { "title": "Research", "text": "Walk with the people who will use it, and find the one thing worth solving.", "image": { "src": "/images/home/process-01.jpg", "alt": "Research (placeholder)", "focus": "40% 50%" } },
+    { "title": "Develop", "text": "Pattern, material, sample. Round after round, back in users' hands.", "image": { "src": "/images/home/process-02.jpg", "alt": "Develop (placeholder)", "focus": "55% 50%" } },
+    { "title": "Produce", "text": "Tech packs, factory liaison, inspection, until the first batch ships.", "image": { "src": "/images/home/process-03.jpg", "alt": "Produce (placeholder)", "focus": "60% 50%" } }
+  ]
+}

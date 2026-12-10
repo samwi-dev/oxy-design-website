@@ -1,0 +1,32 @@
+{
+  "name": "oxy-design-website",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "node scripts/fonts.mjs && astro dev",
+    "build": "node scripts/fonts.mjs && astro build",
+    "preview": "wrangler pages dev dist",
+    "db:migrate:local": "wrangler d1 migrations apply inquiries --local",
+    "shots": "node scripts/screenshots.mjs",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/react": "^7.1.9",
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/geist-mono": "^5.3.1",
+    "@ibm/plex-sans-tc": "^1.1.1",
+    "@keystatic/astro": "^6.0.0",
+    "@keystatic/core": "^0.6.10",
+    "astro": "^7.4.14",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261208.1",
+    "playwright": "^1.65.2",
+    "sharp": "^0.35.6",
+    "typescript": "^7.0.2",
+    "wrangler": "^4.172.1"
+  }
+}

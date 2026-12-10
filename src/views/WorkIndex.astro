@@ -1,0 +1,77 @@
+---
+import Base from '../layouts/Base.astro';
+import FrameFull from '../components/FrameFull.astro';
+import { t, href, CATEGORIES, type Lang } from '../lib/i18n';
+import { getWorks, slugOf, pad } from '../lib/works';
+export interface Props { lang: Lang }
+const { lang } = Astro.props;
+const works = await getWorks(lang);
+const featured = works.filter((w) => w.data.featured);
+const cats = [...new Set(works.map((w) => w.data.category))];
+---
+<Base lang={lang} title={t(lang, 'work')} description={lang === 'zh' ? 'Oxy design 作品集' : 'Work by Oxy design'}>
+  <div class="wrap page-head">
+    <p class="lbl brk">{t(lang, 'work')} · {works.length} {t(lang, 'projects')}</p>
+    <h1>{lang === 'zh' ? '設計、開發、量產的紀錄。' : 'Designed, developed, produced.'}</h1>
+  </div>
+  <div class="wrap">
+    <div class="toolbar">
+      <div class="toggles" role="group" aria-label="Filter" data-filters>
+        <button class="toggle" type="button" aria-pressed="true" data-filter="all"><span class="dot"></span>{t(lang, 'all')}</button>
+        {cats.map((c) => <button class="toggle" type="button" aria-pressed="false" data-filter={c}><span class="dot"></span>{CATEGORIES[c][lang]}</button>)}
+      </div>
+      <div class="toggles" role="group" aria-label="View" data-views>
+        <button class="toggle" type="button" aria-pressed="true" data-set-view="grid"><span class="dot"></span>{t(lang, 'grid')}</button>
+        <button class="toggle" type="button" aria-pressed="false" data-set-view="list"><span class="dot"></span>{t(lang, 'list')}</button>
+      </div>
+    </div>
+  </div>
+  <div data-view="grid" data-work>
+    <div class="work-panels">
+      {featured.map((w, i) => (
+        <div data-cat={w.data.category}>
+          <FrameFull image={w.data.cover} shade eager={i === 0}>
+            <div class="panel-caption">
+              <div class="chip">
+                <span class="lbl xs">[ {pad(w.data.order)} ] {w.data.year} · {CATEGORIES[w.data.category][lang]}</span>
+                <h2 style="font-size:var(--text-h3)">{w.data.title}</h2>
+              </div>
+              <a class="btn accent" href={href(lang, `/work/${slugOf(w)}/`)}>{t(lang, 'viewCase')}<span class="ar">→</span></a>
+            </div>
+          </FrameFull>
+        </div>
+      ))}
+    </div>
+    <div class="wrap">
+      <ol class="archive" aria-label={t(lang, 'archive')}>
+        {works.map((w) => (
+          <li class:list={['archive-row', { 'is-featured': w.data.featured }]} data-cat={w.data.category}>
+            <a href={href(lang, `/work/${slugOf(w)}/`)}>
+              <span class="lbl">{pad(w.data.order)}</span>
+              <span class="t">{w.data.title}</span>
+              <span class="lbl cat">{CATEGORIES[w.data.category][lang]}</span>
+              <span class="lbl" style="text-align:right">{w.data.year}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+  <script>
+    const root = document.querySelector<HTMLElement>('[data-work]')!;
+    const press = (group: Element, btn: Element) => group.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    document.querySelector('[data-filters]')!.addEventListener('click', (e) => {
+      const btn = (e.target as Element).closest<HTMLElement>('[data-filter]');
+      if (!btn) return;
+      press(btn.parentElement!, btn);
+      const f = btn.dataset.filter;
+      root.querySelectorAll<HTMLElement>('[data-cat]').forEach((el) => (el.hidden = f !== 'all' && el.dataset.cat !== f));
+    });
+    document.querySelector('[data-views]')!.addEventListener('click', (e) => {
+      const btn = (e.target as Element).closest<HTMLElement>('[data-set-view]');
+      if (!btn) return;
+      press(btn.parentElement!, btn);
+      root.dataset.view = btn.dataset.setView;
+    });
+  </script>
+</Base>

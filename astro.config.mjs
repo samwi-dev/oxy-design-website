@@ -1,0 +1,17 @@
+// @ts-check
+import { defineConfig } from 'astro/config';
+import react from '@astrojs/react';
+import keystatic from '@keystatic/astro';
+
+// Keystatic admin (/keystatic) only runs under `astro dev` in local mode.
+// The production build stays 100% static (no adapter) for Cloudflare Pages.
+// To switch Keystatic to GitHub mode later, see README「切換到 GitHub 模式」.
+const isDev = process.argv.includes('dev');
+
+export default defineConfig({
+  site: 'https://oxydesigns.com',
+  output: 'static',
+  trailingSlash: 'ignore', // Keystatic's admin + API use slash-less URLs in dev
+  build: { format: 'preserve' }, // keeps 404.astro -> 404.html (Cloudflare Pages per-folder 404)
+  integrations: isDev ? [react(), keystatic()] : [],
+});

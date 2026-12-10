@@ -1,0 +1,71 @@
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+
+const focus = z.string().regex(/^\d{1,3}% \d{1,3}%$/).default('50% 50%');
+
+const image = z.object({
+  src: z.string(),
+  src_mobile: z.string().optional().nullable(),
+  alt: z.string().default(''),
+  focus,
+  focus_mobile: z.string().optional().nullable(),
+});
+
+// One Markdown file per work per language: src/content/works/{zh,en}/<slug>.md
+// The slug (file name) is shared between languages; the switcher maps on it.
+const works = defineCollection({
+  loader: glob({ pattern: '{zh,en}/*.md', base: './src/content/works' }),
+  schema: z.object({
+    title: z.string(),
+    summary: z.string().default(''),
+    order: z.number().default(99),
+    year: z.number(),
+    category: z.enum(['carry', 'soft-goods', 'brand', 'oem']),
+    client: z.string().default(''),
+    role: z.string().default(''),
+    services: z.array(z.string()).default([]),
+    featured: z.boolean().default(false),
+    cover: image,
+    gallery: z
+      .array(
+        z.object({
+          slot: z.enum(['full', 'inline-m', 'inline-s']).default('inline-m'),
+          src: z.string(),
+          alt: z.string().default(''),
+          focus,
+          fit: z.enum(['cover', 'contain']).default('cover'),
+          caption: z.string().optional().nullable(),
+          after: z.number().default(1), // render after body section N (0 = before body)
+        }),
+      )
+      .default([]),
+  }),
+});
+
+const processItem = z.object({ title: z.string(), text: z.string(), image });
+
+// Page copy (Home / About) per language: src/content/pages/{zh,en}/{home,about}.json
+const pages = defineCollection({
+  loader: glob({ pattern: '{zh,en}/*.json', base: './src/content/pages' }),
+  schema: z.object({
+    // home
+    tagline: z.string().optional(),
+    headline: z.string().optional(),
+    hero: image.optional(),
+    statement_label: z.string().optional(),
+    statement_lead: z.string().optional(),
+    statement_tail: z.string().optional(),
+    statement_body: z.string().optional(),
+    process: z.array(processItem).optional(),
+    // about
+    title: z.string().optional(),
+    intro: z.string().optional(),
+    paragraphs: z.array(z.string()).optional(),
+    services: z.array(z.string()).optional(),
+    email: z.string().optional(),
+    address: z.string().optional(),
+  }),
+});
+
+export const collections = { works, pages };

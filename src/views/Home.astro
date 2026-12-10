@@ -1,0 +1,75 @@
+---
+import Base from '../layouts/Base.astro';
+import FrameFull from '../components/FrameFull.astro';
+import FrameInline from '../components/FrameInline.astro';
+import { t, href, CATEGORIES, type Lang } from '../lib/i18n';
+import { getWorks, getPage, slugOf, pad } from '../lib/works';
+export interface Props { lang: Lang }
+const { lang } = Astro.props;
+const page = await getPage(lang, 'home');
+const featured = (await getWorks(lang)).filter((w) => w.data.featured);
+const n = featured.length;
+---
+<Base lang={lang} title="Oxy design" description={page.statement_body} tagline={page.tagline} image={page.hero?.src}>
+  {page.hero && (
+    <FrameFull image={page.hero} eager shade class="hero">
+      <div class="hero-row">
+        <h1 class="display">{page.headline}</h1>
+        <span class="lbl">{t(lang, 'scroll')} ↓</span>
+      </div>
+    </FrameFull>
+  )}
+
+  <section class="section wrap">
+    <div class="statement">
+      <p class="lbl brk">{page.statement_label}</p>
+      <h2>{page.statement_lead} <span class="tail">{page.statement_tail}</span></h2>
+      <p>{page.statement_body}</p>
+    </div>
+    <div class="process">
+      {page.process?.map((p, i) => (
+        <article>
+          <FrameInline size="s" src={p.image.src} alt={p.image.alt} focus={p.image.focus} />
+          <p class="lbl">{pad(i + 1)}</p>
+          <h3>{p.title}</h3>
+          <p>{p.text}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section data-surface="dark" aria-labelledby="sel-h">
+    <div class="wrap selected-head">
+      <div>
+        <p class="lbl brk">{t(lang, 'selectedWork')} · {n}</p>
+        <h2 id="sel-h">{lang === 'zh' ? '最近完成的幾件事。' : 'Recent things we made.'}</h2>
+      </div>
+      <ol class="index-list">
+        {featured.map((w, i) => (
+          <li><a href={`#w-${slugOf(w)}`}><span class="lbl">{pad(i + 1)}</span><span>{w.data.title}</span><span class="lbl">{w.data.year}</span></a></li>
+        ))}
+      </ol>
+    </div>
+    {featured.map((w, i) => (
+      <FrameFull image={w.data.cover} shade>
+        <div class="panel-caption" id={`w-${slugOf(w)}`}>
+          <div class="chip">
+            <span class="lbl xs">[ {pad(i + 1)} / {pad(n)} · {w.data.year} · {CATEGORIES[w.data.category][lang]} ]</span>
+            <h3>{w.data.title}</h3>
+          </div>
+          <a class="btn accent" href={href(lang, `/work/${slugOf(w)}/`)}>{t(lang, 'viewCase')}<span class="ar">→</span></a>
+        </div>
+      </FrameFull>
+    ))}
+  </section>
+
+  <div class="wrap">
+    <div class="band">
+      <div>
+        <p class="lbl brk">{t(lang, 'inquiry')}</p>
+        <h2>{t(lang, 'inquiryBand')}</h2>
+      </div>
+      <a class="btn accent" href={href(lang, '/inquiry/')} data-inquiry>{t(lang, 'startInquiry')}<span class="ar">→</span></a>
+    </div>
+  </div>
+</Base>

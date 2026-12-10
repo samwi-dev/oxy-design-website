@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import FrameFull from '../components/FrameFull.astro';
+import { t, href, type Lang } from '../lib/i18n';
+import { getPage, pad } from '../lib/works';
+export interface Props { lang: Lang }
+const { lang } = Astro.props;
+const p = await getPage(lang, 'about');
+---
+<Base lang={lang} title={p.title ?? t(lang, 'studio')} description={p.intro} image={p.hero?.src}>
+  <div class="wrap page-head">
+    <p class="lbl brk">{t(lang, 'studio')}</p>
+    <h1>{p.title}</h1>
+    <p>{p.intro}</p>
+  </div>
+  {p.hero && <FrameFull image={p.hero} />}
+  <section class="section wrap">
+    <div class="measure about-body">
+      {p.paragraphs?.map((x) => <p>{x}</p>)}
+      <div>
+        <p class="lbl brk" style="margin-top:var(--space-7)">{t(lang, 'services')}</p>
+        <ul class="service-list">
+          {p.services?.map((s, i) => <li><span class="lbl">{pad(i + 1)}</span>{s}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+  <section data-surface="dark" class="section">
+    <div class="wrap band" style="border:0;padding-block:0">
+      <div>
+        <p class="lbl brk">{t(lang, 'contact')}</p>
+        <h2><a class="link" href={`mailto:${p.email}`}>{p.email}</a></h2>
+        <p class="lbl" style="margin-top:var(--space-3);white-space:pre-line">{p.address}</p>
+      </div>
+      <a class="btn accent" href={href(lang, '/inquiry/')} data-inquiry>{t(lang, 'startInquiry')}<span class="ar">→</span></a>
+    </div>
+  </section>
+</Base>

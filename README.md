@@ -1,17 +1,134 @@
-# Oxy Design — Company Portfolio
+# Oxy design 網站
 
-氧氣設計有限公司（Oxy Design LTD）公司作品集單頁。
+氧氣設計有限公司（Oxy Design LTD）官網。Astro 靜態網站，部署目標 Cloudflare Pages；洽詢表單走 Cloudflare Pages Function + D1。
 
-線上版：<https://samwi-dev.github.io/oxy-design-website/>
+- 中文版在 `/`，英文版在 `/en/`，不自動轉址。
+- 內容（作品、首頁、關於）用 **Keystatic** 編輯，存成 repo 裡的 Markdown / JSON。
+- 設計規格：`styleboard/index.html`（風格板）、`styleboard/wireframes.html`（線框）。
+- 舊版單頁網站保留在 `legacy/`（目前 `main` 的 GitHub Pages 仍在用，見文末「舊站」）。
 
-## 檔案結構
+## 目錄
 
-- `src/template.html` 是**正本**，所有改動改這支。
-- 根目錄 `index.html` 是**建置產物**（base64 圖片已注入），直接改會被下次建置覆蓋。
-- 建置指令：`python3 src/build.py`（Windows：`py src\build.py`）
+```
+src/
+  styles/tokens.css        設計 token 唯一正本（字體、顏色、字級、間距、圖框）
+  styles/site.css          元件樣式（只引用 token）
+  content/works/zh|en/     作品，一個作品一個 .md，中英文同檔名（slug）
+  content/pages/zh|en/     首頁 home.json、關於 about.json
+  components/              FrameFull（滿版）、FrameInline（說明圖）、Nav、Footer、InquiryForm、InquiryModal
+  views/                   各頁版面（Home、WorkIndex、Case、About、Inquiry、NotFound）
+  pages/  pages/en/        路由（很薄，只呼叫 views）
+  lib/i18n.ts              介面文字中英對照、分類、洽詢類型
+  lib/site.ts              網域、Email、社群連結
+public/images/             圖片（works/<slug>/、home/、about/）
+functions/api/inquiry.ts   洽詢 API（驗證 → Turnstile → 寫入 D1 → 選擇性寄信）
+migrations/                D1 資料表
+keystatic.config.ts        後台欄位定義
+scripts/                   fonts.mjs（字體複製）、make-placeholders.mjs、screenshots.mjs
+```
 
-## 內容說明
+## 本機開發
 
-圖片全部是 Oxy Collection 真實產品攝影（Code Blade／T1 Backpack／T1 Code Air／T1 Tote），**無 AI 生成圖**。字體為 Geist + Geist Mono，走 Google Fonts。全檔內聯無外部相依（Google Fonts 除外），雙擊即可開啟。
+需求：Node 22 以上。
 
-`src/to-webp-b64.sh` 只在需要把新的 jpg 轉成 webp 時才用得到，需安裝 `cwebp`；Windows 端需以 Git Bash 或 WSL 執行。日常改文字、改版面不會用到它。
+```bash
+npm install
+npm run dev            # http://127.0.0.1:4321 ，後台 http://127.0.0.1:4321/keystatic
+```
+
+測試洽詢表單（含 API 與本機 D1）：
+
+```bash
+cp .dev.vars.example .dev.vars          # Turnstile 測試金鑰，一定通過
+npm run build
+npm run db:migrate:local                # 建立本機 D1 資料表（只需一次）
+npm run preview                         # wrangler pages dev，http://127.0.0.1:8788
+# 查看收到的洽詢
+npx wrangler d1 execute inquiries --local --command "SELECT * FROM inquiries ORDER BY id DESC"
+```
+
+`wrangler pages dev` 在本機不需要登入 Cloudflare。
+
+## 日常維護
+
+### 換照片
+
+1. `npm run dev`，打開 `/keystatic`。
+2. 進到要改的作品（或「首頁」「關於」），在圖片欄位上傳新圖，按 Save。
+3. 設定**焦點 Focus**：主體在圖中的位置，格式 `x% y%`（`0% 0%` 左上、`50% 50%` 正中）。滿版圖在不同螢幕比例會裁切，焦點決定裁切時保住哪一塊。手機版可另設 `focus_mobile`，或另上傳直式圖 `src_mobile`。
+4. 規則：作品展示圖一律滿版（`full`），說明用圖用 `inline-m`（680 寬 3:2）或 `inline-s`（4:3，連續兩張自動並排），圖表／UI 截圖選 `contain` 不裁切。**不要改 CSS 來調圖**。
+
+建議尺寸：滿版橫圖 3200×2000（16:10），手機直式 1290×2580，說明圖 2000 寬內。JPG 品質 75 左右即可。
+
+不用後台也可以：把圖放進 `public/images/works/<slug>/`，再改該作品 `.md` 開頭的路徑。
+
+### 改字體
+
+只改 `src/styles/tokens.css`：
+
+- `--font-sans`、`--font-mono`、`--font-cjk`：字體家族。
+- `--weight-*`：字重；中文頁另在檔案下方 `:root:lang(zh-TW)` 區塊設定。
+- `--text-*`：字級。
+
+中文字體 IBM Plex Sans TC 自架，`scripts/fonts.mjs` 會在 dev／build 前把 300／400／500 三個字重（依 unicode-range 切片）從 `node_modules/@ibm/plex-sans-tc` 複製到 `public/fonts/`。要加字重就改該檔的 `WEIGHTS`。換成別的字體：`npm i` 該字體套件，在 `src/layouts/Base.astro` 匯入，再改 tokens。
+
+### 改文字
+
+- 作品內文、首頁、關於：Keystatic 後台，或直接改 `src/content/` 裡的檔案。
+- 導覽列、按鈕、表單標籤等介面文字：`src/lib/i18n.ts`（每一條都有 zh／en）。
+- Email、社群連結：`src/lib/site.ts`（`social` 填了才會在頁尾顯示「社群」欄）。
+
+### 新增作品
+
+1. `/keystatic` → 「作品（中文）」→ Create，填完按 Save。
+2. 「Works (English)」建立同一個作品，**slug 必須和中文版相同**，語言切換才會對到同一頁。
+3. 勾「精選 Featured」會出現在首頁精選與作品頁的滿版區；沒勾的放在下方列表。
+4. 內文用 H2 小標分段；圖庫每張圖的「放在第幾段之後」決定圖插在哪裡（0 = 內文前）。
+
+### 新增功能／頁面
+
+1. 新增版面：`src/views/新頁.astro`（接收 `lang`）。
+2. 路由：`src/pages/新頁/index.astro` 和 `src/pages/en/新頁/index.astro`，各一行呼叫 view。
+3. 介面文字加進 `src/lib/i18n.ts`；導覽連結加在 `src/components/Nav.astro` 和 `Footer.astro`。
+4. 樣式加在 `src/styles/site.css`，只用 tokens 的變數。
+5. 需要後端：在 `functions/api/` 新增檔案（Cloudflare Pages Functions），資料表變更新增 `migrations/000N_*.sql`。
+6. `npm run build` 通過、`npm run preview` 實測後再提交。
+
+## 部署（Cloudflare Pages）
+
+> 目前尚未部署，以下由網站負責人執行。
+
+1. Cloudflare 後台 → Workers & Pages → Create → Pages → 連結 GitHub repo `oxy-design-website`。
+2. Build 設定：Framework preset **Astro**，Build command `npm run build`，Output `dist`，環境變數 `NODE_VERSION=22`。
+3. Settings → Bindings：新增 D1 binding，名稱 `DB`，選資料庫 `inquiries`（id 已寫在 `wrangler.toml`）。
+4. 建立正式資料表：`npx wrangler login` 後 `npx wrangler d1 migrations apply inquiries --remote`。
+5. Turnstile：Cloudflare 後台 → Turnstile 新增網站（網域 `oxydesigns.com` 及 `*.pages.dev`），拿到：
+   - Site key → Pages 環境變數 `PUBLIC_TURNSTILE_SITE_KEY`（建置時寫進 HTML）。
+   - Secret key → Pages **Secret** `TURNSTILE_SECRET_KEY`。
+6. Email 通知（選用）：Resend 申請 API key，驗證寄件網域後設定 Secret `RESEND_API_KEY`、變數 `NOTIFY_TO`（多個用逗號）、`NOTIFY_FROM`。沒設就只存 D1、不寄信。
+7. 自訂網域：Pages → Custom domains → `oxydesigns.com`。
+8. 之後每次 push 到 production branch 自動部署；其他分支自動產生預覽網址。
+
+## 回滾
+
+- **最快**：Cloudflare 後台 → 該 Pages 專案 → Deployments → 找到上一個正常版本 → ⋯ → **Rollback to this deployment**。幾秒生效，不動 git。
+- **程式碼層**：`git revert <壞掉的 commit>` 後 push，會觸發新部署。不要用 `git push --force` 改寫 main。
+- **資料表**：D1 migration 不會自動回滾。改資料表前先 `npx wrangler d1 export inquiries --remote --output backup.sql` 備份；D1 也有 Time Travel：`npx wrangler d1 time-travel restore inquiries --timestamp <時間>`。
+
+## Keystatic：切換到 GitHub 模式
+
+目前是 local 模式：只在本機 `npm run dev` 時能用後台，存檔直接改 repo 檔案，改完自己 commit／push。
+
+要在正式網站上線上編輯（存檔直接變成 GitHub commit）：
+
+1. `npm i @astrojs/cloudflare`，在 `astro.config.mjs` 加 `adapter: cloudflare()`，並讓 `react()`、`keystatic()` 在 build 時也載入（拿掉 `isDev` 判斷）。後台路由會變成伺服器端執行，其餘頁面仍是靜態。
+2. `keystatic.config.ts` 把 `storage` 改成：
+   ```ts
+   storage: { kind: 'github', repo: 'samwi-dev/oxy-design-website' }
+   ```
+3. 本機 `npm run dev` 打開 `/keystatic`，依畫面建立 GitHub App，會產生 `KEYSTATIC_GITHUB_CLIENT_ID`、`KEYSTATIC_GITHUB_CLIENT_SECRET`、`KEYSTATIC_SECRET`、`PUBLIC_KEYSTATIC_GITHUB_APP_SLUG`，填進 Cloudflare Pages 的環境變數（Secret）。
+4. 部署後到 `https://oxydesigns.com/keystatic` 用 GitHub 登入編輯。
+
+## 舊站
+
+`legacy/` 是舊版單頁網站（`main` 分支根目錄的 `index.html` 由 GitHub Pages 提供）。本分支合併進 `main` 後根目錄不再有 `index.html`，GitHub Pages 舊網址會失效；請先完成 Cloudflare Pages 部署與網域切換，再決定是否關閉 GitHub Pages。`legacy/build.py` 的路徑仍指向舊結構，僅供存檔。

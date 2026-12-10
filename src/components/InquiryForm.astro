@@ -1,0 +1,43 @@
+---
+import { t, INQUIRY_TYPES, type Lang } from '../lib/i18n';
+import { SITE } from '../lib/site';
+export interface Props { lang: Lang; id: string }
+const { lang, id } = Astro.props;
+const msgs = {
+  required: t(lang, 'errRequired'),
+  email: t(lang, 'errEmail'),
+  generic: t(lang, 'errGeneric'),
+  turnstile: t(lang, 'errTurnstile'),
+  sending: t(lang, 'sending'),
+};
+---
+<form class="inq" data-inquiry-form data-lang={lang} data-msgs={JSON.stringify(msgs)} data-sitekey={SITE.turnstileSiteKey} novalidate>
+  <div class="inq-panel" data-surface="dark">
+    <slot name="head" />
+    <div data-fields>
+      <label class="fld"><span class="label">{t(lang, 'name')}</span>
+        <input name="name" autocomplete="name" required maxlength="120" id={`${id}-name`} /></label>
+      <label class="fld"><span class="label">{t(lang, 'email')}</span>
+        <input name="email" type="email" autocomplete="email" required maxlength="200" id={`${id}-email`} /></label>
+      <label class="fld"><span class="label">{t(lang, 'company')}<span>{t(lang, 'optional')}</span></span>
+        <input name="company" autocomplete="organization" maxlength="200" id={`${id}-company`} /></label>
+      <div class="fld" role="radiogroup" aria-labelledby={`${id}-type-l`}>
+        <span class="label" id={`${id}-type-l`}>{t(lang, 'inquiryType')}</span>
+        <div class="chips">
+          {INQUIRY_TYPES.map((o, i) => (
+            <label><input type="radio" name="inquiry_type" value={o.value} checked={i === 0} />{o[lang]}</label>
+          ))}
+        </div>
+      </div>
+      <label class="fld"><span class="label">{t(lang, 'message')}</span>
+        <textarea name="message" rows="4" required maxlength="5000" id={`${id}-message`}></textarea></label>
+      <div class="ts" data-turnstile></div>
+      <p class="form-error" data-form-error role="alert" hidden></p>
+    </div>
+    <div class="sent-note" data-sent hidden tabindex="-1">
+      <p class="lbl brk">{t(lang, 'sent')}</p>
+      <p>{t(lang, 'sentBody')}</p>
+    </div>
+  </div>
+  <button class="btn accent send" type="submit" data-submit><span data-label>{t(lang, 'send')}</span><span class="ar">→</span></button>
+</form>

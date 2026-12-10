@@ -1,0 +1,18 @@
+---
+// Showcase slot: 100% x 100svh, edge to edge, no radius. Focus from content.
+export interface Props {
+  image: { src: string; src_mobile?: string | null; alt?: string; focus?: string; focus_mobile?: string | null };
+  eager?: boolean;
+  shade?: boolean;
+  class?: string;
+}
+const { image, eager = false, shade = false, class: cls = '' } = Astro.props;
+const style = `--focus:${image.focus || '50% 50%'};${image.focus_mobile ? `--focus-m:${image.focus_mobile};` : ''}`;
+---
+<figure class:list={['frame-full', { shade }, cls]} style={style}>
+  <picture>
+    {image.src_mobile && <source media="(max-width: 800px)" srcset={image.src_mobile} />}
+    <img src={image.src} alt={image.alt ?? ''} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} decoding="async" />
+  </picture>
+  {Astro.slots.has('default') && <div class="overlay"><slot /></div>}
+</figure>

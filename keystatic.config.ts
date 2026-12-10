@@ -1,0 +1,169 @@
+// Keystatic: owner-editable content. Open http://127.0.0.1:4321/keystatic
+// while `npm run dev` is running. Local mode writes straight to the repo files.
+// GitHub mode (edit on the live site): see README「切換到 GitHub 模式」.
+import { config, collection, singleton, fields } from '@keystatic/core';
+
+type Lang = 'zh' | 'en';
+const L = (lang: Lang, zh: string, en: string) => (lang === 'zh' ? `${zh}` : `${en}`);
+
+const FOCUS_HINT = '主體位置「x% y%」，例如 70% 35%（0% 0% = 左上）。The subject\'s x% y% in the image.';
+const focusField = (label: string) =>
+  fields.text({
+    label,
+    description: FOCUS_HINT,
+    defaultValue: '50% 50%',
+    validation: { pattern: { regex: /^\d{1,3}% \d{1,3}%$/, message: '格式：70% 35%' } },
+  });
+
+const img = (label: string, dir: string) =>
+  fields.image({ label, directory: `public/images/${dir}`, publicPath: `/images/${dir}/` });
+
+const coverFields = (dir: string) =>
+  fields.object(
+    {
+      src: img('圖片 Image（橫式 16:10，建議 3200×2000）', dir),
+      src_mobile: img('手機直式圖 Mobile portrait（選填，1:2）', dir),
+      alt: fields.text({ label: '替代文字 Alt text' }),
+      focus: focusField('焦點 Focus'),
+      focus_mobile: fields.text({ label: '手機焦點 Mobile focus（選填）', description: FOCUS_HINT }),
+    },
+    { label: '封面 Cover（frame-full）' },
+  );
+
+const work = (lang: Lang) =>
+  collection({
+    label: L(lang, '作品（中文）', 'Works (English)'),
+    path: `src/content/works/${lang}/*`,
+    slugField: 'title',
+    format: { contentField: 'content' },
+    entryLayout: 'content',
+    columns: ['title', 'year'],
+    schema: {
+      title: fields.slug({
+        name: { label: '標題 Title' },
+        slug: { label: '網址代稱 Slug', description: '中英文版本必須用同一個 slug，語言切換才對得上。' },
+      }),
+      summary: fields.text({ label: '摘要 Summary', multiline: true }),
+      order: fields.integer({ label: '排序 Order（小的在前）', defaultValue: 99 }),
+      year: fields.integer({ label: '年份 Year', defaultValue: new Date().getFullYear() }),
+      category: fields.select({
+        label: '分類 Category',
+        options: [
+          { label: 'Carry 背負', value: 'carry' },
+          { label: 'Soft goods 軟件', value: 'soft-goods' },
+          { label: 'Brand 品牌', value: 'brand' },
+          { label: 'OEM / ODM', value: 'oem' },
+        ],
+        defaultValue: 'carry',
+      }),
+      client: fields.text({ label: '客戶 Client' }),
+      role: fields.text({ label: '角色 Role' }),
+      services: fields.array(fields.text({ label: '服務 Service' }), {
+        label: '服務項目 Services',
+        itemLabel: (p) => p.value,
+      }),
+      featured: fields.checkbox({ label: '精選 Featured（首頁與作品頁滿版展示）' }),
+      cover: coverFields('works'),
+      gallery: fields.array(
+        fields.object({
+          slot: fields.select({
+            label: '版位 Slot',
+            description: 'full = 滿版展示圖；inline-m = 文字欄內說明圖 3:2；inline-s = 小圖 4:3，連續兩張自動並排',
+            options: [
+              { label: 'full（滿版 showcase）', value: 'full' },
+              { label: 'inline-m（說明圖 680 · 3:2）', value: 'inline-m' },
+              { label: 'inline-s（小圖 332 · 4:3）', value: 'inline-s' },
+            ],
+            defaultValue: 'inline-m',
+          }),
+          src: img('圖片 Image', 'works'),
+          alt: fields.text({ label: '替代文字 Alt text' }),
+          focus: focusField('焦點 Focus'),
+          fit: fields.select({
+            label: '裁切 Fit',
+            description: '圖表／UI 截圖選 contain（不裁切）',
+            options: [
+              { label: 'cover（裁切填滿）', value: 'cover' },
+              { label: 'contain（完整顯示）', value: 'contain' },
+            ],
+            defaultValue: 'cover',
+          }),
+          caption: fields.text({ label: '圖說 Caption', description: '例如：[ Fig. 01 ] Pattern layout' }),
+          after: fields.integer({
+            label: '放在第幾段之後 After section',
+            description: '0 = 內文之前；1 = 第一個小標段落之後，依此類推',
+            defaultValue: 1,
+          }),
+        }),
+        { label: '圖庫 Gallery', itemLabel: (p) => `${p.fields.slot.value} · ${p.fields.caption.value || p.fields.alt.value}` },
+      ),
+      content: fields.markdoc({
+        label: '內文 Body（用 H2 小標分段）',
+        extension: 'md',
+        options: { image: false },
+      }),
+    },
+  });
+
+const home = (lang: Lang) =>
+  singleton({
+    label: L(lang, '首頁（中文）', 'Home (English)'),
+    path: `src/content/pages/${lang}/home`,
+    format: { data: 'json' },
+    schema: {
+      tagline: fields.text({ label: '標語 Tagline（logo 下方）' }),
+      headline: fields.text({ label: '主標 Headline', multiline: true }),
+      hero: coverFields('home'),
+      statement_label: fields.text({ label: '宣言標籤 Statement label' }),
+      statement_lead: fields.text({ label: '宣言前句 Statement (first clause)' }),
+      statement_tail: fields.text({ label: '宣言後句 Statement (second clause, 50%)' }),
+      statement_body: fields.text({ label: '宣言內文 Statement body', multiline: true }),
+      process: fields.array(
+        fields.object({
+          title: fields.text({ label: '標題 Title' }),
+          text: fields.text({ label: '內文 Text', multiline: true }),
+          image: fields.object(
+            {
+              src: img('圖片 Image（4:3）', 'home'),
+              alt: fields.text({ label: 'Alt' }),
+              focus: focusField('焦點 Focus'),
+            },
+            { label: '圖片 Image' },
+          ),
+        }),
+        { label: '流程 Process（建議 3 張）', itemLabel: (p) => p.fields.title.value },
+      ),
+    },
+  });
+
+const about = (lang: Lang) =>
+  singleton({
+    label: L(lang, '關於（中文）', 'About (English)'),
+    path: `src/content/pages/${lang}/about`,
+    format: { data: 'json' },
+    schema: {
+      title: fields.text({ label: '標題 Title' }),
+      intro: fields.text({ label: '引言 Intro', multiline: true }),
+      hero: coverFields('about'),
+      paragraphs: fields.array(fields.text({ label: '段落 Paragraph', multiline: true }), {
+        label: '段落 Paragraphs',
+        itemLabel: (p) => p.value.slice(0, 40),
+      }),
+      services: fields.array(fields.text({ label: '服務 Service' }), { label: '服務 Services', itemLabel: (p) => p.value }),
+      email: fields.text({ label: 'Email' }),
+      address: fields.text({ label: '地址 Address', multiline: true }),
+    },
+  });
+
+export default config({
+  storage: { kind: 'local' },
+  ui: {
+    brand: { name: 'Oxy design' },
+    navigation: {
+      '作品 Works': ['worksZh', 'worksEn'],
+      '頁面 Pages': ['homeZh', 'homeEn', 'aboutZh', 'aboutEn'],
+    },
+  },
+  collections: { worksZh: work('zh'), worksEn: work('en') },
+  singletons: { homeZh: home('zh'), homeEn: home('en'), aboutZh: about('zh'), aboutEn: about('en') },
+});

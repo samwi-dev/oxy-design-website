@@ -1,0 +1,12 @@
+{
+  "title": "About Oxy design",
+  "intro": "Oxy Design LTD, a product design studio in Taipei.",
+  "hero": { "src": "/images/about/hero.jpg", "alt": "Studio (placeholder)", "focus": "30% 50%" },
+  "paragraphs": [
+    "We focus on bags, soft goods and everyday carry. Every project starts with user research and ends at factory inspection.",
+    "The team knows both design and manufacturing, so every line on the drawing already knows how it will be sewn."
+  ],
+  "services": ["Product design", "Brand", "OEM / ODM", "Sampling & production management"],
+  "email": "hello@oxydesigns.com",
+  "address": "Taipei, Taiwan (sample address)"
+}
