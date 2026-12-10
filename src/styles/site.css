@@ -127,6 +127,11 @@ figure figcaption { margin-top: var(--space-2); }
 }
 .chip .lbl { color: rgb(244 242 232 / .62); }
 
+/* Empty panel on the ivory page (homepage works list): ink text, quiet chip. */
+.frame-full.is-empty.on-light .overlay { color: var(--color-fg); }
+.frame-full.is-empty.on-light .chip { background: var(--color-bg-1); backdrop-filter: none; -webkit-backdrop-filter: none; color: var(--color-fg); }
+.frame-full.is-empty.on-light .chip :is(.lbl, .tags) { color: var(--color-fg-3); }
+
 /* ---- Home --------------------------------------------------------------- */
 .hero .overlay { justify-content: flex-end; }
 .hero-row { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--space-5); }

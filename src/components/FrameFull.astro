@@ -20,7 +20,7 @@ const style = image?.src ? `--focus:${image.focus || '50% 50%'};${image.focus_mo
     {hasOverlay && <div class="overlay"><slot /></div>}
   </figure>
 ) : hasOverlay ? (
-  <div class:list={['frame-full', 'is-empty', cls]} data-surface="dark" data-reveal={cls.includes('reveal-frame') ? '' : undefined}>
+  <div class:list={['frame-full', 'is-empty', cls]} data-surface={cls.includes('on-light') ? undefined : 'dark'} data-reveal={cls.includes('reveal-frame') ? '' : undefined}>
     <div class="overlay"><slot /></div>
   </div>
 ) : null}
