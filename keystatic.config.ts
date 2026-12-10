@@ -211,7 +211,12 @@ const about = (lang: Lang) =>
   });
 
 export default config({
-  storage: { kind: 'local' },
+  // GitHub mode once the GitHub App exists (PUBLIC_KEYSTATIC_GITHUB_APP_SLUG set),
+  // or PUBLIC_KEYSTATIC_STORAGE=github for the one-time setup flow; else local files.
+  storage:
+    import.meta.env.PUBLIC_KEYSTATIC_GITHUB_APP_SLUG || import.meta.env.PUBLIC_KEYSTATIC_STORAGE === 'github'
+      ? { kind: 'github', repo: 'samwi-dev/oxy-design-website' }
+      : { kind: 'local' },
   ui: {
     brand: { name: 'Oxy design' },
     navigation: {

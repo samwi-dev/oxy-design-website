@@ -5,7 +5,7 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node -e \"require('fs').rmSync('.wrangler/deploy/config.json',{force:true})\"",
     "preview": "wrangler dev --port 8788",
     "db:migrate:local": "wrangler d1 migrations apply inquiries --local",
     "shots": "node scripts/screenshots.mjs",
@@ -13,6 +13,7 @@
     "deploy:dry": "wrangler deploy --dry-run --outdir .wrangler/dry-run"
   },
   "dependencies": {
+    "@astrojs/cloudflare": "^14.4.10",
     "@astrojs/react": "^7.1.9",
     "@astrojs/sitemap": "^3.7.7",
     "@google/model-viewer": "^4.4.0",

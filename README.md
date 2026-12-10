@@ -29,8 +29,9 @@ src/
   scripts/motion.ts        GSAP（ScrollTrigger、SplitText）＋ Lenis 平滑捲動
 public/models/works/       作品 3D 模型 .glb（Keystatic 上傳時自動建立）
 public/images/             圖片（Keystatic 上傳時自動建立 works/、journal/、home/、about/；目前沒有任何圖）
-worker/index.ts            Worker 入口：/api/inquiry（驗證 → Turnstile → 寫入 D1 → 選擇性寄信），其餘交給靜態資源
-wrangler.jsonc             Worker 設定（靜態資源、404、D1 binding、build 指令）
+worker/index.ts            Worker 入口：/api/inquiry（驗證 → Turnstile → 寫入 D1 → 選擇性寄信）、Keystatic 後台路由，其餘交給靜態資源
+worker/wrangler.build.jsonc  建置用設定（Astro Cloudflare adapter 讀；只有名稱、入口、日期）
+wrangler.jsonc             部署設定（main = dist/server/entry.mjs、靜態資源 dist/client、404、D1 binding、預覽、build 指令）
 migrations/                D1 資料表
 public/robots.txt          指向 sitemap-index.xml（建置時由 @astrojs/sitemap 產生，英文為預設語系）
 keystatic.config.ts        後台欄位定義
@@ -169,19 +170,50 @@ Cloudflare 專案已建立：Worker `oxy-design-website`，連結 GitHub repo，
 - **程式碼層**：`git revert <壞掉的 commit>` 後 push 到 `main`，會觸發新部署。不要用 `git push --force` 改寫 main。
 - **資料表**：D1 migration 不會自動回滾。改資料表前先 `npx wrangler d1 export inquiries --remote --output backup.sql` 備份；D1 也有 Time Travel：`npx wrangler d1 time-travel restore inquiries --timestamp <時間>`。
 
-## Keystatic：切換到 GitHub 模式
+## Keystatic：GitHub 模式（線上後台）
 
-目前是 local 模式：只在本機 `npm run dev` 時能用後台，存檔直接改 repo 檔案，改完自己 commit／push。
+程式已經準備好，**只差 GitHub App 和幾個變數**。運作方式：
 
-要在正式網站上線上編輯（存檔直接變成 GitHub commit）：
+- 所有頁面照舊建置成靜態檔；只有 `/keystatic` 和 `/api/keystatic/*` 由 Worker 即時執行（Astro Cloudflare adapter）。`/api/inquiry` 仍在 `worker/index.ts`。
+- **模式切換**由 build 變數 `PUBLIC_KEYSTATIC_GITHUB_APP_SLUG` 決定：有設 → GitHub 模式，線上 `/keystatic` 可用 GitHub 登入編輯；沒設 → local 模式，只有本機 `npm run dev` 能用後台，線上 `/keystatic` 回 404（所以預覽不會壞）。
+- 建置流程：`npm run build` 由 adapter 把 `worker/index.ts` 打包成 `dist/server/entry.mjs`、頁面放 `dist/client/`。adapter 讀 `worker/wrangler.build.jsonc`（只有名稱、入口、日期）；部署讀 `wrangler.jsonc`（binding、預覽、assets 規則，`main` 指向打包好的 `entry.mjs`）。兩個檔的 `name`、`compatibility_date` 要一致。
 
-1. `npm i @astrojs/cloudflare`，在 `astro.config.mjs` 加 `adapter: cloudflare()`，並讓 `react()`、`keystatic()` 在 build 時也載入（拿掉 `isDev` 判斷）。後台路由會變成伺服器端執行，其餘頁面仍是靜態。adapter 會產生自己的 Worker 入口，要把 `worker/index.ts` 的 `/api/inquiry` 搬進 Astro 的 API route（`src/pages/api/inquiry.ts`），並把 `wrangler.jsonc` 的 `main` 改指向 adapter 的輸出。
-2. `keystatic.config.ts` 把 `storage` 改成：
-   ```ts
-   storage: { kind: 'github', repo: 'samwi-dev/oxy-design-website' }
-   ```
-3. 本機 `npm run dev` 打開 `/keystatic`，依畫面建立 GitHub App，會產生 `KEYSTATIC_GITHUB_CLIENT_ID`、`KEYSTATIC_GITHUB_CLIENT_SECRET`、`KEYSTATIC_SECRET`、`PUBLIC_KEYSTATIC_GITHUB_APP_SLUG`，填進 Worker 的 Secrets。
-4. 部署後到 `https://oxydesigns.com/keystatic` 用 GitHub 登入編輯。
+### 網站負責人要做的事
+
+1. **用 Keystatic 的設定流程建立 GitHub App**（本機做一次）：
+   1. 專案根目錄建 `.env`（已在 .gitignore），內容一行：`PUBLIC_KEYSTATIC_STORAGE=github`。
+   2. `npm run dev`，打開 http://127.0.0.1:4321/keystatic → 按 **Log in with GitHub**，會轉到 `/keystatic/setup`（Keystatic Setup 畫面）。
+      - **Deployed App URL**：填 `https://redesign-site-oxy-design-website.samwi.workers.dev`（現在的預覽；上線後再到 GitHub 加 oxydesigns.com，見第 2 步）。
+      - **GitHub organization**：留空（建在個人帳號 samwi-dev 底下）。
+      - 按 **Create GitHub App** → GitHub 頁面確認名稱（例如 `oxy-design-keystatic`）→ Create。
+   3. 完成後 Keystatic 會把 `KEYSTATIC_GITHUB_CLIENT_ID`、`KEYSTATIC_GITHUB_CLIENT_SECRET`、`KEYSTATIC_SECRET`、`PUBLIC_KEYSTATIC_GITHUB_APP_SLUG` 寫進 `.env`。**這個檔不要 commit。**
+   4. 依畫面把 App **安裝到 `samwi-dev/oxy-design-website`**（Only select repositories → 選這個 repo）。
+2. **加 callback URL**：GitHub → Settings → Developer settings → GitHub Apps → 這個 App → **Callback URL** 加入（GitHub 不支援萬用字元，要一條一條加）：
+   - `https://redesign-site-oxy-design-website.samwi.workers.dev/api/keystatic/github/oauth/callback`（`redesign/site` 分支的固定預覽網址；每次 commit 的 `<hash>-oxy-design-website…` 網址會變，登入請用這個）
+   - `https://oxydesigns.com/api/keystatic/github/oauth/callback`（綁網域後）
+   - `http://127.0.0.1:4321/api/keystatic/github/oauth/callback`（本機用；設定流程通常已自動加，沒有就補上）
+3. **Cloudflare 設定**（值都從 `.env` 複製）：
+
+   | 哪裡 | 名稱 | 正式（main） | 預覽 |
+   |---|---|---|---|
+   | Settings → Build → **Build variables** | `PUBLIC_KEYSTATIC_GITHUB_APP_SLUG` | 設 | 設（預覽的觸發條件也要加，否則預覽的 /keystatic 是 404） |
+   | Variables and Secrets → **Secret** | `KEYSTATIC_GITHUB_CLIENT_ID` | 設 | `npx wrangler preview secret put KEYSTATIC_GITHUB_CLIENT_ID` |
+   | 同上 | `KEYSTATIC_GITHUB_CLIENT_SECRET` | 設 | `npx wrangler preview secret put KEYSTATIC_GITHUB_CLIENT_SECRET` |
+   | 同上 | `KEYSTATIC_SECRET` | 設 | `npx wrangler preview secret put KEYSTATIC_SECRET` |
+
+   正式的 Secret 也可以用 `npx wrangler secret put <名稱>`。設好後重新部署（push 一個 commit，或後台 Retry build）。
+4. 打開 `https://<網址>/keystatic` → Log in with GitHub。
+
+### 存檔會 commit 到哪個分支
+
+- 後台左上有**分支選單**，存檔就 commit 到選的那個分支，跟後台開在哪個網址無關。預設是 repo 的預設分支（合併後是 `main`）。
+- commit 到 `main` → 自動部署正式站（每按一次 Save 就是一次部署，通常 1–2 分鐘生效）。
+- 現在 PR 還沒合併：在預覽的 `/keystatic` 把分支切到 `redesign/site`，存檔就 commit 到這個 PR，觸發新的預覽。也可以在後台開新分支，存成草稿再開 PR。
+- 圖片、3D 模型也一起 commit 進 repo（`public/images/`、`public/models/`），單檔請控制在 25 MB 內。
+
+### 本機想回到 local 模式
+
+把 `.env` 裡的 `PUBLIC_KEYSTATIC_GITHUB_APP_SLUG` 和 `PUBLIC_KEYSTATIC_STORAGE` 兩行刪掉或加 `#`，重開 `npm run dev`，後台就改回直接改本機檔案。
 
 ## 舊站
 

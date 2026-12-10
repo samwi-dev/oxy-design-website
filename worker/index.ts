@@ -1,14 +1,17 @@
 /// <reference types="@cloudflare/workers-types" />
-// Worker entry (Cloudflare Workers + static assets, see wrangler.jsonc).
-// Only /api/* reaches this code (assets.run_worker_first); everything else is
-// served from ./dist by the assets layer, including 404.html pages.
+// Worker entry (Cloudflare Workers + static assets, see wrangler.jsonc), built by
+// the Astro Cloudflare adapter. Static pages are served by the assets layer,
+// including 404.html pages; this code sees /api/* and paths with no asset.
 //
+// /keystatic, /api/keystatic/*: Keystatic admin (GitHub mode), rendered by Astro.
 // POST /api/inquiry: validate -> verify Turnstile -> insert into D1 -> optional email.
 // Bindings / env (wrangler.jsonc + Worker secrets; locally .dev.vars):
 //   ASSETS                static assets (./dist)
 //   DB                    D1 database "inquiries"
 //   TURNSTILE_SECRET_KEY  required (test key in .dev.vars.example)
 //   RESEND_API_KEY, NOTIFY_TO, NOTIFY_FROM   optional; email is skipped when unset
+
+import { handle } from '@astrojs/cloudflare/handler';
 
 interface Env {
   ASSETS: Fetcher;
@@ -127,6 +130,13 @@ export default {
     if (pathname === '/api/inquiry' || pathname === '/api/inquiry/') {
       if (request.method !== 'POST') return json({ ok: false, error: 'method_not_allowed' }, 405);
       return handleInquiry(request, env, ctx);
+    }
+    // Keystatic admin + API (on-demand Astro routes, GitHub mode only).
+    // Keystatic admin + API (Astro on-demand routes). Only in GitHub mode: local
+    // mode needs a filesystem, so without the GitHub App the admin is a 404.
+    if (pathname.startsWith('/api/keystatic') || pathname === '/keystatic' || pathname.startsWith('/keystatic/')) {
+      if (!import.meta.env.PUBLIC_KEYSTATIC_GITHUB_APP_SLUG) return env.ASSETS.fetch(request); // no such asset -> 404 page
+      return handle(request, env, ctx);
     }
     if (pathname.startsWith('/api/')) return json({ ok: false, error: 'not_found' }, 404);
     return env.ASSETS.fetch(request);

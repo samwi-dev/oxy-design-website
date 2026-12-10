@@ -4,7 +4,11 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "oxy-design-website",
-  "main": "worker/index.ts",
+  // Built by `npm run build` (Astro + Cloudflare adapter, source worker/index.ts,
+  // build-time config worker/wrangler.build.jsonc). Already bundled: no_bundle.
+  "main": "dist/server/entry.mjs",
+  "no_bundle": true,
+  "rules": [{ "type": "ESModule", "globs": ["**/*.js", "**/*.mjs"] }],
   "compatibility_date": "2026-12-01",
 
   // `npx wrangler deploy` (production) and `npx wrangler preview` (branches)
@@ -12,14 +16,15 @@
   "build": { "command": "npm run build" },
 
   "assets": {
-    "directory": "./dist",
+    "directory": "./dist/client",
     "binding": "ASSETS",
     // Astro writes /about/index.html: /about -> 308 /about/
     "html_handling": "auto-trailing-slash",
-    // Serves the nearest 404.html (dist/en/404.html under /en/, else dist/404.html)
+    // Serves the nearest 404.html (dist/client/zh/404.html under /zh/, else /404.html)
     "not_found_handling": "404-page",
-    // Only the API runs Worker code; pages and images are served as assets.
-    "run_worker_first": ["/api/*"]
+    // Pages and images are served as assets without running Worker code; the
+    // Worker sees /api/* and paths with no asset (/keystatic).
+    "run_worker_first": ["/api/*", "/keystatic", "/keystatic/*"]
   },
 
   "d1_databases": [
