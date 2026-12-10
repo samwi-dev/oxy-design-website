@@ -7,8 +7,8 @@
   "main": "worker/index.ts",
   "compatibility_date": "2026-12-01",
 
-  // `npx wrangler deploy` (the dashboard deploy command) runs this first,
-  // because the dashboard build command is empty.
+  // `npx wrangler deploy` (production) and `npx wrangler preview` (branches)
+  // both run this first, because the dashboard build command is empty.
   "build": { "command": "npm run build" },
 
   "assets": {
@@ -30,6 +30,22 @@
       "migrations_dir": "migrations"
     }
   ],
+
+  // Worker Previews (`npx wrangler preview`, the non-production deploy command):
+  // every branch / PR gets its own preview, writing to a separate D1 database
+  // so test inquiries never land in production. `d1 migrations apply` only
+  // reads the top-level d1_databases, so create its tables with:
+  //   npx wrangler d1 execute inquiries-preview --remote --file migrations/0001_inquiries.sql
+  "previews": {
+    "d1_databases": [
+      {
+        "binding": "DB",
+        "database_name": "inquiries-preview",
+        "database_id": "4329cda7-edb3-4899-8727-f6e42e3690e6",
+        "migrations_dir": "migrations"
+      }
+    ]
+  },
 
   // Keep plain-text vars set in the dashboard (NOTIFY_TO, NOTIFY_FROM) across deploys.
   "keep_vars": true,

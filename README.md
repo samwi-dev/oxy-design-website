@@ -124,15 +124,20 @@ Cloudflare 專案已建立：Worker `oxy-design-website`，連結 GitHub repo，
 
 **流程**
 
-- push 任何分支、或開 PR → Workers Builds 自動建置，產生該版本的**預覽網址**（PR 上會出現連結）。
+- push 任何分支、或開 PR → Workers Builds 執行 `npx wrangler preview`（先跑 `npm run build`），產生該分支的**預覽網址**（PR 上會出現連結），洽詢寫進 `inquiries-preview`。
 - 合併進 `main` → 自動部署到正式站。
 
 **第一次上線前（網站負責人做）**
 
-1. 正式資料表：`npx wrangler login` 後 `npx wrangler d1 migrations apply inquiries --remote`。D1 binding（`DB` → `inquiries`）已寫在 `wrangler.jsonc`，不用在後台另設。
+1. 資料表：`npx wrangler login` 後
+   - 正式：`npx wrangler d1 migrations apply inquiries --remote`
+   - 預覽：`npx wrangler d1 execute inquiries-preview --remote --file migrations/0001_inquiries.sql`（`migrations apply` 只認最上層的 `d1_databases`，預覽庫寫在 `previews` 區塊，所以用 execute；之後每個新 migration 檔也要這樣各跑一次）
+
+   D1 binding 都寫在 `wrangler.jsonc`：正式站 `DB` → `inquiries`；分支預覽（`npx wrangler preview`）的 `DB` → `inquiries-preview`，測試資料不會進正式庫。
 2. Turnstile：Cloudflare 後台 → Turnstile 新增網站（網域 `oxydesigns.com` 及 Worker 的 `*.workers.dev` 預覽網域），拿到兩把金鑰：
    - **Site key** → Worker → Settings → Build → **Build variables** 新增 `PUBLIC_TURNSTILE_SITE_KEY`（建置時寫進 HTML；沒設會用一定通過的測試金鑰，不能上線）。
    - **Secret key** → Worker → Settings → Variables and Secrets 新增 **Secret** `TURNSTILE_SECRET_KEY`（或 `npx wrangler secret put TURNSTILE_SECRET_KEY`）。
+     預覽也要一份：`npx wrangler preview secret put TURNSTILE_SECRET_KEY`（或在後台的 Preview 設定加），否則預覽網址的表單會回 500。
 3. Email 通知（選用）：Resend 申請 API key、驗證寄件網域後，新增 **Secret** `RESEND_API_KEY`，以及一般變數 `NOTIFY_TO`（多個用逗號）、`NOTIFY_FROM`。沒設就只存 D1、不寄信。`wrangler.jsonc` 有 `keep_vars: true`，後台設的變數不會被部署覆蓋。
 4. 建置用 Node 版本由 repo 的 `.node-version` 決定（Astro 7 需要 22.23.4 以上），不用另設。
 5. 自訂網域：Worker → Settings → Domains & Routes → 加 `oxydesigns.com`。
