@@ -10,7 +10,7 @@ const out = process.argv[3] || 'docs/screenshots';
 mkdirSync(out, { recursive: true });
 
 const sizes = { 1440: { width: 1440, height: 900 }, 390: { width: 390, height: 844 } };
-const pages = { home: '/', work: '/work/', case: '/work/carry-01/', journal: '/journal/', post: '/journal/field-notes-01/', inquiry: '/inquiry/' };
+const pages = { home: '/', work: '/work/', case: '/work/deck-pod-mini/', journal: '/journal/', post: '/journal/field-notes-01/', inquiry: '/inquiry/' };
 const browser = await chromium.launch();
 
 for (const [w, viewport] of Object.entries(sizes)) {

@@ -15,4 +15,4 @@ Most movements were small and fast, too small for people to notice themselves. T
 
 ## Back at the studio
 
-Each night we spread the notes on the bench and kept any movement that showed up three times or more. Those became the brief for the next sample round. See [Carry 01 Sling](/work/carry-01/).
+Each night we spread the notes on the bench and kept any movement that showed up three times or more. Those became the brief for the next sample round. See [Deck Pod Mini](/work/deck-pod-mini/).
