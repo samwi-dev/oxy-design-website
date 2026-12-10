@@ -34,7 +34,7 @@ scripts/                   fonts.mjs（字體複製）、make-placeholders.mjs�
 
 ## 本機開發
 
-需求：Node 22 以上。
+需求：Node 22.23.4 以上（`.node-version` 固定 24.16.0，Workers Builds 也讀這個檔）。
 
 ```bash
 npm install
@@ -134,7 +134,7 @@ Cloudflare 專案已建立：Worker `oxy-design-website`，連結 GitHub repo，
    - **Site key** → Worker → Settings → Build → **Build variables** 新增 `PUBLIC_TURNSTILE_SITE_KEY`（建置時寫進 HTML；沒設會用一定通過的測試金鑰，不能上線）。
    - **Secret key** → Worker → Settings → Variables and Secrets 新增 **Secret** `TURNSTILE_SECRET_KEY`（或 `npx wrangler secret put TURNSTILE_SECRET_KEY`）。
 3. Email 通知（選用）：Resend 申請 API key、驗證寄件網域後，新增 **Secret** `RESEND_API_KEY`，以及一般變數 `NOTIFY_TO`（多個用逗號）、`NOTIFY_FROM`。沒設就只存 D1、不寄信。`wrangler.jsonc` 有 `keep_vars: true`，後台設的變數不會被部署覆蓋。
-4. 建置用 Node 版本：Build variables 加 `NODE_VERSION=22`。
+4. 建置用 Node 版本由 repo 的 `.node-version` 決定（Astro 7 需要 22.23.4 以上），不用另設。
 5. 自訂網域：Worker → Settings → Domains & Routes → 加 `oxydesigns.com`。
 
 ## 回滾
