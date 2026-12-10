@@ -7,6 +7,4 @@ dist/
 .env.*
 !.env.example
 !.dev.vars.example
-public/fonts/plex-tc/
-public/fonts/plex-tc.css
 shots-tmp/

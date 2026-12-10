@@ -5,26 +5,38 @@
    Oxy values below are our own proposal, not copies.
    ========================================================================== */
 
-/* Fonts: self-host in the Astro build
-   npm i @fontsource-variable/geist @fontsource-variable/geist-mono
-         @ibm/plex-sans-tc   (IBM's official OFL package; not on Fontsource,
-                              ships split unicode-range woff2 + CSS)         */
+/* Fonts (owner decision): IBM Plex Sans for headings, body, nav, forms,
+   buttons; IBM Plex Mono for [ 01 ] labels, numbering, Taipei time, captions,
+   tags, footer. Both self-hosted via Astro's fonts API (astro.config.mjs sets
+   --font-plex-sans / --font-plex-mono). CJK: no webfont for now, /zh/ uses
+   system fonts (IBM Plex Sans TC via npm @ibm/plex-sans-tc@1.1.1 later).   */
+
+/* System Traditional Chinese fonts under one name, CJK ranges only, no
+   download (local() sources). Replace with IBM Plex Sans TC later.        */
+@font-face {
+  font-family: "Oxy CJK";
+  src: local("PingFang TC"), local("Noto Sans TC"), local("Noto Sans CJK TC"),
+    local("Microsoft JhengHei"), local("Heiti TC");
+  font-weight: 100 900;
+  unicode-range: U+2E80-2FDF, U+3000-30FF, U+3100-312F, U+3190-31FF, U+3400-4DBF,
+    U+4E00-9FFF, U+F900-FAFF, U+FE30-FE4F, U+FF00-FFEF, U+20000-2FA1F;
+}
 
 :root {
   /* ---- Font families -------------------------------------------------- */
-  --font-sans: "Geist Variable", "Geist", "IBM Plex Sans TC",
-    system-ui, -apple-system, "PingFang TC", "Microsoft JhengHei", sans-serif;
-  --font-mono: "Geist Mono Variable", "Geist Mono", ui-monospace, "SF Mono",
-    Menlo, Consolas, monospace;
-  /* zh-TW: CJK font leads so Han glyphs never fall through to system fonts */
-  --font-cjk: "IBM Plex Sans TC", "Geist Variable", "Geist",
-    "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --font-sans: var(--font-plex-sans), system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+  /* zh-TW: "Oxy CJK" (below) maps Han/CJK glyphs to system Traditional
+     Chinese fonts; Latin glyphs fall through to IBM Plex Sans. */
+  --font-cjk: "Oxy CJK", var(--font-plex-sans);
 
-  /* ---- Font weights (variable axis) ---------------------------------- */
-  --weight-light: 340;    /* display sizes */
-  --weight-book: 380;     /* default reading weight (ref: 380) */
-  --weight-regular: 420;
-  --weight-medium: 560;   /* in-article subheads (ref: 570) */
+  /* ---- Font weights (IBM Plex: static 400 / 500 loaded) -------------- */
+  --weight-light: 400;    /* h2-h4 */
+  --weight-book: 400;     /* body, mono labels */
+  --weight-regular: 400;
+  --weight-medium: 500;   /* H1 / display, nav */
+  --weight-h1: 500;
+  --weight-nav: 500;
 
   /* ---- Color: raw palette -------------------------------------------- */
   /* Ivory-gray page candidates (warm light gray, 象牙灰). Board 02 shows all
@@ -82,27 +94,28 @@
   --color-paper-2: #f1efe8;             /* inline figure / quote on paper */
 
   /* ---- Type scale (px at 1440 → clamp down to 390) -------------------- */
-  --text-display: clamp(3.25rem, 2.2rem + 4.2vw, 7rem);       /* 52 → 112 */
-  --text-h1: clamp(2.25rem, 1.8rem + 1.6vw, 3.5rem);          /* 36 → 56  */
+  --text-display: clamp(2.5rem, 1.2rem + 5.2vw, 6rem);         /* H1: 40 → 96 */
+  --text-h1: clamp(2.5rem, 1.2rem + 5.2vw, 6rem);              /* 40 → 96  */
   --text-h2: clamp(1.75rem, 1.5rem + 0.8vw, 2.5rem);          /* 28 → 40  */
   --text-h3: clamp(1.375rem, 1.3rem + 0.3vw, 1.625rem);       /* 22 → 26  */
   --text-h4: 1.125rem;                                        /* 18 */
-  --text-body-lg: 1rem;                                       /* 16 */
+  --text-body-lg: clamp(1rem, 0.95rem + 0.2vw, 1.0625rem);     /* body 16 → 17 */
+  --text-nav: 0.875rem;                                       /* 14 */
   --text-body: 0.875rem;                                      /* 14 */
   --text-small: 0.75rem;                                      /* 12 */
   --text-label: 0.75rem;                                      /* 12 mono */
-  --text-label-xs: 0.625rem;                                  /* 10 mono */
+  --text-label-xs: 0.75rem;                                   /* 12 mono (min) */
 
   --leading-display: 1.02;
   --leading-heading: 1.16;
-  --leading-body: 1.5;
+  --leading-body: 1.6;
   --leading-label: 1.2;
   --leading-cjk-heading: 1.3;
   --leading-cjk-body: 1.8;
 
-  --tracking-display: -0.02em;
+  --tracking-display: -0.02em;  /* H1 */
   --tracking-heading: -0.01em;
-  --tracking-body: 0.02em;
+  --tracking-body: 0;
   --tracking-label: 0.08em;
   --tracking-cjk: 0.04em;
 
@@ -283,11 +296,6 @@
   --tracking-body: var(--tracking-cjk);
   --tracking-heading: 0.02em;
   --tracking-display: 0;
-  /* IBM Plex Sans TC is static (100-700), not variable: snap weights */
-  --weight-light: 300;
-  --weight-book: 400;
-  --weight-regular: 400;
-  --weight-medium: 500;
 }
 
 @media (prefers-reduced-motion: reduce) {

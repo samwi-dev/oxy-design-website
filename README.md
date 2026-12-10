@@ -31,7 +31,7 @@ wrangler.jsonc             Worker 設定（靜態資源、404、D1 binding、bui
 migrations/                D1 資料表
 public/robots.txt          指向 sitemap-index.xml（建置時由 @astrojs/sitemap 產生，英文為預設語系）
 keystatic.config.ts        後台欄位定義
-scripts/                   fonts.mjs（字體複製）、screenshots.mjs
+scripts/                   screenshots.mjs（截圖＋表單端到端測試）
 ```
 
 ## 本機開發
@@ -72,13 +72,11 @@ npx wrangler d1 execute inquiries --local --command "SELECT * FROM inquiries ORD
 
 ### 改字體
 
-只改 `src/styles/tokens.css`：
+字體：**IBM Plex Sans**（標題、內文、導覽、表單、按鈕）與 **IBM Plex Mono**（`[ 01 ]` 標籤、編號、台北時間、圖說、分類／服務標籤、頁尾），兩者都是 OFL 授權。由 Astro 內建的 fonts API 在建置時從 Google Fonts 下載，打包到 `/_astro/fonts/` 自架，網站執行時不會連到 Google。
 
-- `--font-sans`、`--font-mono`、`--font-cjk`：字體家族。
-- `--weight-*`：字重；中文頁另在檔案下方 `:root:lang(zh-TW)` 區塊設定。
-- `--text-*`：字級。
-
-中文字體 IBM Plex Sans TC 自架，`scripts/fonts.mjs` 會在 dev／build 前把 300／400／500 三個字重（依 unicode-range 切片）從 `node_modules/@ibm/plex-sans-tc` 複製到 `public/fonts/`。要加字重就改該檔的 `WEIGHTS`。換成別的字體：`npm i` 該字體套件，在 `src/layouts/Base.astro` 匯入，再改 tokens。
+- 字體家族與要載入的字重（目前 400、500）：`astro.config.mjs` 的 `fonts`。
+- 用在哪裡、字重、字級、行高：只改 `src/styles/tokens.css`（`--font-*`、`--weight-*`、`--text-*`、`--leading-*`）。目前設定：導覽 500 14px；H1 500，40→96px，字距 -0.02em；Mono 標籤 400 12px 大寫、字距 0.08em；內文 400 16→17px，行高 1.6；表單輸入至少 16px。
+- 中文：目前**不載入中文網路字型**，`/zh/` 用系統字（`tokens.css` 的 `"Oxy CJK"` 依序找 PingFang TC、Noto Sans TC、Microsoft JhengHei）。之後要改用 IBM Plex Sans TC：`npm i @ibm/plex-sans-tc@1.1.1`，把它的 woff2 自架，再把 `--font-cjk` 指向它。
 
 ### 改文字
 

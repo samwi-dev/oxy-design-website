@@ -4,8 +4,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "node scripts/fonts.mjs && astro dev",
-    "build": "node scripts/fonts.mjs && astro build",
+    "dev": "astro dev",
+    "build": "astro build",
     "preview": "wrangler dev --port 8788",
     "db:migrate:local": "wrangler d1 migrations apply inquiries --local",
     "shots": "node scripts/screenshots.mjs",
@@ -15,9 +15,6 @@
   "dependencies": {
     "@astrojs/react": "^7.1.9",
     "@astrojs/sitemap": "^3.7.7",
-    "@fontsource-variable/geist": "^5.3.1",
-    "@fontsource-variable/geist-mono": "^5.3.1",
-    "@ibm/plex-sans-tc": "^1.1.1",
     "@keystatic/astro": "^6.0.0",
     "@keystatic/core": "^0.6.10",
     "astro": "^7.4.14",

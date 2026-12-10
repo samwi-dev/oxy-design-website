@@ -1,6 +1,5 @@
 ---
-import '@fontsource-variable/geist';
-import '@fontsource-variable/geist-mono';
+import { Font } from 'astro:assets';
 import '../styles/tokens.css';
 import '../styles/site.css';
 import Nav from '../components/Nav.astro';
@@ -38,7 +37,8 @@ const fullTitle = title.includes('Oxy') ? title : `${title} · Oxy design`;
     <meta property="og:locale" content={lang === 'zh' ? 'zh_TW' : 'en_US'} />
     <meta name="theme-color" content="#ecebe5" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="/fonts/plex-tc.css" />
+    <Font cssVariable="--font-plex-sans" preload={[{ weight: 400 }]} />
+    <Font cssVariable="--font-plex-mono" />
   </head>
   <body>
     <Nav lang={lang} tagline={tagline} />
