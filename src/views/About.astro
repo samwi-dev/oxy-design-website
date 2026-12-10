@@ -10,7 +10,7 @@ const p = await getPage(lang, 'about');
 <Base lang={lang} title={p.title ?? t(lang, 'studio')} description={p.intro} image={p.hero?.src ?? undefined}>
   <div class="wrap page-head">
     <p class="lbl brk">{t(lang, 'studio')}</p>
-    <h1>{p.title}</h1>
+    <h1 data-split>{p.title}</h1>
     <p>{p.intro}</p>
   </div>
   {p.hero && <FrameFull image={p.hero} />}

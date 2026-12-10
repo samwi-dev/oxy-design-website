@@ -16,7 +16,7 @@ const next = all[(idx + 1) % all.length];
 <Base lang={lang} title={d.title} description={d.summary} image={d.cover?.src ?? undefined}>
   <FrameFull image={d.cover} eager shade class="case-hero">
     <p class="lbl brk" style="color:rgb(244 242 232 / .72)">{t(lang, 'case')} {pad(d.order)} · {catLabel(d.category, lang)}</p>
-    <h1>{d.title}</h1>
+    <h1 data-split>{d.title}</h1>
   </FrameFull>
 
   <div class="wrap">
@@ -27,6 +27,15 @@ const next = all[(idx + 1) % all.length];
       <div><dt class="lbl">{t(lang, 'services')}</dt><dd><ul class="tags">{d.services.map((v) => <li>{serviceLabel(v, lang)}</li>)}</ul></dd></div>
     </dl>
   </div>
+
+  {d.glb && (
+    <div class="wrap">
+      <figure class="model">
+        <model-viewer src={d.glb} alt={lang === 'zh' ? `${d.title} 3D 模型` : `${d.title}, 3D model`} camera-controls touch-action="pan-y" interaction-prompt="none" shadow-intensity="0.6" loading="lazy"></model-viewer>
+        <figcaption class="lbl xs">[ 3D ] {lang === 'zh' ? '拖曳旋轉，雙指縮放' : 'Drag to rotate, pinch to zoom'}</figcaption>
+      </figure>
+    </div>
+  )}
 
   <LongForm lang={lang} html={work.rendered?.html ?? ''} headings={work.rendered?.metadata?.headings ?? []} gallery={d.gallery} summary={d.summary} />
 

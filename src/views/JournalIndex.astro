@@ -11,7 +11,7 @@ const [latest] = posts;
 <Base lang={lang} title={t(lang, 'journal')} description={lang === 'zh' ? 'Oxy design 的工作筆記' : 'Notes from the Oxy design studio'}>
   <div class="wrap page-head">
     <p class="lbl brk">{t(lang, 'journal')} · {posts.length} {t(lang, 'posts')}</p>
-    <h1>{lang === 'zh' ? '工作室的筆記與田野紀錄。' : 'Notes and field records from the studio.'}</h1>
+    <h1 data-split>{lang === 'zh' ? '工作室的筆記與田野紀錄。' : 'Notes and field records from the studio.'}</h1>
   </div>
   {latest && (
     <FrameFull image={latest.data.cover} shade eager>

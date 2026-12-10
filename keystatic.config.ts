@@ -99,6 +99,12 @@ const work = (lang: Lang) =>
       featured: fields.checkbox({ label: '精選 Featured（首頁與作品頁滿版展示）' }),
       cover: coverFields('works'),
       gallery: galleryField('works'),
+      glb: fields.file({
+        label: '3D 模型 3D model（選填，CLO 3D 匯出 .glb）',
+        description: 'Shown on the case study with <model-viewer>.',
+        directory: 'public/models/works',
+        publicPath: '/models/works/',
+      }),
       content: fields.markdoc({
         label: '內文 Body（用 H2 小標分段）',
         extension: 'md',

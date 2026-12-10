@@ -50,6 +50,8 @@ const works = defineCollection({
     featured: z.boolean().default(false),
     cover: image.optional(),
     gallery,
+    // Optional 3D model (CLO 3D export, .glb) shown with <model-viewer> on the case study.
+    glb: z.string().nullable().optional(),
   }),
 });
 

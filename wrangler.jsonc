@@ -37,6 +37,11 @@
   // reads the top-level d1_databases, so create its tables with:
   //   npx wrangler d1 execute inquiries-preview --remote --file migrations/0001_inquiries.sql
   "previews": {
+    // Previews have no Turnstile widget of their own: the build falls back to the
+    // always-pass test site key (src/lib/site.ts) and the Worker verifies with
+    // Cloudflare's public always-pass test secret below. Not a real secret;
+    // production keeps TURNSTILE_SECRET_KEY as a Worker secret.
+    "vars": { "TURNSTILE_SECRET_KEY": "1x0000000000000000000000000000000AA" },
     "d1_databases": [
       {
         "binding": "DB",

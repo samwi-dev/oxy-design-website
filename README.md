@@ -25,6 +25,9 @@ src/
   pages/  pages/zh/        路由（英文在 pages/，中文在 pages/zh/；很薄，只呼叫 views）
   lib/i18n.ts              介面文字中英對照、分類、洽詢類型
   lib/site.ts              網域、Email、社群連結
+  scripts/site.ts          前端行為（時鐘、選單、洽詢視窗與表單、作品篩選）；每次換頁重新初始化，並只在需要的頁面載入 motion／model-viewer
+  scripts/motion.ts        GSAP（ScrollTrigger、SplitText）＋ Lenis 平滑捲動
+public/models/works/       作品 3D 模型 .glb（Keystatic 上傳時自動建立）
 public/images/             圖片（Keystatic 上傳時自動建立 works/、journal/、home/、about/；目前沒有任何圖）
 worker/index.ts            Worker 入口：/api/inquiry（驗證 → Turnstile → 寫入 D1 → 選擇性寄信），其餘交給靜態資源
 wrangler.jsonc             Worker 設定（靜態資源、404、D1 binding、build 指令）
@@ -69,6 +72,22 @@ npx wrangler d1 execute inquiries --local --command "SELECT * FROM inquiries ORD
 建議尺寸：滿版橫圖 3200×2000（16:10），手機直式 1290×2580，說明圖 2000 寬內。JPG 品質 75 左右即可。
 
 不用後台也可以：把圖放進 `public/images/works/<slug>/`，再改該作品 `.md` 開頭的路徑。
+
+### 作品 3D 模型（CLO 3D）
+
+1. CLO 3D 匯出 **GLB**（File → Export → glTF，選 binary `.glb`）。檔案盡量壓在 10 MB 內（減面、貼圖 2K 以下）。
+2. `/keystatic` → 作品 → 「3D 模型 3D model」上傳 `.glb`，Save。中英兩個版本各自設定。
+3. 案例頁的資訊列下方會出現可拖曳旋轉的 3D 檢視（`<model-viewer>`，Apache 2.0）。沒設就不顯示，也不會載入任何 3D 程式。
+
+### 動態（Motion）
+
+三層，都尊重系統的「減少動態」設定（`prefers-reduced-motion: reduce`：關閉平滑捲動與所有位移，只留淡入）。
+
+1. **零 JS**：換頁用 Astro `<ClientRouter />`（View Transitions，淡入淡出）；捲動淡入用 CSS scroll-driven animations（`animation-timeline: view()`，包在 `@supports` 內，不支援的瀏覽器直接顯示）。規則在 `site.css` 的 Motion 區。滿版作品圖只有淡入加輕微縮放，沒有視差。
+2. **GSAP 3 ＋ Lenis**（`src/scripts/motion.ts`）：標題逐字浮現（SplitText，加 `data-split`）、首頁流程區釘住並依序點亮 01→03（ScrollTrigger pin，只在桌機，加 `data-pin`）、首頁精選編號跟著捲動到的作品亮起（`data-index`／`data-panel`）。Lenis 驅動捲動，GSAP ticker 同步。頁面有這些屬性才會載入這包程式。
+3. **`<model-viewer>`**：只在有 3D 模型的作品頁動態載入。
+
+換頁時（ClientRouter）`astro:before-swap` 會清掉所有 ScrollTrigger、SplitText 和 Lenis，`astro:page-load` 再重建，不會重複綁定。新增會動的元件時，初始化寫在 `site.ts` 的 `astro:page-load` 裡，不要寫在 `.astro` 的 `<script>` 頂層（換頁後不會再跑）。之後的影片、Lottie、Rive 另議；不用 Spline。
 
 ### 改字體
 
@@ -137,9 +156,9 @@ Cloudflare 專案已建立：Worker `oxy-design-website`，連結 GitHub repo，
 
    D1 binding 都寫在 `wrangler.jsonc`：正式站 `DB` → `inquiries`；分支預覽（`npx wrangler preview`）的 `DB` → `inquiries-preview`，測試資料不會進正式庫。
 2. Turnstile：Cloudflare 後台 → Turnstile 新增網站（網域 `oxydesigns.com` 及 Worker 的 `*.workers.dev` 預覽網域），拿到兩把金鑰：
-   - **Site key** → Worker → Settings → Build → **Build variables** 新增 `PUBLIC_TURNSTILE_SITE_KEY`（建置時寫進 HTML；沒設會用一定通過的測試金鑰，不能上線）。
-   - **Secret key** → Worker → Settings → Variables and Secrets 新增 **Secret** `TURNSTILE_SECRET_KEY`（或 `npx wrangler secret put TURNSTILE_SECRET_KEY`）。
-     預覽也要一份：`npx wrangler preview secret put TURNSTILE_SECRET_KEY`（或在後台的 Preview 設定加），否則預覽網址的表單會回 500。
+   - **Site key** → Worker → Settings → Build → **Build variables** 新增 `PUBLIC_TURNSTILE_SITE_KEY`，只設在正式（`main`）的觸發條件上（建置時寫進 HTML）。
+   - **Secret key** → Worker → Settings → Variables and Secrets 新增**正式**的 **Secret** `TURNSTILE_SECRET_KEY`（或 `npx wrangler secret put TURNSTILE_SECRET_KEY`）。
+   - **預覽不用設**：沒有 `PUBLIC_TURNSTILE_SITE_KEY` 時，`src/lib/site.ts` 自動用 Cloudflare 一定通過的測試 site key；`wrangler.jsonc` 的 `previews.vars` 放公開的測試 secret `1x0000000000000000000000000000000AA`。所以預覽網址的表單可以完整送出，寫進 `inquiries-preview`。（測試金鑰是公開文件裡的，不是機密；正式 secret 絕不寫進 repo。）
 3. Email 通知（選用）：Resend 申請 API key、驗證寄件網域後，新增 **Secret** `RESEND_API_KEY`，以及一般變數 `NOTIFY_TO`（多個用逗號）、`NOTIFY_FROM`。沒設就只存 D1、不寄信。`wrangler.jsonc` 有 `keep_vars: true`，後台設的變數不會被部署覆蓋。
 4. 建置用 Node 版本由 repo 的 `.node-version` 決定（Astro 7 需要 22.23.4 以上），不用另設。
 5. 自訂網域：Worker → Settings → Domains & Routes → 加 `oxydesigns.com`。

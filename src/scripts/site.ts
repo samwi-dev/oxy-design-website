@@ -1,18 +1,21 @@
-// Client behaviour: Taipei clock, mobile menu, inquiry modal + form.
+// Client behaviour: Taipei clock, mobile menu, inquiry modal + form, motion loader.
+// Pages swap via Astro's ClientRouter, so this module runs once: document-level
+// listeners are delegated, and per-page setup runs on every astro:page-load.
 
 // ---- Taipei studio time --------------------------------------------------
 const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Taipei', hour: '2-digit', minute: '2-digit', hour12: false });
 const tick = () => document.querySelectorAll<HTMLTimeElement>('[data-taipei]').forEach((el) => (el.textContent = fmt.format(new Date())));
-tick();
 setInterval(tick, 15_000);
 
 // ---- Mobile menu ---------------------------------------------------------
-const menuBtn = document.querySelector<HTMLButtonElement>('[data-menu]');
-const sheet = document.getElementById('menu-sheet');
-menuBtn?.addEventListener('click', () => {
-  const open = menuBtn.getAttribute('aria-expanded') !== 'true';
-  menuBtn.setAttribute('aria-expanded', String(open));
-  sheet?.toggleAttribute('data-open', open);
+const menuBtn = () => document.querySelector<HTMLButtonElement>('[data-menu]');
+const sheet = () => document.getElementById('menu-sheet');
+document.addEventListener('click', (e) => {
+  const btn = (e.target as Element).closest<HTMLButtonElement>('[data-menu]');
+  if (!btn) return;
+  const open = btn.getAttribute('aria-expanded') !== 'true';
+  btn.setAttribute('aria-expanded', String(open));
+  sheet()?.toggleAttribute('data-open', open);
 });
 
 // ---- Turnstile (explicit render, loaded on first need) --------------------
@@ -58,7 +61,7 @@ function setError(field: Element | null, msg: string) {
   }
 }
 
-document.querySelectorAll<HTMLFormElement>('[data-inquiry-form]').forEach((form) => {
+function initForm(form: HTMLFormElement) {
   const msgs = JSON.parse(form.dataset.msgs!);
   const submit = form.querySelector<HTMLButtonElement>('[data-submit]')!;
   const label = submit.querySelector('[data-label]')!;
@@ -112,35 +115,39 @@ document.querySelectorAll<HTMLFormElement>('[data-inquiry-form]').forEach((form)
       label.textContent = original;
     }
   });
-});
+}
 
 // ---- Inquiry modal: #inquiry, ESC / × close, focus trap -------------------
-const modal = document.querySelector<HTMLElement>('[data-modal]');
+const getModal = () => document.querySelector<HTMLElement>('[data-modal]');
 let lastFocus: HTMLElement | null = null;
 function openModal(push = true) {
+  const modal = getModal();
   if (!modal || modal.hasAttribute('data-open')) return;
   lastFocus = document.activeElement as HTMLElement;
   modal.setAttribute('data-open', '');
   if (push && location.hash !== '#inquiry') history.pushState(null, '', '#inquiry');
   renderTurnstile(modal.querySelector('form')!);
   modal.querySelector<HTMLElement>('input, textarea')?.focus();
-  sheet?.removeAttribute('data-open');
-  menuBtn?.setAttribute('aria-expanded', 'false');
+  sheet()?.removeAttribute('data-open');
+  menuBtn()?.setAttribute('aria-expanded', 'false');
 }
 function closeModal(pop = true) {
+  const modal = getModal();
   if (!modal?.hasAttribute('data-open')) return;
   modal.removeAttribute('data-open');
   if (pop && location.hash === '#inquiry') history.replaceState(null, '', location.pathname + location.search);
   lastFocus?.focus();
 }
-if (modal) {
-  document.addEventListener('click', (e) => {
-    const a = (e.target as Element).closest('[data-inquiry]');
-    if (a) { e.preventDefault(); openModal(); }
-    if ((e.target as Element).closest('[data-close]')) closeModal();
-  });
-  document.addEventListener('keydown', (e) => {
-    if (!modal.hasAttribute('data-open')) return;
+// Capture phase: runs before ClientRouter's link handler, which skips prevented clicks.
+document.addEventListener('click', (e) => {
+  if (!getModal()) return;
+  const a = (e.target as Element).closest('[data-inquiry]');
+  if (a) { e.preventDefault(); openModal(); }
+  if ((e.target as Element).closest('[data-close]')) closeModal();
+}, true);
+document.addEventListener('keydown', (e) => {
+  const modal = getModal();
+  if (!modal?.hasAttribute('data-open')) return;
     if (e.key === 'Escape') closeModal();
     if (e.key === 'Tab') {
       const f = [...modal.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), input, textarea, iframe')].filter((el) => el.offsetParent);
@@ -149,8 +156,67 @@ if (modal) {
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     }
   });
-  window.addEventListener('hashchange', () => (location.hash === '#inquiry' ? openModal(false) : closeModal(false)));
-  if (location.hash === '#inquiry') openModal(false);
+window.addEventListener('hashchange', () => (location.hash === '#inquiry' ? openModal(false) : closeModal(false)));
+
+// ---- Work index filters (category AND service tag, client-side) -----------
+function initWorkIndex() {
+  const root = document.querySelector<HTMLElement>('[data-work]');
+  if (!root) return;
+  const press = (group: Element, btn: Element) => group.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+  const state = { cat: 'all', svc: 'all' };
+  const apply = () =>
+    root.querySelectorAll<HTMLElement>('[data-cat]').forEach((el) => {
+      el.hidden = (state.cat !== 'all' && el.dataset.cat !== state.cat) || (state.svc !== 'all' && !el.dataset.svcs!.split(' ').includes(state.svc));
+    });
+  document.querySelector('[data-filters]')!.addEventListener('click', (e) => {
+    const btn = (e.target as Element).closest<HTMLElement>('[data-filter]');
+    if (!btn) return;
+    press(btn.parentElement!, btn);
+    state.cat = btn.dataset.filter!;
+    apply();
+  });
+  document.querySelector('[data-svc-filters]')!.addEventListener('click', (e) => {
+    const btn = (e.target as Element).closest<HTMLElement>('[data-svc]');
+    if (!btn) return;
+    press(btn.parentElement!, btn);
+    state.svc = btn.dataset.svc!;
+    apply();
+  });
+  document.querySelector('[data-views]')!.addEventListener('click', (e) => {
+    const btn = (e.target as Element).closest<HTMLElement>('[data-set-view]');
+    if (!btn) return;
+    press(btn.parentElement!, btn);
+    root.dataset.view = btn.dataset.setView;
+  });
 }
+
+// ---- Per page (initial load + every ClientRouter navigation) -------------
+// GSAP + Lenis and <model-viewer> are separate chunks, imported only on pages
+// that use them. Motion is torn down before each swap and rebuilt after it.
+let motionCleanup: (() => void) | null = null;
+let gen = 0;
+const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+document.addEventListener('astro:page-load', () => {
+  const g = ++gen;
+  tick();
+  document.querySelectorAll<HTMLFormElement>('[data-inquiry-form]').forEach(initForm);
+  if (location.hash === '#inquiry') openModal(false);
+  initWorkIndex();
+
+  if (document.querySelector('[data-split], [data-pin], [data-panel]')) {
+    import('./motion').then((m) => { if (g === gen) motionCleanup = m.init(); });
+  }
+  const models = document.querySelectorAll('model-viewer');
+  if (models.length) {
+    if (!reduced()) models.forEach((el) => el.setAttribute('auto-rotate', ''));
+    import('@google/model-viewer');
+  }
+});
+document.addEventListener('astro:before-swap', () => {
+  gen++;
+  motionCleanup?.();
+  motionCleanup = null;
+});
 
 export {};

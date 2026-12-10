@@ -14,7 +14,7 @@ const n = featured.length;
   {(
     <FrameFull image={page.hero} eager shade class="hero">
       <div class="hero-row">
-        <h1 class="display">{page.headline}</h1>
+        <h1 class="display" data-split>{page.headline}</h1>
         <span class="lbl">{t(lang, 'scroll')} ↓</span>
       </div>
     </FrameFull>
@@ -26,7 +26,7 @@ const n = featured.length;
       <h2>{page.statement_lead} <span class="tail">{page.statement_tail}</span></h2>
       <p>{page.statement_body}</p>
     </div>
-    <div class="process">
+    <div class="process" data-pin>
       {page.process?.map((p, i) => (
         <article>
           <FrameInline size="s" src={p.image?.src} alt={p.image?.alt} focus={p.image?.focus} />
@@ -44,7 +44,7 @@ const n = featured.length;
         <p class="lbl brk">{t(lang, 'selectedWork')} · {n}</p>
         <h2 id="sel-h">{lang === 'zh' ? '最近完成的幾件事。' : 'Recent things we made.'}</h2>
       </div>
-      <ol class="index-list">
+      <ol class="index-list" data-index>
         {featured.map((w, i) => (
           <li><a href={`#w-${slugOf(w)}`}><span class="lbl">{pad(i + 1)}</span><span>{w.data.title}</span><span class="lbl">{w.data.year}</span></a></li>
         ))}
@@ -52,7 +52,7 @@ const n = featured.length;
     </div>
     {featured.map((w, i) => (
       <FrameFull image={w.data.cover} shade>
-        <div class="panel-caption" id={`w-${slugOf(w)}`}>
+        <div class="panel-caption" data-panel id={`w-${slugOf(w)}`}>
           <div class="chip">
             <span class="lbl xs">[ {pad(i + 1)} / {pad(n)} · {w.data.year} · {catLabel(w.data.category, lang)} ]</span>
             <h3>{w.data.title}</h3>

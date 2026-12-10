@@ -1,5 +1,6 @@
 ---
 import { Font } from 'astro:assets';
+import { ClientRouter } from 'astro:transitions';
 import '../styles/tokens.css';
 import '../styles/site.css';
 import Nav from '../components/Nav.astro';
@@ -39,6 +40,7 @@ const fullTitle = title.includes('Oxy') ? title : `${title} · Oxy design`;
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <Font cssVariable="--font-plex-sans" preload={[{ weight: 400 }]} />
     <Font cssVariable="--font-plex-mono" />
+    <ClientRouter />
   </head>
   <body>
     <Nav lang={lang} tagline={tagline} />

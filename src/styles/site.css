@@ -306,3 +306,41 @@ figure figcaption { margin-top: var(--space-2); }
 .archive .t .tags { margin-top: var(--space-1); }
 .meta .tags { font-family: inherit; font-size: inherit; letter-spacing: inherit; text-transform: none; color: inherit; }
 time[data-taipei] { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+/* ---- Motion ------------------------------------------------------------- */
+/* Layer 1 (zero JS): scroll fade-in via scroll-driven animations, where supported.
+   Reduced motion keeps the fades and drops all movement. Layer 2 (GSAP + Lenis)
+   lives in scripts/motion.ts; the rules below are its CSS side. */
+@keyframes reveal-fade { from { opacity: 0; } }
+@keyframes reveal-rise { from { opacity: 0; translate: 0 1.5rem; } }
+@keyframes frame-in { from { opacity: 0; scale: 1.05; } }
+@supports (animation-timeline: view()) {
+  :is(.statement, .selected-head, .band, .meta, .sheet, .archive li, .journal-list li, .model, .prevnext) {
+    animation: reveal-fade linear backwards;
+    animation-timeline: view();
+    animation-range: entry 0% entry 70%;
+  }
+  /* Full-bleed work images: fade + slight scale, no parallax. */
+  figure.frame-full { overflow: clip; }
+  .frame-full img { animation: reveal-fade linear backwards; animation-timeline: view(); animation-range: entry 0% cover 35%; }
+  @media (prefers-reduced-motion: no-preference) {
+    :is(.statement, .selected-head, .band, .meta, .sheet, .archive li, .journal-list li, .model, .prevnext) { animation-name: reveal-rise; }
+    .frame-full img { animation-name: frame-in; }
+  }
+}
+
+/* Lenis (from lenis/dist/lenis.css) */
+html.lenis, html.lenis body { height: auto; }
+.lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
+.lenis [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-smooth iframe { pointer-events: none; }
+
+/* GSAP hooks: numbered index follows the panel in view; pinned process steps. */
+.index-list li.is-active a { color: var(--color-link); }
+.process article { transition: opacity var(--dur-reveal) var(--ease-reveal); }
+.process article.is-dim { opacity: .35; }
+
+/* Layer 3: <model-viewer> for CLO 3D .glb exports (work pages only). */
+.model { display: grid; gap: var(--space-3); margin: var(--space-7) 0; }
+.model model-viewer { display: block; inline-size: 100%; block-size: clamp(22rem, 62svh, 42rem); background: var(--color-bg-1); border-radius: var(--radius); --poster-color: transparent; }
+.model figcaption { color: var(--color-fg-3); }

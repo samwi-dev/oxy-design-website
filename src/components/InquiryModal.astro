@@ -5,7 +5,7 @@ import { t, type Lang } from '../lib/i18n';
 export interface Props { lang: Lang }
 const { lang } = Astro.props;
 ---
-<div class="modal" id="inquiry" data-modal role="dialog" aria-modal="true" aria-labelledby="inq-title">
+<div class="modal" id="inquiry" data-modal data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="inq-title">
   <div class="modal-scrim" data-close></div>
   <div class="modal-box">
     <InquiryForm lang={lang} id="m">

@@ -13,7 +13,7 @@ const cats = CATEGORIES.map((c) => c.value).filter((v) => works.some((w) => w.da
 <Base lang={lang} title={t(lang, 'work')} description={lang === 'zh' ? 'Oxy design 作品集' : 'Work by Oxy design'}>
   <div class="wrap page-head">
     <p class="lbl brk">{t(lang, 'work')} · {works.length} {t(lang, 'projects')}</p>
-    <h1>{lang === 'zh' ? '設計、開發、量產的紀錄。' : 'Designed, developed, produced.'}</h1>
+    <h1 data-split>{lang === 'zh' ? '設計、開發、量產的紀錄。' : 'Designed, developed, produced.'}</h1>
   </div>
   <div class="wrap">
     <div class="toolbar">
@@ -63,34 +63,4 @@ const cats = CATEGORIES.map((c) => c.value).filter((v) => works.some((w) => w.da
       </ol>
     </div>
   </div>
-  <script>
-    const root = document.querySelector<HTMLElement>('[data-work]')!;
-    const press = (group: Element, btn: Element) => group.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-    // Category (single) AND service tag (any) filters, client-side.
-    const state = { cat: 'all', svc: 'all' };
-    const apply = () =>
-      root.querySelectorAll<HTMLElement>('[data-cat]').forEach((el) => {
-        el.hidden = (state.cat !== 'all' && el.dataset.cat !== state.cat) || (state.svc !== 'all' && !el.dataset.svcs!.split(' ').includes(state.svc));
-      });
-    document.querySelector('[data-filters]')!.addEventListener('click', (e) => {
-      const btn = (e.target as Element).closest<HTMLElement>('[data-filter]');
-      if (!btn) return;
-      press(btn.parentElement!, btn);
-      state.cat = btn.dataset.filter!;
-      apply();
-    });
-    document.querySelector('[data-svc-filters]')!.addEventListener('click', (e) => {
-      const btn = (e.target as Element).closest<HTMLElement>('[data-svc]');
-      if (!btn) return;
-      press(btn.parentElement!, btn);
-      state.svc = btn.dataset.svc!;
-      apply();
-    });
-    document.querySelector('[data-views]')!.addEventListener('click', (e) => {
-      const btn = (e.target as Element).closest<HTMLElement>('[data-set-view]');
-      if (!btn) return;
-      press(btn.parentElement!, btn);
-      root.dataset.view = btn.dataset.setView;
-    });
-  </script>
 </Base>

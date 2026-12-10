@@ -15,7 +15,7 @@ const older = all[idx + 1];
 <Base lang={lang} title={d.title} description={d.summary} image={d.cover?.src ?? undefined}>
   <FrameFull image={d.cover} eager shade class="case-hero">
     <p class="lbl brk" style="color:rgb(244 242 232 / .72)">{t(lang, 'journal')} · {fmtDate(d.date, lang)}</p>
-    <h1>{d.title}</h1>
+    <h1 data-split>{d.title}</h1>
   </FrameFull>
 
   <div class="wrap">
