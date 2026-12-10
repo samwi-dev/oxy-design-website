@@ -157,8 +157,7 @@ figure figcaption { margin-top: var(--space-2); }
 .process h3 { font-size: var(--text-h3); }
 .process p { color: var(--color-fg-2); font-size: var(--text-body); }
 @media (max-width: 800px) {
-  .process { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 82%; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scrollbar-width: none; }
-  .process article { scroll-snap-align: start; }
+  .process { grid-template-columns: 1fr; }
 }
 
 .selected-head { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); padding-block: var(--space-8) var(--space-6); }
