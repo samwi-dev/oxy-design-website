@@ -9,11 +9,11 @@ role: ''
 services: []
 featured: true
 cover:
-  src: /images/works/deck-pod-mini/cover.webp
-  src_mobile: /images/works/deck-pod-mini/cover.webp
-  alt: 從座艙望向海面的藍色海洋獨木舟，Deck Pod Mini 平貼在前甲板，中央膠囊插著水壺，前方有其他划手與島嶼
-  focus: 50% 74%
-  focus_mobile: 50% 70%
+  src: /images/works/deck-pod-mini/kayak-topdown.webp
+  src_mobile: /images/works/deck-pod-mini/kayak-topdown-portrait.webp
+  alt: 俯視湖水綠海洋獨木舟，黑色 Deck Pod Mini 平貼在座艙與艙蓋之間的前甲板
+  focus: 35% 50%
+  focus_mobile: 50% 55%
 gallery:
   - slot: inline-m
     src: /images/works/deck-pod-mini/three-quarter.webp
@@ -37,11 +37,11 @@ gallery:
     caption: '[ Fig. 03 ] 1.5 L 容量，1 cm 高'
     after: 1
   - slot: full
-    src: /images/works/deck-pod-mini/shore.webp
-    alt: 黑色海洋獨木舟停在水邊濕滑的岩台上，前甲板上的扁平甲板包幾乎看不出來
-    focus: 50% 45%
+    src: /images/works/deck-pod-mini/loadout.webp
+    alt: Deck Pod Mini 平放，旁邊是排水幫浦、能量棒、GPS、太陽眼鏡、鐵盒、手套與水壺
+    focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 04 ] 平貼前甲板'
+    caption: '[ Fig. 04 ] 裝備一覽'
     after: 1
   - slot: inline-m
     src: /images/works/deck-pod-mini/packed-flatlay.webp

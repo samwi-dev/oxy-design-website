@@ -9,11 +9,11 @@ role: ''
 services: []
 featured: true
 cover:
-  src: /images/works/deck-pod-mini/cover.webp
-  src_mobile: /images/works/deck-pod-mini/cover.webp
-  alt: View from the cockpit of a blue sea kayak at sea, the Deck Pod Mini strapped flat to the front deck with a water bottle in its centre capsule, other paddlers and an island ahead
-  focus: 50% 74%
-  focus_mobile: 50% 70%
+  src: /images/works/deck-pod-mini/kayak-topdown.webp
+  src_mobile: /images/works/deck-pod-mini/kayak-topdown-portrait.webp
+  alt: Top-down view of a turquoise sea kayak, the black Deck Pod Mini strapped flat to the front deck between the cockpit and the hatch
+  focus: 35% 50%
+  focus_mobile: 50% 55%
 gallery:
   - slot: inline-m
     src: /images/works/deck-pod-mini/three-quarter.webp
@@ -37,11 +37,11 @@ gallery:
     caption: '[ Fig. 03 ] 1.5 L storage, 1 cm high'
     after: 1
   - slot: full
-    src: /images/works/deck-pod-mini/shore.webp
-    alt: Black sea kayak resting on a wet rock shelf at the water's edge, the flat deck bag barely visible on the front deck
-    focus: 50% 45%
+    src: /images/works/deck-pod-mini/loadout.webp
+    alt: Flat lay of the Deck Pod Mini with a bilge pump, energy bars, a GPS, sunglasses, a tin, gloves and a water bottle
+    focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 04 ] Flat on the foredeck'
+    caption: '[ Fig. 04 ] Load-out'
     after: 1
   - slot: inline-m
     src: /images/works/deck-pod-mini/packed-flatlay.webp
