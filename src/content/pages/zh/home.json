@@ -1,20 +1,22 @@
 {
   "tagline": "產品設計工作室 · 台北",
   "headline": "讓好用的東西\n被做出來。",
-  "hero": {
-    "src": "/images/home/hero.jpg",
-    "src_mobile": "/images/home/hero-portrait.jpg",
-    "alt": "範例主視覺（佔位圖）",
-    "focus": "66% 42%",
-    "focus_mobile": "50% 40%"
-  },
   "statement_label": "工作室",
   "statement_lead": "我們設計背在身上的東西，",
   "statement_tail": "也負責把它們做出來。",
   "statement_body": "Oxy design 是台北的產品設計工作室。從研究、開發到量產，一個團隊從頭跟到尾，讓圖面上的決定在工廠裡也站得住。",
   "process": [
-    { "title": "研究", "text": "跟著使用者走一段路，找出真正要解決的那一件事。", "image": { "src": "/images/home/process-01.jpg", "alt": "研究（佔位圖）", "focus": "40% 50%" } },
-    { "title": "開發", "text": "版型、材料、打樣，一輪一輪回到使用者手上。", "image": { "src": "/images/home/process-02.jpg", "alt": "開發（佔位圖）", "focus": "55% 50%" } },
-    { "title": "量產", "text": "規格書、工廠對接、驗貨，直到第一批貨出門。", "image": { "src": "/images/home/process-03.jpg", "alt": "量產（佔位圖）", "focus": "60% 50%" } }
+    {
+      "title": "研究",
+      "text": "跟著使用者走一段路，找出真正要解決的那一件事。"
+    },
+    {
+      "title": "開發",
+      "text": "版型、材料、打樣，一輪一輪回到使用者手上。"
+    },
+    {
+      "title": "量產",
+      "text": "規格書、工廠對接、驗貨，直到第一批貨出門。"
+    }
   ]
 }

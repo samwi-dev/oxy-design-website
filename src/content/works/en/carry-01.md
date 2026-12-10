@@ -11,37 +11,6 @@ services:
   - 3d-prototyping
   - tech-pack
 featured: true
-cover:
-  src: /images/works/carry-01/cover.jpg
-  src_mobile: /images/works/carry-01/cover-portrait.jpg
-  alt: "Placeholder: sling bag form on a dark background"
-  focus: 70% 38%
-  focus_mobile: 50% 42%
-gallery:
-  - slot: inline-m
-    src: /images/works/carry-01/pattern.svg
-    alt: Pattern layout diagram (placeholder)
-    fit: contain
-    caption: "[ Fig. 01 ] Pattern layout"
-    after: 1
-  - slot: full
-    src: /images/works/carry-01/field.jpg
-    alt: Field test scene (placeholder)
-    focus: 45% 55%
-    caption: "[ 2026 · Field test ]"
-    after: 2
-  - slot: inline-s
-    src: /images/works/carry-01/stitch.jpg
-    alt: Stitch detail (placeholder)
-    focus: 40% 50%
-    caption: "[ Fig. 02 ] Bar-tack detail"
-    after: 2
-  - slot: inline-s
-    src: /images/works/carry-01/buckle.jpg
-    alt: Buckle detail (placeholder)
-    focus: 60% 50%
-    caption: "[ Fig. 03 ] Buckle"
-    after: 2
 ---
 
 ## Problem
@@ -52,7 +21,7 @@ The answer was narrow: only three things need one-handed access. Phone, card, ea
 
 ## Development
 
-The pattern started as one flat layout, with every seam placed where load is lowest. Six rounds of samples, each one back in the same hands. More on [how we work](/en/about/).
+The pattern started as one flat layout, with every seam placed where load is lowest. Six rounds of samples, each one back in the same hands. More on [how we work](/about/).
 
 ## Details
 

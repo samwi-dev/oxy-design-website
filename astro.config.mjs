@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
 import keystatic from '@keystatic/astro';
+import sitemap from '@astrojs/sitemap';
 
 // Keystatic admin (/keystatic) only runs under `astro dev` in local mode.
 // The production build stays 100% static (no adapter) for Cloudflare Pages.
@@ -13,5 +14,9 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'ignore', // Keystatic's admin + API use slash-less URLs in dev
   build: { format: 'preserve' }, // keeps 404.astro -> 404.html (Cloudflare Pages per-folder 404)
-  integrations: isDev ? [react(), keystatic()] : [],
+  integrations: [
+    // English is the default locale at /, Chinese at /zh/
+    sitemap({ i18n: { defaultLocale: 'en', locales: { en: 'en', zh: 'zh-TW' } }, filter: (page) => !page.includes('/404') }),
+    ...(isDev ? [react(), keystatic()] : []),
+  ],
 });

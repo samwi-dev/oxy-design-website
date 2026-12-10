@@ -1,9 +1,8 @@
 ---
-import { t, href, switchPath, type Lang } from '../lib/i18n';
+import { t, href, type Lang } from '../lib/i18n';
 import { SITE } from '../lib/site';
 export interface Props { lang: Lang }
 const { lang } = Astro.props;
-const path = Astro.url.pathname;
 ---
 <footer class="footer" data-surface="dark">
   <div class="wrap">
@@ -27,13 +26,6 @@ const path = Astro.url.pathname;
           {SITE.social.length
             ? SITE.social.map((s) => <li><a href={s.url} rel="me noopener" target="_blank">{s.label}</a></li>)
             : <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>}
-        </ul>
-      </div>
-      <div>
-        <p class="lbl">{t(lang, 'language')}</p>
-        <ul>
-          <li><a href={switchPath(path, 'zh')} lang="zh-TW">繁中</a></li>
-          <li><a href={switchPath(path, 'en')} lang="en">EN</a></li>
         </ul>
       </div>
     </div>

@@ -2,7 +2,8 @@
 
 氧氣設計有限公司（Oxy Design LTD）官網。Astro 靜態網站，部署成 **Cloudflare Worker＋靜態資源**（Workers Builds，專案名 `oxy-design-website`）；洽詢表單由同一個 Worker 處理，存進 D1。
 
-- 中文版在 `/`，英文版在 `/en/`，不自動轉址。
+- **英文是預設語言**：英文版在 `/`，中文版在 `/zh/`，不自動轉址。英文頁面不出現任何中文，只有右上角語言切換的「中文」兩個字例外。
+- 語言切換在頁首右上角（桌機、手機都有），`EN / 中文` 切到同一頁的另一語言版本。
 - 內容（作品、首頁、關於）用 **Keystatic** 編輯，存成 repo 裡的 Markdown / JSON。
 - 設計規格：`styleboard/index.html`（風格板）、`styleboard/wireframes.html`（線框）。
 - 舊版單頁網站保留在 `legacy/`（目前 `main` 的 GitHub Pages 仍在用，見文末「舊站」）。
@@ -21,15 +22,16 @@ src/
   content/settings/services.json    服務標籤清單（複選，唯一正本）
   components/              FrameFull（滿版）、FrameInline（說明圖）、LongForm（紙張長文＋圖框，案例與誌共用）、Nav、Footer、InquiryForm、InquiryModal
   views/                   各頁版面（Home、WorkIndex、Case、JournalIndex、Post、About、Inquiry、NotFound）
-  pages/  pages/en/        路由（很薄，只呼叫 views）
+  pages/  pages/zh/        路由（英文在 pages/，中文在 pages/zh/；很薄，只呼叫 views）
   lib/i18n.ts              介面文字中英對照、分類、洽詢類型
   lib/site.ts              網域、Email、社群連結
-public/images/             圖片（works/<slug>/、journal/<slug>/、home/、about/）
+public/images/             圖片（Keystatic 上傳時自動建立 works/、journal/、home/、about/；目前沒有任何圖）
 worker/index.ts            Worker 入口：/api/inquiry（驗證 → Turnstile → 寫入 D1 → 選擇性寄信），其餘交給靜態資源
 wrangler.jsonc             Worker 設定（靜態資源、404、D1 binding、build 指令）
 migrations/                D1 資料表
+public/robots.txt          指向 sitemap-index.xml（建置時由 @astrojs/sitemap 產生，英文為預設語系）
 keystatic.config.ts        後台欄位定義
-scripts/                   fonts.mjs（字體複製）、make-placeholders.mjs、screenshots.mjs
+scripts/                   fonts.mjs（字體複製）、screenshots.mjs
 ```
 
 ## 本機開發
@@ -56,6 +58,8 @@ npx wrangler d1 execute inquiries --local --command "SELECT * FROM inquiries ORD
 ## 日常維護
 
 ### 換照片
+
+目前網站**沒有任何圖片**（佔位圖已全部移除）。圖框版位都還在：沒有圖時，首頁主視覺和案例頁封面會顯示一塊素色深底，其他滿版位置收成一行標題，說明圖則直接不顯示。上傳圖片後就會自動出現。
 
 1. `npm run dev`，打開 `/keystatic`。
 2. 進到要改的作品（或「首頁」「關於」），在圖片欄位上傳新圖，按 Save。
@@ -84,15 +88,15 @@ npx wrangler d1 execute inquiries --local --command "SELECT * FROM inquiries ORD
 
 ### 新增作品
 
-1. `/keystatic` → 「作品（中文）」→ Create，填完按 Save。
-2. 「Works (English)」建立同一個作品，**slug 必須和中文版相同**，語言切換才會對到同一頁。
+1. `/keystatic` → 「Works (English)」→ Create，填完按 Save（英文是預設語言，先建英文）。
+2. 「作品（中文）」建立同一個作品，**slug 必須和英文版相同**，語言切換才會對到同一頁。
 3. 勾「精選 Featured」會出現在首頁精選與作品頁的滿版區；沒勾的放在下方列表。
 4. 內文用 H2 小標分段；圖庫每張圖的「放在第幾段之後」決定圖插在哪裡（0 = 內文前）。
 
 ### 寫一篇誌（Journal）
 
-1. `/keystatic` → 「誌（中文）」→ Create：標題、摘要、日期、封面（滿版）、內文。
-2. 「Journal (English)」建立同一篇，slug 與中文版相同。
+1. `/keystatic` → 「Journal (English)」→ Create：標題、摘要、日期、封面（滿版，可空）、內文。
+2. 「誌（中文）」建立同一篇，slug 與英文版相同。
 3. 圖片規則同作品：圖庫的 `full` 滿版穿插在段落之間，`inline-m`／`inline-s` 放在紙張欄內。
 4. 最新一篇會以滿版封面出現在 `/journal/` 最上方，其餘依日期排列。
 
@@ -112,7 +116,7 @@ npx wrangler d1 execute inquiries --local --command "SELECT * FROM inquiries ORD
 ### 新增功能／頁面
 
 1. 新增版面：`src/views/新頁.astro`（接收 `lang`）。
-2. 路由：`src/pages/新頁/index.astro` 和 `src/pages/en/新頁/index.astro`，各一行呼叫 view。
+2. 路由：`src/pages/新頁/index.astro`（英文）和 `src/pages/zh/新頁/index.astro`（中文），各一行呼叫 view。
 3. 介面文字加進 `src/lib/i18n.ts`；導覽連結加在 `src/components/Nav.astro` 和 `Footer.astro`。
 4. 樣式加在 `src/styles/site.css`，只用 tokens 的變數。
 5. 需要後端：在 `worker/index.ts` 的 `fetch` 加一條 `/api/...` 路由（只有 `/api/*` 會先進 Worker，見 `wrangler.jsonc` 的 `run_worker_first`），資料表變更新增 `migrations/000N_*.sql`。

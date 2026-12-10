@@ -9,8 +9,10 @@ const SERVICE_VALUES = services.items.map((c) => c.value) as [string, ...string[
 
 const focus = z.string().regex(/^\d{1,3}% \d{1,3}%$/).default('50% 50%');
 
+// Images are optional everywhere: a frame slot with no image renders nothing
+// (inline) or a plain empty block (full), never a stand-in picture.
 const image = z.object({
-  src: z.string(),
+  src: z.string().optional().nullable(),
   src_mobile: z.string().optional().nullable(),
   alt: z.string().default(''),
   focus,
@@ -22,7 +24,7 @@ const gallery = z
   .array(
     z.object({
       slot: z.enum(['full', 'inline-m', 'inline-s']).default('inline-m'),
-      src: z.string(),
+      src: z.string().optional().nullable(),
       alt: z.string().default(''),
       focus,
       fit: z.enum(['cover', 'contain']).default('cover'),
@@ -46,12 +48,12 @@ const works = defineCollection({
     role: z.string().default(''),
     services: z.array(z.enum(SERVICE_VALUES)).default([]), // list lives in src/content/settings/services.json
     featured: z.boolean().default(false),
-    cover: image,
+    cover: image.optional(),
     gallery,
   }),
 });
 
-const processItem = z.object({ title: z.string(), text: z.string(), image });
+const processItem = z.object({ title: z.string(), text: z.string(), image: image.optional() });
 
 // Page copy (Home / About) per language: src/content/pages/{zh,en}/{home,about}.json
 const pages = defineCollection({
@@ -85,7 +87,7 @@ const journal = defineCollection({
     summary: z.string().default(''),
     date: z.coerce.date(),
     author: z.string().default(''),
-    cover: image,
+    cover: image.optional(),
     gallery,
   }),
 });

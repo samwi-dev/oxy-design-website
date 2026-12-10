@@ -31,10 +31,11 @@ const fullTitle = title.includes('Oxy') ? title : `${title} · Oxy design`;
     <link rel="canonical" href={new URL(path, site)} />
     <link rel="alternate" hreflang="zh-TW" href={new URL(switchPath(path, 'zh'), site)} />
     <link rel="alternate" hreflang="en" href={new URL(switchPath(path, 'en'), site)} />
-    <link rel="alternate" hreflang="x-default" href={new URL(switchPath(path, 'zh'), site)} />
+    <link rel="alternate" hreflang="x-default" href={new URL(switchPath(path, 'en'), site)} />
     <meta property="og:title" content={fullTitle} />
     {description && <meta property="og:description" content={description} />}
     {image && <meta property="og:image" content={new URL(image, site)} />}
+    <meta property="og:locale" content={lang === 'zh' ? 'zh_TW' : 'en_US'} />
     <meta name="theme-color" content="#ecebe5" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/fonts/plex-tc.css" />

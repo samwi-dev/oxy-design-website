@@ -11,37 +11,6 @@ services:
   - 3d-prototyping
   - tech-pack
 featured: true
-cover:
-  src: /images/works/carry-01/cover.jpg
-  src_mobile: /images/works/carry-01/cover-portrait.jpg
-  alt: 範例圖：深色背景上的斜背包造型（佔位圖）
-  focus: 70% 38%
-  focus_mobile: 50% 42%
-gallery:
-  - slot: inline-m
-    src: /images/works/carry-01/pattern.svg
-    alt: 版型配置示意圖（佔位圖）
-    fit: contain
-    caption: "[ Fig. 01 ] 版型配置"
-    after: 1
-  - slot: full
-    src: /images/works/carry-01/field.jpg
-    alt: 戶外實測情境（佔位圖）
-    focus: 45% 55%
-    caption: "[ 2026 · 實地測試 ]"
-    after: 2
-  - slot: inline-s
-    src: /images/works/carry-01/stitch.jpg
-    alt: 車縫細節（佔位圖）
-    focus: 40% 50%
-    caption: "[ Fig. 02 ] 打結車細節"
-    after: 2
-  - slot: inline-s
-    src: /images/works/carry-01/buckle.jpg
-    alt: 扣具細節（佔位圖）
-    focus: 60% 50%
-    caption: "[ Fig. 03 ] 扣具"
-    after: 2
 ---
 
 ## 問題
@@ -52,7 +21,7 @@ gallery:
 
 ## 開發
 
-版型從一張平面展開圖開始，所有縫線都落在受力最小的位置。前後試了六輪樣品，每一輪都回到同一批使用者手上。詳細流程可以參考[我們的工作方式](/about/)。
+版型從一張平面展開圖開始，所有縫線都落在受力最小的位置。前後試了六輪樣品，每一輪都回到同一批使用者手上。詳細流程可以參考[我們的工作方式](/zh/about/)。
 
 ## 細節
 

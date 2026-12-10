@@ -13,7 +13,7 @@ const prev = all[(idx - 1 + all.length) % all.length];
 const next = all[(idx + 1) % all.length];
 
 ---
-<Base lang={lang} title={d.title} description={d.summary} image={d.cover.src}>
+<Base lang={lang} title={d.title} description={d.summary} image={d.cover?.src ?? undefined}>
   <FrameFull image={d.cover} eager shade class="case-hero">
     <p class="lbl brk" style="color:rgb(244 242 232 / .72)">{t(lang, 'case')} {pad(d.order)} · {catLabel(d.category, lang)}</p>
     <h1>{d.title}</h1>

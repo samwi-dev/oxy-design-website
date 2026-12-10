@@ -10,21 +10,6 @@ services:
   - tech-pack
   - oem-odm
 featured: false
-cover:
-  src: /images/works/oem-daypack/cover.jpg
-  alt: "Placeholder: green daypack"
-  focus: 50% 45%
-gallery:
-  - slot: inline-s
-    src: /images/works/oem-daypack/sample.jpg
-    alt: Sample (placeholder)
-    caption: "[ Fig. 01 ] Approval sample"
-    after: 1
-  - slot: inline-s
-    src: /images/works/oem-daypack/qc.jpg
-    alt: Inspection (placeholder)
-    caption: "[ Fig. 02 ] Bulk inspection"
-    after: 1
 ---
 
 ## Scope

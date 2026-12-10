@@ -10,21 +10,6 @@ services:
   - tech-pack
   - oem-odm
 featured: false
-cover:
-  src: /images/works/oem-daypack/cover.jpg
-  alt: 範例圖：綠色日用背包（佔位圖）
-  focus: 50% 45%
-gallery:
-  - slot: inline-s
-    src: /images/works/oem-daypack/sample.jpg
-    alt: 樣品（佔位圖）
-    caption: "[ Fig. 01 ] 確認樣"
-    after: 1
-  - slot: inline-s
-    src: /images/works/oem-daypack/qc.jpg
-    alt: 驗貨（佔位圖）
-    caption: "[ Fig. 02 ] 大貨驗收"
-    after: 1
 ---
 
 ## 範圍

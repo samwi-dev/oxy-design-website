@@ -11,21 +11,6 @@ services:
   - 3d-prototyping
   - brand
 featured: true
-cover:
-  src: /images/works/liner-system/cover.jpg
-  alt: "Placeholder: blue-grey liner module"
-  focus: 35% 45%
-gallery:
-  - slot: inline-m
-    src: /images/works/liner-system/layers.jpg
-    alt: Liner layers (placeholder)
-    caption: "[ Fig. 01 ] Three layers"
-    after: 1
-  - slot: full
-    src: /images/works/liner-system/studio.jpg
-    alt: Studio shot (placeholder)
-    focus: 60% 50%
-    after: 1
 ---
 
 ## Starting point

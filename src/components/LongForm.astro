@@ -6,7 +6,7 @@ import FrameFull from './FrameFull.astro';
 import FrameInline from './FrameInline.astro';
 import { t, type Lang } from '../lib/i18n';
 import { splitSections } from '../lib/works';
-type G = { slot: 'full' | 'inline-m' | 'inline-s'; src: string; alt: string; focus: string; fit: 'cover' | 'contain'; caption?: string | null; after: number };
+type G = { slot: 'full' | 'inline-m' | 'inline-s'; src?: string | null; alt: string; focus: string; fit: 'cover' | 'contain'; caption?: string | null; after: number };
 export interface Props {
   lang: Lang;
   html: string;
@@ -14,7 +14,8 @@ export interface Props {
   gallery: G[];
   summary?: string;
 }
-const { lang, html: bodyHtml, gallery, summary } = Astro.props;
+const { lang, html: bodyHtml, summary } = Astro.props;
+const gallery = Astro.props.gallery.filter((g) => g.src); // slots without an image are skipped
 const sections = splitSections(bodyHtml);
 const headings = Astro.props.headings.filter((h) => h.depth === 2);
 // Build the reading sequence: paper chunks of text + explanatory figures,

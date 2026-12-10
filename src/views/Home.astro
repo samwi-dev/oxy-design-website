@@ -10,8 +10,8 @@ const page = await getPage(lang, 'home');
 const featured = (await getWorks(lang)).filter((w) => w.data.featured);
 const n = featured.length;
 ---
-<Base lang={lang} title="Oxy design" description={page.statement_body} tagline={page.tagline} image={page.hero?.src}>
-  {page.hero && (
+<Base lang={lang} title="Oxy design" description={page.statement_body} tagline={page.tagline} image={page.hero?.src ?? undefined}>
+  {(
     <FrameFull image={page.hero} eager shade class="hero">
       <div class="hero-row">
         <h1 class="display">{page.headline}</h1>
@@ -29,7 +29,7 @@ const n = featured.length;
     <div class="process">
       {page.process?.map((p, i) => (
         <article>
-          <FrameInline size="s" src={p.image.src} alt={p.image.alt} focus={p.image.focus} />
+          <FrameInline size="s" src={p.image?.src} alt={p.image?.alt} focus={p.image?.focus} />
           <p class="lbl">{pad(i + 1)}</p>
           <h3>{p.title}</h3>
           <p>{p.text}</p>

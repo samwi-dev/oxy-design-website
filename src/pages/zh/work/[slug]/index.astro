@@ -2,9 +2,9 @@
 import V from '../../../../views/Case.astro';
 import { getWorks, slugOf, type Work } from '../../../../lib/works';
 export async function getStaticPaths() {
-  const works = await getWorks('en');
-  return works.map((work) => ({ params: { slug: slugOf(work) }, props: { work } }));
+  const items = await getWorks('zh');
+  return items.map((work) => ({ params: { slug: slugOf(work) }, props: { work } }));
 }
 const { work } = Astro.props as { work: Work };
 ---
-<V lang="en" work={work} />
+<V lang="zh" work={work} />

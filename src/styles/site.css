@@ -78,7 +78,9 @@ h1, h2, h3 { font-weight: var(--weight-light); line-height: var(--leading-headin
 .nav-left { display: flex; flex-direction: column; gap: var(--space-2); align-items: flex-start; }
 .tagline-panel { padding: var(--space-3) var(--space-4); border-radius: var(--radius); background: var(--glass-bg); backdrop-filter: blur(var(--glass-blur)); -webkit-backdrop-filter: blur(var(--glass-blur)); font-size: var(--text-small); color: var(--color-fg-2); max-inline-size: 16rem; }
 .nav-mid { position: absolute; left: 50%; transform: translateX(-50%); }
-.nav-right { gap: var(--space-3); }
+.nav-right { display: flex; gap: var(--space-2); }
+.lang { display: inline-flex; align-items: center; gap: var(--space-2); font-size: var(--text-small); }
+.lang a { text-decoration: none; color: var(--color-fg-3); }
 .lang a[aria-current="true"] { color: var(--color-fg); }
 .lang .sep { color: var(--color-fg-4); }
 .clock { font-family: var(--font-mono); font-size: var(--text-label-xs); letter-spacing: var(--tracking-label); color: var(--color-fg-3); text-transform: uppercase; }
@@ -87,7 +89,7 @@ h1, h2, h3 { font-weight: var(--weight-light); line-height: var(--leading-headin
 .menu-sheet { display: none; }
 
 @media (max-width: 800px) {
-  .nav-mid, .nav-right { display: none; }
+  .nav-mid, .nav-inq { display: none; }
   .tagline-panel { display: none; }
   .menu-btn { display: flex; border: 0; font: inherit; font-size: var(--text-small); color: var(--color-fg); cursor: pointer; }
   .menu-sheet[data-open] {
@@ -100,6 +102,12 @@ h1, h2, h3 { font-weight: var(--weight-light); line-height: var(--leading-headin
 
 /* ---- Frames: overlays on frame-full ------------------------------------ */
 .frame-full { scroll-snap-align: start; }
+/* Empty showcase slot (no image yet). Hero / case hero: a plain dark band,
+   shorter than a viewport. Other panels collapse to their caption row. */
+.frame-full.is-empty { block-size: auto; min-block-size: 0; border-top: 1px solid var(--color-line); }
+.frame-full.is-empty .overlay { position: relative; padding-block: var(--space-6); }
+.frame-full.is-empty:is(.hero, .case-hero) { block-size: clamp(22rem, 56svh, 38rem); border: 0; }
+.frame-full.is-empty:is(.hero, .case-hero) .overlay { position: absolute; padding-block: var(--space-6); }
 .frame-full .overlay {
   position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end;
   padding: var(--space-6) var(--gutter); color: var(--color-ivory); pointer-events: none;
@@ -162,7 +170,7 @@ figure figcaption { margin-top: var(--space-2); }
 
 /* ---- Footer (dark island) ---------------------------------------------- */
 .footer { padding-block: var(--space-8) var(--space-6); }
-.footer-grid { display: grid; grid-template-columns: 2fr repeat(3, 1fr); gap: var(--space-6); }
+.footer-grid { display: grid; grid-template-columns: 2fr repeat(2, 1fr); gap: var(--space-6); }
 .footer h2 { font-size: var(--text-h3); }
 .footer ul { list-style: none; padding: 0; display: grid; gap: var(--space-2); margin-top: var(--space-3); font-size: var(--text-body); }
 .footer a { text-decoration: none; color: var(--color-fg-2); }

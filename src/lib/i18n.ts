@@ -1,15 +1,16 @@
 import categories from '../content/settings/categories.json';
 import services from '../content/settings/services.json';
 export type Lang = 'zh' | 'en';
-export const LANGS: Lang[] = ['zh', 'en'];
+export const LANGS: Lang[] = ['en', 'zh'];
+export const DEFAULT_LANG: Lang = 'en'; // English at /, Chinese at /zh/ (no auto-redirect)
 
-export const prefix = (lang: Lang) => (lang === 'en' ? '/en' : '');
+export const prefix = (lang: Lang) => (lang === 'zh' ? '/zh' : '');
 export const href = (lang: Lang, path: string) => `${prefix(lang)}${path}`;
 
 /** Map the current path to the equivalent page in the other language. */
 export function switchPath(pathname: string, to: Lang): string {
-  const bare = pathname.replace(/^\/en(?=\/|$)/, '') || '/';
-  return to === 'en' ? `/en${bare === '/' ? '/' : bare}` : bare;
+  const bare = pathname.replace(/^\/zh(?=\/|$)/, '') || '/';
+  return to === 'zh' ? `/zh${bare}` : bare;
 }
 
 // Work category (one per work) and service tags (several per work). Single

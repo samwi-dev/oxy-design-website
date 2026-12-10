@@ -209,14 +209,15 @@ export default config({
   ui: {
     brand: { name: 'Oxy design' },
     navigation: {
-      '作品 Works': ['worksZh', 'worksEn', 'categories', 'services'],
-      '誌 Journal': ['journalZh', 'journalEn'],
-      '頁面 Pages': ['homeZh', 'homeEn', 'aboutZh', 'aboutEn'],
+      'Works 作品': ['worksEn', 'worksZh', 'categories', 'services'],
+      'Journal 誌': ['journalEn', 'journalZh'],
+      'Pages 頁面': ['homeEn', 'homeZh', 'aboutEn', 'aboutZh'],
     },
   },
-  collections: { worksZh: work('zh'), worksEn: work('en'), journalZh: journal('zh'), journalEn: journal('en') },
+  // English is the default language (site root /); Chinese lives at /zh/.
+  collections: { worksEn: work('en'), worksZh: work('zh'), journalEn: journal('en'), journalZh: journal('zh') },
   singletons: {
     categories: listSettings('作品分類 Categories', 'categories', '分類（單選；順序即篩選按鈕順序）'),
     services: listSettings('服務標籤 Services', 'services', '服務標籤（可複選；順序即標籤順序）'),
-    homeZh: home('zh'), homeEn: home('en'), aboutZh: about('zh'), aboutEn: about('en') },
+    homeEn: home('en'), homeZh: home('zh'), aboutEn: about('en'), aboutZh: about('zh') },
 });

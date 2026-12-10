@@ -7,7 +7,7 @@ export interface Props { lang: Lang }
 const { lang } = Astro.props;
 const p = await getPage(lang, 'about');
 ---
-<Base lang={lang} title={p.title ?? t(lang, 'studio')} description={p.intro} image={p.hero?.src}>
+<Base lang={lang} title={p.title ?? t(lang, 'studio')} description={p.intro} image={p.hero?.src ?? undefined}>
   <div class="wrap page-head">
     <p class="lbl brk">{t(lang, 'studio')}</p>
     <h1>{p.title}</h1>

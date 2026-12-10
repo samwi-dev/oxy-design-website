@@ -1,5 +1,6 @@
 ---
-import { t, href, switchPath, type Lang } from '../lib/i18n';
+import LangSwitch from './LangSwitch.astro';
+import { t, href, type Lang } from '../lib/i18n';
 export interface Props { lang: Lang; tagline?: string }
 const { lang, tagline } = Astro.props;
 const path = Astro.url.pathname;
@@ -15,25 +16,20 @@ const cur = (p: string) => (path.startsWith(href(lang, p)) ? 'page' : undefined)
     <a href={href(lang, '/about/')} aria-current={cur('/about/')}>{t(lang, 'studio')}</a>
     <a href={href(lang, '/journal/')} aria-current={cur('/journal/')}>{t(lang, 'journal')}</a>
   </nav>
-  <div class="pill nav-right">
-    <span class="lang lbl">
-      [ <a href={switchPath(path, 'zh')} hreflang="zh-TW" lang="zh-TW" aria-current={lang === 'zh' ? 'true' : undefined}>中</a>
-      <span class="sep">/</span>
-      <a href={switchPath(path, 'en')} hreflang="en" lang="en" aria-current={lang === 'en' ? 'true' : undefined}>EN</a> ]
-    </span>
-    <a class="nav-inquiry" href={href(lang, '/inquiry/')} data-inquiry>
-      {t(lang, 'inquiry')} <span class="clock" aria-hidden="true">· {t(lang, 'taipei')} <time data-taipei>--:--</time></span>
-    </a>
+  <div class="nav-right">
+    <div class="pill nav-inq">
+      <a class="nav-inquiry" href={href(lang, '/inquiry/')} data-inquiry>
+        {t(lang, 'inquiry')} <span class="clock" aria-hidden="true">· {t(lang, 'taipei')} <time data-taipei>--:--</time></span>
+      </a>
+    </div>
+    <button class="pill menu-btn" type="button" aria-expanded="false" aria-controls="menu-sheet" data-menu>{t(lang, 'menu')} <span aria-hidden="true">·:·</span></button>
+    <div class="pill"><LangSwitch lang={lang} /></div>
   </div>
-  <button class="pill menu-btn" type="button" aria-expanded="false" aria-controls="menu-sheet" data-menu>{t(lang, 'menu')} <span aria-hidden="true">·:·</span></button>
   <div class="menu-sheet" id="menu-sheet" data-surface="dark">
     <a href={href(lang, '/work/')}>{t(lang, 'work')}</a>
     <a href={href(lang, '/about/')}>{t(lang, 'studio')}</a>
     <a href={href(lang, '/journal/')}>{t(lang, 'journal')}</a>
     <a href={href(lang, '/inquiry/')} data-inquiry>{t(lang, 'inquiry')}</a>
-    <span class="lbl">
-      <a href={switchPath(path, 'zh')} style="font-size:inherit">繁中</a> / <a href={switchPath(path, 'en')} style="font-size:inherit">EN</a>
-      · {t(lang, 'taipei')} <time data-taipei>--:--</time>
-    </span>
+    <span class="lbl">{t(lang, 'taipei')} <time data-taipei>--:--</time></span>
   </div>
 </header>

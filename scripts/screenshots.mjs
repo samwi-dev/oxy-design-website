@@ -16,8 +16,8 @@ const browser = await chromium.launch();
 for (const [w, viewport] of Object.entries(sizes)) {
   const ctx = await browser.newContext({ viewport, deviceScaleFactor: 1 });
   const page = await ctx.newPage();
-  for (const lang of ['zh', 'en']) {
-    const pre = lang === 'en' ? '/en' : '';
+  for (const lang of ['en', 'zh']) {
+    const pre = lang === 'zh' ? '/zh' : '';
     for (const [name, path] of Object.entries(pages)) {
       await page.goto(base + pre + path, { waitUntil: 'load' });
       // Lazy images below the fold would be blank in a full-page capture.
@@ -33,7 +33,7 @@ for (const [w, viewport] of Object.entries(sizes)) {
     }
     // Inquiry modal over Home
     await page.goto(base + pre + '/', { waitUntil: 'load' });
-    await page.click(w === '390' ? '[data-menu]' : '.nav-right [data-inquiry]');
+    await page.click(w === '390' ? '[data-menu]' : '.nav-inq [data-inquiry]');
     if (w === '390') await page.click('#menu-sheet [data-inquiry]');
     await page.waitForSelector('[data-modal][data-open] iframe', { timeout: 15000 }).catch(() => {});
     await page.waitForTimeout(1500);
@@ -42,12 +42,12 @@ for (const [w, viewport] of Object.entries(sizes)) {
   await ctx.close();
 }
 
-// End-to-end: submit through the modal (zh, desktop) and capture the result.
+// End-to-end: submit through the modal (en, desktop) and capture the result.
 const ctx = await browser.newContext({ viewport: sizes[1440] });
 const page = await ctx.newPage();
 await page.goto(base + '/#inquiry', { waitUntil: 'load' });
 const f = page.locator('[data-modal] form');
-await f.locator('[name=name]').fill('E2E 測試');
+await f.locator('[name=name]').fill('E2E test');
 await f.locator('[name=email]').fill('e2e@example.com');
 await f.locator('[name=company]').fill('Playwright');
 await f.locator('label:has(input[value=brand])').click();
@@ -56,5 +56,5 @@ await page.waitForFunction(() => document.querySelector('[data-modal] [data-turn
 const [resp] = await Promise.all([page.waitForResponse('**/api/inquiry'), f.locator('[data-submit]').click()]);
 console.log('submit:', resp.status(), await resp.text());
 await page.waitForSelector('[data-modal] [data-sent]:not([hidden])');
-await page.screenshot({ path: `${out}/modal-sent-zh-1440.jpg`, quality: 70, type: 'jpeg' });
+await page.screenshot({ path: `${out}/modal-sent-en-1440.jpg`, quality: 70, type: 'jpeg' });
 await browser.close();

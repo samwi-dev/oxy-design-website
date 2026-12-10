@@ -11,21 +11,6 @@ services:
   - 3d-prototyping
   - brand
 featured: true
-cover:
-  src: /images/works/liner-system/cover.jpg
-  alt: 範例圖：藍灰色內袋模組（佔位圖）
-  focus: 35% 45%
-gallery:
-  - slot: inline-m
-    src: /images/works/liner-system/layers.jpg
-    alt: 內袋層次（佔位圖）
-    caption: "[ Fig. 01 ] 三層結構"
-    after: 1
-  - slot: full
-    src: /images/works/liner-system/studio.jpg
-    alt: 工作室拍攝（佔位圖）
-    focus: 60% 50%
-    after: 1
 ---
 
 ## 起點
