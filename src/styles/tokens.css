@@ -39,15 +39,16 @@
   --weight-nav: 500;
 
   /* ---- Color: raw palette -------------------------------------------- */
-  /* Ivory-gray page candidates (warm light gray, 象牙灰). Board 02 shows all
-     three with contrast; B is the default. Body ink #161513 on each:
-       A bone   #f2f1ec  16.1:1   orange 2.77:1   accent-text 5.26:1
-       B ivory-gray #ecebe5  15.3:1   orange 2.62:1   accent-text 4.98:1  <- default
-       C stone  #e6e4dd  14.3:1   orange 2.46:1   accent-text 4.68:1       */
+  /* Page: ivory white (象牙白), warm and white-leaning, close to dyna.co's
+     measured body bg #f6f5ee. Contrast on #f6f4ec (WCAG 2.x):
+       ink 16.6:1 · fg-2 7.0:1 · fg-3 4.9:1 · accent-text 5.4:1 · orange 2.8:1 (fill only)
+     Earlier ivory-gray candidates kept for reference: bone #f2f1ec,
+     ivory-gray #ecebe5, stone #e6e4dd.                                    */
+  --color-ivory-white: #f6f4ec;
   --color-bone: #f2f1ec;
   --color-ivory-gray: #ecebe5;
   --color-stone: #e6e4dd;
-  --color-paper-white: #fbfaf6; /* lifted reading sheet (17.5:1 body)   */
+  --color-paper-white: #fefdfa; /* brighter reading sheet (18.0:1 body)  */
   --color-ink-0: #0b0b0a;   /* dark island background */
   --color-ink-1: #131312;   /* card on dark */
   --color-ink-2: #1c1b19;   /* raised on dark, input fill */
@@ -56,16 +57,16 @@
   --color-ivory: #f4f2e8;   /* body text on dark */
 
   /* ---- Color: semantic, light-first (page default) ------------------- */
-  /* Site is light: ivory-gray page, ink type. Dark is an accent surface
+  /* Site is light: ivory-white page, ink type. Dark is an accent surface
      for islands (footer, inquiry modal, one featured section per page),
      the way dyna.co is ivory with dark islands. Use data-surface="dark". */
-  --color-bg: var(--color-ivory-gray);  /* page */
-  --color-bg-1: #e4e2da;                /* card / section surface */
-  --color-bg-2: #dcdad1;                /* raised, input fill */
-  --color-bg-3: #d2cfc5;                /* hover fill */
+  --color-bg: var(--color-ivory-white); /* page */
+  --color-bg-1: #eeebe2;                /* card / section surface (fg-3 4.8:1) */
+  --color-bg-2: #e6e3d9;                /* raised, input fill */
+  --color-bg-3: #dcd9ce;                /* hover fill */
 
   /* Ink alpha ramp: text hierarchy (mirrors ref 100/75/62/50/24).
-     fg-3 is .62 so meta text still passes AA (4.8:1 on bg).              */
+     fg-3 is .62 so meta text still passes AA (4.9:1 on bg, 4.8:1 on bg-1).              */
   --color-fg: var(--color-ink);
   --color-fg-2: rgb(22 21 19 / 0.72);
   --color-fg-3: rgb(22 21 19 / 0.62);
@@ -74,7 +75,7 @@
   --color-line-strong: rgb(22 21 19 / 0.24);
 
   /* Accent: Oxy's signal orange, kept. On light it is a fill / dot / rule
-     only (2.6:1 on bg): text and links use accent-text (5.0:1 on bg).     */
+     only (2.8:1 on bg): text and links use accent-text (5.4:1 on bg).     */
   --color-accent: #f0673d;
   --color-accent-text: #ad401c;
   --color-accent-soft: rgb(240 103 61 / 0.16);
@@ -84,14 +85,15 @@
   --color-danger: #c4302b;
 
   /* Glass panel (nav, chips): translucent surface + blur */
-  --glass-bg: rgb(236 235 229 / 0.64);
+  --glass-bg: rgb(246 244 236 / 0.64);
   --glass-blur: 12px;
 
-  /* Paper: kept, not merged. Base is now ivory-gray, so paper becomes a
-     lighter sheet (#fbfaf6) that lifts case-study long-form off the page:
-     it marks "reading mode" and gives body text the highest contrast.    */
+  /* Paper: kept, not merged. On the ivory-white page, paper is a brighter
+     near-white sheet (#fefdfa, 1.08:1 against the page) that lifts case-study
+     long-form off the page: it marks "reading mode" and gives body text the
+     highest contrast.                                                     */
   --color-paper: var(--color-paper-white);
-  --color-paper-2: #f1efe8;             /* inline figure / quote on paper */
+  --color-paper-2: #f5f3ec;             /* inline figure / quote on paper */
 
   /* ---- Type scale (px at 1440 → clamp down to 390) -------------------- */
   --text-display: clamp(2.5rem, 1.2rem + 5.2vw, 6rem);         /* H1: 40 → 96 */
