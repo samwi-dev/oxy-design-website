@@ -12,13 +12,13 @@
 <link rel="stylesheet" href="../src/styles/tokens.css">
 <style>
 *,*::before,*::after{box-sizing:border-box}
-html{color-scheme:dark}
-body{margin:0;background:var(--color-ink-0);color:var(--color-fg);font-family:var(--font-sans);font-size:var(--text-body);font-weight:var(--weight-book);line-height:var(--leading-body);-webkit-font-smoothing:antialiased}
+html{color-scheme:light}
+body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:var(--font-sans);font-size:var(--text-body);font-weight:var(--weight-book);line-height:var(--leading-body);-webkit-font-smoothing:antialiased}
 a{color:inherit}
 .wrap{max-width:var(--container);margin:0 auto;padding:0 var(--gutter)}
 .lbl{font-family:var(--font-mono);font-size:10px;letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--color-fg-3)}
 .brk::before{content:"[ "}.brk::after{content:" ]"}
-.top{position:sticky;top:0;z-index:5;display:flex;gap:8px;padding:8px 0;background:linear-gradient(var(--color-ink-0) 70%,transparent)}
+.top{position:sticky;top:0;z-index:5;display:flex;gap:8px;padding:8px 0;background:linear-gradient(var(--color-bg) 70%,transparent)}
 .top a{text-decoration:none;padding:10px 14px;border-radius:var(--radius);background:var(--glass-bg);backdrop-filter:blur(12px);font-size:var(--text-small);color:var(--color-fg-3);white-space:nowrap}
 .top a:first-child{color:var(--color-fg)}
 .tops{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
@@ -31,19 +31,19 @@ section.screen{padding:var(--space-8) 0;border-top:1px solid var(--color-line)}
 .dev{flex:none}
 .dev .cap{margin-bottom:8px}
 .d{width:900px}.m{width:300px}
-.frame{background:var(--color-ink-0);border:1px solid var(--color-line-strong);border-radius:6px;overflow:hidden;position:relative}
+.frame{background:var(--color-bg);border:1px solid var(--color-line-strong);border-radius:6px;overflow:hidden;position:relative}
 .notes{flex:1;min-width:220px;max-width:320px}
 .notes ol{margin:0;padding:0;list-style:none;counter-reset:n;display:grid;gap:10px}
-.notes li{counter-increment:n;display:grid;grid-template-columns:28px 1fr;font-size:var(--text-small);color:var(--color-fg-2)}
-.notes li::before{content:counter(n);font-family:var(--font-mono);font-size:10px;color:var(--color-accent)}
+.notes li{counter-increment:n;position:relative;padding-left:28px;font-size:var(--text-small);color:var(--color-fg-2)}
+.notes li::before{content:counter(n);position:absolute;left:0;font-family:var(--font-mono);font-size:10px;color:var(--color-link)}
 @media (max-width:1560px){.pair{flex-wrap:wrap}.notes{max-width:none;flex-basis:100%}}
 
 /* wire primitives */
 .p{padding:6px}
 .row{display:flex;gap:6px}
 .col{display:flex;flex-direction:column;gap:6px}
-.g{background:var(--color-ink-2);border-radius:3px}
-.g2{background:var(--color-ink-3);border-radius:3px}
+.g{background:var(--color-bg-2);border-radius:3px}
+.g2{background:var(--color-bg-3);border-radius:3px}
 .gl{background:rgb(244 242 232 / .08);border-radius:3px;backdrop-filter:blur(6px)}
 .ln{height:6px;border-radius:2px;background:var(--color-fg-4)}
 .ln.s{height:4px}
@@ -51,7 +51,7 @@ section.screen{padding:var(--space-8) 0;border-top:1px solid var(--color-line)}
 .hd{height:18px;border-radius:2px;background:var(--color-fg-2)}
 .hd.xl{height:34px}
 .tag{font-family:var(--font-mono);font-size:8px;letter-spacing:.08em;text-transform:uppercase;color:var(--color-fg-3)}
-.tag.a{color:var(--color-accent)}
+.tag.a{color:var(--color-link)}
 .ph{display:grid;place-items:center;font-family:var(--font-mono);font-size:8px;letter-spacing:.08em;text-transform:uppercase;color:var(--color-fg-4)}
 .pin{position:absolute;width:16px;height:16px;border-radius:50%;background:var(--color-accent);color:var(--color-ink-0);font-family:var(--font-mono);font-size:9px;display:grid;place-items:center;z-index:3}
 .vid{background:repeating-linear-gradient(135deg,#1e1d1b 0 10px,#191816 10px 20px)}
@@ -59,10 +59,13 @@ section.screen{padding:var(--space-8) 0;border-top:1px solid var(--color-line)}
 .f1{flex:1}
 .dash{border-bottom:1px dashed var(--color-line-strong);padding:6px 0}
 .dot{width:5px;height:5px;border-radius:50%;background:var(--color-accent);display:inline-block}
-.btnw{height:18px;border-radius:3px;background:var(--color-fg-2);display:flex;align-items:center;justify-content:space-between;padding:0 6px;font-family:var(--font-mono);font-size:7px;color:var(--color-ink-0);text-transform:uppercase}
-.btnw.acc{background:var(--color-accent)}
-.paper{background:var(--color-paper)}
-.paper .ln{background:var(--color-on-paper-4)}.paper .ln.b{background:var(--color-on-paper-3)}.paper .hd{background:var(--color-on-paper-2)}.paper .tag{color:var(--color-on-paper-3)}.paper .dash{border-color:var(--color-paper-line-strong)}.paper .g{background:var(--color-paper-2)}.paper .ph{color:var(--color-on-paper-3)}.paper .tag.lk{color:var(--color-accent-on-paper)}
+.btnw{height:18px;border-radius:3px;background:var(--color-fg-2);display:flex;align-items:center;justify-content:space-between;padding:0 6px;font-family:var(--font-mono);font-size:7px;color:var(--color-bg);text-transform:uppercase}
+.btnw.acc{background:var(--color-accent);color:var(--color-on-accent)}
+[data-surface="paper"] .g{background:var(--color-bg-1)}
+.tag.lk{color:var(--color-link)}
+.island{position:relative}
+.island::after{content:"dark island";position:absolute;right:8px;top:6px;font-family:var(--font-mono);font-size:7px;letter-spacing:.08em;text-transform:uppercase;color:var(--color-fg-4)}
+.nobg{background:none!important}
 </style>
 </head>
 <body>
@@ -70,7 +73,7 @@ section.screen{padding:var(--space-8) 0;border-top:1px solid var(--color-line)}
   <div class="top"><div class="tops"><a href="index.html">&larr; Style board</a><a href="#home">Home</a><a href="#work">Work index</a><a href="#case">Case study</a><a href="#inquiry">Inquiry modal</a></div></div>
   <span class="lbl brk">Low-fi wireframes</span>
   <h1>Four screens, desktop and mobile.</h1>
-  <p class="intro">Grey boxes only: structure, order, and where the reference patterns land. Desktop frames are drawn at 900px for 1440, mobile at 300px for 390. Orange pins match the numbered notes.</p>
+  <p class="intro">Grey boxes only: structure, order, and where the reference patterns land. Light-first: pages sit on ivory-gray <code>#ecebe5</code>; blocks tagged &ldquo;dark island&rdquo; use <code>data-surface="dark"</code> (footer, inquiry, one featured section). Desktop frames are drawn at 900px for 1440, mobile at 300px for 390. Orange pins match the numbered notes.</p>
 
   <!-- HOME ------------------------------------------------------------ -->
   <section class="screen" id="home">
@@ -79,7 +82,7 @@ section.screen{padding:var(--space-8) 0;border-top:1px solid var(--color-line)}
       <div class="dev d"><div class="lbl cap">Desktop 1440</div>
         <div class="frame">
           <!-- hero -->
-          <div class="p" style="height:470px;position:relative">
+          <div class="p nobg" data-surface="dark" style="height:470px;position:relative">
             <div class="still" style="position:absolute;inset:6px;border-radius:4px">static hero image &middot; video slot optional later</div>
             <span class="pin" style="left:14px;top:14px">1</span>
             <div class="row" style="position:relative;padding:6px;justify-content:space-between">
@@ -99,12 +102,12 @@ section.screen{padding:var(--space-8) 0;border-top:1px solid var(--color-line)}
           </div>
           <!-- process 01-03 -->
           <div class="row" style="padding:0 20px 60px;position:relative"><span class="pin" style="left:4px;top:-6px">4</span>
-            <div class="g f1 col" style="height:150px;padding:8px;justify-content:space-between"><span class="tag" style="background:var(--color-ink-0);padding:2px 4px;align-self:flex-start">01</span><div class="col"><div class="ln b" style="width:50%"></div><div class="ln s"></div></div></div>
-            <div class="g f1 col" style="height:150px;padding:8px;justify-content:space-between"><span class="tag" style="background:var(--color-ink-0);padding:2px 4px;align-self:flex-start">02</span><div class="col"><div class="ln b" style="width:50%"></div><div class="ln s"></div></div></div>
-            <div class="g f1 col" style="height:150px;padding:8px;justify-content:space-between"><span class="tag" style="background:var(--color-ink-0);padding:2px 4px;align-self:flex-start">03</span><div class="col"><div class="ln b" style="width:50%"></div><div class="ln s"></div></div></div>
+            <div class="g f1 col" style="height:150px;padding:8px;justify-content:space-between"><span class="tag" style="background:var(--color-bg);padding:2px 4px;align-self:flex-start">01</span><div class="col"><div class="ln b" style="width:50%"></div><div class="ln s"></div></div></div>
+            <div class="g f1 col" style="height:150px;padding:8px;justify-content:space-between"><span class="tag" style="background:var(--color-bg);padding:2px 4px;align-self:flex-start">02</span><div class="col"><div class="ln b" style="width:50%"></div><div class="ln s"></div></div></div>
+            <div class="g f1 col" style="height:150px;padding:8px;justify-content:space-between"><span class="tag" style="background:var(--color-bg);padding:2px 4px;align-self:flex-start">03</span><div class="col"><div class="ln b" style="width:50%"></div><div class="ln s"></div></div></div>
           </div>
           <!-- selected work -->
-          <div style="padding:0 20px 70px;position:relative"><span class="pin" style="left:4px;top:-6px">5</span>
+          <div class="island" data-surface="dark" style="margin:0 6px 6px;border-radius:4px;padding:30px 14px 40px;position:relative"><span class="pin" style="left:4px;top:-6px">5</span>
             <span class="tag">[ Selected work ]</span>
             <div class="hd" style="width:34%;margin:10px 0 24px"></div>
             <div class="row" style="gap:20px">
@@ -117,11 +120,11 @@ section.screen{padding:var(--space-8) 0;border-top:1px solid var(--color-line)}
             </div>
           </div>
           <!-- cta -->
-          <div class="g" style="margin:0 6px 6px;padding:40px 20px;position:relative"><span class="pin" style="left:8px;top:8px">6</span>
+          <div style="padding:40px 20px;position:relative"><span class="pin" style="left:8px;top:8px">6</span>
             <div class="row" style="justify-content:space-between;align-items:flex-end"><div style="width:45%"><span class="tag">[ Inquiry ]</span><div class="hd" style="margin-top:8px"></div><div class="hd" style="width:60%;margin-top:6px"></div></div><div class="btnw acc" style="width:130px">Start an inquiry <span>&rarr;</span></div></div>
           </div>
           <!-- footer -->
-          <div class="row" style="padding:20px;gap:30px;position:relative"><span class="pin" style="left:4px;top:4px">7</span>
+          <div class="row island" data-surface="dark" style="margin:6px;border-radius:4px;padding:20px;gap:30px;position:relative"><span class="pin" style="left:4px;top:4px">7</span>
             <span class="tag" style="flex:1">[ Oxy ] oxydesigns.com</span>
             <div class="col" style="flex:1"><span class="tag">Discover</span><div class="ln s"></div><div class="ln s"></div></div>
             <div class="col" style="flex:1"><span class="tag">Social</span><div class="ln s"></div><div class="ln s"></div></div>
@@ -131,7 +134,7 @@ section.screen{padding:var(--space-8) 0;border-top:1px solid var(--color-line)}
       </div>
       <div class="dev m"><div class="lbl cap">Mobile 390</div>
         <div class="frame">
-          <div class="p" style="height:520px;position:relative">
+          <div class="p nobg" data-surface="dark" style="height:520px;position:relative">
             <div class="still" style="position:absolute;inset:6px;border-radius:4px;place-items:end center;padding-bottom:12px">static hero image</div>
             <div class="gl row" style="position:relative;height:28px;padding:0 8px;justify-content:space-between;align-items:center"><span class="tag" style="color:var(--color-fg)">Oxy</span><span class="tag">Menu &middot;:·</span></div>
             <div class="gl" style="position:relative;margin-top:6px;padding:8px"><div class="ln s"></div><div class="ln s" style="width:60%;margin-top:4px"></div></div>
@@ -139,9 +142,9 @@ section.screen{padding:var(--space-8) 0;border-top:1px solid var(--color-line)}
           </div>
           <div style="padding:40px 16px;text-align:center"><span class="tag">[ Studio ]</span><div class="hd" style="margin:10px auto 0;width:90%"></div><div class="hd" style="margin:6px auto 0;width:60%;opacity:.5"></div><div class="col" style="margin-top:14px"><div class="ln"></div><div class="ln"></div></div></div>
           <div class="col" style="padding:0 16px 30px"><div class="g" style="height:90px;padding:6px"><span class="tag">01</span></div><div class="g" style="height:90px;padding:6px"><span class="tag">02</span></div><div class="g" style="height:90px;padding:6px"><span class="tag">03</span></div><span class="tag" style="text-align:center">swipe &middot; 1/3</span></div>
-          <div style="padding:0 16px 30px"><span class="tag">[ Selected work ]</span><div class="g ph" style="height:170px;margin-top:10px">media</div><div class="hd" style="margin-top:10px;width:70%"></div><div class="hd" style="margin-top:12px;width:60%;opacity:.25"></div><div class="hd" style="margin-top:6px;width:50%;opacity:.25"></div></div>
-          <div class="g" style="margin:6px;padding:24px 12px"><div class="hd" style="width:80%"></div><div class="btnw acc" style="margin-top:14px">Start an inquiry <span>&rarr;</span></div></div>
-          <div class="col" style="padding:16px"><span class="tag">[ Oxy ]</span><div class="ln s"></div><div class="ln s" style="width:60%"></div><span class="tag">繁中 / EN</span></div>
+          <div class="island" data-surface="dark" style="margin:0 6px;border-radius:4px;padding:20px 10px"><span class="tag">[ Selected work ]</span><div class="g ph" style="height:170px;margin-top:10px">media</div><div class="hd" style="margin-top:10px;width:70%"></div><div class="hd" style="margin-top:12px;width:60%;opacity:.25"></div><div class="hd" style="margin-top:6px;width:50%;opacity:.25"></div></div>
+          <div style="margin:6px;padding:24px 12px"><div class="hd" style="width:80%"></div><div class="btnw acc" style="margin-top:14px">Start an inquiry <span>&rarr;</span></div></div>
+          <div class="col island" data-surface="dark" style="margin:6px;border-radius:4px;padding:16px"><span class="tag">[ Oxy ]</span><div class="ln s"></div><div class="ln s" style="width:60%"></div><span class="tag">繁中 / EN</span></div>
         </div>
       </div>
       <div class="notes"><ol>
@@ -149,9 +152,9 @@ section.screen{padding:var(--space-8) 0;border-top:1px solid var(--color-line)}
         <li>Full-bleed static hero image (no footage yet); muted-loop video stays an optional future variant in the same slot. Display headline bottom-left, light weight. Mobile: headline mid-screen.</li>
         <li>Centered statement: [ label ], two-tone heading (2nd clause at 50%), short paragraph in 680 column.</li>
         <li>Process 01–03 numbered cards (Research / Develop / Produce). Mobile becomes a swipe carousel.</li>
-        <li>Selected work: large media + accordion list; hovering a title swaps the media (reveal 600ms).</li>
-        <li>Inquiry band, one accent CTA per page; opens the modal, no page change.</li>
-        <li>Footer: mono column headings, language switch repeated (繁中 <code>/</code> &middot; EN <code>/en/</code>), oxydesigns.com.</li>
+        <li>Selected work is the page&rsquo;s one featured dark island: large media + accordion list; hovering a title swaps the media (reveal 600ms).</li>
+        <li>Inquiry band on the page, one accent CTA per page; opens the modal, no page change.</li>
+        <li>Footer is a dark island (<code>data-surface="dark"</code>): mono column headings, language switch repeated (繁中 <code>/</code> &middot; EN <code>/en/</code>), oxydesigns.com.</li>
       </ol></div>
     </div>
   </section>
@@ -211,7 +214,7 @@ section.screen{padding:var(--space-8) 0;border-top:1px solid var(--color-line)}
     <div class="pair">
       <div class="dev d"><div class="lbl cap">Desktop 1440</div>
         <div class="frame">
-          <div class="p" style="height:380px;position:relative">
+          <div class="p nobg" data-surface="dark" style="height:380px;position:relative">
             <div class="still" style="position:absolute;inset:6px;border-radius:4px;place-items:end center;padding-bottom:14px">static hero image</div>
             <span class="pin" style="left:14px;top:40px">1</span>
             <div class="row" style="position:relative;padding:6px;justify-content:space-between"><div class="gl" style="width:220px;height:26px"></div><div class="gl" style="width:150px;height:26px"></div></div>
@@ -220,7 +223,7 @@ section.screen{padding:var(--space-8) 0;border-top:1px solid var(--color-line)}
           <div class="row" style="padding:24px 20px;gap:20px;border-bottom:1px dashed var(--color-line-strong);position:relative"><span class="pin" style="left:4px;top:4px">2</span>
             <div class="col f1"><span class="tag">Client</span><div class="ln b" style="width:60%"></div></div><div class="col f1"><span class="tag">Year</span><div class="ln b" style="width:30%"></div></div><div class="col f1"><span class="tag">Role</span><div class="ln b" style="width:70%"></div></div><div class="col f1"><span class="tag">Services</span><div class="ln b" style="width:80%"></div></div>
           </div>
-          <div class="paper" style="margin:6px;padding:40px 0;border-radius:4px;position:relative"><span class="pin" style="left:8px;top:8px">3</span>
+          <div data-surface="paper" style="margin:6px;padding:40px 0;border-radius:4px;position:relative"><span class="pin" style="left:8px;top:8px">3</span>
             <div style="width:68%;margin:0 auto">
               <div class="row" style="justify-content:space-between"><span class="tag">Contents</span><span class="tag">4 sections</span></div>
               <div class="dash row" style="gap:12px"><span class="tag">01</span><div class="ln b" style="width:40%"></div></div>
@@ -231,19 +234,19 @@ section.screen{padding:var(--space-8) 0;border-top:1px solid var(--color-line)}
             <div style="width:68%;margin:36px auto 0;position:relative"><span class="pin" style="left:-24px;top:0">4</span>
               <span class="tag">[ 01 ]</span><div class="hd" style="width:45%;margin-top:8px"></div>
               <div class="col" style="margin-top:12px"><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln" style="width:60%"></div></div>
-              <div class="col" style="margin-top:14px"><div class="ln"></div><div class="ln"></div><div class="ln" style="width:40%"></div><span class="tag lk">link &middot; accent-on-paper</span></div>
+              <div class="col" style="margin-top:14px"><div class="ln"></div><div class="ln"></div><div class="ln" style="width:40%"></div><span class="tag lk">link &middot; accent-text</span></div>
               <div class="g ph" style="height:90px;margin-top:16px">inline figure &middot; paper-2</div>
             </div>
           </div>
-          <div class="g ph" style="height:260px;margin:30px 6px;position:relative"><span class="pin" style="left:8px;top:8px">5</span>full-bleed image on ink (8px frame)</div>
+          <div class="g ph" style="height:260px;margin:30px 6px;position:relative"><span class="pin" style="left:8px;top:8px">5</span>full-bleed image (8px frame)</div>
           <div class="row" style="width:84%;margin:0 auto;gap:10px;position:relative"><span class="pin" style="left:-24px;top:0">6</span>
             <div class="col" style="flex:1"><div class="g ph" style="height:150px">detail</div><span class="tag">[ Fig. 02 ] caption</span></div>
             <div class="col" style="flex:1"><div class="g ph" style="height:150px">detail</div><span class="tag">[ Fig. 03 ]</span></div>
           </div>
-          <div class="paper" style="margin:30px 6px 0;padding:40px 0;border-radius:4px;position:relative"><span class="pin" style="left:8px;top:8px">7</span>
+          <div data-surface="paper" style="margin:30px 6px 0;padding:40px 0;border-radius:4px;position:relative"><span class="pin" style="left:8px;top:8px">7</span>
             <div style="width:68%;margin:0 auto"><span class="tag">[ 02 ]</span><div class="hd" style="width:40%;margin-top:8px"></div><div class="col" style="margin-top:12px;margin-bottom:28px"><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln" style="width:55%"></div></div><span class="tag">[ Result ]</span><div class="hd" style="width:50%;margin-top:10px"></div><div class="col" style="margin-top:12px"><div class="ln"></div><div class="ln"></div><div class="ln" style="width:70%"></div></div></div>
           </div>
-          <div class="row" style="margin:6px;gap:6px;position:relative"><span class="pin" style="left:8px;top:8px">8</span>
+          <div class="row island" data-surface="dark" style="margin:30px 6px 6px;border-radius:4px;padding:6px;gap:6px;position:relative"><span class="pin" style="left:8px;top:8px">8</span>
             <div class="g f1" style="padding:30px 20px"><span class="tag">&larr; Previous</span><div class="hd" style="width:60%;margin-top:8px;opacity:.6"></div></div>
             <div class="g f1" style="padding:30px 20px;text-align:right"><span class="tag">Next &rarr;</span><div class="hd" style="width:60%;margin:8px 0 0 auto"></div></div>
           </div>
@@ -251,29 +254,29 @@ section.screen{padding:var(--space-8) 0;border-top:1px solid var(--color-line)}
       </div>
       <div class="dev m"><div class="lbl cap">Mobile 390</div>
         <div class="frame">
-          <div class="p" style="height:420px;position:relative"><div class="still" style="position:absolute;inset:6px;border-radius:4px"></div>
+          <div class="p nobg" data-surface="dark" style="height:420px;position:relative"><div class="still" style="position:absolute;inset:6px;border-radius:4px"></div>
             <div class="gl" style="position:relative;height:28px"></div>
             <div style="position:absolute;left:18px;right:18px;bottom:30px"><span class="tag">[ Case 01 ]</span><div class="hd xl" style="margin-top:8px"></div><div class="hd xl" style="margin-top:6px;width:60%"></div></div></div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:18px 16px;border-bottom:1px dashed var(--color-line-strong)">
             <div class="col"><span class="tag">Client</span><div class="ln b"></div></div><div class="col"><span class="tag">Year</span><div class="ln b" style="width:40%"></div></div><div class="col"><span class="tag">Role</span><div class="ln b"></div></div><div class="col"><span class="tag">Services</span><div class="ln b"></div></div></div>
-          <div class="paper" style="margin:6px;border-radius:4px;padding:12px 10px 20px">
+          <div data-surface="paper" style="margin:6px;border-radius:4px;padding:12px 10px 20px">
             <div class="g row" style="padding:8px;justify-content:space-between"><span class="tag">Contents (4)</span><span class="tag">+</span></div>
             <div style="padding:16px 6px 0"><span class="tag">[ 01 ]</span><div class="hd" style="width:70%;margin-top:6px"></div><div class="col" style="margin-top:10px"><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln" style="width:50%"></div></div><span class="tag lk" style="display:block;margin-top:8px">link</span></div>
           </div>
-          <div class="g ph" style="height:200px;margin:6px">full-bleed on ink</div>
-          <div class="paper" style="margin:6px;border-radius:4px;padding:16px"><span class="tag">[ 02 ]</span><div class="col" style="margin-top:8px"><div class="ln"></div><div class="ln"></div><div class="ln" style="width:60%"></div></div></div>
-          <div class="g" style="margin:6px;padding:20px 12px"><span class="tag">Next &rarr;</span><div class="hd" style="width:70%;margin-top:8px"></div></div>
+          <div class="g ph" style="height:200px;margin:6px">full-bleed media</div>
+          <div data-surface="paper" style="margin:6px;border-radius:4px;padding:16px"><span class="tag">[ 02 ]</span><div class="col" style="margin-top:8px"><div class="ln"></div><div class="ln"></div><div class="ln" style="width:60%"></div></div></div>
+          <div class="island" data-surface="dark" style="margin:6px;border-radius:4px;padding:20px 12px"><span class="tag">Next &rarr;</span><div class="hd" style="width:70%;margin-top:8px"></div></div>
         </div>
       </div>
       <div class="notes"><ol>
         <li>Case hero: static still in the 8px frame (video slot optional later), centered label + title. Same nav as Home.</li>
-        <li>Meta strip on ink in mono labels: Client / Year / Role / Services, dashed rule below.</li>
-        <li>Long-form starts on ivory paper (<code>data-surface="paper"</code>): numbered contents list (anchors), collapses on mobile.</li>
-        <li>Body on paper in the 680px measure; h2 per section, numbered; links in accent-on-paper; inline figures on paper-2.</li>
-        <li>Full-bleed media breaks back out to ink between text sections.</li>
-        <li>Two-up detail images on ink with bracketed figure captions.</li>
+        <li>Meta strip on the ivory-gray page in mono labels: Client / Year / Role / Services, dashed rule below.</li>
+        <li>Long-form starts on the lighter paper sheet #fbfaf6 (<code>data-surface="paper"</code>), one step above the page: numbered contents list (anchors), collapses on mobile.</li>
+        <li>Body on paper in the 680px measure; h2 per section, numbered; links in accent-text #ad401c; inline figures on paper-2.</li>
+        <li>Full-bleed media sits directly on the page between text sections (8px frame).</li>
+        <li>Two-up detail images on the page with bracketed figure captions.</li>
         <li>Body resumes on paper; closes with results / quote.</li>
-        <li>Previous / next project as two large glass tiles.</li>
+        <li>Previous / next project as a dark island (two tiles); dark footer as on Home.</li>
       </ol></div>
     </div>
   </section>
@@ -284,10 +287,10 @@ section.screen{padding:var(--space-8) 0;border-top:1px solid var(--color-line)}
     <div class="pair">
       <div class="dev d"><div class="lbl cap">Desktop 1440 (open over any page)</div>
         <div class="frame" style="height:520px">
-          <div class="still" style="position:absolute;inset:6px;border-radius:4px;opacity:.6"></div>
+          <div class="col" style="position:absolute;left:24px;top:70px;width:46%;gap:10px;opacity:.6"><span class="tag">[ Studio ]</span><div class="hd xl"></div><div class="hd xl" style="width:70%"></div><div class="ln" style="margin-top:14px"></div><div class="ln"></div><div class="ln" style="width:60%"></div><div class="g" style="height:140px;margin-top:14px"></div></div>
           <div class="row" style="position:relative;padding:12px"><div class="gl" style="width:70px;height:26px"></div><div class="gl" style="width:160px;height:26px"></div></div>
           <div style="position:absolute;top:12px;right:12px;width:250px" class="col">
-            <div class="gl" style="padding:12px;background:var(--glass-bg);position:relative"><span class="pin" style="left:-22px;top:6px">1</span>
+            <div class="island" data-surface="dark" style="padding:12px;border-radius:4px;position:relative"><span class="pin" style="left:-22px;top:6px">1</span>
               <div class="row" style="justify-content:space-between;margin-bottom:8px"><span class="tag" style="color:var(--color-fg)">Inquiry <span style="color:var(--color-fg-3)">Taipei 11:42</span></span><span class="tag">[ 中 / EN ] &times;</span></div>
               <div class="dash"><span class="tag">Name &middot; 姓名</span><div class="ln s" style="width:40%;margin-top:6px"></div></div>
               <div class="dash"><span class="tag">Email &middot; 電子郵件</span><div class="ln s" style="width:55%;margin-top:6px"></div></div>
@@ -297,16 +300,15 @@ section.screen{padding:var(--space-8) 0;border-top:1px solid var(--color-line)}
               <div class="g2" style="height:28px;margin-top:10px;position:relative"><span class="pin" style="left:-34px;top:6px">3</span><span class="tag" style="position:absolute;left:6px;top:9px">Turnstile</span></div>
             </div>
             <div class="btnw acc" style="height:28px;position:relative"><span class="pin" style="left:-22px;top:6px">4</span>Send inquiry <span>&rarr;</span></div>
-            <div class="gl" style="padding:10px;position:relative"><span class="pin" style="left:-22px;top:6px">5</span><span class="tag a">[ Sent ]</span><div class="ln s" style="margin-top:6px;width:80%"></div></div>
+            <div data-surface="dark" style="padding:10px;border-radius:4px;position:relative"><span class="pin" style="left:-22px;top:6px">5</span><span class="tag a">[ Sent ]</span><div class="ln s" style="margin-top:6px;width:80%"></div></div>
           </div>
         </div>
       </div>
       <div class="dev m"><div class="lbl cap">Mobile 390 (full sheet)</div>
         <div class="frame" style="height:600px">
-          <div class="still" style="position:absolute;inset:0;opacity:.5;filter:blur(2px)"></div>
-          <div class="col" style="position:relative;padding:6px">
-            <div class="gl row" style="height:30px;padding:0 8px;align-items:center;background:var(--glass-bg)"><span class="tag" style="color:var(--color-fg)">&larr; Back</span></div>
-            <div class="gl" style="padding:12px;background:var(--glass-bg)">
+          <div class="col island" data-surface="dark" style="position:relative;padding:6px;height:100%">
+            <div class="g row" style="height:30px;padding:0 8px;align-items:center"><span class="tag" style="color:var(--color-fg)">&larr; Back</span></div>
+            <div class="g" style="padding:12px;background:var(--color-bg-1)">
               <div class="row" style="justify-content:space-between;margin-bottom:10px"><span class="tag" style="color:var(--color-fg)">Inquiry</span><span class="tag">[ 中 / EN ]</span></div>
               <div class="dash" style="padding:10px 0"><span class="tag">Name</span><div class="ln s" style="width:40%;margin-top:8px"></div></div>
               <div class="dash" style="padding:10px 0"><span class="tag">Email</span><div class="ln s" style="width:60%;margin-top:8px"></div></div>
@@ -320,7 +322,7 @@ section.screen{padding:var(--space-8) 0;border-top:1px solid var(--color-line)}
         </div>
       </div>
       <div class="notes"><ol>
-        <li>Glass panel top-right, page stays visible (no heavy dim). Opens from nav "Inquiry" or any CTA, ESC / &times; closes, focus trapped, URL gets <code>#inquiry</code>.</li>
+        <li>Dark-island panel top-right over the light page, page stays visible (no heavy dim). Opens from nav "Inquiry" or any CTA, ESC / &times; closes, focus trapped, URL gets <code>#inquiry</code>.</li>
         <li>Fields: name, email, company, inquiry type (chip radios), message. No budget or timeline fields. Bilingual labels follow the active language only on the live site; both shown here for review.</li>
         <li>Cloudflare Turnstile slot, managed mode.</li>
         <li>Submit is a separate accent button under the panel (reference pattern). Disabled + pulse while sending.</li>

@@ -14,8 +14,8 @@
 <link rel="stylesheet" href="../src/styles/tokens.css">
 <style>
 *,*::before,*::after{box-sizing:border-box}
-html{color-scheme:dark;scroll-behavior:smooth}
-body{margin:0;background:var(--color-ink-0);color:var(--color-fg);font-family:var(--font-sans);font-size:var(--text-body);font-weight:var(--weight-book);line-height:var(--leading-body);letter-spacing:var(--tracking-body);-webkit-font-smoothing:antialiased}
+html{color-scheme:light;scroll-behavior:smooth}
+body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:var(--font-sans);font-size:var(--text-body);font-weight:var(--weight-book);line-height:var(--leading-body);letter-spacing:var(--tracking-body);-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
 .cjk{font-family:var(--font-cjk);letter-spacing:var(--tracking-cjk)}
@@ -27,7 +27,7 @@ a{color:inherit}
 .topbar-in{display:flex;gap:var(--space-2);align-items:stretch}
 .glass{background:var(--glass-bg);backdrop-filter:blur(var(--glass-blur));-webkit-backdrop-filter:blur(var(--glass-blur));border-radius:var(--radius)}
 .brand{display:flex;align-items:center;gap:10px;padding:0 var(--space-4);height:44px;font-family:var(--font-mono);font-size:var(--text-label);letter-spacing:.2em;text-transform:uppercase}
-.brand-dot{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--color-ivory);position:relative}
+.brand-dot{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--color-fg);position:relative}
 .brand-dot::after{content:"";position:absolute;inset:2px;border-radius:50%;background:var(--color-accent);animation:pulse var(--dur-pulse) var(--ease-reveal) infinite}
 .toc{display:flex;align-items:center;gap:var(--space-4);padding:0 var(--space-4);height:44px;overflow-x:auto;scrollbar-width:none;font-size:var(--text-small)}
 .toc a{text-decoration:none;color:var(--color-fg-3);white-space:nowrap;transition:color var(--dur-fast)}
@@ -60,9 +60,9 @@ section.block{padding:var(--space-9) 0;border-top:1px solid var(--color-line)}
 @media (max-width:800px){.cmp{grid-template-columns:1fr}}
 .col{border-radius:var(--radius);padding:var(--space-5);min-width:0}
 .col.ref{border:1px dashed var(--color-line-strong)}
-.col.oxy{background:var(--color-ink-1);border:1px solid var(--color-line)}
+.col.oxy{background:var(--color-bg-1);border:1px solid var(--color-line)}
 .col-h{display:flex;justify-content:space-between;align-items:baseline;gap:var(--space-3);padding-bottom:var(--space-3);margin-bottom:var(--space-5);border-bottom:var(--border-dashed)}
-.col.oxy .col-h .label:first-child{color:var(--color-accent)}
+.col.oxy .col-h .label:first-child{color:var(--color-link)}
 .arrow{font-family:var(--font-mono);color:var(--color-fg-3)}
 
 table.kv{width:100%;border-collapse:collapse;font-size:var(--text-small)}
@@ -82,11 +82,11 @@ table.kv{width:100%;border-collapse:collapse;font-size:var(--text-small)}
 .swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:var(--space-2)}
 .sw{border-radius:var(--radius);overflow:hidden;border:1px solid var(--color-line)}
 .sw .chip{height:64px}
-.sw .meta{padding:8px;font-size:11px;line-height:1.35;background:var(--color-ink-0)}
+.sw .meta{padding:8px;font-size:11px;line-height:1.35;background:var(--color-bg)}
 .sw .meta b{display:block;font-weight:var(--weight-regular);color:var(--color-fg)}
 .sw .meta span{font-family:var(--font-mono);color:var(--color-fg-3)}
 .ramp{display:flex;gap:2px;margin-top:var(--space-4);border-radius:var(--radius);overflow:hidden}
-.ramp div{flex:1;padding:10px 8px;font-family:var(--font-mono);font-size:10px;background:var(--color-ink-1)}
+.ramp div{flex:1;padding:10px 8px;font-family:var(--font-mono);font-size:10px;background:var(--color-bg-1)}
 
 /* type specimen */
 .spec{margin-bottom:var(--space-6)}
@@ -108,9 +108,9 @@ table.kv{width:100%;border-collapse:collapse;font-size:var(--text-small)}
 .label-grid div{display:flex;justify-content:space-between;gap:var(--space-3);align-items:center;flex-wrap:wrap}
 .numbered{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-2)}
 @media (max-width:800px){.numbered{grid-template-columns:1fr}}
-.nb{position:relative;background:var(--color-ink-2);border-radius:var(--radius);padding:var(--space-4);min-height:220px;display:flex;flex-direction:column;justify-content:space-between;transition:background var(--dur-button) var(--ease-button)}
-.nb:hover{background:var(--color-ink-3)}
-.nb .n{font-family:var(--font-mono);font-size:var(--text-label);display:inline-block;padding:4px 6px;border-radius:2px;background:var(--color-ink-0)}
+.nb{position:relative;background:var(--color-bg-2);border-radius:var(--radius);padding:var(--space-4);min-height:220px;display:flex;flex-direction:column;justify-content:space-between;transition:background var(--dur-button) var(--ease-button)}
+.nb:hover{background:var(--color-bg-3)}
+.nb .n{font-family:var(--font-mono);font-size:var(--text-label);display:inline-block;padding:4px 6px;border-radius:2px;background:var(--color-bg)}
 .nb h4{font-size:var(--text-h4);font-weight:var(--weight-book);margin:0 0 6px}
 .nb p{margin:0;color:var(--color-fg-3)}
 .corner{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--color-fg-3)}
@@ -118,17 +118,17 @@ table.kv{width:100%;border-collapse:collapse;font-size:var(--text-small)}
 
 /* grid demo */
 .gridtoggle{position:absolute;opacity:0}
-.griddemo{position:relative;background:var(--color-ink-0);border-radius:var(--radius);border:1px solid var(--color-line);padding:var(--space-6) var(--space-5);overflow:hidden}
+.griddemo{position:relative;background:var(--color-bg);border-radius:var(--radius);border:1px solid var(--color-line);padding:var(--space-6) var(--space-5);overflow:hidden}
 .griddemo .cols{position:absolute;inset:0 var(--space-5);display:grid;grid-template-columns:repeat(12,1fr);gap:var(--space-4);pointer-events:none;opacity:0;transition:opacity var(--dur-slide)}
 .griddemo .cols i{background:var(--color-accent-soft);border-left:1px solid rgb(240 103 61 / .3);border-right:1px solid rgb(240 103 61 / .3)}
 #gt:checked ~ .griddemo .cols{opacity:1}
 .toggle-btn{display:inline-flex;align-items:center;gap:8px;cursor:pointer;margin-bottom:var(--space-3)}
-.toggle-btn::before{content:"";width:28px;height:16px;border-radius:8px;background:var(--color-ink-3);box-shadow:inset 0 0 0 1px var(--color-line-strong);transition:background var(--dur-fast)}
+.toggle-btn::before{content:"";width:28px;height:16px;border-radius:8px;background:var(--color-bg-3);box-shadow:inset 0 0 0 1px var(--color-line-strong);transition:background var(--dur-fast)}
 #gt:checked ~ .toggle-btn::before{background:var(--color-accent)}
 .g12{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--space-4);position:relative}
 .g12 .a{grid-column:1/span 2}.g12 .b{grid-column:3/span 7}.g12 .c{grid-column:4/span 6}.g12 .d{grid-column:1/-1}
 .g12 .e{grid-column:1/span 7}.g12 .f{grid-column:9/span 4}
-.ph{background:var(--color-ink-2);border-radius:var(--radius);display:grid;place-items:center;color:var(--color-fg-4);font-family:var(--font-mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+.ph{background:var(--color-bg-2);border-radius:var(--radius);display:grid;place-items:center;color:var(--color-fg-4);font-family:var(--font-mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase}
 .measure-line{height:1px;background:repeating-linear-gradient(90deg,var(--color-fg-3) 0 3px,transparent 3px 6px);margin:6px 0}
 @media (max-width:800px){.g12 > *{grid-column:1/-1!important}}
 
@@ -136,14 +136,14 @@ table.kv{width:100%;border-collapse:collapse;font-size:var(--text-small)}
 .motion{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-2)}
 @media (max-width:1000px){.motion{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.motion{grid-template-columns:1fr}}
-.mcard{background:var(--color-ink-1);border:1px solid var(--color-line);border-radius:var(--radius);padding:var(--space-4);display:flex;flex-direction:column;gap:var(--space-4);min-height:260px}
-.mcard .stage{flex:1;display:grid;place-items:center;background:var(--color-ink-0);border-radius:var(--radius);min-height:140px;overflow:hidden;position:relative}
+.mcard{background:var(--color-bg-1);border:1px solid var(--color-line);border-radius:var(--radius);padding:var(--space-4);display:flex;flex-direction:column;gap:var(--space-4);min-height:260px}
+.mcard .stage{flex:1;display:grid;place-items:center;background:var(--color-bg);border-radius:var(--radius);min-height:140px;overflow:hidden;position:relative}
 .mcard .spec-l{font-family:var(--font-mono);font-size:10px;color:var(--color-fg-3);line-height:1.5}
 .mcard .spec-l b{color:var(--color-fg-2);font-weight:400}
 
 /* 1 reveal (loops; on the site it fires once on enter) */
 .rv{display:grid;gap:8px;width:70%}
-.rv i{display:block;height:10px;border-radius:2px;background:var(--color-ivory);animation:reveal 3.2s var(--ease-reveal) infinite both}
+.rv i{display:block;height:10px;border-radius:2px;background:var(--color-fg);animation:reveal 3.2s var(--ease-reveal) infinite both}
 .rv i:nth-child(1){width:90%}
 .rv i:nth-child(2){width:70%;animation-delay:var(--stagger)}
 .rv i:nth-child(3){width:80%;animation-delay:calc(var(--stagger)*2)}
@@ -152,14 +152,14 @@ table.kv{width:100%;border-collapse:collapse;font-size:var(--text-small)}
 /* 2 button: arrow nudge + fill */
 .btn{display:inline-flex;align-items:center;justify-content:space-between;gap:var(--space-6);height:40px;padding:0 var(--space-4);border-radius:var(--radius);background:var(--glass-bg);backdrop-filter:blur(var(--glass-blur));color:var(--color-fg);font:inherit;font-size:var(--text-body);border:0;cursor:pointer;text-decoration:none;transition:background-color var(--dur-button) var(--ease-button),color var(--dur-button) var(--ease-button)}
 .btn .ar{font-family:var(--font-mono);display:inline-block;transition:transform var(--dur-button) var(--ease-button)}
-.btn:hover{background:var(--color-ivory);color:var(--color-ink-0)}
+.btn:hover{background:var(--color-fg);color:var(--color-bg)}
 .btn:hover .ar{transform:translateX(4px)}
-.btn.accent{background:var(--color-accent);color:var(--color-ink-0)}
-.btn.accent:hover{background:var(--color-ivory)}
+.btn.accent{background:var(--color-accent);color:var(--color-on-accent)}
+.btn.accent:hover{background:var(--color-fg);color:var(--color-bg)}
 
 /* 3 dot pulse */
 .dots{display:grid;grid-template-columns:repeat(5,8px);gap:8px}
-.dots i{width:8px;height:8px;border-radius:50%;background:var(--color-ivory);animation:pulse var(--dur-pulse) var(--ease-reveal) infinite}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--color-fg);animation:pulse var(--dur-pulse) var(--ease-reveal) infinite}
 .dots i:nth-child(2n){animation-delay:.3s}.dots i:nth-child(3n){animation-delay:.6s}.dots i:nth-child(5n){animation-delay:.9s}
 @keyframes pulse{0%,100%{opacity:.2;transform:scale(.7)}50%{opacity:1;transform:scale(1)}}
 
@@ -167,10 +167,10 @@ table.kv{width:100%;border-collapse:collapse;font-size:var(--text-small)}
 .roll{display:inline-block;height:1.2em;overflow:hidden;line-height:1.2em;font-size:var(--text-h3);cursor:pointer}
 .roll span{display:block;transition:transform var(--dur-button) var(--ease-button)}
 .roll:hover span{transform:translateY(-100%)}
-.roll span:last-child{color:var(--color-accent)}
+.roll span:last-child{color:var(--color-link)}
 
 /* 5 image wipe */
-.wipe{width:80%;aspect-ratio:16/9;border-radius:var(--radius);background:linear-gradient(135deg,#3a3835,#1a1917 60%),var(--color-ink-2);clip-path:inset(0 100% 0 0);animation:wipe 3.6s var(--ease-slide) infinite;position:relative}
+.wipe{width:80%;aspect-ratio:16/9;border-radius:var(--radius);background:linear-gradient(135deg,#3a3835,#1a1917 60%),var(--color-bg-2);clip-path:inset(0 100% 0 0);animation:wipe 3.6s var(--ease-slide) infinite;position:relative}
 .wipe::after{content:"FULL-BLEED VIDEO";position:absolute;left:10px;bottom:8px;font-family:var(--font-mono);font-size:9px;letter-spacing:.08em;color:var(--color-fg-3)}
 @keyframes wipe{0%{clip-path:inset(0 100% 0 0)}25%,80%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 0 0 0);opacity:0}}
 
@@ -193,13 +193,13 @@ table.kv{width:100%;border-collapse:collapse;font-size:var(--text-small)}
 .lang .b{color:var(--color-fg-3)}
 .seg{display:inline-flex;padding:3px;gap:2px;border-radius:var(--radius)}
 .seg a{padding:6px 10px;border-radius:2px;text-decoration:none;font-size:var(--text-small);color:var(--color-fg-3)}
-.seg a[aria-current]{background:var(--color-ivory);color:var(--color-ink-0)}
+.seg a[aria-current]{background:var(--color-fg);color:var(--color-bg)}
 .navmock{display:flex;justify-content:space-between;gap:var(--space-2);padding:var(--space-2);background:linear-gradient(160deg,#2b2a27,#0f0f0e);border-radius:var(--radius);margin-bottom:var(--space-4);flex-wrap:wrap}
 .navmock .glass{display:flex;align-items:center;gap:var(--space-4);height:40px;padding:0 var(--space-4);font-size:var(--text-small)}
 .navmock .glass span.dim{color:var(--color-fg-3)}
 .variant{padding:var(--space-4) 0;border-bottom:1px solid var(--color-line)}
 .variant:last-child{border-bottom:0}
-.rec{color:var(--color-accent)}
+.rec{color:var(--color-link)}
 
 /* inquiry modal mock */
 .modal-stage{position:relative;border-radius:var(--radius);overflow:hidden;min-height:560px;background:radial-gradient(80% 60% at 30% 30%,#3d3b37,#121211 70%);padding:var(--space-2);display:flex;justify-content:flex-end;align-items:flex-start}
@@ -212,7 +212,7 @@ table.kv{width:100%;border-collapse:collapse;font-size:var(--text-small)}
 .fld .label .zh{font-family:var(--font-cjk);letter-spacing:0;text-transform:none}
 .fld input,.fld textarea{background:none;border:0;outline:0;color:var(--color-fg);font:inherit;font-size:var(--text-body);padding:0;resize:none}
 .fld input::placeholder,.fld textarea::placeholder{color:var(--color-fg-4)}
-.fld:focus-within{border-bottom-color:var(--color-accent)}
+.fld:focus-within{border-bottom-color:var(--color-link)}
 .fld:focus-within .label{color:var(--color-fg)}
 .chips{display:flex;flex-wrap:wrap;gap:6px 14px}
 .chips label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;color:var(--color-fg-3);font-size:var(--text-body)}
@@ -222,15 +222,24 @@ table.kv{width:100%;border-collapse:collapse;font-size:var(--text-small)}
 .modal .send{width:100%;height:44px}
 .turnstile{font-family:var(--font-mono);font-size:10px;color:var(--color-fg-3);padding:10px 0 0}
 
-/* paper reading block */
-.paper-demo{margin-top:var(--space-4);border-radius:var(--radius);padding:var(--space-8) var(--gutter)}
-.paper-demo .in{max-width:var(--measure);margin:0 auto}
-.paper-demo h3{font-size:var(--text-h3);font-weight:var(--weight-book);line-height:var(--leading-heading);margin:var(--space-3) 0 var(--space-4)}
-.paper-demo p{font-size:var(--text-body-lg);line-height:1.6;color:var(--color-fg-2);margin:0 0 var(--space-4)}
-.paper-demo p.cjk{line-height:var(--leading-cjk-body)}
-.paper-demo a{color:var(--color-link);text-underline-offset:3px}
-.paper-demo .fig{background:var(--color-paper-2);border-radius:var(--radius);height:120px;display:grid;place-items:center;margin:var(--space-5) 0 var(--space-2)}
-.paper-demo .kv td{border-color:var(--color-line)}
+/* 02 candidates + surfaces */
+.cands{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-2);margin-top:var(--space-3)}
+@media (max-width:800px){.cands{grid-template-columns:1fr}}
+.cand{border:1px solid var(--color-line);border-radius:var(--radius);padding:var(--space-4);display:flex;flex-direction:column;gap:var(--space-3)}
+.cand.pick{outline:2px solid var(--color-accent);outline-offset:-2px}
+.cand b{font-family:var(--font-mono);font-weight:400;font-size:var(--text-h4)}
+.cand p{margin:0}
+.cand a,.sfc a{color:var(--color-link);text-underline-offset:3px}
+.dotrow{display:flex;align-items:center;gap:12px;font-style:normal}
+.dotrow>span:first-child{width:10px;height:10px;border-radius:50%}
+.btn.mini{height:28px;font-size:var(--text-small);gap:var(--space-4)}
+.surfaces{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:var(--space-2);margin-top:var(--space-7)}
+@media (max-width:800px){.surfaces{grid-template-columns:1fr}}
+.sfc{border-radius:var(--radius);border:1px solid var(--color-line);padding:var(--space-5);display:flex;flex-direction:column;gap:var(--space-3)}
+.sfc h3{font-size:var(--text-h3);font-weight:var(--weight-book);line-height:var(--leading-heading);margin:0}
+.sfc p{margin:0;color:var(--color-fg-2)}
+.sfc p.cjk{line-height:var(--leading-cjk-body)}
+.nb-mini{background:var(--color-bg-1);border-radius:var(--radius);padding:var(--space-3);font-family:var(--font-mono);font-size:10px;color:var(--color-fg-3);min-height:56px}
 .noto{font-family:"Noto Sans TC",sans-serif!important}
 .plex{font-family:"IBM Plex Sans TC",sans-serif!important}
 .cjkcmp .big{font-size:var(--text-h2)!important;line-height:var(--leading-cjk-heading)}
@@ -240,13 +249,13 @@ table.kv{width:100%;border-collapse:collapse;font-size:var(--text-small)}
 
 /* questions */
 ol.q{margin:0;padding:0;list-style:none;counter-reset:q;display:grid;gap:var(--space-2)}
-ol.q li{counter-increment:q;display:grid;grid-template-columns:56px 1fr;gap:var(--space-3);padding:var(--space-4);background:var(--color-ink-1);border-radius:var(--radius)}
-ol.q li::before{content:counter(q,decimal-leading-zero);font-family:var(--font-mono);font-size:var(--text-label);color:var(--color-accent)}
+ol.q li{counter-increment:q;display:grid;grid-template-columns:56px 1fr;gap:var(--space-3);padding:var(--space-4);background:var(--color-bg-1);border-radius:var(--radius)}
+ol.q li::before{content:counter(q,decimal-leading-zero);font-family:var(--font-mono);font-size:var(--text-label);color:var(--color-link)}
 ol.q b{font-weight:var(--weight-regular)}
 ol.q p{margin:4px 0 0;color:var(--color-fg-3)}
-ol.q .ok{font-family:var(--font-mono);font-size:var(--text-label-xs);letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--color-accent);margin-right:8px}
+ol.q .ok{font-family:var(--font-mono);font-size:var(--text-label-xs);letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--color-link);margin-right:8px}
 
-footer.bf{padding:var(--space-8) 0;border-top:1px solid var(--color-line);display:flex;justify-content:space-between;gap:var(--space-4);flex-wrap:wrap}
+footer.bf{padding:var(--space-8) var(--gutter);margin:0 calc(-1 * var(--gutter));border-top:1px solid var(--color-line);display:flex;justify-content:space-between;gap:var(--space-4);flex-wrap:wrap}
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
@@ -266,7 +275,7 @@ footer.bf{padding:var(--space-8) 0;border-top:1px solid var(--color-line);displa
 
 <header class="hero">
   <span class="brk">Phase 1 &middot; Style board</span>
-  <h1>Dark tech, editorial calm.</h1>
+  <h1>Ivory calm, dark islands.</h1>
   <p>Side-by-side study: what dyna.co actually does (measured from its live CSS and screenshots, Dec 2026) and what Oxy Design proposes in its own voice. Nothing here is built yet. This page reads every value from <code class="code">src/styles/tokens.css</code>.</p>
   <p class="cjk">中文排版以 IBM Plex Sans TC 搭配 Geist，行高與字距在 <code class="code">:lang(zh-TW)</code> 自動放寬。</p>
   <div class="legend label label-xs">
@@ -299,61 +308,77 @@ footer.bf{padding:var(--space-8) 0;border-top:1px solid var(--color-line);displa
 <section class="block" id="color">
   <div class="sec-head">
     <div class="num"><span class="brk">02</span></div>
-    <div class="ttl"><span class="label dim">Color tokens</span><h2>Invert the ratio: ink becomes the page.</h2></div>
-    <div class="note">Finding: dyna.co is mostly ivory/tan. Dark appears in "islands": hero video, the agent diagram, footer, and every glass panel. The owner asked for dark overall, so Oxy flips the ratio and keeps ivory for type. <b>Decided:</b> dark-first site; ivory "paper" only for case-study long-form body.</div>
+    <div class="ttl"><span class="label dim">Color tokens</span><h2>Ivory-gray page, dark islands.</h2></div>
+    <div class="note">Finding: dyna.co is mostly ivory/tan; dark appears only in "islands" (hero video, agent diagram, footer, glass panels). <b>Decided (revised):</b> Oxy follows the same ratio. Light-first on a warm ivory-gray (象牙灰); ink becomes the accent surface for the footer, the inquiry modal and one featured section per page (<code class="code">data-surface="dark"</code>).</div>
   </div>
+
+  <span class="label dim">Page background candidates &middot; contrast vs body ink #161513 and brand orange #f0673d</span>
+  <div class="cands">
+    <div class="cand" style="background:var(--color-bone)"><span class="label label-xs">A &middot; Bone</span><b>#f2f1ec</b>
+      <p>內文 Body text on bone. <a href="#color">Link in accent-text</a></p>
+      <table class="kv"><tr><td>Body ink</td><td>16.1:1 &middot; AAA</td></tr><tr><td>fg-3 meta (.62)</td><td>5.0:1 &middot; AA</td></tr><tr><td>Orange #f0673d</td><td>2.77:1 &middot; fill only</td></tr><tr><td>accent-text #ad401c</td><td>5.26:1 &middot; AA</td></tr></table>
+      <i class="dotrow"><span style="background:var(--color-accent)"></span><span class="btn accent mini">CTA &rarr;</span></i>
+      <p class="label label-xs dim">Closest to dyna.co ivory; paper sheet barely separates.</p></div>
+    <div class="cand pick" style="background:var(--color-ivory-gray)"><span class="label label-xs rec">B &middot; Ivory-gray &middot; default</span><b>#ecebe5</b>
+      <p>內文 Body text on ivory-gray. <a href="#color">Link in accent-text</a></p>
+      <table class="kv"><tr><td>Body ink</td><td>15.3:1 &middot; AAA</td></tr><tr><td>fg-3 meta (.62)</td><td>4.8:1 &middot; AA</td></tr><tr><td>Orange #f0673d</td><td>2.62:1 &middot; fill only</td></tr><tr><td>accent-text #ad401c</td><td>4.98:1 &middot; AA</td></tr></table>
+      <i class="dotrow"><span style="background:var(--color-accent)"></span><span class="btn accent mini">CTA &rarr;</span></i>
+      <p class="label label-xs dim">Reads gray, not cream; white paper sheet still lifts clearly.</p></div>
+    <div class="cand" style="background:var(--color-stone)"><span class="label label-xs">C &middot; Stone</span><b>#e6e4dd</b>
+      <p>內文 Body text on stone. <a href="#color">Link in accent-text</a></p>
+      <table class="kv"><tr><td>Body ink</td><td>14.3:1 &middot; AAA</td></tr><tr><td>fg-3 meta (.62)</td><td>4.7:1 &middot; AA</td></tr><tr><td>Orange #f0673d</td><td>2.46:1 &middot; fill only</td></tr><tr><td>accent-text #ad401c</td><td>4.68:1 &middot; AA</td></tr></table>
+      <i class="dotrow"><span style="background:var(--color-accent)"></span><span class="btn accent mini">CTA &rarr;</span></i>
+      <p class="label label-xs dim">Most "concrete"; cards on it get muddy.</p></div>
+  </div>
+  <p class="label label-xs dim" style="margin:8px 0 var(--space-7)">Orange #f0673d never carries text on a light surface (all three &lt; 3:1): it is a fill, dot or rule. Ink on an orange fill is 5.8:1. Orange text is fine on dark islands (6.3:1 on ink).</p>
+
   <div class="cmp">
     <div class="col ref">
       <div class="col-h"><span class="label">dyna.co</span><span class="arrow">CSS custom properties</span></div>
       <div class="swatches">
-        <div class="sw"><div class="chip" style="background:#0d0d0d"></div><div class="meta"><b>ink</b><span>#0d0d0d</span></div></div>
-        <div class="sw"><div class="chip" style="background:#2c2c2c"></div><div class="meta"><b>glass-dark</b><span>#2c2c2c @56%</span></div></div>
-        <div class="sw"><div class="chip" style="background:#15130f"></div><div class="meta"><b>dark section</b><span>#15130f</span></div></div>
-        <div class="sw"><div class="chip" style="background:#f9f8f0"></div><div class="meta"><b>ivory</b><span>#f9f8f0</span></div></div>
         <div class="sw"><div class="chip" style="background:#f6f5ee"></div><div class="meta"><b>ivory-2 (body bg)</b><span>#f6f5ee</span></div></div>
+        <div class="sw"><div class="chip" style="background:#f9f8f0"></div><div class="meta"><b>ivory</b><span>#f9f8f0</span></div></div>
         <div class="sw"><div class="chip" style="background:#fbfaf5"></div><div class="meta"><b>ivory-50</b><span>#fbfaf5</span></div></div>
         <div class="sw"><div class="chip" style="background:#e4e2d6"></div><div class="meta"><b>tan</b><span>#e4e2d6</span></div></div>
         <div class="sw"><div class="chip" style="background:#cbcabb"></div><div class="meta"><b>button on light</b><span>#cbcabb @48%</span></div></div>
+        <div class="sw"><div class="chip" style="background:#0d0d0d"></div><div class="meta"><b>ink</b><span>#0d0d0d</span></div></div>
+        <div class="sw"><div class="chip" style="background:#15130f"></div><div class="meta"><b>dark section</b><span>#15130f</span></div></div>
+        <div class="sw"><div class="chip" style="background:#2c2c2c"></div><div class="meta"><b>glass-dark</b><span>#2c2c2c @56%</span></div></div>
         <div class="sw"><div class="chip" style="background:#aef280"></div><div class="meta"><b>accent</b><span>#aef280</span></div></div>
         <div class="sw"><div class="chip" style="background:#64a139"></div><div class="meta"><b>accent on light</b><span>#64a139</span></div></div>
       </div>
       <div class="ramp" style="background:none">
-        <div style="color:#f9f8f0">100</div><div style="color:rgb(249 248 240/.75)">75</div><div style="color:rgb(249 248 240/.62)">62</div><div style="color:rgb(249 248 240/.5)">50</div><div style="color:rgb(249 248 240/.24)">24</div>
+        <div style="color:#0d0d0d">100</div><div style="color:rgb(13 13 13/.75)">75</div><div style="color:rgb(13 13 13/.62)">62</div><div style="color:rgb(13 13 13/.5)">50</div><div style="color:rgb(13 13 13/.24)">24</div>
       </div>
-      <p class="label label-xs dim" style="margin-top:8px">Text hierarchy = one ivory at alpha 100/75/62/50/24</p>
+      <p class="label label-xs dim" style="margin-top:8px">Text hierarchy = one ink (or ivory on dark) at alpha 100/75/62/50/24</p>
     </div>
     <div class="col oxy">
       <div class="col-h"><span class="label">Oxy proposal</span><span class="arrow">tokens.css</span></div>
       <div class="swatches">
-        <div class="sw"><div class="chip" style="background:var(--color-ink-0)"></div><div class="meta"><b>ink-0 page</b><span>#0b0b0a</span></div></div>
-        <div class="sw"><div class="chip" style="background:var(--color-ink-1)"></div><div class="meta"><b>ink-1 surface</b><span>#131312</span></div></div>
-        <div class="sw"><div class="chip" style="background:var(--color-ink-2)"></div><div class="meta"><b>ink-2 raised</b><span>#1c1b19</span></div></div>
-        <div class="sw"><div class="chip" style="background:var(--color-ink-3)"></div><div class="meta"><b>ink-3 hover</b><span>#2a2927</span></div></div>
-        <div class="sw"><div class="chip" style="background:var(--glass-bg)"></div><div class="meta"><b>glass</b><span>#1e1e1c @56% +12px</span></div></div>
-        <div class="sw"><div class="chip" style="background:var(--color-ivory)"></div><div class="meta"><b>ivory text</b><span>#f4f2e8</span></div></div>
-        <div class="sw"><div class="chip" style="background:var(--color-ivory-2)"></div><div class="meta"><b>paper</b><span>#ebe8dc</span></div></div>
-        <div class="sw"><div class="chip" style="background:var(--color-on-paper)"></div><div class="meta"><b>on-paper text</b><span>#161513 &middot; 14.9:1</span></div></div>
-        <div class="sw"><div class="chip" style="background:var(--color-accent-on-paper)"></div><div class="meta"><b>accent on paper</b><span>#ad401c &middot; 4.85:1</span></div></div>
-        <div class="sw"><div class="chip" style="background:var(--color-tan)"></div><div class="meta"><b>tan</b><span>#d9d6c8</span></div></div>
-        <div class="sw"><div class="chip" style="background:var(--color-accent)"></div><div class="meta"><b>accent (decided: kept)</b><span>#f0673d</span></div></div>
-        <div class="sw"><div class="chip" style="background:var(--color-success)"></div><div class="meta"><b>success</b><span>#8fd694</span></div></div>
+        <div class="sw"><div class="chip" style="background:var(--color-ivory-gray)"></div><div class="meta"><b>bg page</b><span>#ecebe5</span></div></div>
+        <div class="sw"><div class="chip" style="background:var(--color-bg-1)"></div><div class="meta"><b>bg-1 card</b><span>#e4e2da</span></div></div>
+        <div class="sw"><div class="chip" style="background:var(--color-bg-2)"></div><div class="meta"><b>bg-2 raised</b><span>#dcdad1</span></div></div>
+        <div class="sw"><div class="chip" style="background:var(--color-paper)"></div><div class="meta"><b>paper sheet</b><span>#fbfaf6 &middot; 17.5:1</span></div></div>
+        <div class="sw"><div class="chip" style="background:var(--color-ink)"></div><div class="meta"><b>ink text</b><span>#161513 &middot; 15.3:1</span></div></div>
+        <div class="sw"><div class="chip" style="background:var(--color-accent)"></div><div class="meta"><b>accent (kept)</b><span>#f0673d &middot; fill</span></div></div>
+        <div class="sw"><div class="chip" style="background:var(--color-accent-text)"></div><div class="meta"><b>accent-text</b><span>#ad401c &middot; 5.0:1</span></div></div>
+        <div class="sw"><div class="chip" style="background:var(--color-ink-0)"></div><div class="meta"><b>ink-0 island</b><span>#0b0b0a</span></div></div>
+        <div class="sw"><div class="chip" style="background:var(--color-ink-1)"></div><div class="meta"><b>ink-1 on dark</b><span>#131312</span></div></div>
+        <div class="sw"><div class="chip" style="background:var(--color-ivory)"></div><div class="meta"><b>ivory text on dark</b><span>#f4f2e8 &middot; 17.6:1</span></div></div>
       </div>
       <div class="ramp">
-        <div style="color:var(--color-fg)">fg</div><div style="color:var(--color-fg-2)">fg-2 72</div><div style="color:var(--color-fg-3)">fg-3 50</div><div style="color:var(--color-fg-4)">fg-4 24</div><div style="color:var(--color-fg-3);box-shadow:inset 0 -1px var(--color-line-strong)">line 12/24</div>
+        <div style="color:var(--color-fg)">fg</div><div style="color:var(--color-fg-2)">fg-2 72</div><div style="color:var(--color-fg-3)">fg-3 62</div><div style="color:var(--color-fg-4)">fg-4 24</div><div style="color:var(--color-fg-3);box-shadow:inset 0 -1px var(--color-line-strong)">line 12/24</div>
       </div>
-      <p class="label label-xs dim" style="margin-top:8px">Accent stays Oxy's own signal orange from the current site. Used sparingly: active dot, focus line, one CTA. On paper, text and links use the darker <code class="code">--color-accent-on-paper</code> (#f0673d on ivory is 2.5:1).</p>
+      <p class="label label-xs dim" style="margin-top:8px">Components read only semantic tokens (<code class="code">--color-bg*</code>, <code class="code">--color-fg*</code>, <code class="code">--color-line*</code>, <code class="code">--color-link</code>). <code class="code">data-surface="dark"</code> and <code class="code">"paper"</code> remap them, so the same card renders on all three.</p>
     </div>
   </div>
-  <div class="paper-demo" data-surface="paper">
-    <div class="in">
-      <span class="label dim">[ Paper &middot; case-study body ] <span class="code">data-surface="paper"</span></span>
-      <h3>02 &middot; Patterning the shell</h3>
-      <p>Long-form case-study text sits on ivory paper in the 680px measure. The surface remaps <code class="code">--color-fg*</code> and <code class="code">--color-line*</code>, so labels, rules and figures render unchanged. <a href="#color">Links use accent-on-paper</a>.</p>
-      <p class="cjk">長文內文放在象牙色紙面上，深色只留給首屏、全幅圖片與導覽；讀長文時眼睛比較不累。</p>
-      <div class="fig label label-xs dim">[ Fig. 02 ] inline figure on paper-2</div>
-      <span class="label label-xs dim">Full-bleed media between sections breaks back out to ink.</span>
-    </div>
+
+  <div class="surfaces">
+    <div class="sfc"><span class="label dim">[ Page &middot; default ]</span><h3>Ivory-gray</h3><p>Nav, work grid, statements, process cards. <a href="#color">Link</a></p><div class="nb-mini">01</div></div>
+    <div class="sfc" data-surface="paper"><span class="label dim">[ Paper &middot; reading sheet ] <span class="code">data-surface="paper"</span></span><h3>02 &middot; Patterning the shell</h3><p>Case-study long-form sits on a lighter sheet in the 680px measure. <a href="#color">Links in accent-text</a>.</p><p class="cjk">長文內文放在更亮的紙面上，與象牙灰頁面拉開一階，標示「閱讀模式」。</p><div class="nb-mini">Fig. 02 &middot; paper-2</div></div>
+    <div class="sfc" data-surface="dark"><span class="label dim">[ Dark island ] <span class="code">data-surface="dark"</span></span><h3>Footer, inquiry, featured</h3><p>Ink with ivory type. Orange may carry text here. <a href="#color">Link in orange</a></p><div class="nb-mini">01</div></div>
   </div>
+  <p class="label label-xs dim" style="margin-top:8px"><b>Paper kept, not merged:</b> on the old dark site paper was the only light surface. On an ivory-gray page a same-tone paper would vanish, so paper moves up to #fbfaf6. The step is small but visible, it marks reading mode, and body text gets the best contrast (17.5:1).</p>
 </section>
 
 <!-- 03 ------------------------------------------------------------------ -->
@@ -463,7 +488,7 @@ footer.bf{padding:var(--space-8) 0;border-top:1px solid var(--color-line);displa
         <div><span class="brk">Selected work</span><span class="label label-xs dim">EN: mono uppercase</span></div>
         <div><span class="brk zh"><i>精選作品</i></span><span class="label label-xs dim">zh-TW: mono brackets, CJK inside, +.2em</span></div>
         <div><span class="brk">02 / Process</span><span class="label label-xs dim">numbered label</span></div>
-        <div><span class="brk" style="color:var(--color-accent)">Open for Q1 2027</span><span class="label label-xs dim">status (accent, max one per view)</span></div>
+        <div><span class="brk" style="color:var(--color-link)">Open for Q1 2027</span><span class="label label-xs dim">status (accent, max one per view)</span></div>
       </div>
       <div class="numbered">
         <div class="nb"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><span><span class="n">01</span></span><div><h4>Research</h4><p>Field notes, user carry tests, material sourcing.</p></div></div>
@@ -532,7 +557,7 @@ footer.bf{padding:var(--space-8) 0;border-top:1px solid var(--color-line);displa
     <div class="mcard"><span class="brk label-xs">01 Reveal on enter</span><div class="stage"><div class="rv"><i></i><i></i><i></i></div></div>
       <div class="spec-l">ref <b>--reveal .6s cubic-bezier(.478,.003,.341,.994)</b><br>oxy <b>--dur-reveal 600ms --ease-reveal</b>, 16px rise, 80ms stagger</div></div>
     <div class="mcard"><span class="brk label-xs">02 Button hover</span><div class="stage"><a class="btn" href="#motion">Start an inquiry <span class="ar">&rarr;</span></a></div>
-      <div class="spec-l">ref <b>--button-hover .4s cubic-bezier(.681,.006,.271,.999)</b>, icon +3px<br>oxy <b>400ms --ease-button</b>, fill to ivory, arrow +4px</div></div>
+      <div class="spec-l">ref <b>--button-hover .4s cubic-bezier(.681,.006,.271,.999)</b>, icon +3px<br>oxy <b>400ms --ease-button</b>, fill to ink, arrow +4px</div></div>
     <div class="mcard"><span class="brk label-xs">03 Signal pulse</span><div class="stage"><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
       <div class="spec-l">ref <b>dynaDotPulse 2.42s linear</b> (logo dot grid)<br>oxy <b>--dur-pulse 2.4s</b>, used for "available" status + brand mark only</div></div>
     <div class="mcard"><span class="brk label-xs">04 Text roll</span><div class="stage"><span class="roll"><span>View case</span><span>View case</span></span></div>
@@ -540,7 +565,7 @@ footer.bf{padding:var(--space-8) 0;border-top:1px solid var(--color-line);displa
     <div class="mcard"><span class="brk label-xs">05 Media wipe</span><div class="stage"><div class="wipe"></div></div>
       <div class="spec-l">ref <b>--slide-reveal .5s cubic-bezier(.633,.006,.289,1)</b>; carousel 1s<br>oxy <b>clip-path inset, --ease-slide</b>, for case hero video</div></div>
     <div class="mcard"><span class="brk label-xs">06 Accordion list</span><div class="stage"><div class="acc">
-      <details open><summary>Bags &amp; carry</summary><p>Active row goes full ivory, others sit at 24%.</p></details>
+      <details open><summary>Bags &amp; carry</summary><p>Active row goes full ink, others sit at 24%.</p></details>
       <details><summary>Soft goods</summary><p>Rows expand with grid-template-rows .5s.</p></details>
       <details><summary class="cjk">品牌與包裝</summary><p class="cjk">中文列同樣規則。</p></details>
     </div></div>
@@ -568,7 +593,7 @@ footer.bf{padding:var(--space-8) 0;border-top:1px solid var(--color-line);displa
     </div>
     <div class="col oxy">
       <div class="col-h"><span class="label">Oxy proposal</span><span class="arrow">3 variants</span></div>
-      <div class="navmock">
+      <div class="navmock" data-surface="dark">
         <div class="glass"><span>Oxy</span><span class="dim">Work</span><span class="dim">Studio</span><span class="dim">Journal</span></div>
         <div class="glass"><span class="lang"><span class="b">[</span><a href="/work/t1-backpack/" hreflang="zh-Hant-TW" lang="zh-Hant-TW" class="zh">中</a><span class="b">/</span><a href="/en/work/t1-backpack/" hreflang="en" aria-current="true">EN</a><span class="b">]</span></span><span>Inquiry <span class="dim tpe">Taipei 11:42</span></span></div>
       </div>
@@ -579,7 +604,7 @@ footer.bf{padding:var(--space-8) 0;border-top:1px solid var(--color-line);displa
         <tr><td><code>hreflang</code></td><td><code>zh-Hant-TW</code> &rarr; <code>/</code>, <code>en</code> &rarr; <code>/en/</code>, <code>x-default</code> &rarr; <code>/</code></td></tr>
         <tr><td>Time</td><td>Taipei studio time, <code>Intl.DateTimeFormat(…, {timeZone:"Asia/Taipei"})</code>, not visitor time</td></tr>
       </table>
-      <div class="variant"><span class="label rec">A &middot; Recommended</span><p style="margin:8px 0">Bracket toggle inside the right nav pill, beside Inquiry. Mono, active ivory, inactive 50%. Matches the bracket-label language.</p><span class="lang"><span class="b">[</span><a href="/" hreflang="zh-Hant-TW" lang="zh-Hant-TW" class="zh" aria-current="true">中</a><span class="b">/</span><a href="/en/" hreflang="en">EN</a><span class="b">]</span></span> <span class="label label-xs dim">&nbsp;on oxydesigns.com/</span></div>
+      <div class="variant"><span class="label rec">A &middot; Recommended</span><p style="margin:8px 0">Bracket toggle inside the right nav pill, beside Inquiry. Mono, active full, inactive 62%. Matches the bracket-label language.</p><span class="lang"><span class="b">[</span><a href="/" hreflang="zh-Hant-TW" lang="zh-Hant-TW" class="zh" aria-current="true">中</a><span class="b">/</span><a href="/en/" hreflang="en">EN</a><span class="b">]</span></span> <span class="label label-xs dim">&nbsp;on oxydesigns.com/</span></div>
       <div class="variant"><span class="label dim">B &middot; Segmented glass</span><p style="margin:8px 0">More obvious affordance; heavier, competes with the Inquiry button.</p><span class="seg glass"><a href="/" aria-current="true" class="cjk">繁中</a><a href="/en/">English</a></span></div>
       <div class="variant"><span class="label dim">C &middot; Footer + mobile menu only</span><p style="margin:8px 0">Cleanest header, but switching from deep pages is hard to find. Use as the mobile-menu treatment for A.</p><span class="label label-xs">Language: <span class="cjk">繁體中文</span> &middot; <span class="dim">English</span></span></div>
     </div>
@@ -609,7 +634,7 @@ footer.bf{padding:var(--space-8) 0;border-top:1px solid var(--color-line);displa
     </div>
     <div class="col oxy">
       <div class="col-h"><span class="label">Oxy proposal</span><span class="arrow">static mock, not wired</span></div>
-      <div class="modal-stage">
+      <div class="modal-stage" data-surface="dark">
         <div class="modal">
           <form class="glass" onsubmit="return false">
             <div class="mh"><span><b>Inquiry</b> <span class="dim tpe">Taipei 11:42</span></span><span class="lang"><span class="b">[</span><a href="#modal" class="zh">中</a><span class="b">/</span><a href="#modal" aria-current="true">EN</a><span class="b">]</span></span></div>
@@ -635,8 +660,8 @@ footer.bf{padding:var(--space-8) 0;border-top:1px solid var(--color-line);displa
     <div class="ttl"><span class="label dim">Owner decisions</span><h2>All open questions settled before phase 2.</h2></div>
   </div>
   <ol class="q">
-    <li><div><b><span class="ok">Decided</span>Dark-first, with ivory "paper" for long reading</b><p>Ink everywhere; case-study long-form body sits on paper (<span class="code">--color-paper</span>, <span class="code">data-surface="paper"</span>). See 02 Color and the Case study wireframe.</p></div></li>
-    <li><div><b><span class="ok">Decided</span>Keep the orange accent #f0673d</b><p>Brand continuity with the current site. Darker <span class="code">#ad401c</span> only for text/links on paper.</p></div></li>
+    <li><div><b><span class="ok">Revised</span>Light-first on ivory-gray #ecebe5, dark islands</b><p>Page is a warm ivory-gray (象牙灰, candidate B of three in 02 Color). Ink is the accent surface (<span class="code">data-surface="dark"</span>) for the footer, the inquiry modal and one featured section per page. Case-study long-form sits on a lighter paper sheet #fbfaf6 (<span class="code">data-surface="paper"</span>). Replaces the earlier dark-first decision.</p></div></li>
+    <li><div><b><span class="ok">Decided</span>Keep the orange accent #f0673d</b><p>Brand continuity with the current site. On light surfaces orange is a fill/dot/rule only; text and links use <span class="code">--color-accent-text</span> #ad401c (5.0:1). On dark islands orange may carry text (6.3:1).</p></div></li>
     <li><div><b><span class="ok">Decided</span>zh-TW at <span class="code">/</span>, English at <span class="code">/en/</span></b><p>No Accept-Language redirect. Switcher links to the same page in the other language.</p></div></li>
     <li><div><b><span class="ok">Decided</span>Inquiry form: no budget or timeline fields</b><p>Name, email, company, inquiry type (Product design / Brand / OEM-ODM / Press / Other), message.</p></div></li>
     <li><div><b><span class="ok">Decided</span>Domain is oxydesigns.com</b><p>With an s. Used for canonical and hreflang URLs.</p></div></li>
@@ -646,8 +671,8 @@ footer.bf{padding:var(--space-8) 0;border-top:1px solid var(--color-line);displa
   </ol>
 </section>
 
-<footer class="bf">
-  <span class="brk label-xs">Oxy Design &middot; Style board v0.2 &middot; oxydesigns.com</span>
+<footer class="bf" data-surface="dark">
+  <span class="brk label-xs">Oxy Design &middot; Style board v0.3 &middot; oxydesigns.com</span>
   <a class="btn" href="wireframes.html">Wireframes <span class="ar">&rarr;</span></a>
 </footer>
 

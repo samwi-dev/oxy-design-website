@@ -21,52 +21,65 @@
     "PingFang TC", "Microsoft JhengHei", sans-serif;
 
   /* ---- Font weights (variable axis) ---------------------------------- */
-  --weight-light: 340;    /* display on dark: optical thinning */
+  --weight-light: 340;    /* display sizes */
   --weight-book: 380;     /* default reading weight (ref: 380) */
   --weight-regular: 420;
   --weight-medium: 560;   /* in-article subheads (ref: 570) */
 
-  /* ---- Color: base (dark-first) ------------------------------------- */
-  --color-ink-0: #0b0b0a;   /* page background */
-  --color-ink-1: #131312;   /* section / card surface */
-  --color-ink-2: #1c1b19;   /* raised surface, input fill */
-  --color-ink-3: #2a2927;   /* hairline on dark, hover fill */
-  --color-ivory: #f4f2e8;   /* primary text on dark */
-  --color-ivory-2: #ebe8dc; /* light "paper" section bg (inverted blocks) */
-  --color-tan: #d9d6c8;     /* light section alt */
+  /* ---- Color: raw palette -------------------------------------------- */
+  /* Ivory-gray page candidates (warm light gray, 象牙灰). Board 02 shows all
+     three with contrast; B is the default. Body ink #161513 on each:
+       A bone   #f2f1ec  16.1:1   orange 2.77:1   accent-text 5.26:1
+       B ivory-gray #ecebe5  15.3:1   orange 2.62:1   accent-text 4.98:1  <- default
+       C stone  #e6e4dd  14.3:1   orange 2.46:1   accent-text 4.68:1       */
+  --color-bone: #f2f1ec;
+  --color-ivory-gray: #ecebe5;
+  --color-stone: #e6e4dd;
+  --color-paper-white: #fbfaf6; /* lifted reading sheet (17.5:1 body)   */
+  --color-ink-0: #0b0b0a;   /* dark island background */
+  --color-ink-1: #131312;   /* card on dark */
+  --color-ink-2: #1c1b19;   /* raised on dark, input fill */
+  --color-ink-3: #2a2927;   /* hover fill on dark */
+  --color-ink: #161513;     /* body text on light */
+  --color-ivory: #f4f2e8;   /* body text on dark */
 
-  /* ---- Color: paper (ivory reading blocks, case-study long-form body) -- */
-  /* Site is dark-first; only long reading sits on paper. Media between
-     text sections breaks back out to ink.                                  */
-  --color-paper: var(--color-ivory-2);         /* #ebe8dc block background */
-  --color-paper-2: var(--color-tan);           /* inset / quote / figure bg */
-  --color-on-paper: #161513;                   /* body text on paper (~15:1) */
-  --color-on-paper-2: rgb(22 21 19 / 0.72);
-  --color-on-paper-3: rgb(22 21 19 / 0.56);
-  --color-on-paper-4: rgb(22 21 19 / 0.24);
-  --color-paper-line: rgb(22 21 19 / 0.14);
-  --color-paper-line-strong: rgb(22 21 19 / 0.28);
-  --color-accent-on-paper: #ad401c;            /* orange darkened for text/links on paper (AA) */
+  /* ---- Color: semantic, light-first (page default) ------------------- */
+  /* Site is light: ivory-gray page, ink type. Dark is an accent surface
+     for islands (footer, inquiry modal, one featured section per page),
+     the way dyna.co is ivory with dark islands. Use data-surface="dark". */
+  --color-bg: var(--color-ivory-gray);  /* page */
+  --color-bg-1: #e4e2da;                /* card / section surface */
+  --color-bg-2: #dcdad1;                /* raised, input fill */
+  --color-bg-3: #d2cfc5;                /* hover fill */
 
-  /* Ivory alpha ramp: text hierarchy on dark (mirrors ref 100/75/62/50/24) */
-  --color-fg: var(--color-ivory);
-  --color-fg-2: rgb(244 242 232 / 0.72);
-  --color-fg-3: rgb(244 242 232 / 0.5);
-  --color-fg-4: rgb(244 242 232 / 0.24);
-  --color-line: rgb(244 242 232 / 0.12);
-  --color-line-strong: rgb(244 242 232 / 0.24);
+  /* Ink alpha ramp: text hierarchy (mirrors ref 100/75/62/50/24).
+     fg-3 is .62 so meta text still passes AA (4.8:1 on bg).              */
+  --color-fg: var(--color-ink);
+  --color-fg-2: rgb(22 21 19 / 0.72);
+  --color-fg-3: rgb(22 21 19 / 0.62);
+  --color-fg-4: rgb(22 21 19 / 0.24);
+  --color-line: rgb(22 21 19 / 0.12);
+  --color-line-strong: rgb(22 21 19 / 0.24);
 
-  --color-link: var(--color-accent);
-
-  /* Accent: keeps Oxy's existing signal orange (current site #f0673d) */
+  /* Accent: Oxy's signal orange, kept. On light it is a fill / dot / rule
+     only (2.6:1 on bg): text and links use accent-text (5.0:1 on bg).     */
   --color-accent: #f0673d;
+  --color-accent-text: #ad401c;
   --color-accent-soft: rgb(240 103 61 / 0.16);
-  --color-success: #8fd694;
-  --color-danger: #ff5a4f;
+  --color-on-accent: var(--color-ink);  /* ink on orange fill, 5.8:1 */
+  --color-link: var(--color-accent-text);
+  --color-success: #276b31;
+  --color-danger: #c4302b;
 
-  /* Glass panel (nav, modal): translucent ink + blur */
-  --glass-bg: rgb(30 30 28 / 0.56);
+  /* Glass panel (nav, chips): translucent surface + blur */
+  --glass-bg: rgb(236 235 229 / 0.64);
   --glass-blur: 12px;
+
+  /* Paper: kept, not merged. Base is now ivory-gray, so paper becomes a
+     lighter sheet (#fbfaf6) that lifts case-study long-form off the page:
+     it marks "reading mode" and gives body text the highest contrast.    */
+  --color-paper: var(--color-paper-white);
+  --color-paper-2: #f1efe8;             /* inline figure / quote on paper */
 
   /* ---- Type scale (px at 1440 → clamp down to 390) -------------------- */
   --text-display: clamp(3.25rem, 2.2rem + 4.2vw, 7rem);       /* 52 → 112 */
@@ -142,18 +155,36 @@
   --z-modal: 40;
 }
 
-/* Paper surface: remaps the fg/line tokens so components render on ivory
-   unchanged. Use as <section data-surface="paper">.                        */
+/* Dark island: remaps the semantic tokens so components render on ink
+   unchanged. Use as <footer data-surface="dark">.                         */
+[data-surface="dark"] {
+  color-scheme: dark;
+  --color-bg: var(--color-ink-0);
+  --color-bg-1: var(--color-ink-1);
+  --color-bg-2: var(--color-ink-2);
+  --color-bg-3: var(--color-ink-3);
+  --color-fg: var(--color-ivory);
+  --color-fg-2: rgb(244 242 232 / 0.72);
+  --color-fg-3: rgb(244 242 232 / 0.62);
+  --color-fg-4: rgb(244 242 232 / 0.24);
+  --color-line: rgb(244 242 232 / 0.12);
+  --color-line-strong: rgb(244 242 232 / 0.24);
+  --color-link: var(--color-accent);    /* orange reads 6.3:1 on ink */
+  --color-on-accent: var(--color-ink-0);
+  --glass-bg: rgb(30 30 28 / 0.56);
+  --color-success: #8fd694;
+  --color-danger: #ff5a4f;
+  background: var(--color-bg);
+  color: var(--color-fg);
+}
+
+/* Paper: lifted reading sheet on the light page (case-study long-form).
+   Only the background changes; ink tokens carry over.                    */
 [data-surface="paper"] {
-  background: var(--color-paper);
-  color: var(--color-on-paper);
-  --color-fg: var(--color-on-paper);
-  --color-fg-2: var(--color-on-paper-2);
-  --color-fg-3: var(--color-on-paper-3);
-  --color-fg-4: var(--color-on-paper-4);
-  --color-line: var(--color-paper-line);
-  --color-line-strong: var(--color-paper-line-strong);
-  --color-link: var(--color-accent-on-paper);
+  --color-bg: var(--color-paper);
+  --color-bg-1: var(--color-paper-2);
+  background: var(--color-bg);
+  color: var(--color-fg);
 }
 
 /* zh-TW pages: swap family + loosen leading/tracking for Han text */
