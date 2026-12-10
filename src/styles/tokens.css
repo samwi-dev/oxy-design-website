@@ -1,0 +1,147 @@
+/* ==========================================================================
+   Oxy Design: design tokens (DRAFT, phase 1 style board)
+   Single source of truth for fonts, colors, type, spacing, radius, motion.
+   Reference values were measured on dyna.co (see styleboard/index.html);
+   Oxy values below are our own proposal, not copies.
+   ========================================================================== */
+
+/* Fonts: self-host via Fontsource in the Astro build
+   npm i @fontsource-variable/geist @fontsource-variable/geist-mono
+         @fontsource-variable/noto-sans-tc                                   */
+
+:root {
+  /* ---- Font families -------------------------------------------------- */
+  --font-sans: "Geist Variable", "Geist", "Noto Sans TC Variable", "Noto Sans TC",
+    system-ui, -apple-system, "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --font-mono: "Geist Mono Variable", "Geist Mono", ui-monospace, "SF Mono",
+    Menlo, Consolas, monospace;
+  /* zh-TW: CJK font leads so Han glyphs never fall through to system fonts */
+  --font-cjk: "Noto Sans TC Variable", "Noto Sans TC", "Geist Variable", "Geist",
+    "PingFang TC", "Microsoft JhengHei", sans-serif;
+
+  /* ---- Font weights (variable axis) ---------------------------------- */
+  --weight-light: 340;    /* display on dark: optical thinning */
+  --weight-book: 380;     /* default reading weight (ref: 380) */
+  --weight-regular: 420;
+  --weight-medium: 560;   /* in-article subheads (ref: 570) */
+
+  /* ---- Color: base (dark-first) ------------------------------------- */
+  --color-ink-0: #0b0b0a;   /* page background */
+  --color-ink-1: #131312;   /* section / card surface */
+  --color-ink-2: #1c1b19;   /* raised surface, input fill */
+  --color-ink-3: #2a2927;   /* hairline on dark, hover fill */
+  --color-ivory: #f4f2e8;   /* primary text on dark */
+  --color-ivory-2: #ebe8dc; /* light "paper" section bg (inverted blocks) */
+  --color-tan: #d9d6c8;     /* light section alt */
+
+  /* Ivory alpha ramp: text hierarchy on dark (mirrors ref 100/75/62/50/24) */
+  --color-fg: var(--color-ivory);
+  --color-fg-2: rgb(244 242 232 / 0.72);
+  --color-fg-3: rgb(244 242 232 / 0.5);
+  --color-fg-4: rgb(244 242 232 / 0.24);
+  --color-line: rgb(244 242 232 / 0.12);
+  --color-line-strong: rgb(244 242 232 / 0.24);
+
+  /* Accent: keeps Oxy's existing signal orange (current site #f0673d) */
+  --color-accent: #f0673d;
+  --color-accent-soft: rgb(240 103 61 / 0.16);
+  --color-success: #8fd694;
+  --color-danger: #ff5a4f;
+
+  /* Glass panel (nav, modal): translucent ink + blur */
+  --glass-bg: rgb(30 30 28 / 0.56);
+  --glass-blur: 12px;
+
+  /* ---- Type scale (px at 1440 → clamp down to 390) -------------------- */
+  --text-display: clamp(3.25rem, 2.2rem + 4.2vw, 7rem);       /* 52 → 112 */
+  --text-h1: clamp(2.25rem, 1.8rem + 1.6vw, 3.5rem);          /* 36 → 56  */
+  --text-h2: clamp(1.75rem, 1.5rem + 0.8vw, 2.5rem);          /* 28 → 40  */
+  --text-h3: clamp(1.375rem, 1.3rem + 0.3vw, 1.625rem);       /* 22 → 26  */
+  --text-h4: 1.125rem;                                        /* 18 */
+  --text-body-lg: 1rem;                                       /* 16 */
+  --text-body: 0.875rem;                                      /* 14 */
+  --text-small: 0.75rem;                                      /* 12 */
+  --text-label: 0.75rem;                                      /* 12 mono */
+  --text-label-xs: 0.625rem;                                  /* 10 mono */
+
+  --leading-display: 1.02;
+  --leading-heading: 1.16;
+  --leading-body: 1.5;
+  --leading-label: 1.2;
+  --leading-cjk-heading: 1.3;
+  --leading-cjk-body: 1.8;
+
+  --tracking-display: -0.02em;
+  --tracking-heading: -0.01em;
+  --tracking-body: 0.02em;
+  --tracking-label: 0.08em;
+  --tracking-cjk: 0.04em;
+
+  /* ---- Spacing (4px base) -------------------------------------------- */
+  --space-1: 0.25rem;  /* 4 */
+  --space-2: 0.5rem;   /* 8  frame inset */
+  --space-3: 0.75rem;  /* 12 */
+  --space-4: 1rem;     /* 16 mobile gutter, grid gap */
+  --space-5: 1.5rem;   /* 24 */
+  --space-6: 2rem;     /* 32 desktop gutter */
+  --space-7: 3rem;     /* 48 */
+  --space-8: 4rem;     /* 64 */
+  --space-9: 6rem;     /* 96 */
+  --space-10: 10rem;   /* 160 section breathing room */
+
+  /* ---- Layout -------------------------------------------------------- */
+  --frame-inset: var(--space-2);           /* 8px border around full-bleed media */
+  --gutter: clamp(1rem, 0.6rem + 1.6vw, 2rem);
+  --grid-columns: 12;
+  --grid-gap: var(--space-4);
+  --measure: 42.5rem;                      /* 680px reading column */
+  --container: 90rem;                      /* 1440 */
+  --section-y: clamp(5rem, 3rem + 6vw, 10rem);
+  --bp-page: 801px;                        /* single layout switch (ref: 801) */
+
+  /* ---- Radius / borders ---------------------------------------------- */
+  --radius-sm: 2px;
+  --radius: 4px;                           /* panels, buttons (ref: 4px) */
+  --radius-lg: 8px;
+  --border-dashed: 1px dashed var(--color-line-strong);
+
+  /* ---- Motion -------------------------------------------------------- */
+  --ease-reveal: cubic-bezier(0.48, 0, 0.34, 1);
+  --ease-slide: cubic-bezier(0.63, 0.01, 0.29, 1);
+  --ease-button: cubic-bezier(0.68, 0.01, 0.27, 1);
+  --ease-carousel: cubic-bezier(0.77, 0, 0.28, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --dur-fast: 150ms;
+  --dur-button: 400ms;
+  --dur-slide: 500ms;
+  --dur-reveal: 600ms;
+  --dur-carousel: 1000ms;
+  --dur-pulse: 2400ms;
+  --reveal-distance: 16px;
+  --stagger: 80ms;
+
+  /* ---- Z-index ------------------------------------------------------- */
+  --z-nav: 30;
+  --z-modal: 40;
+}
+
+/* zh-TW pages: swap family + loosen leading/tracking for Han text */
+:root:lang(zh-TW) {
+  --font-sans: var(--font-cjk);
+  --leading-heading: var(--leading-cjk-heading);
+  --leading-body: var(--leading-cjk-body);
+  --tracking-body: var(--tracking-cjk);
+  --tracking-heading: 0.02em;
+  --tracking-display: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-button: 0ms;
+    --dur-slide: 0ms;
+    --dur-reveal: 0ms;
+    --dur-carousel: 0ms;
+    --reveal-distance: 0px;
+  }
+}
