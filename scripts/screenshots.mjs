@@ -1,6 +1,6 @@
 // Screenshots of key pages at 1440 and 390, zh + en, plus an end-to-end
 // inquiry submission through the modal (Turnstile test keys).
-// Needs `wrangler pages dev dist` running. Usage:
+// Needs `npm run preview` (wrangler dev) running. Usage:
 //   node scripts/screenshots.mjs [baseUrl=http://127.0.0.1:8788] [outDir=docs/screenshots]
 import { chromium } from 'playwright';
 import { mkdirSync } from 'node:fs';
