@@ -14,7 +14,7 @@ const n = featured.length;
   {(
     <FrameFull image={page.hero} eager shade class="hero">
       <div class="hero-row">
-        <h1 class="display hero-lines">{page.headline.split('\n').map((l, i) => <span style={`--i:${i}`}>{l}</span>)}</h1>
+        <h1 class="display hero-lines">{page.headline.split('\n').map((l, i) => <span style={`--i:${i}`}><span>{l}</span></span>)}</h1>
         <span class="lbl scroll-cue">{t(lang, 'scroll')} ↓</span>
       </div>
     </FrameFull>
@@ -23,7 +23,7 @@ const n = featured.length;
   <section class="section wrap">
     <div class="statement" data-reveal>
       <p class="lbl brk">{page.statement_label}</p>
-      <h2>{page.statement_lead} <span class="tail">{page.statement_tail}</span></h2>
+      <h2><span class="sweep">{page.statement_lead}</span> <span class="tail">{page.statement_tail}</span></h2>
       <p>{page.statement_body}</p>
     </div>
     <div class="process">
@@ -46,7 +46,7 @@ const n = featured.length;
       </div>
       <ol class="index-list" data-index>
         {featured.map((w, i) => (
-          <li><a href={`#w-${slugOf(w)}`}><span class="lbl">{pad(i + 1)}</span><span>{w.data.title}</span><span class="lbl">{w.data.year}</span></a></li>
+          <li style={`--i:${i}`}><a href={`#w-${slugOf(w)}`}><span class="lbl">{pad(i + 1)}</span><span>{w.data.title}<span class="ix-ar" aria-hidden="true">→</span></span><span class="lbl">{w.data.year}</span></a></li>
         ))}
       </ol>
     </div>
@@ -69,7 +69,7 @@ const n = featured.length;
         <p class="lbl brk">{t(lang, 'inquiry')}</p>
         <h2>{t(lang, 'inquiryBand')}</h2>
       </div>
-      <a class="btn accent" href={href(lang, '/inquiry/')} data-inquiry>{t(lang, 'startInquiry')}<span class="ar">→</span></a>
+      <a class="btn accent" href={href(lang, '/inquiry/')} data-inquiry data-magnetic>{t(lang, 'startInquiry')}<span class="ar">→</span></a>
     </div>
   </div>
 </Base>

@@ -208,6 +208,19 @@ function initReveal() {
   els.forEach((el) => revealObs!.observe(el));
   document.documentElement.classList.add('reveal-ready');
 }
+
+// Magnetic CTA (desktop pointer only): the button leans a few px toward the cursor.
+function initMagnetic() {
+  if (reduced() || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  document.querySelectorAll<HTMLElement>('[data-magnetic]').forEach((el) => {
+    el.addEventListener('pointermove', (e) => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', `${((e.clientX - r.left) / r.width - 0.5) * 12}px`);
+      el.style.setProperty('--my', `${((e.clientY - r.top) / r.height - 0.5) * 8}px`);
+    });
+    el.addEventListener('pointerleave', () => { el.style.removeProperty('--mx'); el.style.removeProperty('--my'); });
+  });
+}
 let gen = 0;
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -218,6 +231,7 @@ document.addEventListener('astro:page-load', () => {
   if (location.hash === '#inquiry') openModal(false);
   initWorkIndex();
   initReveal();
+  initMagnetic();
 
   if (document.querySelector('[data-split], [data-pin], [data-panel]')) {
     import('./motion').then((m) => { if (g === gen) motionCleanup = m.init(); });

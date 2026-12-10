@@ -338,11 +338,20 @@ time[data-taipei] { font-family: var(--font-mono); font-variant-numeric: tabular
 /* Homepage: calm reveals. Hidden states apply only once site.ts has set
    html.reveal-ready (JS ran) and only without reduced motion, so content is
    never left hidden if JS fails. */
-.hero-lines > span { display: block; }
+.hero-lines > span { display: block; overflow: clip; padding-block-end: .1em; margin-block-end: -.1em; }
+.hero-lines > span > span { display: block; }
+/* Index rows: soft highlight + arrow on hover (no layout change). */
+.selected-head .index-list a { position: relative; isolation: isolate; }
+.selected-head .index-list a::before { content: ""; position: absolute; inset: 0 calc(var(--space-2) * -1); z-index: -1; background: var(--color-bg-1); border-radius: var(--radius); opacity: 0; transition: opacity var(--dur-button) var(--ease-button); }
+.selected-head .index-list a:hover::before { opacity: 1; }
+.ix-ar { display: inline-block; margin-inline-start: var(--space-2); font-family: var(--font-mono); opacity: 0; translate: -6px 0; transition: opacity var(--dur-button) var(--ease-button), translate var(--dur-button) var(--ease-button); }
+.selected-head .index-list a:hover .ix-ar { opacity: 1; translate: 0 0; }
+[data-magnetic] { transition: translate .5s cubic-bezier(0.22, 1, 0.36, 1); translate: var(--mx, 0) var(--my, 0); }
 @media (prefers-reduced-motion: no-preference) {
-  @keyframes line-in { from { opacity: 0; translate: 0 0.4em; } }
+  @keyframes line-in { from { opacity: 0; translate: 0 105%; } }
+  @keyframes flick { 0% { opacity: 0; } 20% { opacity: 1; } 32% { opacity: .2; } 48% { opacity: 1; } 60% { opacity: .45; } 100% { opacity: 1; } }
   @keyframes cue { 50% { opacity: .35; translate: 0 3px; } }
-  .hero-lines > span { animation: line-in .9s cubic-bezier(0.22, 1, 0.36, 1) backwards; animation-delay: calc(.15s + var(--i, 0) * .12s); }
+  .hero-lines > span > span { animation: line-in 1s cubic-bezier(0.22, 1, 0.36, 1) backwards; animation-delay: calc(.15s + var(--i, 0) * .12s); }
   .scroll-cue { animation: cue var(--dur-pulse) ease-in-out 1.2s infinite; }
   .reveal-ready [data-reveal] { transition: opacity .8s cubic-bezier(0.22, 1, 0.36, 1), translate .8s cubic-bezier(0.22, 1, 0.36, 1); transition-delay: calc(var(--i, 0) * .1s); }
   .reveal-ready [data-reveal]:not(.in) { opacity: 0; translate: 0 24px; }
@@ -351,6 +360,21 @@ time[data-taipei] { font-family: var(--font-mono); font-variant-numeric: tabular
   .reveal-ready .reveal-frame img { transition: scale 1.2s cubic-bezier(0.22, 1, 0.36, 1); }
   .reveal-ready .reveal-frame:not(.in) img { scale: 1.06; }
   .process article[data-reveal] { transition-property: opacity, translate; }
+  /* [ bracket ] labels type out; numbered labels flicker on; index rows wipe in. */
+  .reveal-ready [data-reveal] .brk { inline-size: fit-content; transition: clip-path .7s steps(18, end) .2s; }
+  .reveal-ready [data-reveal]:not(.in) .brk { clip-path: inset(0 100% 0 0); }
+  .reveal-ready :is(.process article.in > .lbl, .selected-head.in .index-list .lbl:first-child, .reveal-frame.in .chip .lbl) { animation: flick .7s steps(1, end) backwards; animation-delay: calc(.35s + var(--i, 0) * .1s); }
+  .reveal-ready .selected-head .index-list a { transition: color var(--dur-fast), clip-path .9s cubic-bezier(0.22, 1, 0.36, 1); transition-delay: 0s, calc(.25s + var(--i, 0) * .12s); }
+  .reveal-ready .selected-head:not(.in) .index-list a { clip-path: inset(0 100% 0 0); }
+  /* STUDIO statement: lead text sweeps from fg-3 to fg as it scrolls in. */
+  @supports (animation-timeline: view()) {
+    @keyframes sweep { from { background-position: 100% 0; } }
+    .statement .sweep {
+      background: linear-gradient(90deg, var(--color-fg) 50%, var(--color-fg-3) 50%) 0 0 / 200% 100%;
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      animation: sweep linear both; animation-timeline: view(); animation-range: entry 60% cover 55%;
+    }
+  }
 }
 
 /* Lenis (from lenis/dist/lenis.css) */
