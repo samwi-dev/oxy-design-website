@@ -172,10 +172,10 @@ Cloudflare 專案已建立：Worker `oxy-design-website`，連結 GitHub repo，
 
 ## Keystatic：GitHub 模式（線上後台）
 
-程式已經準備好，**只差 GitHub App 和幾個變數**。運作方式：
+GitHub App 已建立（slug `samwi-dev-keystatic`）。運作方式：
 
 - 所有頁面照舊建置成靜態檔；只有 `/keystatic` 和 `/api/keystatic/*` 由 Worker 即時執行（Astro Cloudflare adapter）。`/api/inquiry` 仍在 `worker/index.ts`。
-- **模式切換**由 build 變數 `PUBLIC_KEYSTATIC_GITHUB_APP_SLUG` 決定：有設 → GitHub 模式，線上 `/keystatic` 可用 GitHub 登入編輯；沒設 → local 模式，只有本機 `npm run dev` 能用後台，線上 `/keystatic` 回 404（所以預覽不會壞）。
+- **模式切換**看 `PUBLIC_KEYSTATIC_GITHUB_APP_SLUG`：建置時（正式與所有預覽）`astro.config.mjs` 預設為 `samwi-dev-keystatic`（公開值，不是機密），所以線上一律 GitHub 模式；本機 `npm run dev` 沒有 `.env` 時是 local 模式（直接改檔），`.env` 有設才切到 GitHub。
 - 建置流程：`npm run build` 由 adapter 把 `worker/index.ts` 打包成 `dist/server/entry.mjs`、頁面放 `dist/client/`。adapter 讀 `worker/wrangler.build.jsonc`（只有名稱、入口、日期）；部署讀 `wrangler.jsonc`（binding、預覽、assets 規則，`main` 指向打包好的 `entry.mjs`）。兩個檔的 `name`、`compatibility_date` 要一致。
 
 ### 網站負責人要做的事
@@ -196,7 +196,7 @@ Cloudflare 專案已建立：Worker `oxy-design-website`，連結 GitHub repo，
 
    | 哪裡 | 名稱 | 正式（main） | 預覽 |
    |---|---|---|---|
-   | Settings → Build → **Build variables** | `PUBLIC_KEYSTATIC_GITHUB_APP_SLUG` | 設 | 設（預覽的觸發條件也要加，否則預覽的 /keystatic 是 404） |
+   | （不用設） | `PUBLIC_KEYSTATIC_GITHUB_APP_SLUG` | 已寫在 `astro.config.mjs` | 同左 |
    | Variables and Secrets → **Secret** | `KEYSTATIC_GITHUB_CLIENT_ID` | 設 | `npx wrangler preview secret put KEYSTATIC_GITHUB_CLIENT_ID` |
    | 同上 | `KEYSTATIC_GITHUB_CLIENT_SECRET` | 設 | `npx wrangler preview secret put KEYSTATIC_GITHUB_CLIENT_SECRET` |
    | 同上 | `KEYSTATIC_SECRET` | 設 | `npx wrangler preview secret put KEYSTATIC_SECRET` |

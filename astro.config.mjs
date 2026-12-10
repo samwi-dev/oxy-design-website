@@ -8,10 +8,14 @@ import sitemap from '@astrojs/sitemap';
 // Keystatic admin: /keystatic and /api/keystatic are the only on-demand routes,
 // rendered by the Worker through the Cloudflare adapter; every page stays
 // prerendered static. Storage mode is chosen in keystatic.config.ts: GitHub
-// when PUBLIC_KEYSTATIC_GITHUB_APP_SLUG is set, otherwise local files, which
-// only work under `astro dev` (the Worker answers 404 for the admin then).
+// when PUBLIC_KEYSTATIC_GITHUB_APP_SLUG is set (always in builds, see below),
+// otherwise local files, which only work under `astro dev`.
 // See README「Keystatic：GitHub 模式」.
 const isDev = process.argv.includes('dev');
+// The GitHub App slug is public (not a secret). Builds (production and every
+// preview) default to it, so GitHub mode is on wherever the Worker secrets exist.
+// `npm run dev` stays in local mode unless .env sets the slug / storage.
+if (!isDev) process.env.PUBLIC_KEYSTATIC_GITHUB_APP_SLUG ||= 'samwi-dev-keystatic';
 
 export default defineConfig({
   site: 'https://oxydesigns.com',
