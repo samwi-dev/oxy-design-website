@@ -2,6 +2,9 @@
 // while `npm run dev` is running. Local mode writes straight to the repo files.
 // GitHub mode (edit on the live site): see README「切換到 GitHub 模式」.
 import { config, collection, singleton, fields } from '@keystatic/core';
+// Category list: single source, edited via the「作品分類」singleton below.
+// After saving new categories, restart `npm run dev` to refresh the dropdown.
+import categories from './src/content/settings/categories.json';
 
 type Lang = 'zh' | 'en';
 const L = (lang: Lang, zh: string, en: string) => (lang === 'zh' ? `${zh}` : `${en}`);
@@ -30,6 +33,41 @@ const coverFields = (dir: string) =>
     { label: '封面 Cover（frame-full）' },
   );
 
+const galleryField = (dir: string) =>
+  fields.array(
+    fields.object({
+      slot: fields.select({
+        label: '版位 Slot',
+        description: 'full = 滿版展示圖；inline-m = 文字欄內說明圖 3:2；inline-s = 小圖 4:3，連續兩張自動並排',
+        options: [
+          { label: 'full（滿版 showcase）', value: 'full' },
+          { label: 'inline-m（說明圖 680 · 3:2）', value: 'inline-m' },
+          { label: 'inline-s（小圖 332 · 4:3）', value: 'inline-s' },
+        ],
+        defaultValue: 'inline-m',
+      }),
+      src: img('圖片 Image', dir),
+      alt: fields.text({ label: '替代文字 Alt text' }),
+      focus: focusField('焦點 Focus'),
+      fit: fields.select({
+        label: '裁切 Fit',
+        description: '圖表／UI 截圖選 contain（不裁切）',
+        options: [
+          { label: 'cover（裁切填滿）', value: 'cover' },
+          { label: 'contain（完整顯示）', value: 'contain' },
+        ],
+        defaultValue: 'cover',
+      }),
+      caption: fields.text({ label: '圖說 Caption', description: '例如：[ Fig. 01 ] Pattern layout' }),
+      after: fields.integer({
+        label: '放在第幾段之後 After section',
+        description: '0 = 內文之前；1 = 第一個小標段落之後，依此類推',
+        defaultValue: 1,
+      }),
+    }),
+    { label: '圖庫 Gallery', itemLabel: (p) => `${p.fields.slot.value} · ${p.fields.caption.value || p.fields.alt.value}` },
+  );
+
 const work = (lang: Lang) =>
   collection({
     label: L(lang, '作品（中文）', 'Works (English)'),
@@ -48,13 +86,8 @@ const work = (lang: Lang) =>
       year: fields.integer({ label: '年份 Year', defaultValue: new Date().getFullYear() }),
       category: fields.select({
         label: '分類 Category',
-        options: [
-          { label: 'Carry 背負', value: 'carry' },
-          { label: 'Soft goods 軟件', value: 'soft-goods' },
-          { label: 'Brand 品牌', value: 'brand' },
-          { label: 'OEM / ODM', value: 'oem' },
-        ],
-        defaultValue: 'carry',
+        options: categories.items.map((c) => ({ label: `${c.zh} ${c.en}`, value: c.value })),
+        defaultValue: categories.items[0].value,
       }),
       client: fields.text({ label: '客戶 Client' }),
       role: fields.text({ label: '角色 Role' }),
@@ -64,39 +97,33 @@ const work = (lang: Lang) =>
       }),
       featured: fields.checkbox({ label: '精選 Featured（首頁與作品頁滿版展示）' }),
       cover: coverFields('works'),
-      gallery: fields.array(
-        fields.object({
-          slot: fields.select({
-            label: '版位 Slot',
-            description: 'full = 滿版展示圖；inline-m = 文字欄內說明圖 3:2；inline-s = 小圖 4:3，連續兩張自動並排',
-            options: [
-              { label: 'full（滿版 showcase）', value: 'full' },
-              { label: 'inline-m（說明圖 680 · 3:2）', value: 'inline-m' },
-              { label: 'inline-s（小圖 332 · 4:3）', value: 'inline-s' },
-            ],
-            defaultValue: 'inline-m',
-          }),
-          src: img('圖片 Image', 'works'),
-          alt: fields.text({ label: '替代文字 Alt text' }),
-          focus: focusField('焦點 Focus'),
-          fit: fields.select({
-            label: '裁切 Fit',
-            description: '圖表／UI 截圖選 contain（不裁切）',
-            options: [
-              { label: 'cover（裁切填滿）', value: 'cover' },
-              { label: 'contain（完整顯示）', value: 'contain' },
-            ],
-            defaultValue: 'cover',
-          }),
-          caption: fields.text({ label: '圖說 Caption', description: '例如：[ Fig. 01 ] Pattern layout' }),
-          after: fields.integer({
-            label: '放在第幾段之後 After section',
-            description: '0 = 內文之前；1 = 第一個小標段落之後，依此類推',
-            defaultValue: 1,
-          }),
-        }),
-        { label: '圖庫 Gallery', itemLabel: (p) => `${p.fields.slot.value} · ${p.fields.caption.value || p.fields.alt.value}` },
-      ),
+      gallery: galleryField('works'),
+      content: fields.markdoc({
+        label: '內文 Body（用 H2 小標分段）',
+        extension: 'md',
+        options: { image: false },
+      }),
+    },
+  });
+
+const journal = (lang: Lang) =>
+  collection({
+    label: L(lang, '誌（中文）', 'Journal (English)'),
+    path: `src/content/journal/${lang}/*`,
+    slugField: 'title',
+    format: { contentField: 'content' },
+    entryLayout: 'content',
+    columns: ['title', 'date'],
+    schema: {
+      title: fields.slug({
+        name: { label: '標題 Title' },
+        slug: { label: '網址代稱 Slug', description: '中英文版本必須用同一個 slug，語言切換才對得上。' },
+      }),
+      summary: fields.text({ label: '摘要 Summary', multiline: true }),
+      date: fields.date({ label: '日期 Date', defaultValue: { kind: 'today' } }),
+      author: fields.text({ label: '作者 Author' }),
+      cover: coverFields('journal'),
+      gallery: galleryField('journal'),
       content: fields.markdoc({
         label: '內文 Body（用 H2 小標分段）',
         extension: 'md',
@@ -136,6 +163,26 @@ const home = (lang: Lang) =>
     },
   });
 
+const categorySettings = singleton({
+  label: '作品分類 Categories',
+  path: 'src/content/settings/categories',
+  format: { data: 'json' },
+  schema: {
+    items: fields.array(
+      fields.object({
+        value: fields.text({
+          label: '代碼 Value',
+          description: '英文小寫加連字號，例如 soft-goods。已被作品使用的代碼改名前，先把作品改到別的分類。',
+          validation: { length: { min: 1 }, pattern: { regex: /^[a-z0-9-]+$/, message: '只能用 a-z 0-9 -' } },
+        }),
+        zh: fields.text({ label: '中文名稱' }),
+        en: fields.text({ label: 'English label' }),
+      }),
+      { label: '分類 Categories（順序即篩選按鈕順序）', itemLabel: (p) => `${p.fields.zh.value} / ${p.fields.en.value}` },
+    ),
+  },
+});
+
 const about = (lang: Lang) =>
   singleton({
     label: L(lang, '關於（中文）', 'About (English)'),
@@ -160,10 +207,11 @@ export default config({
   ui: {
     brand: { name: 'Oxy design' },
     navigation: {
-      '作品 Works': ['worksZh', 'worksEn'],
+      '作品 Works': ['worksZh', 'worksEn', 'categories'],
+      '誌 Journal': ['journalZh', 'journalEn'],
       '頁面 Pages': ['homeZh', 'homeEn', 'aboutZh', 'aboutEn'],
     },
   },
-  collections: { worksZh: work('zh'), worksEn: work('en') },
-  singletons: { homeZh: home('zh'), homeEn: home('en'), aboutZh: about('zh'), aboutEn: about('en') },
+  collections: { worksZh: work('zh'), worksEn: work('en'), journalZh: journal('zh'), journalEn: journal('en') },
+  singletons: { categories: categorySettings, homeZh: home('zh'), homeEn: home('en'), aboutZh: about('zh'), aboutEn: about('en') },
 });

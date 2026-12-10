@@ -1,0 +1,8 @@
+{
+  "items": [
+    { "value": "carry", "zh": "背負", "en": "Carry" },
+    { "value": "soft-goods", "zh": "軟件", "en": "Soft goods" },
+    { "value": "brand", "zh": "品牌", "en": "Brand" },
+    { "value": "oem", "zh": "OEM", "en": "OEM" }
+  ]
+}

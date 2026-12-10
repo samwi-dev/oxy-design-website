@@ -1,13 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
 import FrameFull from '../components/FrameFull.astro';
-import { t, href, CATEGORIES, type Lang } from '../lib/i18n';
+import { t, href, catLabel, CATEGORIES, type Lang } from '../lib/i18n';
 import { getWorks, slugOf, pad } from '../lib/works';
 export interface Props { lang: Lang }
 const { lang } = Astro.props;
 const works = await getWorks(lang);
 const featured = works.filter((w) => w.data.featured);
-const cats = [...new Set(works.map((w) => w.data.category))];
+const cats = CATEGORIES.map((c) => c.value).filter((v) => works.some((w) => w.data.category === v));
 ---
 <Base lang={lang} title={t(lang, 'work')} description={lang === 'zh' ? 'Oxy design 作品集' : 'Work by Oxy design'}>
   <div class="wrap page-head">
@@ -18,7 +18,7 @@ const cats = [...new Set(works.map((w) => w.data.category))];
     <div class="toolbar">
       <div class="toggles" role="group" aria-label="Filter" data-filters>
         <button class="toggle" type="button" aria-pressed="true" data-filter="all"><span class="dot"></span>{t(lang, 'all')}</button>
-        {cats.map((c) => <button class="toggle" type="button" aria-pressed="false" data-filter={c}><span class="dot"></span>{CATEGORIES[c][lang]}</button>)}
+        {cats.map((c) => <button class="toggle" type="button" aria-pressed="false" data-filter={c}><span class="dot"></span>{catLabel(c, lang)}</button>)}
       </div>
       <div class="toggles" role="group" aria-label="View" data-views>
         <button class="toggle" type="button" aria-pressed="true" data-set-view="grid"><span class="dot"></span>{t(lang, 'grid')}</button>
@@ -33,7 +33,7 @@ const cats = [...new Set(works.map((w) => w.data.category))];
           <FrameFull image={w.data.cover} shade eager={i === 0}>
             <div class="panel-caption">
               <div class="chip">
-                <span class="lbl xs">[ {pad(w.data.order)} ] {w.data.year} · {CATEGORIES[w.data.category][lang]}</span>
+                <span class="lbl xs">[ {pad(w.data.order)} ] {w.data.year} · {catLabel(w.data.category, lang)}</span>
                 <h2 style="font-size:var(--text-h3)">{w.data.title}</h2>
               </div>
               <a class="btn accent" href={href(lang, `/work/${slugOf(w)}/`)}>{t(lang, 'viewCase')}<span class="ar">→</span></a>
@@ -49,7 +49,7 @@ const cats = [...new Set(works.map((w) => w.data.category))];
             <a href={href(lang, `/work/${slugOf(w)}/`)}>
               <span class="lbl">{pad(w.data.order)}</span>
               <span class="t">{w.data.title}</span>
-              <span class="lbl cat">{CATEGORIES[w.data.category][lang]}</span>
+              <span class="lbl cat">{catLabel(w.data.category, lang)}</span>
               <span class="lbl" style="text-align:right">{w.data.year}</span>
             </a>
           </li>

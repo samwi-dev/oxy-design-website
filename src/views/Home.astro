@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import FrameFull from '../components/FrameFull.astro';
 import FrameInline from '../components/FrameInline.astro';
-import { t, href, CATEGORIES, type Lang } from '../lib/i18n';
+import { t, href, catLabel, type Lang } from '../lib/i18n';
 import { getWorks, getPage, slugOf, pad } from '../lib/works';
 export interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -54,7 +54,7 @@ const n = featured.length;
       <FrameFull image={w.data.cover} shade>
         <div class="panel-caption" id={`w-${slugOf(w)}`}>
           <div class="chip">
-            <span class="lbl xs">[ {pad(i + 1)} / {pad(n)} · {w.data.year} · {CATEGORIES[w.data.category][lang]} ]</span>
+            <span class="lbl xs">[ {pad(i + 1)} / {pad(n)} · {w.data.year} · {catLabel(w.data.category, lang)} ]</span>
             <h3>{w.data.title}</h3>
           </div>
           <a class="btn accent" href={href(lang, `/work/${slugOf(w)}/`)}>{t(lang, 'viewCase')}<span class="ar">→</span></a>

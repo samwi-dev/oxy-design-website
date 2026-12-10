@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import FrameFull from '../components/FrameFull.astro';
+import { t, href, type Lang } from '../lib/i18n';
+import { getPosts, slugOf, fmtDate } from '../lib/works';
+export interface Props { lang: Lang }
+const { lang } = Astro.props;
+const posts = await getPosts(lang);
+const [latest] = posts;
+---
+<Base lang={lang} title={t(lang, 'journal')} description={lang === 'zh' ? 'Oxy design 的工作筆記' : 'Notes from the Oxy design studio'}>
+  <div class="wrap page-head">
+    <p class="lbl brk">{t(lang, 'journal')} · {posts.length} {t(lang, 'posts')}</p>
+    <h1>{lang === 'zh' ? '工作室的筆記與田野紀錄。' : 'Notes and field records from the studio.'}</h1>
+  </div>
+  {latest && (
+    <FrameFull image={latest.data.cover} shade eager>
+      <div class="panel-caption">
+        <div class="chip">
+          <span class="lbl xs">[ {fmtDate(latest.data.date, lang)} ]</span>
+          <h2 style="font-size:var(--text-h3)">{latest.data.title}</h2>
+        </div>
+        <a class="btn accent" href={href(lang, `/journal/${slugOf(latest)}/`)}>{t(lang, 'read')}<span class="ar">→</span></a>
+      </div>
+    </FrameFull>
+  )}
+  <div class="wrap">
+    <ol class="journal-list">
+      {posts.map((p) => (
+        <li>
+          <a href={href(lang, `/journal/${slugOf(p)}/`)}>
+            <time class="lbl" datetime={p.data.date.toISOString().slice(0, 10)}>{fmtDate(p.data.date, lang)}</time>
+            <span class="t">{p.data.title}</span>
+            <span class="s">{p.data.summary}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </div>
+</Base>

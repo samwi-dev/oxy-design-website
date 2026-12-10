@@ -280,3 +280,11 @@ figure figcaption { margin-top: var(--space-2); }
 .nf { min-block-size: 80svh; display: grid; align-content: center; gap: var(--space-5); }
 .nf h1 { font-size: var(--text-display); line-height: var(--leading-display); }
 .frame-pair .frame-inline-s { inline-size: 100%; }
+
+/* ---- Journal ---------------------------------------------------------- */
+.journal-list { list-style: none; padding: 0; margin-block: var(--space-7) var(--space-9); }
+.journal-list a { display: grid; grid-template-columns: 9rem 1fr 1fr; gap: var(--space-5); align-items: baseline; padding: var(--space-5) 0; border-bottom: var(--border-dashed); text-decoration: none; }
+.journal-list .t { font-size: var(--text-h4); }
+.journal-list .s { color: var(--color-fg-2); font-size: var(--text-body); }
+.journal-list a:hover .t { color: var(--color-link); }
+@media (max-width: 800px) { .journal-list a { grid-template-columns: 1fr; gap: var(--space-2); } }

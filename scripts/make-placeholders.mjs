@@ -59,6 +59,7 @@ async function out(path, svg, q = 72) {
 const W = 'public/images/works';
 const H = 'public/images/home';
 const A = 'public/images/about';
+const J = 'public/images/journal';
 const jobs = [
   [`${H}/hero.jpg`, scene(2400, 1500, { hue: 24, x: 0.66, y: 0.42, label: 'HOME HERO' })],
   [`${H}/hero-portrait.jpg`, scene(1000, 2000, { hue: 24, x: 0.5, y: 0.4, label: 'HOME HERO PORTRAIT' })],
@@ -66,6 +67,12 @@ const jobs = [
   [`${H}/process-02.jpg`, scene(1200, 900, { hue: 200, x: 0.55, label: 'PROCESS 02', dark: false })],
   [`${H}/process-03.jpg`, scene(1200, 900, { hue: 100, x: 0.6, label: 'PROCESS 03', dark: false })],
   [`${A}/hero.jpg`, scene(2400, 1500, { hue: 30, x: 0.3, y: 0.5, label: 'STUDIO' })],
+  // journal: field-notes-01 (placeholder post)
+  [`${J}/field-notes-01/cover.jpg`, scene(2400, 1500, { hue: 60, x: 0.4, y: 0.45, label: 'JOURNAL COVER' })],
+  [`${J}/field-notes-01/workbench.jpg`, scene(1500, 1000, { hue: 60, x: 0.55, label: 'WORKBENCH', dark: false })],
+  [`${J}/field-notes-01/street.jpg`, scene(2400, 1500, { hue: 180, x: 0.6, y: 0.5, label: 'JOURNAL STREET' })],
+  [`${J}/field-notes-01/swatch-a.jpg`, scene(1200, 900, { hue: 30, x: 0.45, label: 'SWATCH A', dark: false })],
+  [`${J}/field-notes-01/swatch-b.jpg`, scene(1200, 900, { hue: 250, x: 0.55, label: 'SWATCH B', dark: false })],
   // carry-01: every slot
   [`${W}/carry-01/cover.jpg`, scene(2400, 1500, { hue: 18, x: 0.7, y: 0.38, label: 'CARRY 01 COVER' })],
   [`${W}/carry-01/cover-portrait.jpg`, scene(1000, 2000, { hue: 18, x: 0.5, y: 0.42, label: 'CARRY 01 PORTRAIT' })],

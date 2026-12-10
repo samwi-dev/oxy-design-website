@@ -14,13 +14,15 @@ src/
   styles/tokens.css        設計 token 唯一正本（字體、顏色、字級、間距、圖框）
   styles/site.css          元件樣式（只引用 token）
   content/works/zh|en/     作品，一個作品一個 .md，中英文同檔名（slug）
+  content/journal/zh|en/   誌（Journal）文章，一篇一個 .md，中英文同檔名
   content/pages/zh|en/     首頁 home.json、關於 about.json
-  components/              FrameFull（滿版）、FrameInline（說明圖）、Nav、Footer、InquiryForm、InquiryModal
-  views/                   各頁版面（Home、WorkIndex、Case、About、Inquiry、NotFound）
+  content/settings/categories.json  作品分類清單（唯一正本）
+  components/              FrameFull（滿版）、FrameInline（說明圖）、LongForm（紙張長文＋圖框，案例與誌共用）、Nav、Footer、InquiryForm、InquiryModal
+  views/                   各頁版面（Home、WorkIndex、Case、JournalIndex、Post、About、Inquiry、NotFound）
   pages/  pages/en/        路由（很薄，只呼叫 views）
   lib/i18n.ts              介面文字中英對照、分類、洽詢類型
   lib/site.ts              網域、Email、社群連結
-public/images/             圖片（works/<slug>/、home/、about/）
+public/images/             圖片（works/<slug>/、journal/<slug>/、home/、about/）
 functions/api/inquiry.ts   洽詢 API（驗證 → Turnstile → 寫入 D1 → 選擇性寄信）
 migrations/                D1 資料表
 keystatic.config.ts        後台欄位定義
@@ -84,6 +86,21 @@ npx wrangler d1 execute inquiries --local --command "SELECT * FROM inquiries ORD
 2. 「Works (English)」建立同一個作品，**slug 必須和中文版相同**，語言切換才會對到同一頁。
 3. 勾「精選 Featured」會出現在首頁精選與作品頁的滿版區；沒勾的放在下方列表。
 4. 內文用 H2 小標分段；圖庫每張圖的「放在第幾段之後」決定圖插在哪裡（0 = 內文前）。
+
+### 寫一篇誌（Journal）
+
+1. `/keystatic` → 「誌（中文）」→ Create：標題、摘要、日期、封面（滿版）、內文。
+2. 「Journal (English)」建立同一篇，slug 與中文版相同。
+3. 圖片規則同作品：圖庫的 `full` 滿版穿插在段落之間，`inline-m`／`inline-s` 放在紙張欄內。
+4. 最新一篇會以滿版封面出現在 `/journal/` 最上方，其餘依日期排列。
+
+### 改作品分類
+
+分類只有一個正本：`src/content/settings/categories.json`（後台「作品分類 Categories」）。每筆有 `value`（網址與篩選用代碼，英文小寫）、中文、英文名稱，順序就是作品頁篩選按鈕的順序。
+
+1. 在後台改好分類並 Save（或直接改該 JSON）。
+2. 重新啟動 `npm run dev`，作品編輯頁的分類下拉選單才會更新。
+3. 若刪除或改名了某個 `value`，用到它的作品要一併改成新分類，否則 `npm run build` 會報錯（防止作品掉進不存在的分類）。
 
 ### 新增功能／頁面
 

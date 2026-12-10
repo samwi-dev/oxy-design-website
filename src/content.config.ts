@@ -1,6 +1,9 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import categories from './content/settings/categories.json';
+
+const CATEGORY_VALUES = categories.items.map((c) => c.value) as [string, ...string[]];
 
 const focus = z.string().regex(/^\d{1,3}% \d{1,3}%$/).default('50% 50%');
 
@@ -12,6 +15,21 @@ const image = z.object({
   focus_mobile: z.string().optional().nullable(),
 });
 
+// Gallery figures shared by works and journal posts (see components/LongForm).
+const gallery = z
+  .array(
+    z.object({
+      slot: z.enum(['full', 'inline-m', 'inline-s']).default('inline-m'),
+      src: z.string(),
+      alt: z.string().default(''),
+      focus,
+      fit: z.enum(['cover', 'contain']).default('cover'),
+      caption: z.string().optional().nullable(),
+      after: z.number().default(1), // render after body section N (0 = before body)
+    }),
+  )
+  .default([]);
+
 // One Markdown file per work per language: src/content/works/{zh,en}/<slug>.md
 // The slug (file name) is shared between languages; the switcher maps on it.
 const works = defineCollection({
@@ -21,25 +39,13 @@ const works = defineCollection({
     summary: z.string().default(''),
     order: z.number().default(99),
     year: z.number(),
-    category: z.enum(['carry', 'soft-goods', 'brand', 'oem']),
+    category: z.enum(CATEGORY_VALUES), // list lives in src/content/settings/categories.json
     client: z.string().default(''),
     role: z.string().default(''),
     services: z.array(z.string()).default([]),
     featured: z.boolean().default(false),
     cover: image,
-    gallery: z
-      .array(
-        z.object({
-          slot: z.enum(['full', 'inline-m', 'inline-s']).default('inline-m'),
-          src: z.string(),
-          alt: z.string().default(''),
-          focus,
-          fit: z.enum(['cover', 'contain']).default('cover'),
-          caption: z.string().optional().nullable(),
-          after: z.number().default(1), // render after body section N (0 = before body)
-        }),
-      )
-      .default([]),
+    gallery,
   }),
 });
 
@@ -68,4 +74,18 @@ const pages = defineCollection({
   }),
 });
 
-export const collections = { works, pages };
+// Journal: editorial posts, one Markdown file per post per language:
+// src/content/journal/{zh,en}/<slug>.md (same slug in both languages).
+const journal = defineCollection({
+  loader: glob({ pattern: '{zh,en}/*.md', base: './src/content/journal' }),
+  schema: z.object({
+    title: z.string(),
+    summary: z.string().default(''),
+    date: z.coerce.date(),
+    author: z.string().default(''),
+    cover: image,
+    gallery,
+  }),
+});
+
+export const collections = { works, pages, journal };

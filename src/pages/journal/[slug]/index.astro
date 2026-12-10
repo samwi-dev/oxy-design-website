@@ -1,0 +1,10 @@
+---
+import V from '../../../views/Post.astro';
+import { getPosts, slugOf, type Post } from '../../../lib/works';
+export async function getStaticPaths() {
+  const posts = await getPosts('zh');
+  return posts.map((post) => ({ params: { slug: slugOf(post) }, props: { post } }));
+}
+const { post } = Astro.props as { post: Post };
+---
+<V lang="zh" post={post} />

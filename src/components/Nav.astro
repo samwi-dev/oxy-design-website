@@ -13,6 +13,7 @@ const cur = (p: string) => (path.startsWith(href(lang, p)) ? 'page' : undefined)
   <nav class="pill nav-mid" aria-label={lang === 'zh' ? '主選單' : 'Main'}>
     <a href={href(lang, '/work/')} aria-current={cur('/work/')}>{t(lang, 'work')}</a>
     <a href={href(lang, '/about/')} aria-current={cur('/about/')}>{t(lang, 'studio')}</a>
+    <a href={href(lang, '/journal/')} aria-current={cur('/journal/')}>{t(lang, 'journal')}</a>
   </nav>
   <div class="pill nav-right">
     <span class="lang lbl">
@@ -28,6 +29,7 @@ const cur = (p: string) => (path.startsWith(href(lang, p)) ? 'page' : undefined)
   <div class="menu-sheet" id="menu-sheet" data-surface="dark">
     <a href={href(lang, '/work/')}>{t(lang, 'work')}</a>
     <a href={href(lang, '/about/')}>{t(lang, 'studio')}</a>
+    <a href={href(lang, '/journal/')}>{t(lang, 'journal')}</a>
     <a href={href(lang, '/inquiry/')} data-inquiry>{t(lang, 'inquiry')}</a>
     <span class="lbl">
       <a href={switchPath(path, 'zh')} style="font-size:inherit">繁中</a> / <a href={switchPath(path, 'en')} style="font-size:inherit">EN</a>

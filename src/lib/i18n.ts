@@ -1,3 +1,4 @@
+import categories from '../content/settings/categories.json';
 export type Lang = 'zh' | 'en';
 export const LANGS: Lang[] = ['zh', 'en'];
 
@@ -10,12 +11,11 @@ export function switchPath(pathname: string, to: Lang): string {
   return to === 'en' ? `/en${bare === '/' ? '/' : bare}` : bare;
 }
 
-export const CATEGORIES = {
-  carry: { zh: '背負', en: 'Carry' },
-  'soft-goods': { zh: '軟件', en: 'Soft goods' },
-  brand: { zh: '品牌', en: 'Brand' },
-  oem: { zh: 'OEM', en: 'OEM' },
-} as const;
+// Work categories: single source is src/content/settings/categories.json
+// (editable in Keystatic as「作品分類 Categories」). Keystatic options, the
+// content schema and these labels all read that one file.
+export const CATEGORIES = categories.items;
+export const catLabel = (value: string, lang: Lang) => CATEGORIES.find((c) => c.value === value)?.[lang] ?? value;
 
 export const INQUIRY_TYPES = [
   { value: 'product', zh: '產品設計', en: 'Product design' },
@@ -28,6 +28,9 @@ export const INQUIRY_TYPES = [
 const dict = {
   work: { zh: '作品', en: 'Work' },
   studio: { zh: '工作室', en: 'Studio' },
+  journal: { zh: '誌', en: 'Journal' },
+  posts: { zh: '篇', en: 'posts' },
+  read: { zh: '閱讀', en: 'Read' },
   inquiry: { zh: '洽詢', en: 'Inquiry' },
   menu: { zh: '選單', en: 'Menu' },
   close: { zh: '關閉', en: 'Close' },
