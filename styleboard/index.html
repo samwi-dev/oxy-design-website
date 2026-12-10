@@ -132,6 +132,32 @@ table.kv{width:100%;border-collapse:collapse;font-size:var(--text-small)}
 .measure-line{height:1px;background:repeating-linear-gradient(90deg,var(--color-fg-3) 0 3px,transparent 3px 6px);margin:6px 0}
 @media (max-width:800px){.g12 > *{grid-column:1/-1!important}}
 
+/* 07 frames */
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-2)}
+@media (max-width:1000px){.slots{grid-template-columns:1fr}}
+.slot{background:var(--color-bg-1);border:1px solid var(--color-line);border-radius:var(--radius);padding:var(--space-4);display:flex;flex-direction:column;gap:var(--space-3)}
+.slot h3{font-family:var(--font-mono);font-weight:400;font-size:var(--text-h4);margin:0;color:var(--color-fg)}
+.slot p{margin:0;color:var(--color-fg-2);font-size:var(--text-small)}
+.schem{display:flex;gap:var(--space-3);align-items:flex-end}
+.vp{position:relative;background:var(--color-bg);border:1px solid var(--color-line-strong);border-radius:3px;overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px}
+.vp.dk{width:72%;aspect-ratio:16/10}.vp.mb{width:22%;aspect-ratio:9/19.5}
+.vp .tl{height:3px;border-radius:1px;background:var(--color-fg-4);width:52%}
+.vp.mb .tl{width:84%}
+.vp .hit{background:var(--color-accent-soft);outline:1.5px solid var(--color-accent);outline-offset:-1.5px;display:grid;place-items:center;font-family:var(--font-mono);font-size:8px;letter-spacing:.06em;text-transform:uppercase;color:var(--color-accent-text)}
+.vp .hit.full{position:absolute;inset:0}
+.vp .nav{position:absolute;top:4px;left:4px;right:4px;height:6px;border-radius:2px;background:var(--glass-bg);z-index:1}
+.vp .cap{position:absolute;left:5px;bottom:5px;width:30%;height:5px;border-radius:1px;background:var(--glass-bg);z-index:1}
+.vp .pairs{display:grid;grid-template-columns:1fr 1fr;gap:3px;width:52%}
+.vp.mb .pairs{grid-template-columns:1fr;width:84%}
+.slot .kv td:first-child{width:38%}
+.focus-demo{display:grid;grid-template-columns:minmax(0,600px) 180px 180px;justify-content:start;gap:var(--space-4);align-items:end;margin-top:var(--space-6)}
+@media (max-width:800px){.focus-demo{grid-template-columns:1fr 1fr;justify-content:stretch}.focus-demo>:first-child{grid-column:1/-1}}
+.focus-demo figure{margin:0}
+.focus-demo .fr{overflow:hidden;border-radius:0;background:var(--color-bg-2)}
+.focus-demo .fr img{display:block;width:100%;height:100%;object-fit:cover}
+.focus-demo figcaption{margin-top:6px}
+pre.fm{margin:var(--space-4) 0 0;padding:var(--space-4);background:var(--color-bg-1);border:1px solid var(--color-line);border-radius:var(--radius);font-family:var(--font-mono);font-size:11px;line-height:1.6;color:var(--color-fg-2);overflow-x:auto}
+
 /* motion */
 .motion{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-2)}
 @media (max-width:1000px){.motion{grid-template-columns:1fr 1fr}}
@@ -266,7 +292,7 @@ footer.bf{padding:var(--space-8) var(--gutter);margin:0 calc(-1 * var(--gutter))
   <div class="topbar-in">
     <div class="glass brand"><span class="brand-dot"></span>Oxy / Style board</div>
     <nav class="glass toc" aria-label="Sections">
-      <a href="#shots">01 Reference</a><a href="#color">02 Color</a><a href="#font">03 Fonts</a><a href="#scale">04 Scale</a><a href="#labels">05 Labels</a><a href="#grid">06 Grid</a><a href="#motion">07 Motion</a><a href="#lang">08 Language</a><a href="#modal">09 Inquiry</a><a href="#questions">10 Decisions</a><a href="wireframes.html">Wireframes →</a>
+      <a href="#shots">01 Reference</a><a href="#color">02 Color</a><a href="#font">03 Fonts</a><a href="#scale">04 Scale</a><a href="#labels">05 Labels</a><a href="#grid">06 Grid</a><a href="#frames">07 Frames</a><a href="#motion">08 Motion</a><a href="#lang">09 Language</a><a href="#modal">10 Inquiry</a><a href="#questions">11 Decisions</a><a href="wireframes.html">Wireframes →</a>
     </nav>
   </div>
 </div>
@@ -504,7 +530,7 @@ footer.bf{padding:var(--space-8) var(--gutter);margin:0 calc(-1 * var(--gutter))
   <div class="sec-head">
     <div class="num"><span class="brk">06</span></div>
     <div class="ttl"><span class="label dim">Grid &amp; whitespace</span><h2>A framed page, a 680px column, and a lot of air.</h2></div>
-    <div class="note">Reference: 8px frame around full-bleed media; 32px side gutter; single layout switch at 801px; reading column 680px starting at x=380 of 1440; sections separated by 160px+ of empty space.</div>
+    <div class="note">Reference: 8px frame around full-bleed media (Oxy drops it: showcase goes edge to edge, see 07 Frames); 32px side gutter; single layout switch at 801px; reading column 680px starting at x=380 of 1440; sections separated by 160px+ of empty space.</div>
   </div>
   <div class="cmp">
     <div class="col ref">
@@ -531,7 +557,7 @@ footer.bf{padding:var(--space-8) var(--gutter);margin:0 calc(-1 * var(--gutter))
         <div class="g12" style="row-gap:var(--space-7)">
           <div class="a"><span class="brk label-xs">Work</span></div>
           <div class="b"><div style="font-size:var(--text-h3);line-height:1.2">Label on cols 1–2, heading on 3–9.</div></div>
-          <div class="d ph" style="aspect-ratio:21/9">full-bleed media &middot; 8px frame</div>
+          <div class="d ph" style="aspect-ratio:21/9">showcase &rarr; frame-full &middot; edge to edge, see 07</div>
           <div class="c"><div class="label label-xs dim">measure 680px &middot; cols 4–9</div><div class="measure-line"></div><p style="margin:0;color:var(--color-fg-3)">Case-study reading column centers on the grid, like the reference, but snaps to columns so images can break out to 1–12.</p></div>
           <div class="e ph" style="aspect-ratio:4/3">media 7 col</div>
           <div class="f" style="align-self:end"><span class="brk label-xs">01</span><p style="margin:8px 0 0;color:var(--color-fg-3)">Caption on cols 9–12.</p></div>
@@ -547,9 +573,105 @@ footer.bf{padding:var(--space-8) var(--gutter);margin:0 calc(-1 * var(--gutter))
 </section>
 
 <!-- 07 ------------------------------------------------------------------ -->
-<section class="block" id="motion">
+<section class="block" id="frames">
   <div class="sec-head">
     <div class="num"><span class="brk">07</span></div>
+    <div class="ttl"><span class="label dim">Image frames</span><h2>Work fills the screen. Explanation stays small.</h2></div>
+    <div class="note">Owner rule: showcase images (work / portfolio visuals) are always full-bleed, one viewport, edge to edge. Explanatory images (process, diagrams, details, anything driven by a caption) sit small inside the text grid. Three named slots, nothing else; classes live in <code class="code">tokens.css</code> &rarr; Frames.</div>
+  </div>
+
+  <div class="slots">
+    <div class="slot">
+      <span class="label rec">Showcase</span>
+      <h3>.frame-full</h3>
+      <div class="schem">
+        <div class="vp dk"><div class="hit full">100vw &times; 100svh</div><i class="nav"></i><i class="cap"></i></div>
+        <div class="vp mb"><div class="hit full"></div><i class="nav"></i><i class="cap"></i></div>
+      </div>
+      <p>Edge to edge, one viewport tall, <code class="code">object-fit: cover</code>. No margin, no radius, no border. Glass nav and a mono caption chip float over it.</p>
+      <table class="kv">
+        <tr><td>Used for</td><td>Home hero, Selected work panels, Work index featured projects, case hero, case full-bleed breaks</td></tr>
+        <tr><td>Desktop</td><td>100% &times; 100svh (min 480px)</td></tr>
+        <tr><td>Mobile</td><td>100% &times; 100svh portrait; <code>--focus-m</code> or a portrait <code>&lt;source&gt;</code></td></tr>
+        <tr><td>Source</td><td>3200&times;2000 (16:10), AVIF/JPEG; optional portrait 1290&times;2580 (1:2)</td></tr>
+        <tr><td>Crop</td><td>cover; subject inside the centre 30% width band, or set focus</td></tr>
+      </table>
+    </div>
+    <div class="slot">
+      <span class="label">Explanatory</span>
+      <h3>.frame-inline-m</h3>
+      <div class="schem">
+        <div class="vp dk"><i class="tl"></i><i class="tl"></i><div class="hit" style="width:52%;aspect-ratio:3/2">680 &middot; 3:2</div><i class="tl"></i><i class="tl" style="width:30%"></i></div>
+        <div class="vp mb"><i class="tl"></i><i class="tl"></i><div class="hit" style="width:84%;aspect-ratio:3/2"></div><i class="tl"></i><i class="tl"></i><i class="tl"></i></div>
+      </div>
+      <p>One image the width of the 680px reading column, inside the text flow. Caption below in mono. Diagrams add <code class="code">.frame-contain</code> so they never crop.</p>
+      <table class="kv">
+        <tr><td>Used for</td><td>Process step, diagram, inline figure in case-study long-form</td></tr>
+        <tr><td>Desktop</td><td>680 &times; 453, ratio 3:2, radius 4px</td></tr>
+        <tr><td>Mobile</td><td>text column (358px at 390), ratio 3:2 kept</td></tr>
+        <tr><td>Source</td><td>1360&times;907 (2&times;); diagrams SVG, or PNG 1360 wide any ratio</td></tr>
+        <tr><td>Crop</td><td>cover with focus; <code>.frame-contain</code> letterboxes on paper-2</td></tr>
+      </table>
+    </div>
+    <div class="slot">
+      <span class="label">Explanatory</span>
+      <h3>.frame-inline-s</h3>
+      <div class="schem">
+        <div class="vp dk"><i class="tl"></i><i class="tl"></i><div class="pairs"><div class="hit" style="aspect-ratio:4/3">4:3</div><div class="hit" style="aspect-ratio:4/3">4:3</div></div><i class="tl"></i><i class="tl" style="width:30%"></i></div>
+        <div class="vp mb"><i class="tl"></i><div class="pairs"><div class="hit" style="aspect-ratio:4/3"></div><div class="hit" style="aspect-ratio:4/3"></div></div><i class="tl"></i><i class="tl"></i></div>
+      </div>
+      <p>Half the measure. Used in a <code class="code">.frame-pair</code> (two-up details) or alone beside a short caption. Bracketed figure labels: <code class="code">[ Fig. 02 ]</code>.</p>
+      <table class="kv">
+        <tr><td>Used for</td><td>Material / stitching details, before&ndash;after, process card thumbs</td></tr>
+        <tr><td>Desktop</td><td>332 &times; 249, ratio 4:3, radius 4px; pair = 680 wide</td></tr>
+        <tr><td>Mobile</td><td>pairs stack 1-up at text-column width, 4:3 kept</td></tr>
+        <tr><td>Source</td><td>800&times;600 (4:3), covers 358px @2&times; on mobile</td></tr>
+        <tr><td>Crop</td><td>cover with focus</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="sec-head" style="margin:var(--space-8) 0 0">
+    <div class="num"><span class="brk label-xs">Focal point</span></div>
+    <div class="ttl"><h2 style="font-size:var(--text-h3)">Swap a photo by editing front-matter, never CSS.</h2></div>
+    <div class="note">The slot fixes size and ratio. Each image only declares where its subject is. <code class="code">--focus</code> feeds <code class="code">object-position</code>; a point at 70% / 35% of the source stays in view at any crop.</div>
+  </div>
+  <div class="focus-demo">
+    <figure><div class="fr" style="aspect-ratio:16/10"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 1000'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.7' cy='.35' r='.8'%3E%3Cstop offset='0' stop-color='rgb(74,72,66)'/%3E%3Cstop offset='1' stop-color='rgb(20,19,17)'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='1600' height='1000' fill='url(%23g)'/%3E%3Crect x='0' y='760' width='1600' height='240' fill='rgb(14,14,13)'/%3E%3Crect x='1010' y='250' width='220' height='280' rx='26' fill='rgb(236,235,229)'/%3E%3Cpath d='M1060 250 q60 -90 120 0' fill='none' stroke='rgb(236,235,229)' stroke-width='16'/%3E%3Ccircle cx='1120' cy='350' r='14' fill='rgb(240,103,61)'/%3E%3Cline x1='1120' y1='300' x2='1120' y2='400' stroke='rgb(240,103,61)' stroke-width='3'/%3E%3Cline x1='1070' y1='350' x2='1170' y2='350' stroke='rgb(240,103,61)' stroke-width='3'/%3E%3Ctext x='60' y='940' font-family='monospace' font-size='34' fill='rgb(160,158,150)'%3ESOURCE 3200x2000 (16:10) / FOCUS 70% 35%%3C/text%3E%3C/svg%3E" alt="Demo source image with orange focal point" style="object-position:70% 35%"></div><figcaption class="label label-xs dim">frame-full, desktop 16:10 &middot; whole source</figcaption></figure>
+    <figure><div class="fr" style="aspect-ratio:9/19.5"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 1000'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.7' cy='.35' r='.8'%3E%3Cstop offset='0' stop-color='rgb(74,72,66)'/%3E%3Cstop offset='1' stop-color='rgb(20,19,17)'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='1600' height='1000' fill='url(%23g)'/%3E%3Crect x='0' y='760' width='1600' height='240' fill='rgb(14,14,13)'/%3E%3Crect x='1010' y='250' width='220' height='280' rx='26' fill='rgb(236,235,229)'/%3E%3Cpath d='M1060 250 q60 -90 120 0' fill='none' stroke='rgb(236,235,229)' stroke-width='16'/%3E%3Ccircle cx='1120' cy='350' r='14' fill='rgb(240,103,61)'/%3E%3Cline x1='1120' y1='300' x2='1120' y2='400' stroke='rgb(240,103,61)' stroke-width='3'/%3E%3Cline x1='1070' y1='350' x2='1170' y2='350' stroke='rgb(240,103,61)' stroke-width='3'/%3E%3Ctext x='60' y='940' font-family='monospace' font-size='34' fill='rgb(160,158,150)'%3ESOURCE 3200x2000 (16:10) / FOCUS 70% 35%%3C/text%3E%3C/svg%3E" alt="" style="object-position:50% 50%"></div><figcaption class="label label-xs dim">mobile, no focus (50% 50%): subject lost</figcaption></figure>
+    <figure><div class="fr" style="aspect-ratio:9/19.5;outline:2px solid var(--color-accent);outline-offset:-2px"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 1000'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.7' cy='.35' r='.8'%3E%3Cstop offset='0' stop-color='rgb(74,72,66)'/%3E%3Cstop offset='1' stop-color='rgb(20,19,17)'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='1600' height='1000' fill='url(%23g)'/%3E%3Crect x='0' y='760' width='1600' height='240' fill='rgb(14,14,13)'/%3E%3Crect x='1010' y='250' width='220' height='280' rx='26' fill='rgb(236,235,229)'/%3E%3Cpath d='M1060 250 q60 -90 120 0' fill='none' stroke='rgb(236,235,229)' stroke-width='16'/%3E%3Ccircle cx='1120' cy='350' r='14' fill='rgb(240,103,61)'/%3E%3Cline x1='1120' y1='300' x2='1120' y2='400' stroke='rgb(240,103,61)' stroke-width='3'/%3E%3Cline x1='1070' y1='350' x2='1170' y2='350' stroke='rgb(240,103,61)' stroke-width='3'/%3E%3Ctext x='60' y='940' font-family='monospace' font-size='34' fill='rgb(160,158,150)'%3ESOURCE 3200x2000 (16:10) / FOCUS 70% 35%%3C/text%3E%3C/svg%3E" alt="" style="object-position:70% 35%"></div><figcaption class="label label-xs rec">mobile, --focus 70% 35%: subject kept</figcaption></figure>
+  </div>
+<pre class="fm"># content/work/carry-01.md  (one file per language; images shared)
+cover:                      # -> frame-full on Home, Work index, case hero
+  src: ./carry-01/hero.jpg  # 3200x2000, 16:10
+  src_mobile: ./carry-01/hero-portrait.jpg   # optional, 1290x2580, 1:2
+  alt: "Carry 01 sling bag on a concrete ledge"
+  focus: "70% 35%"          # object-position; subject's x% y% in the source
+  focus_mobile: "64% 40%"   # optional; defaults to focus
+gallery:
+  - slot: full              # showcase break between text sections
+    src: ./carry-01/field.jpg
+    focus: "50% 60%"
+  - slot: inline-m          # explanatory, inside the 680 column
+    src: ./carry-01/pattern.svg
+    fit: contain            # diagrams: never crop
+    caption: "[ Fig. 01 ] Pattern layout"
+  - slot: inline-s          # two inline-s in a row render as a .frame-pair
+    src: ./carry-01/stitch.jpg
+    focus: "40% 50%"
+    caption: "[ Fig. 02 ] Bar-tack detail"
+
+&lt;!-- rendered --&gt;
+&lt;figure class="frame-full" style="--focus:70% 35%; --focus-m:64% 40%"&gt;
+  &lt;picture&gt;&lt;source media="(max-width: 800px)" srcset="hero-portrait.avif"&gt;&lt;img src="hero.avif" alt="..."&gt;&lt;/picture&gt;
+&lt;/figure&gt;</pre>
+  <p class="label label-xs dim" style="margin-top:var(--space-3)">Rules: a showcase image is never shrunk into a card or column; an explanatory image never goes full-bleed. No frame-wide: an in-between size would blur the two roles. Unknown slot or missing focus falls back to <code class="code">inline-m</code> / <code class="code">50% 50%</code>.</p>
+</section>
+
+<!-- 08 ------------------------------------------------------------------ -->
+<section class="block" id="motion">
+  <div class="sec-head">
+    <div class="num"><span class="brk">08</span></div>
     <div class="ttl"><span class="label dim">Motion</span><h2>Slow-in, fast-settle. CSS only.</h2></div>
     <div class="note">Reference easings are read from dyna.co's <code class="code">:root</code> custom properties. All share one shape: almost no ease-in, long tail. Oxy rounds them to four curves. Hover the cards.</div>
   </div>
@@ -574,10 +696,10 @@ footer.bf{padding:var(--space-8) var(--gutter);margin:0 calc(-1 * var(--gutter))
   <p class="label label-xs dim" style="margin-top:var(--space-4)">All motion collapses under <span class="code">prefers-reduced-motion: reduce</span> (ref does the same).</p>
 </section>
 
-<!-- 08 ------------------------------------------------------------------ -->
+<!-- 09 ------------------------------------------------------------------ -->
 <section class="block" id="lang">
   <div class="sec-head">
-    <div class="num"><span class="brk">08</span></div>
+    <div class="num"><span class="brk">09</span></div>
     <div class="ttl"><span class="label dim">Language switcher</span><h2>Bilingual without a flag in sight.</h2></div>
     <div class="note">dyna.co is English-only, so there is no reference. <b>Decided:</b> zh-TW at <code class="code">/</code>, English at <code class="code">/en/</code>, no Accept-Language redirect. Switcher links to the same page in the other language; <code class="code">hreflang</code> pairs in &lt;head&gt;. Nav shows Taipei studio time (<code class="code">Asia/Taipei</code>).</div>
   </div>
@@ -611,10 +733,10 @@ footer.bf{padding:var(--space-8) var(--gutter);margin:0 calc(-1 * var(--gutter))
   </div>
 </section>
 
-<!-- 09 ------------------------------------------------------------------ -->
+<!-- 10 ------------------------------------------------------------------ -->
 <section class="block" id="modal">
   <div class="sec-head">
-    <div class="num"><span class="brk">09</span></div>
+    <div class="num"><span class="brk">10</span></div>
     <div class="ttl"><span class="label dim">Inquiry modal</span><h2>A form that feels like part of the chrome.</h2></div>
     <div class="note">Reference opens a 356px glass panel top-right, over the page, no backdrop dim. Fields are borderless with dashed rules, mono labels, chip radios. Oxy keeps the pattern, adds bilingual labels, inquiry types fitting a studio, and a Turnstile slot. <b>Decided:</b> no budget or timeline fields.</div>
   </div>
@@ -653,10 +775,10 @@ footer.bf{padding:var(--space-8) var(--gutter);margin:0 calc(-1 * var(--gutter))
   </div>
 </section>
 
-<!-- 10 ------------------------------------------------------------------ -->
+<!-- 11 ------------------------------------------------------------------ -->
 <section class="block" id="questions">
   <div class="sec-head">
-    <div class="num"><span class="brk">10</span></div>
+    <div class="num"><span class="brk">11</span></div>
     <div class="ttl"><span class="label dim">Owner decisions</span><h2>All open questions settled before phase 2.</h2></div>
   </div>
   <ol class="q">
@@ -665,14 +787,14 @@ footer.bf{padding:var(--space-8) var(--gutter);margin:0 calc(-1 * var(--gutter))
     <li><div><b><span class="ok">Decided</span>zh-TW at <span class="code">/</span>, English at <span class="code">/en/</span></b><p>No Accept-Language redirect. Switcher links to the same page in the other language.</p></div></li>
     <li><div><b><span class="ok">Decided</span>Inquiry form: no budget or timeline fields</b><p>Name, email, company, inquiry type (Product design / Brand / OEM-ODM / Press / Other), message.</p></div></li>
     <li><div><b><span class="ok">Decided</span>Domain is oxydesigns.com</b><p>With an s. Used for canonical and hreflang URLs.</p></div></li>
-    <li><div><b><span class="ok">Decided</span>Static hero image, no video yet</b><p>Home and case heroes use a still in the 8px frame. The muted-loop video slot stays as an optional future variant; R2 vs Stream hosting is deferred until footage exists.</p></div></li>
+    <li><div><b><span class="ok">Decided</span>Static hero image, no video yet</b><p>Home and case heroes use a still in <span class="code">frame-full</span> (edge to edge). The muted-loop video slot stays as an optional future variant; R2 vs Stream hosting is deferred until footage exists.</p></div></li>
     <li><div><b><span class="ok">Decided</span>Taipei studio time in the nav</b><p><span class="code">Asia/Taipei</span>, beside Inquiry. Signals location; not the visitor's local time.</p></div></li>
     <li><div><b><span class="ok">Decided</span>IBM Plex Sans TC for CJK</b><p>Replaces Noto Sans TC. Self-hosted from <span class="code">@ibm/plex-sans-tc</span> (OFL); Noto kept on the board only for comparison (03 Fonts).</p></div></li>
   </ol>
 </section>
 
 <footer class="bf" data-surface="dark">
-  <span class="brk label-xs">Oxy Design &middot; Style board v0.3 &middot; oxydesigns.com</span>
+  <span class="brk label-xs">Oxy Design &middot; Style board v0.4 &middot; oxydesigns.com</span>
   <a class="btn" href="wireframes.html">Wireframes <span class="ar">&rarr;</span></a>
 </footer>
 

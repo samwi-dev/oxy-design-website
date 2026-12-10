@@ -119,7 +119,8 @@
   --space-10: 10rem;   /* 160 section breathing room */
 
   /* ---- Layout -------------------------------------------------------- */
-  --frame-inset: var(--space-2);           /* 8px border around full-bleed media */
+  --frame-inset: var(--space-2);           /* 8px inset for nav + panels only.
+                                              Media is never inset: see Frames. */
   --gutter: clamp(1rem, 0.6rem + 1.6vw, 2rem);
   --grid-columns: 12;
   --grid-gap: var(--space-4);
@@ -149,6 +150,17 @@
   --dur-pulse: 2400ms;
   --reveal-distance: 16px;
   --stagger: 80ms;
+
+  /* ---- Image frames (see Frames section below) ---------------------- */
+  /* Showcase = full-bleed, explanatory = small inside the text grid.     */
+  --frame-full-h: 100svh;                  /* showcase: edge to edge, 1 viewport */
+  --frame-full-min-h: 30rem;               /* floor for landscape phones      */
+  --frame-inline-m-w: var(--measure);      /* 680: spans the reading column   */
+  --frame-inline-m-ratio: 3 / 2;
+  --frame-inline-s-w: calc((var(--measure) - var(--grid-gap)) / 2); /* 332 */
+  --frame-inline-s-ratio: 4 / 3;
+  --frame-radius: var(--radius);           /* explanatory only; showcase 0    */
+  --focus-default: 50% 50%;
 
   /* ---- Z-index ------------------------------------------------------- */
   --z-nav: 30;
@@ -185,6 +197,82 @@
   --color-bg-1: var(--color-paper-2);
   background: var(--color-bg);
   color: var(--color-fg);
+}
+
+/* ==========================================================================
+   Frames: the only image slots on the site. Pick a slot, never a size.
+   Showcase (work / portfolio visuals) -> .frame-full, always.
+   Explanatory (process, diagrams, details, captioned) -> .frame-inline-m/-s.
+   Focal point comes from content front-matter and is passed inline:
+     <figure class="frame-full" style="--focus:62% 40%; --focus-m:55% 45%">
+       <picture>
+         <source media="(max-width: 800px)" srcset="hero-portrait.avif">
+         <img src="hero.avif" alt="...">
+       </picture>
+     </figure>
+   ========================================================================== */
+.frame-full,
+.frame-inline-m,
+.frame-inline-s {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  background: var(--color-bg-2);           /* shown while loading */
+}
+.frame-full img, .frame-full video,
+.frame-inline-m img, .frame-inline-s img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: var(--focus, var(--focus-default));
+}
+
+/* Showcase: 100vw x 100svh, no margin, no radius, no border. Place it as a
+   direct child of <main> / <body>, outside .wrap, so width:100% is the full
+   viewport (avoids the 100vw + scrollbar overflow on desktop).            */
+.frame-full {
+  inline-size: 100%;
+  block-size: 100vh;                       /* fallback */
+  block-size: var(--frame-full-h);
+  min-block-size: var(--frame-full-min-h);
+  border-radius: 0;
+}
+
+/* Explanatory: sits inside the 680 measure; fixed ratio, small radius. */
+.frame-inline-m,
+.frame-inline-s {
+  border-radius: var(--frame-radius);
+}
+.frame-inline-m {
+  inline-size: min(100%, var(--frame-inline-m-w));
+  aspect-ratio: var(--frame-inline-m-ratio);
+}
+.frame-inline-s {
+  inline-size: min(100%, var(--frame-inline-s-w));
+  aspect-ratio: var(--frame-inline-s-ratio);
+}
+/* Pair of -s frames: two-up inside the measure */
+.frame-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--grid-gap);
+  inline-size: min(100%, var(--measure));
+}
+.frame-pair > .frame-inline-s { inline-size: 100%; }
+
+/* Diagrams / UI shots: never crop. Letterbox on paper-2. */
+.frame-contain img { object-fit: contain; background: var(--color-paper-2); }
+
+@media (max-width: 800px) {
+  /* Showcase stays one full portrait viewport; uses the mobile focal point
+     (or the <source> portrait crop when the image has one).               */
+  .frame-full img, .frame-full video {
+    object-position: var(--focus-m, var(--focus, var(--focus-default)));
+  }
+  /* Explanatory: full text-column width, ratio kept; pairs stack. */
+  .frame-inline-s { inline-size: 100%; }
+  .frame-pair { grid-template-columns: 1fr; }
 }
 
 /* zh-TW pages: swap family + loosen leading/tracking for Han text */
