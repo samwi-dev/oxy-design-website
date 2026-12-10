@@ -3,13 +3,12 @@ title: OEM Daypack Line
 summary: A daypack range planned for an OEM client, from spec sheet to bulk inspection. (Sample content, not real work.)
 order: 3
 year: 2024
-category: oem
+category: outdoor-gear
 client: Sample OEM client
 role: OEM / ODM development
 services:
-  - Tech packs
-  - Factory liaison
-  - Quality control
+  - tech-pack
+  - oem-odm
 featured: false
 cover:
   src: /images/works/oem-daypack/cover.jpg

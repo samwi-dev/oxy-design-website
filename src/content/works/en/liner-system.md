@@ -3,12 +3,13 @@ title: Modular Liner System
 summary: A set of liners that move between bags, so the organisation travels with the person. (Sample content, not real work.)
 order: 2
 year: 2025
-category: soft-goods
+category: accessories
 client: Sample Brand
 role: System design
 services:
-  - Soft goods design
-  - Material research
+  - product-design
+  - 3d-prototyping
+  - brand
 featured: true
 cover:
   src: /images/works/liner-system/cover.jpg

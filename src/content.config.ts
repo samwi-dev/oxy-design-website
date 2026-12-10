@@ -2,8 +2,10 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import categories from './content/settings/categories.json';
+import services from './content/settings/services.json';
 
 const CATEGORY_VALUES = categories.items.map((c) => c.value) as [string, ...string[]];
+const SERVICE_VALUES = services.items.map((c) => c.value) as [string, ...string[]];
 
 const focus = z.string().regex(/^\d{1,3}% \d{1,3}%$/).default('50% 50%');
 
@@ -42,7 +44,7 @@ const works = defineCollection({
     category: z.enum(CATEGORY_VALUES), // list lives in src/content/settings/categories.json
     client: z.string().default(''),
     role: z.string().default(''),
-    services: z.array(z.string()).default([]),
+    services: z.array(z.enum(SERVICE_VALUES)).default([]), // list lives in src/content/settings/services.json
     featured: z.boolean().default(false),
     cover: image,
     gallery,

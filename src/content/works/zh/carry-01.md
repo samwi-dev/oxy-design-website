@@ -3,13 +3,13 @@ title: Carry 01 斜背包
 summary: 為城市通勤重新思考的單肩斜背包：一隻手就能開合，背在身上也不晃。（範例內容，非真實作品）
 order: 1
 year: 2026
-category: carry
+category: bags
 client: 範例客戶 Placeholder Co.
 role: 產品設計、打樣開發
 services:
-  - 產品策略
-  - 工業設計
-  - 打樣與量產
+  - product-design
+  - 3d-prototyping
+  - tech-pack
 featured: true
 cover:
   src: /images/works/carry-01/cover.jpg

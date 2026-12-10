@@ -3,13 +3,13 @@ title: Carry 01 Sling
 summary: A one-shoulder sling rethought for the commute, opened with one hand and steady on the body. (Sample content, not real work.)
 order: 1
 year: 2026
-category: carry
+category: bags
 client: Placeholder Co.
 role: Product design, sampling
 services:
-  - Product strategy
-  - Industrial design
-  - Sampling & production
+  - product-design
+  - 3d-prototyping
+  - tech-pack
 featured: true
 cover:
   src: /images/works/carry-01/cover.jpg

@@ -288,3 +288,11 @@ figure figcaption { margin-top: var(--space-2); }
 .journal-list .s { color: var(--color-fg-2); font-size: var(--text-body); }
 .journal-list a:hover .t { color: var(--color-link); }
 @media (max-width: 800px) { .journal-list a { grid-template-columns: 1fr; gap: var(--space-2); } }
+
+/* Service tags (work cards, archive rows, case meta) */
+.tags { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); font-family: var(--font-mono); font-size: var(--text-label-xs); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--color-fg-3); }
+.tags li::before { content: "· "; }
+.tags li:first-child::before { content: ""; }
+.chip .tags { color: rgb(244 242 232 / .62); margin-top: var(--space-1); }
+.archive .t .tags { margin-top: var(--space-1); }
+.meta .tags { font-family: inherit; font-size: inherit; letter-spacing: inherit; text-transform: none; color: inherit; }

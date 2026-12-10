@@ -1,11 +1,12 @@
 # Oxy design 網站
 
-氧氣設計有限公司（Oxy Design LTD）官網。Astro 靜態網站，部署目標 Cloudflare Pages；洽詢表單走 Cloudflare Pages Function + D1。
+氧氣設計有限公司（Oxy Design LTD）官網。Astro 靜態網站，部署成 **Cloudflare Worker＋靜態資源**（Workers Builds，專案名 `oxy-design-website`）；洽詢表單由同一個 Worker 處理，存進 D1。
 
 - 中文版在 `/`，英文版在 `/en/`，不自動轉址。
 - 內容（作品、首頁、關於）用 **Keystatic** 編輯，存成 repo 裡的 Markdown / JSON。
 - 設計規格：`styleboard/index.html`（風格板）、`styleboard/wireframes.html`（線框）。
 - 舊版單頁網站保留在 `legacy/`（目前 `main` 的 GitHub Pages 仍在用，見文末「舊站」）。
+- 部署流程：push 任何分支 → Cloudflare 自動產生該分支的 Worker 預覽網址；合併進 `main` → 正式站。
 
 ## 目錄
 
@@ -16,14 +17,16 @@ src/
   content/works/zh|en/     作品，一個作品一個 .md，中英文同檔名（slug）
   content/journal/zh|en/   誌（Journal）文章，一篇一個 .md，中英文同檔名
   content/pages/zh|en/     首頁 home.json、關於 about.json
-  content/settings/categories.json  作品分類清單（唯一正本）
+  content/settings/categories.json  作品分類清單（單選，唯一正本）
+  content/settings/services.json    服務標籤清單（複選，唯一正本）
   components/              FrameFull（滿版）、FrameInline（說明圖）、LongForm（紙張長文＋圖框，案例與誌共用）、Nav、Footer、InquiryForm、InquiryModal
   views/                   各頁版面（Home、WorkIndex、Case、JournalIndex、Post、About、Inquiry、NotFound）
   pages/  pages/en/        路由（很薄，只呼叫 views）
   lib/i18n.ts              介面文字中英對照、分類、洽詢類型
   lib/site.ts              網域、Email、社群連結
 public/images/             圖片（works/<slug>/、journal/<slug>/、home/、about/）
-functions/api/inquiry.ts   洽詢 API（驗證 → Turnstile → 寫入 D1 → 選擇性寄信）
+worker/index.ts            Worker 入口：/api/inquiry（驗證 → Turnstile → 寫入 D1 → 選擇性寄信），其餘交給靜態資源
+wrangler.jsonc             Worker 設定（靜態資源、404、D1 binding、build 指令）
 migrations/                D1 資料表
 keystatic.config.ts        後台欄位定義
 scripts/                   fonts.mjs（字體複製）、make-placeholders.mjs、screenshots.mjs
@@ -42,14 +45,13 @@ npm run dev            # http://127.0.0.1:4321 ，後台 http://127.0.0.1:4321/k
 
 ```bash
 cp .dev.vars.example .dev.vars          # Turnstile 測試金鑰，一定通過
-npm run build
 npm run db:migrate:local                # 建立本機 D1 資料表（只需一次）
-npm run preview                         # wrangler pages dev，http://127.0.0.1:8788
+npm run preview                         # wrangler dev：先 npm run build，再跑 Worker，http://127.0.0.1:8788
 # 查看收到的洽詢
 npx wrangler d1 execute inquiries --local --command "SELECT * FROM inquiries ORDER BY id DESC"
 ```
 
-`wrangler pages dev` 在本機不需要登入 Cloudflare。
+`wrangler dev` 在本機不需要登入 Cloudflare。`npm run deploy:dry` 會完整建置並打包但不上傳，可用來檢查設定。
 
 ## 日常維護
 
@@ -94,13 +96,18 @@ npx wrangler d1 execute inquiries --local --command "SELECT * FROM inquiries ORD
 3. 圖片規則同作品：圖庫的 `full` 滿版穿插在段落之間，`inline-m`／`inline-s` 放在紙張欄內。
 4. 最新一篇會以滿版封面出現在 `/journal/` 最上方，其餘依日期排列。
 
-### 改作品分類
+### 改作品分類／服務標籤
 
-分類只有一個正本：`src/content/settings/categories.json`（後台「作品分類 Categories」）。每筆有 `value`（網址與篩選用代碼，英文小寫）、中文、英文名稱，順序就是作品頁篩選按鈕的順序。
+每個作品有一個**分類**（單選）和多個**服務標籤**（複選），清單各只有一個正本：
 
-1. 在後台改好分類並 Save（或直接改該 JSON）。
-2. 重新啟動 `npm run dev`，作品編輯頁的分類下拉選單才會更新。
-3. 若刪除或改名了某個 `value`，用到它的作品要一併改成新分類，否則 `npm run build` 會報錯（防止作品掉進不存在的分類）。
+- 分類：`src/content/settings/categories.json`（後台「作品分類 Categories」），目前是包袋、服裝、戶外裝備、配件。
+- 服務標籤：`src/content/settings/services.json`（後台「服務標籤 Services」），目前是產品設計、3D 打樣（CLO 3D）、技術包、品牌、OEM-ODM。
+
+每筆有 `value`（篩選用代碼，英文小寫）、中文、英文名稱；清單順序就是作品頁篩選按鈕和標籤的順序。作品頁可以依分類和服務標籤篩選，標籤也會顯示在作品卡片和案例頁。
+
+1. 在後台改好清單並 Save（或直接改該 JSON）。
+2. 重新啟動 `npm run dev`，作品編輯頁的選項才會更新。
+3. 若刪除或改名了某個 `value`，用到它的作品要一併改掉，否則 `npm run build` 會報錯（防止作品掉進不存在的分類）。
 
 ### 新增功能／頁面
 
@@ -108,28 +115,32 @@ npx wrangler d1 execute inquiries --local --command "SELECT * FROM inquiries ORD
 2. 路由：`src/pages/新頁/index.astro` 和 `src/pages/en/新頁/index.astro`，各一行呼叫 view。
 3. 介面文字加進 `src/lib/i18n.ts`；導覽連結加在 `src/components/Nav.astro` 和 `Footer.astro`。
 4. 樣式加在 `src/styles/site.css`，只用 tokens 的變數。
-5. 需要後端：在 `functions/api/` 新增檔案（Cloudflare Pages Functions），資料表變更新增 `migrations/000N_*.sql`。
+5. 需要後端：在 `worker/index.ts` 的 `fetch` 加一條 `/api/...` 路由（只有 `/api/*` 會先進 Worker，見 `wrangler.jsonc` 的 `run_worker_first`），資料表變更新增 `migrations/000N_*.sql`。
 6. `npm run build` 通過、`npm run preview` 實測後再提交。
 
-## 部署（Cloudflare Pages）
+## 部署（Cloudflare Workers Builds）
 
-> 目前尚未部署，以下由網站負責人執行。
+Cloudflare 專案已建立：Worker `oxy-design-website`，連結 GitHub repo，production branch `main`，deploy command `npx wrangler deploy`，dashboard 的 build command 留空。`npx wrangler deploy` 會先執行 `wrangler.jsonc` 裡的 `build.command`（`npm run build`），再上傳 Worker 和 `dist/`。
 
-1. Cloudflare 後台 → Workers & Pages → Create → Pages → 連結 GitHub repo `oxy-design-website`。
-2. Build 設定：Framework preset **Astro**，Build command `npm run build`，Output `dist`，環境變數 `NODE_VERSION=22`。
-3. Settings → Bindings：新增 D1 binding，名稱 `DB`，選資料庫 `inquiries`（id 已寫在 `wrangler.toml`）。
-4. 建立正式資料表：`npx wrangler login` 後 `npx wrangler d1 migrations apply inquiries --remote`。
-5. Turnstile：Cloudflare 後台 → Turnstile 新增網站（網域 `oxydesigns.com` 及 `*.pages.dev`），拿到：
-   - Site key → Pages 環境變數 `PUBLIC_TURNSTILE_SITE_KEY`（建置時寫進 HTML）。
-   - Secret key → Pages **Secret** `TURNSTILE_SECRET_KEY`。
-6. Email 通知（選用）：Resend 申請 API key，驗證寄件網域後設定 Secret `RESEND_API_KEY`、變數 `NOTIFY_TO`（多個用逗號）、`NOTIFY_FROM`。沒設就只存 D1、不寄信。
-7. 自訂網域：Pages → Custom domains → `oxydesigns.com`。
-8. 之後每次 push 到 production branch 自動部署；其他分支自動產生預覽網址。
+**流程**
+
+- push 任何分支、或開 PR → Workers Builds 自動建置，產生該版本的**預覽網址**（PR 上會出現連結）。
+- 合併進 `main` → 自動部署到正式站。
+
+**第一次上線前（網站負責人做）**
+
+1. 正式資料表：`npx wrangler login` 後 `npx wrangler d1 migrations apply inquiries --remote`。D1 binding（`DB` → `inquiries`）已寫在 `wrangler.jsonc`，不用在後台另設。
+2. Turnstile：Cloudflare 後台 → Turnstile 新增網站（網域 `oxydesigns.com` 及 Worker 的 `*.workers.dev` 預覽網域），拿到兩把金鑰：
+   - **Site key** → Worker → Settings → Build → **Build variables** 新增 `PUBLIC_TURNSTILE_SITE_KEY`（建置時寫進 HTML；沒設會用一定通過的測試金鑰，不能上線）。
+   - **Secret key** → Worker → Settings → Variables and Secrets 新增 **Secret** `TURNSTILE_SECRET_KEY`（或 `npx wrangler secret put TURNSTILE_SECRET_KEY`）。
+3. Email 通知（選用）：Resend 申請 API key、驗證寄件網域後，新增 **Secret** `RESEND_API_KEY`，以及一般變數 `NOTIFY_TO`（多個用逗號）、`NOTIFY_FROM`。沒設就只存 D1、不寄信。`wrangler.jsonc` 有 `keep_vars: true`，後台設的變數不會被部署覆蓋。
+4. 建置用 Node 版本：Build variables 加 `NODE_VERSION=22`。
+5. 自訂網域：Worker → Settings → Domains & Routes → 加 `oxydesigns.com`。
 
 ## 回滾
 
-- **最快**：Cloudflare 後台 → 該 Pages 專案 → Deployments → 找到上一個正常版本 → ⋯ → **Rollback to this deployment**。幾秒生效，不動 git。
-- **程式碼層**：`git revert <壞掉的 commit>` 後 push，會觸發新部署。不要用 `git push --force` 改寫 main。
+- **最快**：Cloudflare 後台 → Worker `oxy-design-website` → Deployments → 選上一個正常版本 → **Rollback**；或 `npx wrangler rollback`。幾秒生效，不動 git。
+- **程式碼層**：`git revert <壞掉的 commit>` 後 push 到 `main`，會觸發新部署。不要用 `git push --force` 改寫 main。
 - **資料表**：D1 migration 不會自動回滾。改資料表前先 `npx wrangler d1 export inquiries --remote --output backup.sql` 備份；D1 也有 Time Travel：`npx wrangler d1 time-travel restore inquiries --timestamp <時間>`。
 
 ## Keystatic：切換到 GitHub 模式
@@ -138,14 +149,14 @@ npx wrangler d1 execute inquiries --local --command "SELECT * FROM inquiries ORD
 
 要在正式網站上線上編輯（存檔直接變成 GitHub commit）：
 
-1. `npm i @astrojs/cloudflare`，在 `astro.config.mjs` 加 `adapter: cloudflare()`，並讓 `react()`、`keystatic()` 在 build 時也載入（拿掉 `isDev` 判斷）。後台路由會變成伺服器端執行，其餘頁面仍是靜態。
+1. `npm i @astrojs/cloudflare`，在 `astro.config.mjs` 加 `adapter: cloudflare()`，並讓 `react()`、`keystatic()` 在 build 時也載入（拿掉 `isDev` 判斷）。後台路由會變成伺服器端執行，其餘頁面仍是靜態。adapter 會產生自己的 Worker 入口，要把 `worker/index.ts` 的 `/api/inquiry` 搬進 Astro 的 API route（`src/pages/api/inquiry.ts`），並把 `wrangler.jsonc` 的 `main` 改指向 adapter 的輸出。
 2. `keystatic.config.ts` 把 `storage` 改成：
    ```ts
    storage: { kind: 'github', repo: 'samwi-dev/oxy-design-website' }
    ```
-3. 本機 `npm run dev` 打開 `/keystatic`，依畫面建立 GitHub App，會產生 `KEYSTATIC_GITHUB_CLIENT_ID`、`KEYSTATIC_GITHUB_CLIENT_SECRET`、`KEYSTATIC_SECRET`、`PUBLIC_KEYSTATIC_GITHUB_APP_SLUG`，填進 Cloudflare Pages 的環境變數（Secret）。
+3. 本機 `npm run dev` 打開 `/keystatic`，依畫面建立 GitHub App，會產生 `KEYSTATIC_GITHUB_CLIENT_ID`、`KEYSTATIC_GITHUB_CLIENT_SECRET`、`KEYSTATIC_SECRET`、`PUBLIC_KEYSTATIC_GITHUB_APP_SLUG`，填進 Worker 的 Secrets。
 4. 部署後到 `https://oxydesigns.com/keystatic` 用 GitHub 登入編輯。
 
 ## 舊站
 
-`legacy/` 是舊版單頁網站（`main` 分支根目錄的 `index.html` 由 GitHub Pages 提供）。本分支合併進 `main` 後根目錄不再有 `index.html`，GitHub Pages 舊網址會失效；請先完成 Cloudflare Pages 部署與網域切換，再決定是否關閉 GitHub Pages。`legacy/build.py` 的路徑仍指向舊結構，僅供存檔。
+`legacy/` 是舊版單頁網站（`main` 分支根目錄的 `index.html` 由 GitHub Pages 提供）。本分支合併進 `main` 後根目錄不再有 `index.html`，GitHub Pages 舊網址會失效；請先完成 Cloudflare Worker 部署與網域切換，再決定是否關閉 GitHub Pages。`legacy/build.py` 的路徑仍指向舊結構，僅供存檔。

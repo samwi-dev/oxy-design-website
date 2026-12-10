@@ -1,8 +1,8 @@
 {
   "items": [
-    { "value": "carry", "zh": "背負", "en": "Carry" },
-    { "value": "soft-goods", "zh": "軟件", "en": "Soft goods" },
-    { "value": "brand", "zh": "品牌", "en": "Brand" },
-    { "value": "oem", "zh": "OEM", "en": "OEM" }
+    { "value": "bags", "zh": "包袋", "en": "Bags" },
+    { "value": "apparel", "zh": "服裝", "en": "Apparel" },
+    { "value": "outdoor-gear", "zh": "戶外裝備", "en": "Outdoor gear" },
+    { "value": "accessories", "zh": "配件", "en": "Accessories" }
   ]
 }

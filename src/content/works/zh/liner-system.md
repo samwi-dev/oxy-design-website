@@ -3,12 +3,13 @@ title: 模組內袋系統
 summary: 一套可在不同背包之間移動的內袋模組，讓收納跟著人走。（範例內容，非真實作品）
 order: 2
 year: 2025
-category: soft-goods
+category: accessories
 client: 範例品牌 Sample Brand
 role: 系統設計
 services:
-  - 軟件設計
-  - 材料研究
+  - product-design
+  - 3d-prototyping
+  - brand
 featured: true
 cover:
   src: /images/works/liner-system/cover.jpg

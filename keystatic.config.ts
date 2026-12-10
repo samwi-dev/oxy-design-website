@@ -2,9 +2,10 @@
 // while `npm run dev` is running. Local mode writes straight to the repo files.
 // GitHub mode (edit on the live site): see README「切換到 GitHub 模式」.
 import { config, collection, singleton, fields } from '@keystatic/core';
-// Category list: single source, edited via the「作品分類」singleton below.
+// Category + service lists: single sources, edited via the singletons below.
 // After saving new categories, restart `npm run dev` to refresh the dropdown.
 import categories from './src/content/settings/categories.json';
+import services from './src/content/settings/services.json';
 
 type Lang = 'zh' | 'en';
 const L = (lang: Lang, zh: string, en: string) => (lang === 'zh' ? `${zh}` : `${en}`);
@@ -91,9 +92,9 @@ const work = (lang: Lang) =>
       }),
       client: fields.text({ label: '客戶 Client' }),
       role: fields.text({ label: '角色 Role' }),
-      services: fields.array(fields.text({ label: '服務 Service' }), {
-        label: '服務項目 Services',
-        itemLabel: (p) => p.value,
+      services: fields.multiselect({
+        label: '服務標籤 Services（可複選）',
+        options: services.items.map((c) => ({ label: `${c.zh} ${c.en}`, value: c.value })),
       }),
       featured: fields.checkbox({ label: '精選 Featured（首頁與作品頁滿版展示）' }),
       cover: coverFields('works'),
@@ -163,25 +164,26 @@ const home = (lang: Lang) =>
     },
   });
 
-const categorySettings = singleton({
-  label: '作品分類 Categories',
-  path: 'src/content/settings/categories',
-  format: { data: 'json' },
-  schema: {
-    items: fields.array(
-      fields.object({
-        value: fields.text({
-          label: '代碼 Value',
-          description: '英文小寫加連字號，例如 soft-goods。已被作品使用的代碼改名前，先把作品改到別的分類。',
-          validation: { length: { min: 1 }, pattern: { regex: /^[a-z0-9-]+$/, message: '只能用 a-z 0-9 -' } },
+const listSettings = (label: string, file: string, hint: string) =>
+  singleton({
+    label,
+    path: `src/content/settings/${file}`,
+    format: { data: 'json' },
+    schema: {
+      items: fields.array(
+        fields.object({
+          value: fields.text({
+            label: '代碼 Value',
+            description: '英文小寫加連字號，例如 outdoor-gear。已被作品使用的代碼改名前，先把作品改掉。',
+            validation: { length: { min: 1 }, pattern: { regex: /^[a-z0-9-]+$/, message: '只能用 a-z 0-9 -' } },
+          }),
+          zh: fields.text({ label: '中文名稱' }),
+          en: fields.text({ label: 'English label' }),
         }),
-        zh: fields.text({ label: '中文名稱' }),
-        en: fields.text({ label: 'English label' }),
-      }),
-      { label: '分類 Categories（順序即篩選按鈕順序）', itemLabel: (p) => `${p.fields.zh.value} / ${p.fields.en.value}` },
-    ),
-  },
-});
+        { label: hint, itemLabel: (p) => `${p.fields.zh.value} / ${p.fields.en.value}` },
+      ),
+    },
+  });
 
 const about = (lang: Lang) =>
   singleton({
@@ -207,11 +209,14 @@ export default config({
   ui: {
     brand: { name: 'Oxy design' },
     navigation: {
-      '作品 Works': ['worksZh', 'worksEn', 'categories'],
+      '作品 Works': ['worksZh', 'worksEn', 'categories', 'services'],
       '誌 Journal': ['journalZh', 'journalEn'],
       '頁面 Pages': ['homeZh', 'homeEn', 'aboutZh', 'aboutEn'],
     },
   },
   collections: { worksZh: work('zh'), worksEn: work('en'), journalZh: journal('zh'), journalEn: journal('en') },
-  singletons: { categories: categorySettings, homeZh: home('zh'), homeEn: home('en'), aboutZh: about('zh'), aboutEn: about('en') },
+  singletons: {
+    categories: listSettings('作品分類 Categories', 'categories', '分類（單選；順序即篩選按鈕順序）'),
+    services: listSettings('服務標籤 Services', 'services', '服務標籤（可複選；順序即標籤順序）'),
+    homeZh: home('zh'), homeEn: home('en'), aboutZh: about('zh'), aboutEn: about('en') },
 });

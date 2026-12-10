@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import FrameFull from '../components/FrameFull.astro';
 import LongForm from '../components/LongForm.astro';
-import { t, href, catLabel, type Lang } from '../lib/i18n';
+import { t, href, catLabel, serviceLabel, type Lang } from '../lib/i18n';
 import { getWorks, slugOf, pad, type Work } from '../lib/works';
 export interface Props { lang: Lang; work: Work }
 const { lang, work } = Astro.props;
@@ -24,7 +24,7 @@ const next = all[(idx + 1) % all.length];
       <div><dt class="lbl">{t(lang, 'client')}</dt><dd>{d.client}</dd></div>
       <div><dt class="lbl">{t(lang, 'year')}</dt><dd>{d.year}</dd></div>
       <div><dt class="lbl">{t(lang, 'role')}</dt><dd>{d.role}</dd></div>
-      <div><dt class="lbl">{t(lang, 'services')}</dt><dd>{d.services.join(' · ')}</dd></div>
+      <div><dt class="lbl">{t(lang, 'services')}</dt><dd><ul class="tags">{d.services.map((v) => <li>{serviceLabel(v, lang)}</li>)}</ul></dd></div>
     </dl>
   </div>
 

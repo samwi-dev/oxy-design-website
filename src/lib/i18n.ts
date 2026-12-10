@@ -1,4 +1,5 @@
 import categories from '../content/settings/categories.json';
+import services from '../content/settings/services.json';
 export type Lang = 'zh' | 'en';
 export const LANGS: Lang[] = ['zh', 'en'];
 
@@ -11,11 +12,14 @@ export function switchPath(pathname: string, to: Lang): string {
   return to === 'en' ? `/en${bare === '/' ? '/' : bare}` : bare;
 }
 
-// Work categories: single source is src/content/settings/categories.json
-// (editable in Keystatic as「作品分類 Categories」). Keystatic options, the
-// content schema and these labels all read that one file.
+// Work category (one per work) and service tags (several per work). Single
+// sources: src/content/settings/categories.json and services.json, editable in
+// Keystatic as「作品分類」and「服務標籤」. Keystatic options, the content
+// schema and these labels all read those files.
 export const CATEGORIES = categories.items;
 export const catLabel = (value: string, lang: Lang) => CATEGORIES.find((c) => c.value === value)?.[lang] ?? value;
+export const SERVICES = services.items;
+export const serviceLabel = (value: string, lang: Lang) => SERVICES.find((c) => c.value === value)?.[lang] ?? value;
 
 export const INQUIRY_TYPES = [
   { value: 'product', zh: '產品設計', en: 'Product design' },
@@ -43,6 +47,7 @@ const dict = {
   inquiryBand: { zh: '有產品想做出來？', en: 'Have something to make?' },
   projects: { zh: '個專案', en: 'projects' },
   all: { zh: '全部', en: 'All' },
+  allServices: { zh: '所有服務', en: 'All services' },
   grid: { zh: '格狀', en: 'Grid' },
   list: { zh: '列表', en: 'List' },
   archive: { zh: '更多作品', en: 'Archive' },

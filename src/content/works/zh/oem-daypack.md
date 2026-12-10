@@ -3,13 +3,12 @@ title: OEM 日用背包產線
 summary: 為代工客戶規劃的日用背包系列，從規格書到大貨驗收。（範例內容，非真實作品）
 order: 3
 year: 2024
-category: oem
+category: outdoor-gear
 client: 範例代工客戶
 role: OEM / ODM 開發
 services:
-  - 規格書
-  - 工廠對接
-  - 品質管理
+  - tech-pack
+  - oem-odm
 featured: false
 cover:
   src: /images/works/oem-daypack/cover.jpg

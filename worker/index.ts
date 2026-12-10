@@ -1,11 +1,17 @@
 /// <reference types="@cloudflare/workers-types" />
+// Worker entry (Cloudflare Workers + static assets, see wrangler.jsonc).
+// Only /api/* reaches this code (assets.run_worker_first); everything else is
+// served from ./dist by the assets layer, including 404.html pages.
+//
 // POST /api/inquiry: validate -> verify Turnstile -> insert into D1 -> optional email.
-// Bindings / env (Cloudflare Pages settings; locally from wrangler.toml + .dev.vars):
+// Bindings / env (wrangler.jsonc + Worker secrets; locally .dev.vars):
+//   ASSETS                static assets (./dist)
 //   DB                    D1 database "inquiries"
 //   TURNSTILE_SECRET_KEY  required (test key in .dev.vars.example)
 //   RESEND_API_KEY, NOTIFY_TO, NOTIFY_FROM   optional; email is skipped when unset
 
 interface Env {
+  ASSETS: Fetcher;
   DB: D1Database;
   TURNSTILE_SECRET_KEY?: string;
   RESEND_API_KEY?: string;
@@ -80,7 +86,7 @@ async function notify(env: Env, id: number, d: Input) {
   return res.ok;
 }
 
-export const onRequestPost: PagesFunction<Env> = async ({ request, env, waitUntil }) => {
+async function handleInquiry(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
   let raw: Record<string, unknown>;
   try {
     const type = request.headers.get('content-type') || '';
@@ -106,13 +112,23 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env, waitUnti
     .first<{ id: number }>();
   const id = row!.id;
 
-  waitUntil(
+  ctx.waitUntil(
     notify(env, id, data)
       .then(async (sent) => { if (sent) await env.DB.prepare('UPDATE inquiries SET notified = 1 WHERE id = ?1').bind(id).run(); })
       .catch((e) => console.error('notify error', e)),
   );
 
   return json({ ok: true, id });
-};
+}
 
-export const onRequest: PagesFunction<Env> = () => json({ ok: false, error: 'method_not_allowed' }, 405);
+export default {
+  async fetch(request, env, ctx) {
+    const { pathname } = new URL(request.url);
+    if (pathname === '/api/inquiry' || pathname === '/api/inquiry/') {
+      if (request.method !== 'POST') return json({ ok: false, error: 'method_not_allowed' }, 405);
+      return handleInquiry(request, env, ctx);
+    }
+    if (pathname.startsWith('/api/')) return json({ ok: false, error: 'not_found' }, 404);
+    return env.ASSETS.fetch(request);
+  },
+} satisfies ExportedHandler<Env>;
