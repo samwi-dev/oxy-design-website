@@ -7,7 +7,8 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@400&family=Noto+Sans+TC:wght@300..500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@ibm/plex-sans-tc@1.1.1/css/ibm-plex-sans-tc-default.min.css" rel="stylesheet">
 <link rel="stylesheet" href="../src/styles/tokens.css">
 <style>
 *,*::before,*::after{box-sizing:border-box}
@@ -54,13 +55,14 @@ section.screen{padding:var(--space-8) 0;border-top:1px solid var(--color-line)}
 .ph{display:grid;place-items:center;font-family:var(--font-mono);font-size:8px;letter-spacing:.08em;text-transform:uppercase;color:var(--color-fg-4)}
 .pin{position:absolute;width:16px;height:16px;border-radius:50%;background:var(--color-accent);color:var(--color-ink-0);font-family:var(--font-mono);font-size:9px;display:grid;place-items:center;z-index:3}
 .vid{background:repeating-linear-gradient(135deg,#1e1d1b 0 10px,#191816 10px 20px)}
+.still{background:radial-gradient(70% 80% at 65% 40%,#3a3834,#1a1917 70%);display:grid;place-items:center;font-family:var(--font-mono);font-size:8px;letter-spacing:.08em;text-transform:uppercase;color:var(--color-fg-4)}
 .f1{flex:1}
 .dash{border-bottom:1px dashed var(--color-line-strong);padding:6px 0}
 .dot{width:5px;height:5px;border-radius:50%;background:var(--color-accent);display:inline-block}
 .btnw{height:18px;border-radius:3px;background:var(--color-fg-2);display:flex;align-items:center;justify-content:space-between;padding:0 6px;font-family:var(--font-mono);font-size:7px;color:var(--color-ink-0);text-transform:uppercase}
 .btnw.acc{background:var(--color-accent)}
-.paper{background:var(--color-ivory-2)}
-.paper .ln{background:rgb(11 11 10 / .25)}.paper .hd{background:rgb(11 11 10 / .7)}.paper .tag{color:rgb(11 11 10 / .5)}
+.paper{background:var(--color-paper)}
+.paper .ln{background:var(--color-on-paper-4)}.paper .ln.b{background:var(--color-on-paper-3)}.paper .hd{background:var(--color-on-paper-2)}.paper .tag{color:var(--color-on-paper-3)}.paper .dash{border-color:var(--color-paper-line-strong)}.paper .g{background:var(--color-paper-2)}.paper .ph{color:var(--color-on-paper-3)}.paper .tag.lk{color:var(--color-accent-on-paper)}
 </style>
 </head>
 <body>
@@ -72,17 +74,17 @@ section.screen{padding:var(--space-8) 0;border-top:1px solid var(--color-line)}
 
   <!-- HOME ------------------------------------------------------------ -->
   <section class="screen" id="home">
-    <div class="sh"><div><span class="lbl brk">01 / Home</span><h2>Home</h2></div><span class="lbl">/zh-tw/ &middot; /en/</span></div>
+    <div class="sh"><div><span class="lbl brk">01 / Home</span><h2>Home</h2></div><span class="lbl">oxydesigns.com/ &middot; /en/</span></div>
     <div class="pair">
       <div class="dev d"><div class="lbl cap">Desktop 1440</div>
         <div class="frame">
           <!-- hero -->
           <div class="p" style="height:470px;position:relative">
-            <div class="vid" style="position:absolute;inset:6px;border-radius:4px"></div>
+            <div class="still" style="position:absolute;inset:6px;border-radius:4px">static hero image &middot; video slot optional later</div>
             <span class="pin" style="left:14px;top:14px">1</span>
             <div class="row" style="position:relative;padding:6px;justify-content:space-between">
               <div class="row"><div class="gl" style="width:70px;height:26px"></div><div class="gl row" style="height:26px;padding:0 10px;gap:10px;align-items:center"><span class="tag">Work</span><span class="tag">Studio</span><span class="tag">Journal</span></div></div>
-              <div class="gl row" style="height:26px;padding:0 10px;gap:12px;align-items:center"><span class="tag">[ 中 / EN ]</span><span class="tag" style="color:var(--color-fg)">Inquiry 11:42</span></div>
+              <div class="gl row" style="height:26px;padding:0 10px;gap:12px;align-items:center"><span class="tag">[ 中 / EN ]</span><span class="tag" style="color:var(--color-fg)">Inquiry &middot; Taipei 11:42</span></div>
             </div>
             <div class="gl" style="position:relative;margin:0 6px;width:220px;padding:8px"><div class="ln s" style="width:90%"></div><div class="ln s" style="width:60%;margin-top:4px"></div></div>
             <span class="pin" style="left:26px;bottom:110px">2</span>
@@ -120,7 +122,7 @@ section.screen{padding:var(--space-8) 0;border-top:1px solid var(--color-line)}
           </div>
           <!-- footer -->
           <div class="row" style="padding:20px;gap:30px;position:relative"><span class="pin" style="left:4px;top:4px">7</span>
-            <span class="tag" style="flex:1">[ Oxy ]</span>
+            <span class="tag" style="flex:1">[ Oxy ] oxydesigns.com</span>
             <div class="col" style="flex:1"><span class="tag">Discover</span><div class="ln s"></div><div class="ln s"></div></div>
             <div class="col" style="flex:1"><span class="tag">Social</span><div class="ln s"></div><div class="ln s"></div></div>
             <div class="col" style="flex:1"><span class="tag">Language</span><span class="tag" style="color:var(--color-fg)">繁中 / EN</span></div>
@@ -130,7 +132,7 @@ section.screen{padding:var(--space-8) 0;border-top:1px solid var(--color-line)}
       <div class="dev m"><div class="lbl cap">Mobile 390</div>
         <div class="frame">
           <div class="p" style="height:520px;position:relative">
-            <div class="vid" style="position:absolute;inset:6px;border-radius:4px"></div>
+            <div class="still" style="position:absolute;inset:6px;border-radius:4px;place-items:end center;padding-bottom:12px">static hero image</div>
             <div class="gl row" style="position:relative;height:28px;padding:0 8px;justify-content:space-between;align-items:center"><span class="tag" style="color:var(--color-fg)">Oxy</span><span class="tag">Menu &middot;:·</span></div>
             <div class="gl" style="position:relative;margin-top:6px;padding:8px"><div class="ln s"></div><div class="ln s" style="width:60%;margin-top:4px"></div></div>
             <div style="position:absolute;left:18px;right:30px;top:52%"><div class="hd xl"></div><div class="hd xl" style="margin-top:6px;width:80%"></div><div class="hd xl" style="margin-top:6px;width:50%"></div></div>
@@ -143,20 +145,20 @@ section.screen{padding:var(--space-8) 0;border-top:1px solid var(--color-line)}
         </div>
       </div>
       <div class="notes"><ol>
-        <li>Glass nav over 8px-framed hero: logo pill, nav pill, right pill holds [ 中 / EN ] + Inquiry with Taipei time. Tagline panel under logo.</li>
-        <li>Full-bleed muted loop video; display headline bottom-left, light weight. Mobile: headline mid-screen.</li>
+        <li>Glass nav over 8px-framed hero: logo pill, nav pill, right pill holds [ 中 / EN ] + Inquiry with Taipei studio time (Asia/Taipei). [ 中 / EN ] links <code>/</code> &harr; <code>/en/</code>, no auto-redirect. Tagline panel under logo.</li>
+        <li>Full-bleed static hero image (no footage yet); muted-loop video stays an optional future variant in the same slot. Display headline bottom-left, light weight. Mobile: headline mid-screen.</li>
         <li>Centered statement: [ label ], two-tone heading (2nd clause at 50%), short paragraph in 680 column.</li>
         <li>Process 01–03 numbered cards (Research / Develop / Produce). Mobile becomes a swipe carousel.</li>
         <li>Selected work: large media + accordion list; hovering a title swaps the media (reveal 600ms).</li>
         <li>Inquiry band, one accent CTA per page; opens the modal, no page change.</li>
-        <li>Footer: mono column headings, language switch repeated.</li>
+        <li>Footer: mono column headings, language switch repeated (繁中 <code>/</code> &middot; EN <code>/en/</code>), oxydesigns.com.</li>
       </ol></div>
     </div>
   </section>
 
   <!-- WORK INDEX -------------------------------------------------------- -->
   <section class="screen" id="work">
-    <div class="sh"><div><span class="lbl brk">02 / Work index</span><h2>Work index</h2></div><span class="lbl">/work &middot; content/work/*.md</span></div>
+    <div class="sh"><div><span class="lbl brk">02 / Work index</span><h2>Work index</h2></div><span class="lbl">/work/ &middot; /en/work/ &middot; content/work/*.md</span></div>
     <div class="pair">
       <div class="dev d"><div class="lbl cap">Desktop 1440</div>
         <div class="frame">
@@ -205,12 +207,12 @@ section.screen{padding:var(--space-8) 0;border-top:1px solid var(--color-line)}
 
   <!-- CASE STUDY -------------------------------------------------------- -->
   <section class="screen" id="case">
-    <div class="sh"><div><span class="lbl brk">03 / Case study</span><h2>Single case study</h2></div><span class="lbl">/work/[slug] &middot; Markdown per language</span></div>
+    <div class="sh"><div><span class="lbl brk">03 / Case study</span><h2>Single case study</h2></div><span class="lbl">/work/[slug]/ &middot; /en/work/[slug]/ &middot; Markdown per language</span></div>
     <div class="pair">
       <div class="dev d"><div class="lbl cap">Desktop 1440</div>
         <div class="frame">
           <div class="p" style="height:380px;position:relative">
-            <div class="vid" style="position:absolute;inset:6px;border-radius:4px"></div>
+            <div class="still" style="position:absolute;inset:6px;border-radius:4px;place-items:end center;padding-bottom:14px">static hero image</div>
             <span class="pin" style="left:14px;top:40px">1</span>
             <div class="row" style="position:relative;padding:6px;justify-content:space-between"><div class="gl" style="width:220px;height:26px"></div><div class="gl" style="width:150px;height:26px"></div></div>
             <div style="position:absolute;left:0;right:0;top:44%;text-align:center"><span class="tag">[ Case 01 &middot; Carry ]</span><div class="hd xl" style="width:44%;margin:10px auto 0"></div></div>
@@ -218,24 +220,28 @@ section.screen{padding:var(--space-8) 0;border-top:1px solid var(--color-line)}
           <div class="row" style="padding:24px 20px;gap:20px;border-bottom:1px dashed var(--color-line-strong);position:relative"><span class="pin" style="left:4px;top:4px">2</span>
             <div class="col f1"><span class="tag">Client</span><div class="ln b" style="width:60%"></div></div><div class="col f1"><span class="tag">Year</span><div class="ln b" style="width:30%"></div></div><div class="col f1"><span class="tag">Role</span><div class="ln b" style="width:70%"></div></div><div class="col f1"><span class="tag">Services</span><div class="ln b" style="width:80%"></div></div>
           </div>
-          <div style="width:68%;margin:40px auto 0;position:relative"><span class="pin" style="left:-24px;top:0">3</span>
-            <div class="row" style="justify-content:space-between"><span class="tag">Contents</span><span class="tag">4 sections</span></div>
-            <div class="dash row" style="gap:12px"><span class="tag">01</span><div class="ln" style="width:40%"></div></div>
-            <div class="dash row" style="gap:12px"><span class="tag">02</span><div class="ln" style="width:30%"></div></div>
-            <div class="dash row" style="gap:12px"><span class="tag">03</span><div class="ln" style="width:45%"></div></div>
-            <div class="dash row" style="gap:12px"><span class="tag">04</span><div class="ln" style="width:25%"></div></div>
+          <div class="paper" style="margin:6px;padding:40px 0;border-radius:4px;position:relative"><span class="pin" style="left:8px;top:8px">3</span>
+            <div style="width:68%;margin:0 auto">
+              <div class="row" style="justify-content:space-between"><span class="tag">Contents</span><span class="tag">4 sections</span></div>
+              <div class="dash row" style="gap:12px"><span class="tag">01</span><div class="ln b" style="width:40%"></div></div>
+              <div class="dash row" style="gap:12px"><span class="tag">02</span><div class="ln b" style="width:30%"></div></div>
+              <div class="dash row" style="gap:12px"><span class="tag">03</span><div class="ln b" style="width:45%"></div></div>
+              <div class="dash row" style="gap:12px"><span class="tag">04</span><div class="ln b" style="width:25%"></div></div>
+            </div>
+            <div style="width:68%;margin:36px auto 0;position:relative"><span class="pin" style="left:-24px;top:0">4</span>
+              <span class="tag">[ 01 ]</span><div class="hd" style="width:45%;margin-top:8px"></div>
+              <div class="col" style="margin-top:12px"><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln" style="width:60%"></div></div>
+              <div class="col" style="margin-top:14px"><div class="ln"></div><div class="ln"></div><div class="ln" style="width:40%"></div><span class="tag lk">link &middot; accent-on-paper</span></div>
+              <div class="g ph" style="height:90px;margin-top:16px">inline figure &middot; paper-2</div>
+            </div>
           </div>
-          <div style="width:68%;margin:40px auto 0;position:relative"><span class="pin" style="left:-24px;top:0">4</span>
-            <div class="hd" style="width:45%"></div>
-            <div class="col" style="margin-top:12px"><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln" style="width:60%"></div></div>
-          </div>
-          <div class="g ph" style="height:260px;margin:30px 6px;position:relative"><span class="pin" style="left:8px;top:8px">5</span>full-bleed image / video (8px frame)</div>
+          <div class="g ph" style="height:260px;margin:30px 6px;position:relative"><span class="pin" style="left:8px;top:8px">5</span>full-bleed image on ink (8px frame)</div>
           <div class="row" style="width:84%;margin:0 auto;gap:10px;position:relative"><span class="pin" style="left:-24px;top:0">6</span>
             <div class="col" style="flex:1"><div class="g ph" style="height:150px">detail</div><span class="tag">[ Fig. 02 ] caption</span></div>
             <div class="col" style="flex:1"><div class="g ph" style="height:150px">detail</div><span class="tag">[ Fig. 03 ]</span></div>
           </div>
-          <div class="paper" style="margin:40px 6px 0;padding:40px 0;border-radius:4px;position:relative"><span class="pin" style="left:8px;top:8px">7</span>
-            <div style="width:68%;margin:0 auto"><span class="tag">[ Result ]</span><div class="hd" style="width:50%;margin-top:10px"></div><div class="col" style="margin-top:12px"><div class="ln"></div><div class="ln"></div><div class="ln" style="width:70%"></div></div></div>
+          <div class="paper" style="margin:30px 6px 0;padding:40px 0;border-radius:4px;position:relative"><span class="pin" style="left:8px;top:8px">7</span>
+            <div style="width:68%;margin:0 auto"><span class="tag">[ 02 ]</span><div class="hd" style="width:40%;margin-top:8px"></div><div class="col" style="margin-top:12px;margin-bottom:28px"><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln" style="width:55%"></div></div><span class="tag">[ Result ]</span><div class="hd" style="width:50%;margin-top:10px"></div><div class="col" style="margin-top:12px"><div class="ln"></div><div class="ln"></div><div class="ln" style="width:70%"></div></div></div>
           </div>
           <div class="row" style="margin:6px;gap:6px;position:relative"><span class="pin" style="left:8px;top:8px">8</span>
             <div class="g f1" style="padding:30px 20px"><span class="tag">&larr; Previous</span><div class="hd" style="width:60%;margin-top:8px;opacity:.6"></div></div>
@@ -245,26 +251,28 @@ section.screen{padding:var(--space-8) 0;border-top:1px solid var(--color-line)}
       </div>
       <div class="dev m"><div class="lbl cap">Mobile 390</div>
         <div class="frame">
-          <div class="p" style="height:420px;position:relative"><div class="vid" style="position:absolute;inset:6px;border-radius:4px"></div>
+          <div class="p" style="height:420px;position:relative"><div class="still" style="position:absolute;inset:6px;border-radius:4px"></div>
             <div class="gl" style="position:relative;height:28px"></div>
             <div style="position:absolute;left:18px;right:18px;bottom:30px"><span class="tag">[ Case 01 ]</span><div class="hd xl" style="margin-top:8px"></div><div class="hd xl" style="margin-top:6px;width:60%"></div></div></div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:18px 16px;border-bottom:1px dashed var(--color-line-strong)">
             <div class="col"><span class="tag">Client</span><div class="ln b"></div></div><div class="col"><span class="tag">Year</span><div class="ln b" style="width:40%"></div></div><div class="col"><span class="tag">Role</span><div class="ln b"></div></div><div class="col"><span class="tag">Services</span><div class="ln b"></div></div></div>
-          <div class="g row" style="margin:12px 16px;padding:8px;justify-content:space-between"><span class="tag">Contents (4)</span><span class="tag">+</span></div>
-          <div style="padding:16px"><div class="hd" style="width:70%"></div><div class="col" style="margin-top:10px"><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln" style="width:50%"></div></div></div>
-          <div class="g ph" style="height:200px;margin:6px">full-bleed</div>
-          <div style="padding:16px"><div class="col"><div class="ln"></div><div class="ln"></div><div class="ln" style="width:60%"></div></div></div>
+          <div class="paper" style="margin:6px;border-radius:4px;padding:12px 10px 20px">
+            <div class="g row" style="padding:8px;justify-content:space-between"><span class="tag">Contents (4)</span><span class="tag">+</span></div>
+            <div style="padding:16px 6px 0"><span class="tag">[ 01 ]</span><div class="hd" style="width:70%;margin-top:6px"></div><div class="col" style="margin-top:10px"><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln" style="width:50%"></div></div><span class="tag lk" style="display:block;margin-top:8px">link</span></div>
+          </div>
+          <div class="g ph" style="height:200px;margin:6px">full-bleed on ink</div>
+          <div class="paper" style="margin:6px;border-radius:4px;padding:16px"><span class="tag">[ 02 ]</span><div class="col" style="margin-top:8px"><div class="ln"></div><div class="ln"></div><div class="ln" style="width:60%"></div></div></div>
           <div class="g" style="margin:6px;padding:20px 12px"><span class="tag">Next &rarr;</span><div class="hd" style="width:70%;margin-top:8px"></div></div>
         </div>
       </div>
       <div class="notes"><ol>
-        <li>Case hero: video or still in the 8px frame, centered label + title. Same nav as Home.</li>
-        <li>Meta strip in mono labels: Client / Year / Role / Services, dashed rule below.</li>
-        <li>Numbered contents list (anchors), like the reference article ToC. Collapses on mobile.</li>
-        <li>Body in the 680px measure; h2 per section, numbered.</li>
-        <li>Media breaks out to full bleed between text sections.</li>
-        <li>Two-up detail images with bracketed figure captions.</li>
-        <li>Optional inverted "paper" block for results / quote (open question 01).</li>
+        <li>Case hero: static still in the 8px frame (video slot optional later), centered label + title. Same nav as Home.</li>
+        <li>Meta strip on ink in mono labels: Client / Year / Role / Services, dashed rule below.</li>
+        <li>Long-form starts on ivory paper (<code>data-surface="paper"</code>): numbered contents list (anchors), collapses on mobile.</li>
+        <li>Body on paper in the 680px measure; h2 per section, numbered; links in accent-on-paper; inline figures on paper-2.</li>
+        <li>Full-bleed media breaks back out to ink between text sections.</li>
+        <li>Two-up detail images on ink with bracketed figure captions.</li>
+        <li>Body resumes on paper; closes with results / quote.</li>
         <li>Previous / next project as two large glass tiles.</li>
       </ol></div>
     </div>
@@ -276,7 +284,7 @@ section.screen{padding:var(--space-8) 0;border-top:1px solid var(--color-line)}
     <div class="pair">
       <div class="dev d"><div class="lbl cap">Desktop 1440 (open over any page)</div>
         <div class="frame" style="height:520px">
-          <div class="vid" style="position:absolute;inset:6px;border-radius:4px;opacity:.6"></div>
+          <div class="still" style="position:absolute;inset:6px;border-radius:4px;opacity:.6"></div>
           <div class="row" style="position:relative;padding:12px"><div class="gl" style="width:70px;height:26px"></div><div class="gl" style="width:160px;height:26px"></div></div>
           <div style="position:absolute;top:12px;right:12px;width:250px" class="col">
             <div class="gl" style="padding:12px;background:var(--glass-bg);position:relative"><span class="pin" style="left:-22px;top:6px">1</span>
@@ -295,7 +303,7 @@ section.screen{padding:var(--space-8) 0;border-top:1px solid var(--color-line)}
       </div>
       <div class="dev m"><div class="lbl cap">Mobile 390 (full sheet)</div>
         <div class="frame" style="height:600px">
-          <div class="vid" style="position:absolute;inset:0;opacity:.5;filter:blur(2px)"></div>
+          <div class="still" style="position:absolute;inset:0;opacity:.5;filter:blur(2px)"></div>
           <div class="col" style="position:relative;padding:6px">
             <div class="gl row" style="height:30px;padding:0 8px;align-items:center;background:var(--glass-bg)"><span class="tag" style="color:var(--color-fg)">&larr; Back</span></div>
             <div class="gl" style="padding:12px;background:var(--glass-bg)">
@@ -313,7 +321,7 @@ section.screen{padding:var(--space-8) 0;border-top:1px solid var(--color-line)}
       </div>
       <div class="notes"><ol>
         <li>Glass panel top-right, page stays visible (no heavy dim). Opens from nav "Inquiry" or any CTA, ESC / &times; closes, focus trapped, URL gets <code>#inquiry</code>.</li>
-        <li>Fields: name, email, company, inquiry type (chip radios), message. Bilingual labels follow the active language only on the live site; both shown here for review.</li>
+        <li>Fields: name, email, company, inquiry type (chip radios), message. No budget or timeline fields. Bilingual labels follow the active language only on the live site; both shown here for review.</li>
         <li>Cloudflare Turnstile slot, managed mode.</li>
         <li>Submit is a separate accent button under the panel (reference pattern). Disabled + pulse while sending.</li>
         <li>Success replaces the panel content with a [ Sent ] note; errors show inline under the field, dashed rule turns red.</li>

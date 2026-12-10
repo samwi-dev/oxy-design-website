@@ -8,6 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@400;500&family=Noto+Sans+TC:wght@100..900&display=swap" rel="stylesheet">
+<!-- IBM Plex Sans TC: not on Google Fonts / Fontsource; board preview pulls IBM's official package from jsDelivr -->
+<link href="https://cdn.jsdelivr.net/npm/@ibm/plex-sans-tc@1.1.1/css/ibm-plex-sans-tc-default.min.css" rel="stylesheet">
 <!-- Board consumes the real draft tokens so it can never drift from them -->
 <link rel="stylesheet" href="../src/styles/tokens.css">
 <style>
@@ -220,12 +222,29 @@ table.kv{width:100%;border-collapse:collapse;font-size:var(--text-small)}
 .modal .send{width:100%;height:44px}
 .turnstile{font-family:var(--font-mono);font-size:10px;color:var(--color-fg-3);padding:10px 0 0}
 
+/* paper reading block */
+.paper-demo{margin-top:var(--space-4);border-radius:var(--radius);padding:var(--space-8) var(--gutter)}
+.paper-demo .in{max-width:var(--measure);margin:0 auto}
+.paper-demo h3{font-size:var(--text-h3);font-weight:var(--weight-book);line-height:var(--leading-heading);margin:var(--space-3) 0 var(--space-4)}
+.paper-demo p{font-size:var(--text-body-lg);line-height:1.6;color:var(--color-fg-2);margin:0 0 var(--space-4)}
+.paper-demo p.cjk{line-height:var(--leading-cjk-body)}
+.paper-demo a{color:var(--color-link);text-underline-offset:3px}
+.paper-demo .fig{background:var(--color-paper-2);border-radius:var(--radius);height:120px;display:grid;place-items:center;margin:var(--space-5) 0 var(--space-2)}
+.paper-demo .kv td{border-color:var(--color-line)}
+.noto{font-family:"Noto Sans TC",sans-serif!important}
+.plex{font-family:"IBM Plex Sans TC",sans-serif!important}
+.cjkcmp .big{font-size:var(--text-h2)!important;line-height:var(--leading-cjk-heading)}
+.cjkcmp{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4)}
+@media (max-width:560px){.cjkcmp{grid-template-columns:1fr}}
+.urlmap td:first-child{white-space:nowrap}
+
 /* questions */
 ol.q{margin:0;padding:0;list-style:none;counter-reset:q;display:grid;gap:var(--space-2)}
 ol.q li{counter-increment:q;display:grid;grid-template-columns:56px 1fr;gap:var(--space-3);padding:var(--space-4);background:var(--color-ink-1);border-radius:var(--radius)}
 ol.q li::before{content:counter(q,decimal-leading-zero);font-family:var(--font-mono);font-size:var(--text-label);color:var(--color-accent)}
 ol.q b{font-weight:var(--weight-regular)}
 ol.q p{margin:4px 0 0;color:var(--color-fg-3)}
+ol.q .ok{font-family:var(--font-mono);font-size:var(--text-label-xs);letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--color-accent);margin-right:8px}
 
 footer.bf{padding:var(--space-8) 0;border-top:1px solid var(--color-line);display:flex;justify-content:space-between;gap:var(--space-4);flex-wrap:wrap}
 
@@ -238,7 +257,7 @@ footer.bf{padding:var(--space-8) 0;border-top:1px solid var(--color-line);displa
   <div class="topbar-in">
     <div class="glass brand"><span class="brand-dot"></span>Oxy / Style board</div>
     <nav class="glass toc" aria-label="Sections">
-      <a href="#shots">01 Reference</a><a href="#color">02 Color</a><a href="#font">03 Fonts</a><a href="#scale">04 Scale</a><a href="#labels">05 Labels</a><a href="#grid">06 Grid</a><a href="#motion">07 Motion</a><a href="#lang">08 Language</a><a href="#modal">09 Inquiry</a><a href="#questions">10 Questions</a><a href="wireframes.html">Wireframes →</a>
+      <a href="#shots">01 Reference</a><a href="#color">02 Color</a><a href="#font">03 Fonts</a><a href="#scale">04 Scale</a><a href="#labels">05 Labels</a><a href="#grid">06 Grid</a><a href="#motion">07 Motion</a><a href="#lang">08 Language</a><a href="#modal">09 Inquiry</a><a href="#questions">10 Decisions</a><a href="wireframes.html">Wireframes →</a>
     </nav>
   </div>
 </div>
@@ -249,7 +268,7 @@ footer.bf{padding:var(--space-8) 0;border-top:1px solid var(--color-line);displa
   <span class="brk">Phase 1 &middot; Style board</span>
   <h1>Dark tech, editorial calm.</h1>
   <p>Side-by-side study: what dyna.co actually does (measured from its live CSS and screenshots, Dec 2026) and what Oxy Design proposes in its own voice. Nothing here is built yet. This page reads every value from <code class="code">src/styles/tokens.css</code>.</p>
-  <p class="cjk">中文排版以 Noto Sans TC 搭配 Geist，行高與字距在 <code class="code">:lang(zh-TW)</code> 自動放寬。</p>
+  <p class="cjk">中文排版以 IBM Plex Sans TC 搭配 Geist，行高與字距在 <code class="code">:lang(zh-TW)</code> 自動放寬。</p>
   <div class="legend label label-xs">
     <span><i class="sw-ref"></i>dyna.co reference (measured)</span>
     <span><i class="sw-oxy"></i>Oxy proposal</span>
@@ -281,7 +300,7 @@ footer.bf{padding:var(--space-8) 0;border-top:1px solid var(--color-line);displa
   <div class="sec-head">
     <div class="num"><span class="brk">02</span></div>
     <div class="ttl"><span class="label dim">Color tokens</span><h2>Invert the ratio: ink becomes the page.</h2></div>
-    <div class="note">Finding: dyna.co is mostly ivory/tan. Dark appears in "islands": hero video, the agent diagram, footer, and every glass panel. The owner asked for dark overall, so Oxy flips the ratio and keeps ivory for type.</div>
+    <div class="note">Finding: dyna.co is mostly ivory/tan. Dark appears in "islands": hero video, the agent diagram, footer, and every glass panel. The owner asked for dark overall, so Oxy flips the ratio and keeps ivory for type. <b>Decided:</b> dark-first site; ivory "paper" only for case-study long-form body.</div>
   </div>
   <div class="cmp">
     <div class="col ref">
@@ -312,15 +331,27 @@ footer.bf{padding:var(--space-8) 0;border-top:1px solid var(--color-line);displa
         <div class="sw"><div class="chip" style="background:var(--color-ink-3)"></div><div class="meta"><b>ink-3 hover</b><span>#2a2927</span></div></div>
         <div class="sw"><div class="chip" style="background:var(--glass-bg)"></div><div class="meta"><b>glass</b><span>#1e1e1c @56% +12px</span></div></div>
         <div class="sw"><div class="chip" style="background:var(--color-ivory)"></div><div class="meta"><b>ivory text</b><span>#f4f2e8</span></div></div>
-        <div class="sw"><div class="chip" style="background:var(--color-ivory-2)"></div><div class="meta"><b>paper (inverted)</b><span>#ebe8dc</span></div></div>
+        <div class="sw"><div class="chip" style="background:var(--color-ivory-2)"></div><div class="meta"><b>paper</b><span>#ebe8dc</span></div></div>
+        <div class="sw"><div class="chip" style="background:var(--color-on-paper)"></div><div class="meta"><b>on-paper text</b><span>#161513 &middot; 14.9:1</span></div></div>
+        <div class="sw"><div class="chip" style="background:var(--color-accent-on-paper)"></div><div class="meta"><b>accent on paper</b><span>#ad401c &middot; 4.85:1</span></div></div>
         <div class="sw"><div class="chip" style="background:var(--color-tan)"></div><div class="meta"><b>tan</b><span>#d9d6c8</span></div></div>
-        <div class="sw"><div class="chip" style="background:var(--color-accent)"></div><div class="meta"><b>accent (kept)</b><span>#f0673d</span></div></div>
+        <div class="sw"><div class="chip" style="background:var(--color-accent)"></div><div class="meta"><b>accent (decided: kept)</b><span>#f0673d</span></div></div>
         <div class="sw"><div class="chip" style="background:var(--color-success)"></div><div class="meta"><b>success</b><span>#8fd694</span></div></div>
       </div>
       <div class="ramp">
         <div style="color:var(--color-fg)">fg</div><div style="color:var(--color-fg-2)">fg-2 72</div><div style="color:var(--color-fg-3)">fg-3 50</div><div style="color:var(--color-fg-4)">fg-4 24</div><div style="color:var(--color-fg-3);box-shadow:inset 0 -1px var(--color-line-strong)">line 12/24</div>
       </div>
-      <p class="label label-xs dim" style="margin-top:8px">Accent stays Oxy's own signal orange from the current site. Used sparingly: active dot, focus line, one CTA.</p>
+      <p class="label label-xs dim" style="margin-top:8px">Accent stays Oxy's own signal orange from the current site. Used sparingly: active dot, focus line, one CTA. On paper, text and links use the darker <code class="code">--color-accent-on-paper</code> (#f0673d on ivory is 2.5:1).</p>
+    </div>
+  </div>
+  <div class="paper-demo" data-surface="paper">
+    <div class="in">
+      <span class="label dim">[ Paper &middot; case-study body ] <span class="code">data-surface="paper"</span></span>
+      <h3>02 &middot; Patterning the shell</h3>
+      <p>Long-form case-study text sits on ivory paper in the 680px measure. The surface remaps <code class="code">--color-fg*</code> and <code class="code">--color-line*</code>, so labels, rules and figures render unchanged. <a href="#color">Links use accent-on-paper</a>.</p>
+      <p class="cjk">長文內文放在象牙色紙面上，深色只留給首屏、全幅圖片與導覽；讀長文時眼睛比較不累。</p>
+      <div class="fig label label-xs dim">[ Fig. 02 ] inline figure on paper-2</div>
+      <span class="label label-xs dim">Full-bleed media between sections breaks back out to ink.</span>
     </div>
   </div>
 </section>
@@ -330,7 +361,7 @@ footer.bf{padding:var(--space-8) 0;border-top:1px solid var(--color-line);displa
   <div class="sec-head">
     <div class="num"><span class="brk">03</span></div>
     <div class="ttl"><span class="label dim">Font pairing</span><h2>Grotesk + mono + a CJK sans that sits at the same weight.</h2></div>
-    <div class="note">dyna.co's faces are commercial licences (Saans by Displaay, Simplon Mono by Swiss Typefaces). Oxy uses free, OFL fonts self-hosted through Fontsource.</div>
+    <div class="note">dyna.co's faces are commercial licences (Saans by Displaay, Simplon Mono by Swiss Typefaces). Oxy uses free OFL fonts, self-hosted: Geist via Fontsource, IBM Plex Sans TC via IBM's official <code class="code">@ibm/plex-sans-tc</code> package (not on Fontsource or Google Fonts). <b>Decided:</b> IBM Plex Sans TC replaces Noto Sans TC.</div>
   </div>
   <div class="cmp">
     <div class="col ref">
@@ -345,19 +376,26 @@ footer.bf{padding:var(--space-8) 0;border-top:1px solid var(--color-line);displa
       <p class="label label-xs dim" style="margin-top:var(--space-4)">Fonts not reproduced here (licensed).</p>
     </div>
     <div class="col oxy">
-      <div class="col-h"><span class="label">Oxy proposal</span><span class="arrow">Fontsource</span></div>
+      <div class="col-h"><span class="label">Oxy proposal</span><span class="arrow">self-hosted</span></div>
       <div class="spec">
         <span class="label dim">Geist Variable &middot; 380 &middot; <span class="code">@fontsource-variable/geist</span></span>
         <div class="big">Objects built to be carried.</div>
       </div>
       <div class="spec">
-        <span class="label dim">Noto Sans TC Variable &middot; 400 &middot; <span class="code">@fontsource-variable/noto-sans-tc</span></span>
-        <div class="big cjk">為日常攜帶而設計的物件。</div>
-        <p class="cjk">內文 14px／行高 1.8／字距 0.04em。Geist 與思源黑體同屬幾何人文混合骨架，x-height 與中文字面大小接近，混排時不跳動：Oxy Design 2026 T1 Backpack。</p>
+        <span class="label dim"><span class="rec">Chosen</span> vs comparison &middot; CJK at 400 &middot; 14px／1.8／0.04em</span>
+        <div class="cjkcmp">
+          <div><span class="label label-xs rec">IBM Plex Sans TC &middot; <span class="code">@ibm/plex-sans-tc</span></span>
+            <div class="big plex">為日常攜帶而設計的物件。</div>
+            <p class="plex" style="letter-spacing:var(--tracking-cjk);line-height:var(--leading-cjk-body)">內文 14px／行高 1.8。字面略小、筆畫較細，和 Geist 混排時更輕：Oxy Design 2026 T1 Backpack。</p></div>
+          <div><span class="label label-xs dim">Noto Sans TC &middot; previous proposal</span>
+            <div class="big noto">為日常攜帶而設計的物件。</div>
+            <p class="noto" style="letter-spacing:var(--tracking-cjk);line-height:var(--leading-cjk-body)">內文 14px／行高 1.8。字面飽滿、灰度較重，與 Geist 混排時中文較搶眼：Oxy Design 2026 T1 Backpack。</p></div>
+        </div>
+        <p class="label label-xs dim">Plex Sans TC is static (100&ndash;700). Under <span class="code">:lang(zh-TW)</span> weights snap to 300/400/500.</p>
       </div>
       <div class="spec">
         <span class="label dim">Geist Mono &middot; 400 &middot; <span class="code">@fontsource-variable/geist-mono</span></span>
-        <div class="label" style="font-size:14px;margin-top:8px">[ 01 ] CASE STUDY &middot; 2026 &middot; TAIPEI 11:42</div>
+        <div class="label" style="font-size:14px;margin-top:8px">[ 01 ] CASE STUDY &middot; 2026 &middot; TAIPEI <span class="tpe-t">11:42</span></div>
       </div>
       <p class="label label-xs dim">Continuity: current site already uses Geist + Geist Mono.</p>
     </div>
@@ -516,7 +554,7 @@ footer.bf{padding:var(--space-8) 0;border-top:1px solid var(--color-line);displa
   <div class="sec-head">
     <div class="num"><span class="brk">08</span></div>
     <div class="ttl"><span class="label dim">Language switcher</span><h2>Bilingual without a flag in sight.</h2></div>
-    <div class="note">dyna.co is English-only, so there is no reference. Proposal: separate URLs <code class="code">/zh-tw/…</code> and <code class="code">/en/…</code>, switcher keeps the same page, choice remembered in a cookie, <code class="code">hreflang</code> pairs in &lt;head&gt;.</div>
+    <div class="note">dyna.co is English-only, so there is no reference. <b>Decided:</b> zh-TW at <code class="code">/</code>, English at <code class="code">/en/</code>, no Accept-Language redirect. Switcher links to the same page in the other language; <code class="code">hreflang</code> pairs in &lt;head&gt;. Nav shows Taipei studio time (<code class="code">Asia/Taipei</code>).</div>
   </div>
   <div class="cmp">
     <div class="col ref">
@@ -532,10 +570,17 @@ footer.bf{padding:var(--space-8) 0;border-top:1px solid var(--color-line);displa
       <div class="col-h"><span class="label">Oxy proposal</span><span class="arrow">3 variants</span></div>
       <div class="navmock">
         <div class="glass"><span>Oxy</span><span class="dim">Work</span><span class="dim">Studio</span><span class="dim">Journal</span></div>
-        <div class="glass"><span class="lang"><span class="b">[</span><a href="#lang" class="zh">中</a><span class="b">/</span><a href="#lang" aria-current="true">EN</a><span class="b">]</span></span><span>Inquiry <span class="dim">Taipei 11:42</span></span></div>
+        <div class="glass"><span class="lang"><span class="b">[</span><a href="/work/t1-backpack/" hreflang="zh-Hant-TW" lang="zh-Hant-TW" class="zh">中</a><span class="b">/</span><a href="/en/work/t1-backpack/" hreflang="en" aria-current="true">EN</a><span class="b">]</span></span><span>Inquiry <span class="dim tpe">Taipei 11:42</span></span></div>
       </div>
-      <div class="variant"><span class="label rec">A &middot; Recommended</span><p style="margin:8px 0">Bracket toggle inside the right nav pill, beside Inquiry. Mono, active ivory, inactive 50%. Matches the bracket-label language.</p><span class="lang"><span class="b">[</span><a href="#lang" class="zh" aria-current="true">中</a><span class="b">/</span><a href="#lang">EN</a><span class="b">]</span></span></div>
-      <div class="variant"><span class="label dim">B &middot; Segmented glass</span><p style="margin:8px 0">More obvious affordance; heavier, competes with the Inquiry button.</p><span class="seg glass"><a href="#lang" aria-current="true" class="cjk">繁中</a><a href="#lang">English</a></span></div>
+      <table class="kv urlmap" style="margin-top:var(--space-4)">
+        <tr><td><code>oxydesigns.com/</code></td><td>繁體中文 (default, no redirect)</td></tr>
+        <tr><td><code>oxydesigns.com/en/</code></td><td>English</td></tr>
+        <tr><td><code>/work/t1-backpack/</code> &harr; <code>/en/work/t1-backpack/</code></td><td>switcher target on a deep page</td></tr>
+        <tr><td><code>hreflang</code></td><td><code>zh-Hant-TW</code> &rarr; <code>/</code>, <code>en</code> &rarr; <code>/en/</code>, <code>x-default</code> &rarr; <code>/</code></td></tr>
+        <tr><td>Time</td><td>Taipei studio time, <code>Intl.DateTimeFormat(…, {timeZone:"Asia/Taipei"})</code>, not visitor time</td></tr>
+      </table>
+      <div class="variant"><span class="label rec">A &middot; Recommended</span><p style="margin:8px 0">Bracket toggle inside the right nav pill, beside Inquiry. Mono, active ivory, inactive 50%. Matches the bracket-label language.</p><span class="lang"><span class="b">[</span><a href="/" hreflang="zh-Hant-TW" lang="zh-Hant-TW" class="zh" aria-current="true">中</a><span class="b">/</span><a href="/en/" hreflang="en">EN</a><span class="b">]</span></span> <span class="label label-xs dim">&nbsp;on oxydesigns.com/</span></div>
+      <div class="variant"><span class="label dim">B &middot; Segmented glass</span><p style="margin:8px 0">More obvious affordance; heavier, competes with the Inquiry button.</p><span class="seg glass"><a href="/" aria-current="true" class="cjk">繁中</a><a href="/en/">English</a></span></div>
       <div class="variant"><span class="label dim">C &middot; Footer + mobile menu only</span><p style="margin:8px 0">Cleanest header, but switching from deep pages is hard to find. Use as the mobile-menu treatment for A.</p><span class="label label-xs">Language: <span class="cjk">繁體中文</span> &middot; <span class="dim">English</span></span></div>
     </div>
   </div>
@@ -546,7 +591,7 @@ footer.bf{padding:var(--space-8) 0;border-top:1px solid var(--color-line);displa
   <div class="sec-head">
     <div class="num"><span class="brk">09</span></div>
     <div class="ttl"><span class="label dim">Inquiry modal</span><h2>A form that feels like part of the chrome.</h2></div>
-    <div class="note">Reference opens a 356px glass panel top-right, over the page, no backdrop dim. Fields are borderless with dashed rules, mono labels, chip radios. Oxy keeps the pattern, adds bilingual labels, inquiry types fitting a studio, and a Turnstile slot.</div>
+    <div class="note">Reference opens a 356px glass panel top-right, over the page, no backdrop dim. Fields are borderless with dashed rules, mono labels, chip radios. Oxy keeps the pattern, adds bilingual labels, inquiry types fitting a studio, and a Turnstile slot. <b>Decided:</b> no budget or timeline fields.</div>
   </div>
   <div class="cmp">
     <div class="col ref">
@@ -567,13 +612,13 @@ footer.bf{padding:var(--space-8) 0;border-top:1px solid var(--color-line);displa
       <div class="modal-stage">
         <div class="modal">
           <form class="glass" onsubmit="return false">
-            <div class="mh"><span><b>Inquiry</b> <span class="dim">Taipei 11:42</span></span><span class="lang"><span class="b">[</span><a href="#modal" class="zh">中</a><span class="b">/</span><a href="#modal" aria-current="true">EN</a><span class="b">]</span></span></div>
+            <div class="mh"><span><b>Inquiry</b> <span class="dim tpe">Taipei 11:42</span></span><span class="lang"><span class="b">[</span><a href="#modal" class="zh">中</a><span class="b">/</span><a href="#modal" aria-current="true">EN</a><span class="b">]</span></span></div>
             <label class="fld"><span class="label">Name<span class="zh">姓名</span></span><input placeholder="Your name"></label>
             <label class="fld"><span class="label">Email<span class="zh">電子郵件</span></span><input type="email" placeholder="you@company.com"></label>
             <label class="fld"><span class="label">Company<span class="zh">公司</span></span><input placeholder="Optional"></label>
             <div class="fld"><span class="label">Inquiry type<span class="zh">需求類型</span></span>
               <div class="chips"><label><input type="radio" name="t" checked>Product design</label><label><input type="radio" name="t">Brand</label><label><input type="radio" name="t">OEM / ODM</label><label><input type="radio" name="t">Press</label><label><input type="radio" name="t">Other</label></div></div>
-            <label class="fld"><span class="label">Message<span class="zh">訊息</span></span><textarea rows="3" placeholder="Timeline, budget range, links"></textarea></label>
+            <label class="fld"><span class="label">Message<span class="zh">訊息</span></span><textarea rows="3" placeholder="What you are making, links"></textarea></label>
             <div class="turnstile">[ Turnstile widget ]</div>
           </form>
           <button class="btn accent send" type="button">Send inquiry <span class="ar">&rarr;</span></button>
@@ -587,23 +632,30 @@ footer.bf{padding:var(--space-8) 0;border-top:1px solid var(--color-line);displa
 <section class="block" id="questions">
   <div class="sec-head">
     <div class="num"><span class="brk">10</span></div>
-    <div class="ttl"><span class="label dim">Open questions</span><h2>For the owner before phase 2.</h2></div>
+    <div class="ttl"><span class="label dim">Owner decisions</span><h2>All open questions settled before phase 2.</h2></div>
   </div>
   <ol class="q">
-    <li><div><b>All-dark, or dark with ivory "paper" sections?</b><p>dyna.co alternates (mostly ivory). Board assumes dark-first with optional inverted blocks for long reading (case-study body).</p></div></li>
-    <li><div><b>Keep the orange accent #f0673d?</b><p>Brand continuity with the current site. Alternative: monochrome only, accent reserved for focus and status.</p></div></li>
-    <li><div><b>Inquiry types</b><p>Proposed: Product design / Brand / OEM-ODM / Press / Other. Add budget range or timeline as chips?</p></div></li>
-    <li><div><b>Default language and URL scheme</b><p>Root <span class="code">/</span> redirects by Accept-Language, or zh-TW at root and <span class="code">/en/</span> prefix?</p></div></li>
-    <li><div><b>Video source</b><p>Do we have footage for a full-bleed hero, or start with stills plus a slow Ken Burns crop? Video hosting (R2 / Stream) affects phase 2.</p></div></li>
-    <li><div><b>Live local time in the nav</b><p>Reference shows visitor time. Show Taipei studio time instead (signals location)?</p></div></li>
+    <li><div><b><span class="ok">Decided</span>Dark-first, with ivory "paper" for long reading</b><p>Ink everywhere; case-study long-form body sits on paper (<span class="code">--color-paper</span>, <span class="code">data-surface="paper"</span>). See 02 Color and the Case study wireframe.</p></div></li>
+    <li><div><b><span class="ok">Decided</span>Keep the orange accent #f0673d</b><p>Brand continuity with the current site. Darker <span class="code">#ad401c</span> only for text/links on paper.</p></div></li>
+    <li><div><b><span class="ok">Decided</span>zh-TW at <span class="code">/</span>, English at <span class="code">/en/</span></b><p>No Accept-Language redirect. Switcher links to the same page in the other language.</p></div></li>
+    <li><div><b><span class="ok">Decided</span>Inquiry form: no budget or timeline fields</b><p>Name, email, company, inquiry type (Product design / Brand / OEM-ODM / Press / Other), message.</p></div></li>
+    <li><div><b><span class="ok">Decided</span>Domain is oxydesigns.com</b><p>With an s. Used for canonical and hreflang URLs.</p></div></li>
+    <li><div><b><span class="ok">Decided</span>Static hero image, no video yet</b><p>Home and case heroes use a still in the 8px frame. The muted-loop video slot stays as an optional future variant; R2 vs Stream hosting is deferred until footage exists.</p></div></li>
+    <li><div><b><span class="ok">Decided</span>Taipei studio time in the nav</b><p><span class="code">Asia/Taipei</span>, beside Inquiry. Signals location; not the visitor's local time.</p></div></li>
+    <li><div><b><span class="ok">Decided</span>IBM Plex Sans TC for CJK</b><p>Replaces Noto Sans TC. Self-hosted from <span class="code">@ibm/plex-sans-tc</span> (OFL); Noto kept on the board only for comparison (03 Fonts).</p></div></li>
   </ol>
 </section>
 
 <footer class="bf">
-  <span class="brk label-xs">Oxy Design &middot; Style board v0.1</span>
+  <span class="brk label-xs">Oxy Design &middot; Style board v0.2 &middot; oxydesigns.com</span>
   <a class="btn" href="wireframes.html">Wireframes <span class="ar">&rarr;</span></a>
 </footer>
 
 </main>
+<script>
+(function(){var f=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Taipei",hour:"2-digit",minute:"2-digit",hour12:false});
+function t(){var v=f.format(new Date());document.querySelectorAll(".tpe").forEach(function(e){e.textContent="Taipei "+v});document.querySelectorAll(".tpe-t").forEach(function(e){e.textContent=v})}
+t();setInterval(t,30000)})();
+</script>
 </body>
 </html>

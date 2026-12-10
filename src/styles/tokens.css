@@ -5,18 +5,19 @@
    Oxy values below are our own proposal, not copies.
    ========================================================================== */
 
-/* Fonts: self-host via Fontsource in the Astro build
+/* Fonts: self-host in the Astro build
    npm i @fontsource-variable/geist @fontsource-variable/geist-mono
-         @fontsource-variable/noto-sans-tc                                   */
+         @ibm/plex-sans-tc   (IBM's official OFL package; not on Fontsource,
+                              ships split unicode-range woff2 + CSS)         */
 
 :root {
   /* ---- Font families -------------------------------------------------- */
-  --font-sans: "Geist Variable", "Geist", "Noto Sans TC Variable", "Noto Sans TC",
+  --font-sans: "Geist Variable", "Geist", "IBM Plex Sans TC",
     system-ui, -apple-system, "PingFang TC", "Microsoft JhengHei", sans-serif;
   --font-mono: "Geist Mono Variable", "Geist Mono", ui-monospace, "SF Mono",
     Menlo, Consolas, monospace;
   /* zh-TW: CJK font leads so Han glyphs never fall through to system fonts */
-  --font-cjk: "Noto Sans TC Variable", "Noto Sans TC", "Geist Variable", "Geist",
+  --font-cjk: "IBM Plex Sans TC", "Geist Variable", "Geist",
     "PingFang TC", "Microsoft JhengHei", sans-serif;
 
   /* ---- Font weights (variable axis) ---------------------------------- */
@@ -34,6 +35,19 @@
   --color-ivory-2: #ebe8dc; /* light "paper" section bg (inverted blocks) */
   --color-tan: #d9d6c8;     /* light section alt */
 
+  /* ---- Color: paper (ivory reading blocks, case-study long-form body) -- */
+  /* Site is dark-first; only long reading sits on paper. Media between
+     text sections breaks back out to ink.                                  */
+  --color-paper: var(--color-ivory-2);         /* #ebe8dc block background */
+  --color-paper-2: var(--color-tan);           /* inset / quote / figure bg */
+  --color-on-paper: #161513;                   /* body text on paper (~15:1) */
+  --color-on-paper-2: rgb(22 21 19 / 0.72);
+  --color-on-paper-3: rgb(22 21 19 / 0.56);
+  --color-on-paper-4: rgb(22 21 19 / 0.24);
+  --color-paper-line: rgb(22 21 19 / 0.14);
+  --color-paper-line-strong: rgb(22 21 19 / 0.28);
+  --color-accent-on-paper: #ad401c;            /* orange darkened for text/links on paper (AA) */
+
   /* Ivory alpha ramp: text hierarchy on dark (mirrors ref 100/75/62/50/24) */
   --color-fg: var(--color-ivory);
   --color-fg-2: rgb(244 242 232 / 0.72);
@@ -41,6 +55,8 @@
   --color-fg-4: rgb(244 242 232 / 0.24);
   --color-line: rgb(244 242 232 / 0.12);
   --color-line-strong: rgb(244 242 232 / 0.24);
+
+  --color-link: var(--color-accent);
 
   /* Accent: keeps Oxy's existing signal orange (current site #f0673d) */
   --color-accent: #f0673d;
@@ -126,6 +142,20 @@
   --z-modal: 40;
 }
 
+/* Paper surface: remaps the fg/line tokens so components render on ivory
+   unchanged. Use as <section data-surface="paper">.                        */
+[data-surface="paper"] {
+  background: var(--color-paper);
+  color: var(--color-on-paper);
+  --color-fg: var(--color-on-paper);
+  --color-fg-2: var(--color-on-paper-2);
+  --color-fg-3: var(--color-on-paper-3);
+  --color-fg-4: var(--color-on-paper-4);
+  --color-line: var(--color-paper-line);
+  --color-line-strong: var(--color-paper-line-strong);
+  --color-link: var(--color-accent-on-paper);
+}
+
 /* zh-TW pages: swap family + loosen leading/tracking for Han text */
 :root:lang(zh-TW) {
   --font-sans: var(--font-cjk);
@@ -134,6 +164,11 @@
   --tracking-body: var(--tracking-cjk);
   --tracking-heading: 0.02em;
   --tracking-display: 0;
+  /* IBM Plex Sans TC is static (100-700), not variable: snap weights */
+  --weight-light: 300;
+  --weight-book: 400;
+  --weight-regular: 400;
+  --weight-medium: 500;
 }
 
 @media (prefers-reduced-motion: reduce) {
