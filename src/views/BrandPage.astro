@@ -14,15 +14,7 @@ const { lang, brand } = Astro.props;
     {brand.description && <p>{brand.description}</p>}
     {brand.website && <p class="lbl"><a href={brand.website} rel="noopener" target="_blank">{brand.website.replace(/^https?:\/\/|\/$/g, '')} ↗</a></p>}
   </div>
-  <div class="wrap">
-    <div class="toolbar">
-      <div class="toggles" role="group" aria-label="View" data-views>
-        <button class="toggle" type="button" aria-pressed="true" data-set-view="grid"><span class="dot"></span>{t(lang, 'grid')}</button>
-        <button class="toggle" type="button" aria-pressed="false" data-set-view="list"><span class="dot"></span>{t(lang, 'list')}</button>
-      </div>
-    </div>
-  </div>
-  <div data-view="grid" data-work>
-    <WorkList lang={lang} works={brand.items} label={brand.name} eager />
+  <div data-work>
+    <WorkList lang={lang} works={brand.items} label={brand.name} />
   </div>
 </Base>

@@ -1,33 +1,15 @@
 ---
-// Product cards for a list of works: full-bleed panels for featured works
-// (grid view) plus the archive rows (list view, and non-featured in grid).
-// Shared by the Work index (filtered views) and each brand page.
-import FrameFull from './FrameFull.astro';
-import { t, href, catLabel, serviceLabel, type Lang } from '../lib/i18n';
+// Archive rows (list layout) for a list of works.
+// Shared by the Work index and each brand page.
+import { href, catLabel, serviceLabel, type Lang } from '../lib/i18n';
 import { slugOf, pad, type Work } from '../lib/works';
-export interface Props { lang: Lang; works: Work[]; label: string; eager?: boolean }
-const { lang, works, label, eager = false } = Astro.props;
+export interface Props { lang: Lang; works: Work[]; label: string }
+const { lang, works, label } = Astro.props;
 ---
-<div class="work-panels">
-  {works.filter((w) => w.data.featured).map((w, i) => (
-    <div data-cat={w.data.category} data-svcs={w.data.services.join(' ')}>
-      <FrameFull image={w.data.cover} shade eager={eager && i === 0}>
-        <div class="panel-caption">
-          <div class="chip">
-            <span class="lbl xs">[ {pad(w.data.order)} ] {[w.data.year, catLabel(w.data.category, lang)].filter(Boolean).join(" · ")}</span>
-            <h2 style="font-size:var(--text-h3)">{w.data.title}</h2>
-            <ul class="tags">{w.data.services.map((v) => <li>{serviceLabel(v, lang)}</li>)}</ul>
-          </div>
-          <a class="btn accent" href={href(lang, `/work/${slugOf(w)}/`)}>{t(lang, 'viewCase')}<span class="ar">→</span></a>
-        </div>
-      </FrameFull>
-    </div>
-  ))}
-</div>
 <div class="wrap">
   <ol class="archive" aria-label={label}>
     {works.map((w) => (
-      <li class:list={['archive-row', { 'is-featured': w.data.featured }]} data-cat={w.data.category} data-svcs={w.data.services.join(' ')}>
+      <li class="archive-row" data-cat={w.data.category} data-svcs={w.data.services.join(' ')}>
         <a href={href(lang, `/work/${slugOf(w)}/`)}>
           <span class="lbl">{pad(w.data.order)}</span>
           <span class="t">{w.data.title}<ul class="tags">{w.data.services.map((v) => <li>{serviceLabel(v, lang)}</li>)}</ul></span>
