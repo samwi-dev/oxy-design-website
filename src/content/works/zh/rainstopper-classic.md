@@ -2,9 +2,13 @@
 title: Rainstopper 簡約經典款
 summary: 一款防傾盆大雨、可以斜肩背的磁吸油箱包。防水布料熔接加上 YKK Aquaguard® 防潑水拉鍊，不罩雨罩也能讓包內保持乾爽；素面的經典款外殼，騎車或步行都能一路帶著。
 order: 10
-year:
+year: 2024
 category: bags
 client: Uphill Brigade
+role: 版型設計與打樣
+services:
+  - product-design
+  - tech-pack
 featured: true
 cover:
   src: /images/works/rainstopper-classic/cover.webp

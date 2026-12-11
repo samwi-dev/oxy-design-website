@@ -2,9 +2,13 @@
 title: Rainstopper Plus+
 summary: Everything the Classic rainproof tank bag has, plus a hook-and-loop top surface for morale patches. Bike clubs and units can wear their colours on the lid, and laser-cut MOLLE slots take the pouches a rider already carries.
 order: 12
-year:
+year: 2024
 category: bags
 client: Uphill Brigade
+role: Pattern design and prototype
+services:
+  - product-design
+  - tech-pack
 featured: true
 cover:
   src: /images/works/rainstopper-plus/cover.webp
