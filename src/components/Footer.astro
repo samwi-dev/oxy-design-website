@@ -21,11 +21,10 @@ const { lang } = Astro.props;
         </ul>
       </div>
       <div>
-        <p class="lbl">{SITE.social.length ? t(lang, 'social') : t(lang, 'contact')}</p>
+        <p class="lbl">{t(lang, 'contact')}</p>
         <ul>
-          {SITE.social.length
-            ? SITE.social.map((s) => <li><a href={s.url} rel="me noopener" target="_blank">{s.label}</a></li>)
-            : <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>}
+          <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+          {SITE.social.map((s) => <li><a href={s.url} rel="me noopener noreferrer" target="_blank">{s.label}</a></li>)}
         </ul>
       </div>
     </div>
