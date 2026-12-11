@@ -1,13 +1,16 @@
 ---
 import Base from '../layouts/Base.astro';
 import WorkList from '../components/WorkList.astro';
-import { t, catLabel, serviceLabel, CATEGORIES, SERVICES, type Lang } from '../lib/i18n';
-import { getWorks } from '../lib/works';
+import { t, href, catLabel, serviceLabel, CATEGORIES, SERVICES, type Lang } from '../lib/i18n';
+import { getWorks, getBrandGroups, pad } from '../lib/works';
 export interface Props { lang: Lang }
 const { lang } = Astro.props;
 const works = await getWorks(lang);
 const svcs = SERVICES.map((c) => c.value).filter((v) => works.some((w) => w.data.services.includes(v)));
 const cats = CATEGORIES.map((c) => c.value).filter((v) => works.some((w) => w.data.category === v));
+// "All" shows one logo tile per brand (linking to /work/brand/<slug>/);
+// any category or service filter shows the works as a list.
+const brands = await getBrandGroups(lang);
 ---
 <Base lang={lang} title={t(lang, 'work')} description={lang === 'zh' ? 'Oxy design 作品集' : 'Work by Oxy design'}>
   <div class="wrap page-head">
@@ -26,7 +29,23 @@ const cats = CATEGORIES.map((c) => c.value).filter((v) => works.some((w) => w.da
       </div>
     </div>
   </div>
-  <div data-work>
-    <WorkList lang={lang} works={works} label={t(lang, 'archive')} />
+  <div data-work data-mode="brands">
+    <div class="wrap">
+      <ul class="brand-tiles" aria-label={lang === 'zh' ? '品牌' : 'Brands'} data-brand-tiles>
+        {brands.map((b) => (
+          <li>
+            <a class="brand-tile" href={href(lang, `/work/brand/${b.slug}/`)} aria-label={`${b.name} · ${b.items.length} ${t(lang, 'projects')}`}>
+              <span class="brand-logo">
+                {b.logo ? <img src={b.logo} alt="" loading="lazy" decoding="async" /> : <span class="brand-wordmark">{b.name}</span>}
+              </span>
+              <span class="brand-tile-foot"><span class="lbl brk">{b.name}</span><span class="lbl">{pad(b.items.length)}</span></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div data-flat>
+      <WorkList lang={lang} works={works} label={t(lang, 'archive')} />
+    </div>
   </div>
 </Base>

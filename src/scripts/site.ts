@@ -258,6 +258,7 @@ document.addEventListener('keydown', (e) => {
 window.addEventListener('hashchange', () => (location.hash === '#inquiry' ? openModal(false) : closeModal(false)));
 
 // ---- Work index filters (category AND service tag, client-side) -----------
+// "All" + "All services" shows brand tiles; any filter shows the list.
 function initWorkIndex() {
   const root = document.querySelector<HTMLElement>('[data-work]');
   if (!root) return;
@@ -267,6 +268,7 @@ function initWorkIndex() {
     root.querySelectorAll<HTMLElement>('[data-cat]').forEach((el) => {
       el.hidden = (state.cat !== 'all' && el.dataset.cat !== state.cat) || (state.svc !== 'all' && !el.dataset.svcs!.split(' ').includes(state.svc));
     });
+    root.dataset.mode = state.cat === 'all' && state.svc === 'all' ? 'brands' : 'flat';
   };
   document.querySelector('[data-filters]')?.addEventListener('click', (e) => {
     const btn = (e.target as Element).closest<HTMLElement>('[data-filter]');
