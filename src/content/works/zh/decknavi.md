@@ -3,7 +3,7 @@ title: DeckNavi
 summary: 適用各種獨木舟甲板的航海羅盤。以 Deckhand 系統扣上甲板繩，不需鑽孔、不留永久五金，大尺寸高對比錶盤在水上始終清楚可見。
 order: 3
 year: 2025
-category: outdoor-gear
+category: accessories
 client: Gearlab Outdoors
 role: 產品設計與生產
 services:

@@ -3,7 +3,7 @@ title: DeckNavi
 summary: A marine compass for any kayak deck. It clips to the deck lines with the Deckhand system, with no drilling and no permanent hardware, and keeps a large, high-contrast dial in view on the water.
 order: 3
 year: 2025
-category: outdoor-gear
+category: accessories
 client: Gearlab Outdoors
 role: Product design and production
 services:
