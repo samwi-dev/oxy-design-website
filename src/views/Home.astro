@@ -69,14 +69,14 @@ const stripStyle = (w: (typeof featured)[number]) => {
             </picture>
             <span class="strip-hint lbl xs" aria-hidden="true"><span class="is-c">{lang === 'zh' ? '展開 +' : 'Expand +'}</span><span class="is-o">{lang === 'zh' ? '收合 −' : 'Collapse −'}</span></span>
           </button>
-        </figure>
-        <div class="wrap panel-caption strip-caption" data-panel>
-          <div class="chip">
-            <span class="lbl xs">[ {[`${pad(i + 1)} / ${pad(n)}`, w.data.year, catLabel(w.data.category, lang)].filter(Boolean).join(" · ")} ]</span>
-            <h3>{w.data.title}</h3>
+          <div class="panel-caption strip-caption" data-panel>
+            <div class="chip">
+              <span class="lbl xs">[ {[`${pad(i + 1)} / ${pad(n)}`, w.data.year, catLabel(w.data.category, lang)].filter(Boolean).join(" · ")} ]</span>
+              <h3>{w.data.title}</h3>
+            </div>
+            <a class="btn accent" href={href(lang, `/work/${slugOf(w)}/`)}>{t(lang, 'viewCase')}<span class="ar">→</span></a>
           </div>
-          <a class="btn accent" href={href(lang, `/work/${slugOf(w)}/`)}>{t(lang, 'viewCase')}<span class="ar">→</span></a>
-        </div>
+        </figure>
       </article>
     ) : (
       <FrameFull image={w.data.cover} shade class="reveal-frame on-light">
