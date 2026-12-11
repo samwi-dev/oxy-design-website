@@ -258,21 +258,17 @@ document.addEventListener('keydown', (e) => {
 window.addEventListener('hashchange', () => (location.hash === '#inquiry' ? openModal(false) : closeModal(false)));
 
 // ---- Work index filters (category AND service tag, client-side) -----------
-// "All" + "All services" shows brand tiles; any filter shows product cards flat.
-// Brand pages reuse [data-work] + [data-views] without the filters.
+// "All" + "All services" shows brand tiles; any filter shows the list.
 function initWorkIndex() {
   const root = document.querySelector<HTMLElement>('[data-work]');
   if (!root) return;
   const press = (group: Element, btn: Element) => group.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-  const views = document.querySelector<HTMLElement>('[data-views]')!;
   const state = { cat: 'all', svc: 'all' };
   const apply = () => {
     root.querySelectorAll<HTMLElement>('[data-cat]').forEach((el) => {
       el.hidden = (state.cat !== 'all' && el.dataset.cat !== state.cat) || (state.svc !== 'all' && !el.dataset.svcs!.split(' ').includes(state.svc));
     });
-    const brands = state.cat === 'all' && state.svc === 'all';
-    root.dataset.mode = brands ? 'brands' : 'flat';
-    views.hidden = brands;
+    root.dataset.mode = state.cat === 'all' && state.svc === 'all' ? 'brands' : 'flat';
   };
   document.querySelector('[data-filters]')?.addEventListener('click', (e) => {
     const btn = (e.target as Element).closest<HTMLElement>('[data-filter]');
@@ -287,12 +283,6 @@ function initWorkIndex() {
     press(btn.parentElement!, btn);
     state.svc = btn.dataset.svc!;
     apply();
-  });
-  views.addEventListener('click', (e) => {
-    const btn = (e.target as Element).closest<HTMLElement>('[data-set-view]');
-    if (!btn) return;
-    press(btn.parentElement!, btn);
-    root.dataset.view = btn.dataset.setView;
   });
 }
 

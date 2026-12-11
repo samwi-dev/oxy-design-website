@@ -200,9 +200,6 @@ figure figcaption { margin-top: var(--space-2); }
 .toggle[aria-pressed="true"] { color: var(--color-fg); }
 .toggle[aria-pressed="true"] .dot { visibility: visible; }
 .toggle:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
-.work-panels { display: grid; }
-[data-view="list"] .work-panels { display: none; }
-[data-view="grid"] .archive-row.is-featured { display: none; }
 .archive { list-style: none; padding: 0; margin-block: var(--space-7) var(--space-9); }
 .archive a { display: grid; grid-template-columns: 3rem 1fr 8rem 4rem; gap: var(--space-4); align-items: baseline; padding: var(--space-4) 0; border-bottom: var(--border-dashed); text-decoration: none; }
 .archive a:hover { color: var(--color-link); }

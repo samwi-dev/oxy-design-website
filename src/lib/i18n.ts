@@ -49,8 +49,6 @@ const dict = {
   projects: { zh: '個專案', en: 'projects' },
   all: { zh: '全部', en: 'All' },
   allServices: { zh: '所有服務', en: 'All services' },
-  grid: { zh: '格狀', en: 'Grid' },
-  list: { zh: '列表', en: 'List' },
   archive: { zh: '更多作品', en: 'Archive' },
   case: { zh: '案例', en: 'Case' },
   client: { zh: '客戶', en: 'Client' },

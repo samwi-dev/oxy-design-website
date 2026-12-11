@@ -9,7 +9,7 @@ const works = await getWorks(lang);
 const svcs = SERVICES.map((c) => c.value).filter((v) => works.some((w) => w.data.services.includes(v)));
 const cats = CATEGORIES.map((c) => c.value).filter((v) => works.some((w) => w.data.category === v));
 // "All" shows one logo tile per brand (linking to /work/brand/<slug>/);
-// any category or service filter shows the product cards flat.
+// any category or service filter shows the works as a list.
 const brands = await getBrandGroups(lang);
 ---
 <Base lang={lang} title={t(lang, 'work')} description={lang === 'zh' ? 'Oxy design 作品集' : 'Work by Oxy design'}>
@@ -27,13 +27,9 @@ const brands = await getBrandGroups(lang);
         <button class="toggle" type="button" aria-pressed="true" data-svc="all"><span class="dot"></span>{t(lang, 'allServices')}</button>
         {svcs.map((v) => <button class="toggle" type="button" aria-pressed="false" data-svc={v}><span class="dot"></span>{serviceLabel(v, lang)}</button>)}
       </div>
-      <div class="toggles" role="group" aria-label="View" data-views hidden>
-        <button class="toggle" type="button" aria-pressed="true" data-set-view="grid"><span class="dot"></span>{t(lang, 'grid')}</button>
-        <button class="toggle" type="button" aria-pressed="false" data-set-view="list"><span class="dot"></span>{t(lang, 'list')}</button>
-      </div>
     </div>
   </div>
-  <div data-view="grid" data-work data-mode="brands">
+  <div data-work data-mode="brands">
     <div class="wrap">
       <ul class="brand-tiles" aria-label={lang === 'zh' ? '品牌' : 'Brands'} data-brand-tiles>
         {brands.map((b) => (
