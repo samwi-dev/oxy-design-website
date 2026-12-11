@@ -9,6 +9,15 @@ const { lang } = Astro.props;
 const page = await getPage(lang, 'home');
 const featured = (await getWorks(lang)).filter((w) => w.data.featured);
 const n = featured.length;
+// Collapsed strip crop per case: a product detail, not the cover's framing.
+const STRIP_FOCUS: Record<string, [string, string]> = {
+  'deck-pod-mini': ['50% 48%', '50% 72%'],
+};
+const stripStyle = (w: (typeof featured)[number]) => {
+  const c = w.data.cover!;
+  const [d, m] = STRIP_FOCUS[slugOf(w)] ?? [c.focus || '50% 50%', c.focus_mobile || c.focus || '50% 50%'];
+  return `--focus:${c.focus || '50% 50%'};${c.focus_mobile ? `--focus-m:${c.focus_mobile};` : ''}--strip-focus:${d};--strip-focus-m:${m};`;
+};
 ---
 <Base lang={lang} title="Oxy design" description={page.statement_body} tagline={page.tagline} image={page.hero?.src ?? undefined}>
   {(
@@ -50,11 +59,30 @@ const n = featured.length;
         ))}
       </ol>
     </div>
-    {featured.map((w, i) => (
+    {featured.map((w, i) => w.data.cover?.src ? (
+      <article class="case-strip" id={`w-${slugOf(w)}`}>
+        <figure class="frame-full case-strip-fig reveal-frame" data-reveal style={stripStyle(w)}>
+          <button type="button" class="strip-btn" data-strip aria-expanded="false" aria-label={lang === 'zh' ? `${w.data.title}：展開完整圖片` : `${w.data.title}: show full image`}>
+            <picture>
+              {w.data.cover.src_mobile && <source media="(max-width: 800px)" srcset={w.data.cover.src_mobile} />}
+              <img src={w.data.cover.src} alt={w.data.cover.alt ?? ''} loading="lazy" decoding="async" />
+            </picture>
+            <span class="strip-hint lbl xs" aria-hidden="true"><span class="is-c">{lang === 'zh' ? '展開 +' : 'Expand +'}</span><span class="is-o">{lang === 'zh' ? '收合 −' : 'Collapse −'}</span></span>
+          </button>
+        </figure>
+        <div class="wrap panel-caption strip-caption" data-panel>
+          <div class="chip">
+            <span class="lbl xs">[ {[`${pad(i + 1)} / ${pad(n)}`, w.data.year, catLabel(w.data.category, lang)].filter(Boolean).join(" · ")} ]</span>
+            <h3>{w.data.title}</h3>
+          </div>
+          <a class="btn accent" href={href(lang, `/work/${slugOf(w)}/`)}>{t(lang, 'viewCase')}<span class="ar">→</span></a>
+        </div>
+      </article>
+    ) : (
       <FrameFull image={w.data.cover} shade class="reveal-frame on-light">
         <div class="panel-caption" data-panel id={`w-${slugOf(w)}`}>
           <div class="chip">
-            <span class="lbl xs">[ {pad(i + 1)} / {pad(n)} · {w.data.year} · {catLabel(w.data.category, lang)} ]</span>
+            <span class="lbl xs">[ {[`${pad(i + 1)} / ${pad(n)}`, w.data.year, catLabel(w.data.category, lang)].filter(Boolean).join(" · ")} ]</span>
             <h3>{w.data.title}</h3>
           </div>
           <a class="btn accent" href={href(lang, `/work/${slugOf(w)}/`)}>{t(lang, 'viewCase')}<span class="ar">→</span></a>
@@ -73,3 +101,25 @@ const n = featured.length;
     </div>
   </div>
 </Base>
+
+<script>
+  // Case strips: click/tap/Enter/Space on the image toggles strip <-> full size.
+  // Delegated once on document, so it survives ClientRouter swaps.
+  const refresh = () => import('gsap/ScrollTrigger').then((m) => m.ScrollTrigger.refresh());
+  document.addEventListener('click', (e) => {
+    const btn = (e.target as Element).closest<HTMLButtonElement>('[data-strip]');
+    const fig = btn?.closest<HTMLElement>('.case-strip-fig');
+    if (!btn || !fig) return;
+    const open = btn.getAttribute('aria-expanded') !== 'true';
+    // Collapsing from deep inside a tall image: bring the strip back into view first.
+    if (!open && fig.getBoundingClientRect().top < 0) fig.scrollIntoView({ block: 'start', behavior: 'instant' });
+    btn.setAttribute('aria-expanded', String(open));
+    fig.toggleAttribute('data-open', open);
+    if (getComputedStyle(fig).transitionDuration.split(',').every((d) => parseFloat(d) === 0)) refresh();
+    else fig.addEventListener('transitionend', function done(ev) {
+      if (ev.target !== fig || !/height|block-size/.test(ev.propertyName)) return;
+      fig.removeEventListener('transitionend', done);
+      refresh();
+    });
+  });
+</script>

@@ -43,7 +43,7 @@ export function init(): () => void {
       // Numbered scroll: highlight the index row of the work panel in view.
       const rows = [...document.querySelectorAll<HTMLElement>('[data-index] li')];
       document.querySelectorAll<HTMLElement>('[data-panel]').forEach((cap, i) => {
-        const panel = cap.closest<HTMLElement>('.frame-full') ?? cap;
+        const panel = cap.closest<HTMLElement>('.case-strip, .frame-full') ?? cap;
         ScrollTrigger.create({
           trigger: panel,
           start: 'top 55%',
