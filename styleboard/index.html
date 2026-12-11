@@ -1,0 +1,808 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oxy Style Board</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@400;500&family=Noto+Sans+TC:wght@100..900&display=swap" rel="stylesheet">
+<!-- IBM Plex Sans TC: not on Google Fonts / Fontsource; board preview pulls IBM's official package from jsDelivr -->
+<link href="https://cdn.jsdelivr.net/npm/@ibm/plex-sans-tc@1.1.1/css/ibm-plex-sans-tc-default.min.css" rel="stylesheet">
+<!-- Board consumes the real draft tokens so it can never drift from them -->
+<link rel="stylesheet" href="../src/styles/tokens.css">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{color-scheme:light;scroll-behavior:smooth}
+body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:var(--font-sans);font-size:var(--text-body);font-weight:var(--weight-book);line-height:var(--leading-body);letter-spacing:var(--tracking-body);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.cjk{font-family:var(--font-cjk);letter-spacing:var(--tracking-cjk)}
+.mono{font-family:var(--font-mono)}
+
+/* ---- board chrome ---- */
+.wrap{max-width:var(--container);margin:0 auto;padding:0 var(--gutter)}
+.topbar{position:sticky;top:0;z-index:var(--z-nav);padding:var(--space-2) var(--space-2) 0}
+.topbar-in{display:flex;gap:var(--space-2);align-items:stretch}
+.glass{background:var(--glass-bg);backdrop-filter:blur(var(--glass-blur));-webkit-backdrop-filter:blur(var(--glass-blur));border-radius:var(--radius)}
+.brand{display:flex;align-items:center;gap:10px;padding:0 var(--space-4);height:44px;font-family:var(--font-mono);font-size:var(--text-label);letter-spacing:.2em;text-transform:uppercase}
+.brand-dot{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--color-fg);position:relative}
+.brand-dot::after{content:"";position:absolute;inset:2px;border-radius:50%;background:var(--color-accent);animation:pulse var(--dur-pulse) var(--ease-reveal) infinite}
+.toc{display:flex;align-items:center;gap:var(--space-4);padding:0 var(--space-4);height:44px;overflow-x:auto;scrollbar-width:none;font-size:var(--text-small)}
+.toc a{text-decoration:none;color:var(--color-fg-3);white-space:nowrap;transition:color var(--dur-fast)}
+.toc a:hover{color:var(--color-fg)}
+@media (max-width:800px){.toc{display:none}}
+
+.label{font-family:var(--font-mono);font-size:var(--text-label);line-height:var(--leading-label);letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--color-fg)}
+.label-xs{font-size:var(--text-label-xs)}
+.dim{color:var(--color-fg-3)}
+.dim2{color:var(--color-fg-2)}
+
+header.hero{padding:var(--section-y) 0 var(--space-8)}
+header.hero h1{font-size:var(--text-display);font-weight:var(--weight-light);line-height:var(--leading-display);letter-spacing:var(--tracking-display);margin:var(--space-5) 0 var(--space-6);max-width:12ch}
+header.hero p{max-width:var(--measure);font-size:var(--text-body-lg);color:var(--color-fg-2);margin:0 0 var(--space-3)}
+.legend{display:flex;flex-wrap:wrap;gap:var(--space-5);margin-top:var(--space-6)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.sw-ref,.sw-oxy{width:10px;height:10px;border-radius:2px;display:inline-block}
+.sw-ref{border:1px dashed var(--color-fg-3)}
+.sw-oxy{background:var(--color-accent)}
+
+section.block{padding:var(--space-9) 0;border-top:1px solid var(--color-line)}
+.sec-head{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--grid-gap);margin-bottom:var(--space-7)}
+.sec-head .num{grid-column:1 / span 2}
+.sec-head .ttl{grid-column:3 / span 6}
+.sec-head .note{grid-column:9 / span 4;color:var(--color-fg-3);font-size:var(--text-small);align-self:end}
+.sec-head h2{font-size:var(--text-h2);font-weight:var(--weight-book);line-height:var(--leading-heading);letter-spacing:var(--tracking-heading);margin:var(--space-3) 0 0}
+@media (max-width:800px){.sec-head{display:block}.sec-head .note{margin-top:var(--space-3)}}
+
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4)}
+@media (max-width:800px){.cmp{grid-template-columns:1fr}}
+.col{border-radius:var(--radius);padding:var(--space-5);min-width:0}
+.col.ref{border:1px dashed var(--color-line-strong)}
+.col.oxy{background:var(--color-bg-1);border:1px solid var(--color-line)}
+.col-h{display:flex;justify-content:space-between;align-items:baseline;gap:var(--space-3);padding-bottom:var(--space-3);margin-bottom:var(--space-5);border-bottom:var(--border-dashed)}
+.col.oxy .col-h .label:first-child{color:var(--color-link)}
+.arrow{font-family:var(--font-mono);color:var(--color-fg-3)}
+
+table.kv{width:100%;border-collapse:collapse;font-size:var(--text-small)}
+.kv td{padding:7px 0;border-bottom:1px solid var(--color-line);vertical-align:top}
+.kv td:first-child{color:var(--color-fg-3);width:42%;padding-right:var(--space-3)}
+.kv code,.code{font-family:var(--font-mono);font-size:11px;color:var(--color-fg-2);word-break:break-word}
+
+/* shots */
+.shots{display:grid;grid-template-columns:3fr 1fr 3fr 1fr;gap:var(--space-3);align-items:start}
+.shots figure{margin:0}
+.shots img{border-radius:var(--radius);border:1px solid var(--color-line)}
+.shots figcaption{margin-top:6px}
+@media (max-width:800px){.shots{grid-template-columns:2fr 1fr}}
+.refimg{border-radius:var(--radius);border:1px solid var(--color-line);margin-bottom:var(--space-3)}
+
+/* swatches */
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:var(--space-2)}
+.sw{border-radius:var(--radius);overflow:hidden;border:1px solid var(--color-line)}
+.sw .chip{height:64px}
+.sw .meta{padding:8px;font-size:11px;line-height:1.35;background:var(--color-bg)}
+.sw .meta b{display:block;font-weight:var(--weight-regular);color:var(--color-fg)}
+.sw .meta span{font-family:var(--font-mono);color:var(--color-fg-3)}
+.ramp{display:flex;gap:2px;margin-top:var(--space-4);border-radius:var(--radius);overflow:hidden}
+.ramp div{flex:1;padding:10px 8px;font-family:var(--font-mono);font-size:10px;background:var(--color-bg-1)}
+
+/* type specimen */
+.spec{margin-bottom:var(--space-6)}
+.spec .big{text-wrap:balance;font-size:var(--text-h1);line-height:var(--leading-heading);font-weight:var(--weight-book);margin:var(--space-2) 0}
+.spec .big.cjk{line-height:var(--leading-cjk-heading)}
+.spec p{margin:0;color:var(--color-fg-2)}
+.ref-type{font-family:Arial,Helvetica,sans-serif}
+.scale-row{display:grid;grid-template-columns:88px 1fr;gap:var(--space-3);align-items:baseline;padding:var(--space-3) 0;border-bottom:1px solid var(--color-line)}
+.scale-row .s{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scale-row .meta{grid-column:2;font-family:var(--font-mono);font-size:10px;color:var(--color-fg-3)}
+
+/* labels + numbered */
+.brk{display:inline-flex;gap:.6em;font-family:var(--font-mono);font-size:var(--text-label);letter-spacing:var(--tracking-label);text-transform:uppercase;line-height:1}
+.brk::before{content:"["}
+.brk::after{content:"]"}
+.brk.zh{font-family:var(--font-mono)}
+.brk.zh i{font-style:normal;font-family:var(--font-cjk);letter-spacing:.2em;font-size:12px}
+.label-grid{display:grid;gap:var(--space-4);margin-bottom:var(--space-6)}
+.label-grid div{display:flex;justify-content:space-between;gap:var(--space-3);align-items:center;flex-wrap:wrap}
+.numbered{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-2)}
+@media (max-width:800px){.numbered{grid-template-columns:1fr}}
+.nb{position:relative;background:var(--color-bg-2);border-radius:var(--radius);padding:var(--space-4);min-height:220px;display:flex;flex-direction:column;justify-content:space-between;transition:background var(--dur-button) var(--ease-button)}
+.nb:hover{background:var(--color-bg-3)}
+.nb .n{font-family:var(--font-mono);font-size:var(--text-label);display:inline-block;padding:4px 6px;border-radius:2px;background:var(--color-bg)}
+.nb h4{font-size:var(--text-h4);font-weight:var(--weight-book);margin:0 0 6px}
+.nb p{margin:0;color:var(--color-fg-3)}
+.corner{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--color-fg-3)}
+.corner.tl{top:-6px;left:-6px}.corner.tr{top:-6px;right:-6px}.corner.bl{bottom:-6px;left:-6px}.corner.br{bottom:-6px;right:-6px}
+
+/* grid demo */
+.gridtoggle{position:absolute;opacity:0}
+.griddemo{position:relative;background:var(--color-bg);border-radius:var(--radius);border:1px solid var(--color-line);padding:var(--space-6) var(--space-5);overflow:hidden}
+.griddemo .cols{position:absolute;inset:0 var(--space-5);display:grid;grid-template-columns:repeat(12,1fr);gap:var(--space-4);pointer-events:none;opacity:0;transition:opacity var(--dur-slide)}
+.griddemo .cols i{background:var(--color-accent-soft);border-left:1px solid rgb(240 103 61 / .3);border-right:1px solid rgb(240 103 61 / .3)}
+#gt:checked ~ .griddemo .cols{opacity:1}
+.toggle-btn{display:inline-flex;align-items:center;gap:8px;cursor:pointer;margin-bottom:var(--space-3)}
+.toggle-btn::before{content:"";width:28px;height:16px;border-radius:8px;background:var(--color-bg-3);box-shadow:inset 0 0 0 1px var(--color-line-strong);transition:background var(--dur-fast)}
+#gt:checked ~ .toggle-btn::before{background:var(--color-accent)}
+.g12{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--space-4);position:relative}
+.g12 .a{grid-column:1/span 2}.g12 .b{grid-column:3/span 7}.g12 .c{grid-column:4/span 6}.g12 .d{grid-column:1/-1}
+.g12 .e{grid-column:1/span 7}.g12 .f{grid-column:9/span 4}
+.ph{background:var(--color-bg-2);border-radius:var(--radius);display:grid;place-items:center;color:var(--color-fg-4);font-family:var(--font-mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+.measure-line{height:1px;background:repeating-linear-gradient(90deg,var(--color-fg-3) 0 3px,transparent 3px 6px);margin:6px 0}
+@media (max-width:800px){.g12 > *{grid-column:1/-1!important}}
+
+/* 07 frames */
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-2)}
+@media (max-width:1000px){.slots{grid-template-columns:1fr}}
+.slot{background:var(--color-bg-1);border:1px solid var(--color-line);border-radius:var(--radius);padding:var(--space-4);display:flex;flex-direction:column;gap:var(--space-3)}
+.slot h3{font-family:var(--font-mono);font-weight:400;font-size:var(--text-h4);margin:0;color:var(--color-fg)}
+.slot p{margin:0;color:var(--color-fg-2);font-size:var(--text-small)}
+.schem{display:flex;gap:var(--space-3);align-items:flex-end}
+.vp{position:relative;background:var(--color-bg);border:1px solid var(--color-line-strong);border-radius:3px;overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px}
+.vp.dk{width:72%;aspect-ratio:16/10}.vp.mb{width:22%;aspect-ratio:9/19.5}
+.vp .tl{height:3px;border-radius:1px;background:var(--color-fg-4);width:52%}
+.vp.mb .tl{width:84%}
+.vp .hit{background:var(--color-accent-soft);outline:1.5px solid var(--color-accent);outline-offset:-1.5px;display:grid;place-items:center;font-family:var(--font-mono);font-size:8px;letter-spacing:.06em;text-transform:uppercase;color:var(--color-accent-text)}
+.vp .hit.full{position:absolute;inset:0}
+.vp .nav{position:absolute;top:4px;left:4px;right:4px;height:6px;border-radius:2px;background:var(--glass-bg);z-index:1}
+.vp .cap{position:absolute;left:5px;bottom:5px;width:30%;height:5px;border-radius:1px;background:var(--glass-bg);z-index:1}
+.vp .pairs{display:grid;grid-template-columns:1fr 1fr;gap:3px;width:52%}
+.vp.mb .pairs{grid-template-columns:1fr;width:84%}
+.slot .kv td:first-child{width:38%}
+.focus-demo{display:grid;grid-template-columns:minmax(0,600px) 180px 180px;justify-content:start;gap:var(--space-4);align-items:end;margin-top:var(--space-6)}
+@media (max-width:800px){.focus-demo{grid-template-columns:1fr 1fr;justify-content:stretch}.focus-demo>:first-child{grid-column:1/-1}}
+.focus-demo figure{margin:0}
+.focus-demo .fr{overflow:hidden;border-radius:0;background:var(--color-bg-2)}
+.focus-demo .fr img{display:block;width:100%;height:100%;object-fit:cover}
+.focus-demo figcaption{margin-top:6px}
+pre.fm{margin:var(--space-4) 0 0;padding:var(--space-4);background:var(--color-bg-1);border:1px solid var(--color-line);border-radius:var(--radius);font-family:var(--font-mono);font-size:11px;line-height:1.6;color:var(--color-fg-2);overflow-x:auto}
+
+/* motion */
+.motion{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-2)}
+@media (max-width:1000px){.motion{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.motion{grid-template-columns:1fr}}
+.mcard{background:var(--color-bg-1);border:1px solid var(--color-line);border-radius:var(--radius);padding:var(--space-4);display:flex;flex-direction:column;gap:var(--space-4);min-height:260px}
+.mcard .stage{flex:1;display:grid;place-items:center;background:var(--color-bg);border-radius:var(--radius);min-height:140px;overflow:hidden;position:relative}
+.mcard .spec-l{font-family:var(--font-mono);font-size:10px;color:var(--color-fg-3);line-height:1.5}
+.mcard .spec-l b{color:var(--color-fg-2);font-weight:400}
+
+/* 1 reveal (loops; on the site it fires once on enter) */
+.rv{display:grid;gap:8px;width:70%}
+.rv i{display:block;height:10px;border-radius:2px;background:var(--color-fg);animation:reveal 3.2s var(--ease-reveal) infinite both}
+.rv i:nth-child(1){width:90%}
+.rv i:nth-child(2){width:70%;animation-delay:var(--stagger)}
+.rv i:nth-child(3){width:80%;animation-delay:calc(var(--stagger)*2)}
+@keyframes reveal{0%{opacity:0;transform:translateY(var(--reveal-distance))}19%,80%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+
+/* 2 button: arrow nudge + fill */
+.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:var(--space-6);height:40px;padding:0 var(--space-4);border-radius:var(--radius);background:var(--glass-bg);backdrop-filter:blur(var(--glass-blur));color:var(--color-fg);font:inherit;font-size:var(--text-body);border:0;cursor:pointer;text-decoration:none;transition:background-color var(--dur-button) var(--ease-button),color var(--dur-button) var(--ease-button)}
+.btn .ar{font-family:var(--font-mono);display:inline-block;transition:transform var(--dur-button) var(--ease-button)}
+.btn:hover{background:var(--color-fg);color:var(--color-bg)}
+.btn:hover .ar{transform:translateX(4px)}
+.btn.accent{background:var(--color-accent);color:var(--color-on-accent)}
+.btn.accent:hover{background:var(--color-fg);color:var(--color-bg)}
+
+/* 3 dot pulse */
+.dots{display:grid;grid-template-columns:repeat(5,8px);gap:8px}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--color-fg);animation:pulse var(--dur-pulse) var(--ease-reveal) infinite}
+.dots i:nth-child(2n){animation-delay:.3s}.dots i:nth-child(3n){animation-delay:.6s}.dots i:nth-child(5n){animation-delay:.9s}
+@keyframes pulse{0%,100%{opacity:.2;transform:scale(.7)}50%{opacity:1;transform:scale(1)}}
+
+/* 4 text roll (flip) */
+.roll{display:inline-block;height:1.2em;overflow:hidden;line-height:1.2em;font-size:var(--text-h3);cursor:pointer}
+.roll span{display:block;transition:transform var(--dur-button) var(--ease-button)}
+.roll:hover span{transform:translateY(-100%)}
+.roll span:last-child{color:var(--color-link)}
+
+/* 5 image wipe */
+.wipe{width:80%;aspect-ratio:16/9;border-radius:var(--radius);background:linear-gradient(135deg,#3a3835,#1a1917 60%),var(--color-bg-2);clip-path:inset(0 100% 0 0);animation:wipe 3.6s var(--ease-slide) infinite;position:relative}
+.wipe::after{content:"FULL-BLEED VIDEO";position:absolute;left:10px;bottom:8px;font-family:var(--font-mono);font-size:9px;letter-spacing:.08em;color:var(--color-fg-3)}
+@keyframes wipe{0%{clip-path:inset(0 100% 0 0)}25%,80%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 0 0 0);opacity:0}}
+
+/* 6 accordion (grid-rows) */
+.acc{width:85%}
+.acc details{border-bottom:var(--border-dashed);padding:8px 0}
+.acc summary{list-style:none;cursor:pointer;font-size:var(--text-h4);color:var(--color-fg-4);transition:color var(--dur-fast)}
+.acc summary::-webkit-details-marker{display:none}
+.acc details[open] summary,.acc summary:hover{color:var(--color-fg)}
+.acc details p{margin:6px 0 0;color:var(--color-fg-3);font-size:var(--text-small)}
+.acc details[open] p{animation:reveal-once var(--dur-slide) var(--ease-slide)}
+@keyframes reveal-once{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+
+/* language switcher */
+.lang{display:inline-flex;align-items:center;gap:0;font-family:var(--font-mono);font-size:var(--text-label);letter-spacing:.06em}
+.lang a{text-decoration:none;padding:0 6px;color:var(--color-fg-3);transition:color var(--dur-fast)}
+.lang a[aria-current]{color:var(--color-fg)}
+.lang a:hover{color:var(--color-fg)}
+.lang a.zh{font-family:var(--font-cjk);letter-spacing:0;font-size:13px}
+.lang .b{color:var(--color-fg-3)}
+.seg{display:inline-flex;padding:3px;gap:2px;border-radius:var(--radius)}
+.seg a{padding:6px 10px;border-radius:2px;text-decoration:none;font-size:var(--text-small);color:var(--color-fg-3)}
+.seg a[aria-current]{background:var(--color-fg);color:var(--color-bg)}
+.navmock{display:flex;justify-content:space-between;gap:var(--space-2);padding:var(--space-2);background:linear-gradient(160deg,#2b2a27,#0f0f0e);border-radius:var(--radius);margin-bottom:var(--space-4);flex-wrap:wrap}
+.navmock .glass{display:flex;align-items:center;gap:var(--space-4);height:40px;padding:0 var(--space-4);font-size:var(--text-small)}
+.navmock .glass span.dim{color:var(--color-fg-3)}
+.variant{padding:var(--space-4) 0;border-bottom:1px solid var(--color-line)}
+.variant:last-child{border-bottom:0}
+.rec{color:var(--color-link)}
+
+/* inquiry modal mock */
+.modal-stage{position:relative;border-radius:var(--radius);overflow:hidden;min-height:560px;background:radial-gradient(80% 60% at 30% 30%,#3d3b37,#121211 70%);padding:var(--space-2);display:flex;justify-content:flex-end;align-items:flex-start}
+.modal{width:min(380px,100%);display:flex;flex-direction:column;gap:var(--space-2)}
+.modal form{padding:var(--space-4);display:flex;flex-direction:column}
+.modal .mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--space-4)}
+.modal .mh b{font-weight:var(--weight-regular)}
+.fld{display:flex;flex-direction:column;gap:6px;padding:12px 0;border-bottom:var(--border-dashed)}
+.fld .label{color:var(--color-fg-3);font-size:11px;display:flex;justify-content:space-between}
+.fld .label .zh{font-family:var(--font-cjk);letter-spacing:0;text-transform:none}
+.fld input,.fld textarea{background:none;border:0;outline:0;color:var(--color-fg);font:inherit;font-size:var(--text-body);padding:0;resize:none}
+.fld input::placeholder,.fld textarea::placeholder{color:var(--color-fg-4)}
+.fld:focus-within{border-bottom-color:var(--color-link)}
+.fld:focus-within .label{color:var(--color-fg)}
+.chips{display:flex;flex-wrap:wrap;gap:6px 14px}
+.chips label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;color:var(--color-fg-3);font-size:var(--text-body)}
+.chips input{appearance:none;width:9px;height:9px;border-radius:50%;border:1px solid var(--color-fg-3);margin:0;display:grid;place-items:center}
+.chips input:checked{border-color:var(--color-accent);background:radial-gradient(circle,var(--color-accent) 45%,transparent 50%)}
+.chips label:has(input:checked){color:var(--color-fg)}
+.modal .send{width:100%;height:44px}
+.turnstile{font-family:var(--font-mono);font-size:10px;color:var(--color-fg-3);padding:10px 0 0}
+
+/* 02 candidates + surfaces */
+.cands{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-2);margin-top:var(--space-3)}
+@media (max-width:800px){.cands{grid-template-columns:1fr}}
+.cand{border:1px solid var(--color-line);border-radius:var(--radius);padding:var(--space-4);display:flex;flex-direction:column;gap:var(--space-3)}
+.cand.pick{outline:2px solid var(--color-accent);outline-offset:-2px}
+.cand b{font-family:var(--font-mono);font-weight:400;font-size:var(--text-h4)}
+.cand p{margin:0}
+.cand a,.sfc a{color:var(--color-link);text-underline-offset:3px}
+.dotrow{display:flex;align-items:center;gap:12px;font-style:normal}
+.dotrow>span:first-child{width:10px;height:10px;border-radius:50%}
+.btn.mini{height:28px;font-size:var(--text-small);gap:var(--space-4)}
+.surfaces{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:var(--space-2);margin-top:var(--space-7)}
+@media (max-width:800px){.surfaces{grid-template-columns:1fr}}
+.sfc{border-radius:var(--radius);border:1px solid var(--color-line);padding:var(--space-5);display:flex;flex-direction:column;gap:var(--space-3)}
+.sfc h3{font-size:var(--text-h3);font-weight:var(--weight-book);line-height:var(--leading-heading);margin:0}
+.sfc p{margin:0;color:var(--color-fg-2)}
+.sfc p.cjk{line-height:var(--leading-cjk-body)}
+.nb-mini{background:var(--color-bg-1);border-radius:var(--radius);padding:var(--space-3);font-family:var(--font-mono);font-size:10px;color:var(--color-fg-3);min-height:56px}
+.noto{font-family:"Noto Sans TC",sans-serif!important}
+.plex{font-family:"IBM Plex Sans TC",sans-serif!important}
+.cjkcmp .big{font-size:var(--text-h2)!important;line-height:var(--leading-cjk-heading)}
+.cjkcmp{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4)}
+@media (max-width:560px){.cjkcmp{grid-template-columns:1fr}}
+.urlmap td:first-child{white-space:nowrap}
+
+/* questions */
+ol.q{margin:0;padding:0;list-style:none;counter-reset:q;display:grid;gap:var(--space-2)}
+ol.q li{counter-increment:q;display:grid;grid-template-columns:56px 1fr;gap:var(--space-3);padding:var(--space-4);background:var(--color-bg-1);border-radius:var(--radius)}
+ol.q li::before{content:counter(q,decimal-leading-zero);font-family:var(--font-mono);font-size:var(--text-label);color:var(--color-link)}
+ol.q b{font-weight:var(--weight-regular)}
+ol.q p{margin:4px 0 0;color:var(--color-fg-3)}
+ol.q .ok{font-family:var(--font-mono);font-size:var(--text-label-xs);letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--color-link);margin-right:8px}
+
+footer.bf{padding:var(--space-8) var(--gutter);margin:0 calc(-1 * var(--gutter));border-top:1px solid var(--color-line);display:flex;justify-content:space-between;gap:var(--space-4);flex-wrap:wrap}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <div class="glass brand"><span class="brand-dot"></span>Oxy / Style board</div>
+    <nav class="glass toc" aria-label="Sections">
+      <a href="#shots">01 Reference</a><a href="#color">02 Color</a><a href="#font">03 Fonts</a><a href="#scale">04 Scale</a><a href="#labels">05 Labels</a><a href="#grid">06 Grid</a><a href="#frames">07 Frames</a><a href="#motion">08 Motion</a><a href="#lang">09 Language</a><a href="#modal">10 Inquiry</a><a href="#questions">11 Decisions</a><a href="wireframes.html">Wireframes →</a>
+    </nav>
+  </div>
+</div>
+
+<main class="wrap">
+
+<header class="hero">
+  <span class="brk">Phase 1 &middot; Style board</span>
+  <h1>Ivory calm, dark islands.</h1>
+  <p>Side-by-side study: what dyna.co actually does (measured from its live CSS and screenshots, Dec 2026) and what Oxy Design proposes in its own voice. Nothing here is built yet. This page reads every value from <code class="code">src/styles/tokens.css</code>.</p>
+  <p class="cjk">中文排版以 IBM Plex Sans TC 搭配 Geist，行高與字距在 <code class="code">:lang(zh-TW)</code> 自動放寬。</p>
+  <div class="legend label label-xs">
+    <span><i class="sw-ref"></i>dyna.co reference (measured)</span>
+    <span><i class="sw-oxy"></i>Oxy proposal</span>
+    <span><a href="wireframes.html">Low-fi wireframes &rarr;</a></span>
+  </div>
+</header>
+
+<!-- 01 ------------------------------------------------------------------ -->
+<section class="block" id="shots">
+  <div class="sec-head">
+    <div class="num"><span class="brk">01</span></div>
+    <div class="ttl"><span class="label dim">Reference capture</span><h2>dyna.co, as shipped</h2></div>
+    <div class="note">Headless Chromium 148, 1440×900 and 390×844 @2x. Screenshots are for comparison only and are not reused as assets.</div>
+  </div>
+  <div class="shots">
+    <figure><img src="ref/home-desktop.jpg" alt="dyna.co home, desktop"><figcaption class="label label-xs dim">Home / 1440</figcaption></figure>
+    <figure><img src="ref/home-mobile.jpg" alt="dyna.co home, mobile"><figcaption class="label label-xs dim">Home / 390</figcaption></figure>
+    <figure><img src="ref/company-desktop.jpg" alt="dyna.co company, desktop"><figcaption class="label label-xs dim">/company / 1440</figcaption></figure>
+    <figure><img src="ref/company-mobile.jpg" alt="dyna.co company, mobile"><figcaption class="label label-xs dim">/company / 390</figcaption></figure>
+    <figure><img src="ref/article-desktop.jpg" alt="dyna.co research article, desktop"><figcaption class="label label-xs dim">Research article / 1440</figcaption></figure>
+    <figure><img src="ref/article-mobile.jpg" alt="dyna.co research article, mobile"><figcaption class="label label-xs dim">Article / 390</figcaption></figure>
+    <figure><img src="ref/contact-desktop.jpg" alt="dyna.co contact panel, desktop"><figcaption class="label label-xs dim">Contact panel / 1440</figcaption></figure>
+    <figure><img src="ref/contact-mobile.jpg" alt="dyna.co contact panel, mobile"><figcaption class="label label-xs dim">Contact / 390</figcaption></figure>
+  </div>
+</section>
+
+<!-- 02 ------------------------------------------------------------------ -->
+<section class="block" id="color">
+  <div class="sec-head">
+    <div class="num"><span class="brk">02</span></div>
+    <div class="ttl"><span class="label dim">Color tokens</span><h2>Ivory-gray page, dark islands.</h2></div>
+    <div class="note">Finding: dyna.co is mostly ivory/tan; dark appears only in "islands" (hero video, agent diagram, footer, glass panels). <b>Decided (revised):</b> Oxy follows the same ratio. Light-first on a warm ivory-gray (象牙灰); ink becomes the accent surface for the footer, the inquiry modal and one featured section per page (<code class="code">data-surface="dark"</code>).</div>
+  </div>
+
+  <span class="label dim">Page background candidates &middot; contrast vs body ink #161513 and brand orange #f0673d</span>
+  <div class="cands">
+    <div class="cand" style="background:var(--color-bone)"><span class="label label-xs">A &middot; Bone</span><b>#f2f1ec</b>
+      <p>內文 Body text on bone. <a href="#color">Link in accent-text</a></p>
+      <table class="kv"><tr><td>Body ink</td><td>16.1:1 &middot; AAA</td></tr><tr><td>fg-3 meta (.62)</td><td>5.0:1 &middot; AA</td></tr><tr><td>Orange #f0673d</td><td>2.77:1 &middot; fill only</td></tr><tr><td>accent-text #ad401c</td><td>5.26:1 &middot; AA</td></tr></table>
+      <i class="dotrow"><span style="background:var(--color-accent)"></span><span class="btn accent mini">CTA &rarr;</span></i>
+      <p class="label label-xs dim">Closest to dyna.co ivory; paper sheet barely separates.</p></div>
+    <div class="cand pick" style="background:var(--color-ivory-gray)"><span class="label label-xs rec">B &middot; Ivory-gray &middot; default</span><b>#ecebe5</b>
+      <p>內文 Body text on ivory-gray. <a href="#color">Link in accent-text</a></p>
+      <table class="kv"><tr><td>Body ink</td><td>15.3:1 &middot; AAA</td></tr><tr><td>fg-3 meta (.62)</td><td>4.8:1 &middot; AA</td></tr><tr><td>Orange #f0673d</td><td>2.62:1 &middot; fill only</td></tr><tr><td>accent-text #ad401c</td><td>4.98:1 &middot; AA</td></tr></table>
+      <i class="dotrow"><span style="background:var(--color-accent)"></span><span class="btn accent mini">CTA &rarr;</span></i>
+      <p class="label label-xs dim">Reads gray, not cream; white paper sheet still lifts clearly.</p></div>
+    <div class="cand" style="background:var(--color-stone)"><span class="label label-xs">C &middot; Stone</span><b>#e6e4dd</b>
+      <p>內文 Body text on stone. <a href="#color">Link in accent-text</a></p>
+      <table class="kv"><tr><td>Body ink</td><td>14.3:1 &middot; AAA</td></tr><tr><td>fg-3 meta (.62)</td><td>4.7:1 &middot; AA</td></tr><tr><td>Orange #f0673d</td><td>2.46:1 &middot; fill only</td></tr><tr><td>accent-text #ad401c</td><td>4.68:1 &middot; AA</td></tr></table>
+      <i class="dotrow"><span style="background:var(--color-accent)"></span><span class="btn accent mini">CTA &rarr;</span></i>
+      <p class="label label-xs dim">Most "concrete"; cards on it get muddy.</p></div>
+  </div>
+  <p class="label label-xs dim" style="margin:8px 0 var(--space-7)">Orange #f0673d never carries text on a light surface (all three &lt; 3:1): it is a fill, dot or rule. Ink on an orange fill is 5.8:1. Orange text is fine on dark islands (6.3:1 on ink).</p>
+
+  <div class="cmp">
+    <div class="col ref">
+      <div class="col-h"><span class="label">dyna.co</span><span class="arrow">CSS custom properties</span></div>
+      <div class="swatches">
+        <div class="sw"><div class="chip" style="background:#f6f5ee"></div><div class="meta"><b>ivory-2 (body bg)</b><span>#f6f5ee</span></div></div>
+        <div class="sw"><div class="chip" style="background:#f9f8f0"></div><div class="meta"><b>ivory</b><span>#f9f8f0</span></div></div>
+        <div class="sw"><div class="chip" style="background:#fbfaf5"></div><div class="meta"><b>ivory-50</b><span>#fbfaf5</span></div></div>
+        <div class="sw"><div class="chip" style="background:#e4e2d6"></div><div class="meta"><b>tan</b><span>#e4e2d6</span></div></div>
+        <div class="sw"><div class="chip" style="background:#cbcabb"></div><div class="meta"><b>button on light</b><span>#cbcabb @48%</span></div></div>
+        <div class="sw"><div class="chip" style="background:#0d0d0d"></div><div class="meta"><b>ink</b><span>#0d0d0d</span></div></div>
+        <div class="sw"><div class="chip" style="background:#15130f"></div><div class="meta"><b>dark section</b><span>#15130f</span></div></div>
+        <div class="sw"><div class="chip" style="background:#2c2c2c"></div><div class="meta"><b>glass-dark</b><span>#2c2c2c @56%</span></div></div>
+        <div class="sw"><div class="chip" style="background:#aef280"></div><div class="meta"><b>accent</b><span>#aef280</span></div></div>
+        <div class="sw"><div class="chip" style="background:#64a139"></div><div class="meta"><b>accent on light</b><span>#64a139</span></div></div>
+      </div>
+      <div class="ramp" style="background:none">
+        <div style="color:#0d0d0d">100</div><div style="color:rgb(13 13 13/.75)">75</div><div style="color:rgb(13 13 13/.62)">62</div><div style="color:rgb(13 13 13/.5)">50</div><div style="color:rgb(13 13 13/.24)">24</div>
+      </div>
+      <p class="label label-xs dim" style="margin-top:8px">Text hierarchy = one ink (or ivory on dark) at alpha 100/75/62/50/24</p>
+    </div>
+    <div class="col oxy">
+      <div class="col-h"><span class="label">Oxy proposal</span><span class="arrow">tokens.css</span></div>
+      <div class="swatches">
+        <div class="sw"><div class="chip" style="background:var(--color-ivory-gray)"></div><div class="meta"><b>bg page</b><span>#ecebe5</span></div></div>
+        <div class="sw"><div class="chip" style="background:var(--color-bg-1)"></div><div class="meta"><b>bg-1 card</b><span>#e4e2da</span></div></div>
+        <div class="sw"><div class="chip" style="background:var(--color-bg-2)"></div><div class="meta"><b>bg-2 raised</b><span>#dcdad1</span></div></div>
+        <div class="sw"><div class="chip" style="background:var(--color-paper)"></div><div class="meta"><b>paper sheet</b><span>#fbfaf6 &middot; 17.5:1</span></div></div>
+        <div class="sw"><div class="chip" style="background:var(--color-ink)"></div><div class="meta"><b>ink text</b><span>#161513 &middot; 15.3:1</span></div></div>
+        <div class="sw"><div class="chip" style="background:var(--color-accent)"></div><div class="meta"><b>accent (kept)</b><span>#f0673d &middot; fill</span></div></div>
+        <div class="sw"><div class="chip" style="background:var(--color-accent-text)"></div><div class="meta"><b>accent-text</b><span>#ad401c &middot; 5.0:1</span></div></div>
+        <div class="sw"><div class="chip" style="background:var(--color-ink-0)"></div><div class="meta"><b>ink-0 island</b><span>#0b0b0a</span></div></div>
+        <div class="sw"><div class="chip" style="background:var(--color-ink-1)"></div><div class="meta"><b>ink-1 on dark</b><span>#131312</span></div></div>
+        <div class="sw"><div class="chip" style="background:var(--color-ivory)"></div><div class="meta"><b>ivory text on dark</b><span>#f4f2e8 &middot; 17.6:1</span></div></div>
+      </div>
+      <div class="ramp">
+        <div style="color:var(--color-fg)">fg</div><div style="color:var(--color-fg-2)">fg-2 72</div><div style="color:var(--color-fg-3)">fg-3 62</div><div style="color:var(--color-fg-4)">fg-4 24</div><div style="color:var(--color-fg-3);box-shadow:inset 0 -1px var(--color-line-strong)">line 12/24</div>
+      </div>
+      <p class="label label-xs dim" style="margin-top:8px">Components read only semantic tokens (<code class="code">--color-bg*</code>, <code class="code">--color-fg*</code>, <code class="code">--color-line*</code>, <code class="code">--color-link</code>). <code class="code">data-surface="dark"</code> and <code class="code">"paper"</code> remap them, so the same card renders on all three.</p>
+    </div>
+  </div>
+
+  <div class="surfaces">
+    <div class="sfc"><span class="label dim">[ Page &middot; default ]</span><h3>Ivory-gray</h3><p>Nav, work grid, statements, process cards. <a href="#color">Link</a></p><div class="nb-mini">01</div></div>
+    <div class="sfc" data-surface="paper"><span class="label dim">[ Paper &middot; reading sheet ] <span class="code">data-surface="paper"</span></span><h3>02 &middot; Patterning the shell</h3><p>Case-study long-form sits on a lighter sheet in the 680px measure. <a href="#color">Links in accent-text</a>.</p><p class="cjk">長文內文放在更亮的紙面上，與象牙灰頁面拉開一階，標示「閱讀模式」。</p><div class="nb-mini">Fig. 02 &middot; paper-2</div></div>
+    <div class="sfc" data-surface="dark"><span class="label dim">[ Dark island ] <span class="code">data-surface="dark"</span></span><h3>Footer, inquiry, featured</h3><p>Ink with ivory type. Orange may carry text here. <a href="#color">Link in orange</a></p><div class="nb-mini">01</div></div>
+  </div>
+  <p class="label label-xs dim" style="margin-top:8px"><b>Paper kept, not merged:</b> on the old dark site paper was the only light surface. On an ivory-gray page a same-tone paper would vanish, so paper moves up to #fbfaf6. The step is small but visible, it marks reading mode, and body text gets the best contrast (17.5:1).</p>
+</section>
+
+<!-- 03 ------------------------------------------------------------------ -->
+<section class="block" id="font">
+  <div class="sec-head">
+    <div class="num"><span class="brk">03</span></div>
+    <div class="ttl"><span class="label dim">Font pairing</span><h2>Grotesk + mono + a CJK sans that sits at the same weight.</h2></div>
+    <div class="note">dyna.co's faces are commercial licences (Saans by Displaay, Simplon Mono by Swiss Typefaces). Oxy uses free OFL fonts, self-hosted: Geist via Fontsource, IBM Plex Sans TC via IBM's official <code class="code">@ibm/plex-sans-tc</code> package (not on Fontsource or Google Fonts). <b>Decided:</b> IBM Plex Sans TC replaces Noto Sans TC.</div>
+  </div>
+  <div class="cmp">
+    <div class="col ref">
+      <div class="col-h"><span class="label">dyna.co</span><span class="arrow">@font-face</span></div>
+      <table class="kv">
+        <tr><td>Sans</td><td><b>saans</b> variable 100–900, woff2, self-hosted (Next.js). Used at <code>380</code> almost everywhere, <code>570</code> for article subheads.</td></tr>
+        <tr><td>Mono</td><td><b>simplonMono</b> 400 only. All labels, numbers, form field names. Always uppercase.</td></tr>
+        <tr><td>Serif</td><td><b>serrif</b> VF loaded but not rendered on the pages captured.</td></tr>
+        <tr><td>Fallback</td><td>Arial with ascent/descent/size-adjust overrides (CLS-safe swap).</td></tr>
+        <tr><td>CJK</td><td>none (English-only site)</td></tr>
+      </table>
+      <p class="label label-xs dim" style="margin-top:var(--space-4)">Fonts not reproduced here (licensed).</p>
+    </div>
+    <div class="col oxy">
+      <div class="col-h"><span class="label">Oxy proposal</span><span class="arrow">self-hosted</span></div>
+      <div class="spec">
+        <span class="label dim">Geist Variable &middot; 380 &middot; <span class="code">@fontsource-variable/geist</span></span>
+        <div class="big">Objects built to be carried.</div>
+      </div>
+      <div class="spec">
+        <span class="label dim"><span class="rec">Chosen</span> vs comparison &middot; CJK at 400 &middot; 14px／1.8／0.04em</span>
+        <div class="cjkcmp">
+          <div><span class="label label-xs rec">IBM Plex Sans TC &middot; <span class="code">@ibm/plex-sans-tc</span></span>
+            <div class="big plex">為日常攜帶而設計的物件。</div>
+            <p class="plex" style="letter-spacing:var(--tracking-cjk);line-height:var(--leading-cjk-body)">內文 14px／行高 1.8。字面略小、筆畫較細，和 Geist 混排時更輕：Oxy Design 2026 T1 Backpack。</p></div>
+          <div><span class="label label-xs dim">Noto Sans TC &middot; previous proposal</span>
+            <div class="big noto">為日常攜帶而設計的物件。</div>
+            <p class="noto" style="letter-spacing:var(--tracking-cjk);line-height:var(--leading-cjk-body)">內文 14px／行高 1.8。字面飽滿、灰度較重，與 Geist 混排時中文較搶眼：Oxy Design 2026 T1 Backpack。</p></div>
+        </div>
+        <p class="label label-xs dim">Plex Sans TC is static (100&ndash;700). Under <span class="code">:lang(zh-TW)</span> weights snap to 300/400/500.</p>
+      </div>
+      <div class="spec">
+        <span class="label dim">Geist Mono &middot; 400 &middot; <span class="code">@fontsource-variable/geist-mono</span></span>
+        <div class="label" style="font-size:14px;margin-top:8px">[ 01 ] CASE STUDY &middot; 2026 &middot; TAIPEI <span class="tpe-t">11:42</span></div>
+      </div>
+      <p class="label label-xs dim">Continuity: current site already uses Geist + Geist Mono.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 04 ------------------------------------------------------------------ -->
+<section class="block" id="scale">
+  <div class="sec-head">
+    <div class="num"><span class="brk">04</span></div>
+    <div class="ttl"><span class="label dim">Type scale</span><h2>Few sizes, one weight, hierarchy by opacity.</h2></div>
+    <div class="note">Reference values are computed styles at 1440px. Oxy sizes are fluid clamps; numbers show desktop.</div>
+  </div>
+  <div class="cmp">
+    <div class="col ref">
+      <div class="col-h"><span class="label">dyna.co</span><span class="arrow">size / line-height / weight / tracking</span></div>
+      <table class="kv">
+        <tr><td>Display (hero h1)</td><td><code>clamp(88px, 40.48px + 3.16vw, 116.38px) / 1.04 / 380</code></td></tr>
+        <tr><td>Page title (/company)</td><td><code>88px centered</code>, over video</td></tr>
+        <tr><td>Section heading</td><td><code>40px / 46.4px / 380</code>, 2nd clause at 50% alpha</td></tr>
+        <tr><td>Statement</td><td><code>38px / 43.3px / 380 / -0.38px</code></td></tr>
+        <tr><td>Card title / list</td><td><code>26px / 31.2px / 380</code></td></tr>
+        <tr><td>Article h2</td><td><code>26px / 31.2px / 570</code></td></tr>
+        <tr><td>Article h3</td><td><code>18px / 22.3px / 570 / .18px</code></td></tr>
+        <tr><td>Article body</td><td><code>16px / 25.6px / 380 / .32px</code> #201f1e</td></tr>
+        <tr><td>UI body</td><td><code>14px / 21px / 400 / .42px</code></td></tr>
+        <tr><td>Nav, meta</td><td><code>12px / 14.4px / 400 / .36px</code></td></tr>
+        <tr><td>Label (mono)</td><td><code>12px / 14.4px / .24px / uppercase</code></td></tr>
+        <tr><td>Micro label (mono)</td><td><code>10px / 12px</code>, also 9 and 8px in diagrams</td></tr>
+      </table>
+    </div>
+    <div class="col oxy">
+      <div class="col-h"><span class="label">Oxy proposal</span><span class="arrow">--text-*</span></div>
+      <div class="scale-row"><span class="label dim">display</span><span class="s" style="font-size:var(--text-display);line-height:var(--leading-display);font-weight:var(--weight-light);letter-spacing:var(--tracking-display)">Carry less</span><span class="meta">52→112 / 1.02 / 340 / -0.02em</span></div>
+      <div class="scale-row"><span class="label dim">h1</span><span class="s" style="font-size:var(--text-h1);line-height:var(--leading-heading)">Selected work</span><span class="meta">36→56 / 1.16 / 380</span></div>
+      <div class="scale-row"><span class="label dim">h2</span><span class="s" style="font-size:var(--text-h2);line-height:var(--leading-heading)">Design for motion</span><span class="meta">28→40 / 1.16 / 380</span></div>
+      <div class="scale-row"><span class="label dim">h3</span><span class="s cjk" style="font-size:var(--text-h3);line-height:var(--leading-cjk-heading)">產品開發流程</span><span class="meta">22→26 / CJK 1.3</span></div>
+      <div class="scale-row"><span class="label dim">h4</span><span class="s" style="font-size:var(--text-h4);font-weight:var(--weight-medium)">3.1 Material tests</span><span class="meta">18 / 560</span></div>
+      <div class="scale-row"><span class="label dim">body-lg</span><span class="s" style="font-size:var(--text-body-lg)">Long-form case study text sits at 16px.</span><span class="meta">16 / 1.5 (CJK 1.8) / .02em</span></div>
+      <div class="scale-row"><span class="label dim">body</span><span class="s" style="font-size:var(--text-body)">UI copy, captions and form values.</span><span class="meta">14 / 1.5</span></div>
+      <div class="scale-row"><span class="label dim">small</span><span class="s" style="font-size:var(--text-small)">Nav, meta, timestamps</span><span class="meta">12</span></div>
+      <div class="scale-row"><span class="label dim">label</span><span class="s label">[ Inquiry type ]</span><span class="meta">mono 12 / .08em / upper</span></div>
+      <div class="scale-row"><span class="label dim">label-xs</span><span class="s label label-xs">[ 03 / Prototype ]</span><span class="meta">mono 10</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 ------------------------------------------------------------------ -->
+<section class="block" id="labels">
+  <div class="sec-head">
+    <div class="num"><span class="brk">05</span></div>
+    <div class="ttl"><span class="label dim">Bracket labels &amp; numbered blocks</span><h2>Labels name a section; numbers order a sequence.</h2></div>
+    <div class="note">Reference: labels are mono 10–12px, uppercase, with spaced brackets as separate spans. Numbered cards carry a dark "01" tab in the top-left; 4px corner dots mark the frame of media blocks.</div>
+  </div>
+  <div class="cmp">
+    <div class="col ref">
+      <div class="col-h"><span class="label">dyna.co</span><span class="arrow">screenshot crops</span></div>
+      <img class="refimg" src="ref/crop-label.jpg" alt="Reference: bracket label above a section heading">
+      <img class="refimg" src="ref/crop-numbered.jpg" alt="Reference: numbered media card carousel">
+      <img class="refimg" src="ref/crop-deploy.jpg" alt="Reference: section label, heading and accordion list">
+    </div>
+    <div class="col oxy">
+      <div class="col-h"><span class="label">Oxy proposal</span><span class="arrow">live components</span></div>
+      <div class="label-grid">
+        <div><span class="brk">Selected work</span><span class="label label-xs dim">EN: mono uppercase</span></div>
+        <div><span class="brk zh"><i>精選作品</i></span><span class="label label-xs dim">zh-TW: mono brackets, CJK inside, +.2em</span></div>
+        <div><span class="brk">02 / Process</span><span class="label label-xs dim">numbered label</span></div>
+        <div><span class="brk" style="color:var(--color-link)">Open for Q1 2027</span><span class="label label-xs dim">status (accent, max one per view)</span></div>
+      </div>
+      <div class="numbered">
+        <div class="nb"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><span><span class="n">01</span></span><div><h4>Research</h4><p>Field notes, user carry tests, material sourcing.</p></div></div>
+        <div class="nb"><span><span class="n">02</span></span><div><h4 class="cjk">設計開發</h4><p class="cjk">打樣、結構驗證、細節迭代。</p></div></div>
+        <div class="nb"><span><span class="n">03</span></span><div><h4>Production</h4><p>Factory hand-off, QC, launch.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 ------------------------------------------------------------------ -->
+<section class="block" id="grid">
+  <div class="sec-head">
+    <div class="num"><span class="brk">06</span></div>
+    <div class="ttl"><span class="label dim">Grid &amp; whitespace</span><h2>A framed page, a 680px column, and a lot of air.</h2></div>
+    <div class="note">Reference: 8px frame around full-bleed media (Oxy drops it: showcase goes edge to edge, see 07 Frames); 32px side gutter; single layout switch at 801px; reading column 680px starting at x=380 of 1440; sections separated by 160px+ of empty space.</div>
+  </div>
+  <div class="cmp">
+    <div class="col ref">
+      <div class="col-h"><span class="label">dyna.co</span><span class="arrow">measured</span></div>
+      <table class="kv">
+        <tr><td>Spacing base</td><td><code>--spacing: .25rem</code> (Tailwind 4, 4px)</td></tr>
+        <tr><td>Frame inset</td><td><code>p-2</code> = 8px around hero video &amp; nav</td></tr>
+        <tr><td>Side gutter</td><td><code>px-8</code> = 32px; mobile 16px</td></tr>
+        <tr><td>Reading measure</td><td>680px (article + /company body)</td></tr>
+        <tr><td>Media widths</td><td>448 / 680 / 864px fixed cards</td></tr>
+        <tr><td>Breakpoints</td><td><code>--breakpoint-page: 801px</code>; also 40/48/64/80/96rem, 1023, 1375, 1400, 1440</td></tr>
+        <tr><td>Radius</td><td>4px on every panel/button/media</td></tr>
+        <tr><td>Panels</td><td>glass <code>#2c2c2c/56%</code> + <code>blur(8–12px)</code>, 44px tall</td></tr>
+        <tr><td>Video</td><td>muted+loop autoplay, hero 1432×892 (viewport − 8px frame)</td></tr>
+      </table>
+      <img class="refimg" style="margin-top:var(--space-4);max-width:240px" src="ref/home-full-desktop.jpg" alt="dyna.co full home page, scaled down">
+    </div>
+    <div class="col oxy">
+      <div class="col-h"><span class="label">Oxy proposal</span><span class="arrow">12 col / 16 gap / 32 gutter</span></div>
+      <input type="checkbox" id="gt" class="gridtoggle" checked>
+      <label for="gt" class="toggle-btn label label-xs">Show 12-col grid</label>
+      <div class="griddemo">
+        <div class="cols"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="g12" style="row-gap:var(--space-7)">
+          <div class="a"><span class="brk label-xs">Work</span></div>
+          <div class="b"><div style="font-size:var(--text-h3);line-height:1.2">Label on cols 1–2, heading on 3–9.</div></div>
+          <div class="d ph" style="aspect-ratio:21/9">showcase &rarr; frame-full &middot; edge to edge, see 07</div>
+          <div class="c"><div class="label label-xs dim">measure 680px &middot; cols 4–9</div><div class="measure-line"></div><p style="margin:0;color:var(--color-fg-3)">Case-study reading column centers on the grid, like the reference, but snaps to columns so images can break out to 1–12.</p></div>
+          <div class="e ph" style="aspect-ratio:4/3">media 7 col</div>
+          <div class="f" style="align-self:end"><span class="brk label-xs">01</span><p style="margin:8px 0 0;color:var(--color-fg-3)">Caption on cols 9–12.</p></div>
+        </div>
+      </div>
+      <table class="kv" style="margin-top:var(--space-4)">
+        <tr><td>Section rhythm</td><td><code>--section-y</code> 80→160px</td></tr>
+        <tr><td>Gutter</td><td><code>--gutter</code> 16→32px fluid</td></tr>
+        <tr><td>Breakpoint</td><td>one switch at 801px (same logic as ref), fluid type in between</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 07 ------------------------------------------------------------------ -->
+<section class="block" id="frames">
+  <div class="sec-head">
+    <div class="num"><span class="brk">07</span></div>
+    <div class="ttl"><span class="label dim">Image frames</span><h2>Work fills the screen. Explanation stays small.</h2></div>
+    <div class="note">Owner rule: showcase images (work / portfolio visuals) are always full-bleed, one viewport, edge to edge. Explanatory images (process, diagrams, details, anything driven by a caption) sit small inside the text grid. Three named slots, nothing else; classes live in <code class="code">tokens.css</code> &rarr; Frames.</div>
+  </div>
+
+  <div class="slots">
+    <div class="slot">
+      <span class="label rec">Showcase</span>
+      <h3>.frame-full</h3>
+      <div class="schem">
+        <div class="vp dk"><div class="hit full">100vw &times; 100svh</div><i class="nav"></i><i class="cap"></i></div>
+        <div class="vp mb"><div class="hit full"></div><i class="nav"></i><i class="cap"></i></div>
+      </div>
+      <p>Edge to edge, one viewport tall, <code class="code">object-fit: cover</code>. No margin, no radius, no border. Glass nav and a mono caption chip float over it.</p>
+      <table class="kv">
+        <tr><td>Used for</td><td>Home hero, Selected work panels, Work index featured projects, case hero, case full-bleed breaks</td></tr>
+        <tr><td>Desktop</td><td>100% &times; 100svh (min 480px)</td></tr>
+        <tr><td>Mobile</td><td>100% &times; 100svh portrait; <code>--focus-m</code> or a portrait <code>&lt;source&gt;</code></td></tr>
+        <tr><td>Source</td><td>3200&times;2000 (16:10), AVIF/JPEG; optional portrait 1290&times;2580 (1:2)</td></tr>
+        <tr><td>Crop</td><td>cover; subject inside the centre 30% width band, or set focus</td></tr>
+      </table>
+    </div>
+    <div class="slot">
+      <span class="label">Explanatory</span>
+      <h3>.frame-inline-m</h3>
+      <div class="schem">
+        <div class="vp dk"><i class="tl"></i><i class="tl"></i><div class="hit" style="width:52%;aspect-ratio:3/2">680 &middot; 3:2</div><i class="tl"></i><i class="tl" style="width:30%"></i></div>
+        <div class="vp mb"><i class="tl"></i><i class="tl"></i><div class="hit" style="width:84%;aspect-ratio:3/2"></div><i class="tl"></i><i class="tl"></i><i class="tl"></i></div>
+      </div>
+      <p>One image the width of the 680px reading column, inside the text flow. Caption below in mono. Diagrams add <code class="code">.frame-contain</code> so they never crop.</p>
+      <table class="kv">
+        <tr><td>Used for</td><td>Process step, diagram, inline figure in case-study long-form</td></tr>
+        <tr><td>Desktop</td><td>680 &times; 453, ratio 3:2, radius 4px</td></tr>
+        <tr><td>Mobile</td><td>text column (358px at 390), ratio 3:2 kept</td></tr>
+        <tr><td>Source</td><td>1360&times;907 (2&times;); diagrams SVG, or PNG 1360 wide any ratio</td></tr>
+        <tr><td>Crop</td><td>cover with focus; <code>.frame-contain</code> letterboxes on paper-2</td></tr>
+      </table>
+    </div>
+    <div class="slot">
+      <span class="label">Explanatory</span>
+      <h3>.frame-inline-s</h3>
+      <div class="schem">
+        <div class="vp dk"><i class="tl"></i><i class="tl"></i><div class="pairs"><div class="hit" style="aspect-ratio:4/3">4:3</div><div class="hit" style="aspect-ratio:4/3">4:3</div></div><i class="tl"></i><i class="tl" style="width:30%"></i></div>
+        <div class="vp mb"><i class="tl"></i><div class="pairs"><div class="hit" style="aspect-ratio:4/3"></div><div class="hit" style="aspect-ratio:4/3"></div></div><i class="tl"></i><i class="tl"></i></div>
+      </div>
+      <p>Half the measure. Used in a <code class="code">.frame-pair</code> (two-up details) or alone beside a short caption. Bracketed figure labels: <code class="code">[ Fig. 02 ]</code>.</p>
+      <table class="kv">
+        <tr><td>Used for</td><td>Material / stitching details, before&ndash;after, process card thumbs</td></tr>
+        <tr><td>Desktop</td><td>332 &times; 249, ratio 4:3, radius 4px; pair = 680 wide</td></tr>
+        <tr><td>Mobile</td><td>pairs stack 1-up at text-column width, 4:3 kept</td></tr>
+        <tr><td>Source</td><td>800&times;600 (4:3), covers 358px @2&times; on mobile</td></tr>
+        <tr><td>Crop</td><td>cover with focus</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="sec-head" style="margin:var(--space-8) 0 0">
+    <div class="num"><span class="brk label-xs">Focal point</span></div>
+    <div class="ttl"><h2 style="font-size:var(--text-h3)">Swap a photo by editing front-matter, never CSS.</h2></div>
+    <div class="note">The slot fixes size and ratio. Each image only declares where its subject is. <code class="code">--focus</code> feeds <code class="code">object-position</code>; a point at 70% / 35% of the source stays in view at any crop.</div>
+  </div>
+  <div class="focus-demo">
+    <figure><div class="fr" style="aspect-ratio:16/10"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 1000'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.7' cy='.35' r='.8'%3E%3Cstop offset='0' stop-color='rgb(74,72,66)'/%3E%3Cstop offset='1' stop-color='rgb(20,19,17)'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='1600' height='1000' fill='url(%23g)'/%3E%3Crect x='0' y='760' width='1600' height='240' fill='rgb(14,14,13)'/%3E%3Crect x='1010' y='250' width='220' height='280' rx='26' fill='rgb(236,235,229)'/%3E%3Cpath d='M1060 250 q60 -90 120 0' fill='none' stroke='rgb(236,235,229)' stroke-width='16'/%3E%3Ccircle cx='1120' cy='350' r='14' fill='rgb(240,103,61)'/%3E%3Cline x1='1120' y1='300' x2='1120' y2='400' stroke='rgb(240,103,61)' stroke-width='3'/%3E%3Cline x1='1070' y1='350' x2='1170' y2='350' stroke='rgb(240,103,61)' stroke-width='3'/%3E%3Ctext x='60' y='940' font-family='monospace' font-size='34' fill='rgb(160,158,150)'%3ESOURCE 3200x2000 (16:10) / FOCUS 70% 35%%3C/text%3E%3C/svg%3E" alt="Demo source image with orange focal point" style="object-position:70% 35%"></div><figcaption class="label label-xs dim">frame-full, desktop 16:10 &middot; whole source</figcaption></figure>
+    <figure><div class="fr" style="aspect-ratio:9/19.5"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 1000'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.7' cy='.35' r='.8'%3E%3Cstop offset='0' stop-color='rgb(74,72,66)'/%3E%3Cstop offset='1' stop-color='rgb(20,19,17)'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='1600' height='1000' fill='url(%23g)'/%3E%3Crect x='0' y='760' width='1600' height='240' fill='rgb(14,14,13)'/%3E%3Crect x='1010' y='250' width='220' height='280' rx='26' fill='rgb(236,235,229)'/%3E%3Cpath d='M1060 250 q60 -90 120 0' fill='none' stroke='rgb(236,235,229)' stroke-width='16'/%3E%3Ccircle cx='1120' cy='350' r='14' fill='rgb(240,103,61)'/%3E%3Cline x1='1120' y1='300' x2='1120' y2='400' stroke='rgb(240,103,61)' stroke-width='3'/%3E%3Cline x1='1070' y1='350' x2='1170' y2='350' stroke='rgb(240,103,61)' stroke-width='3'/%3E%3Ctext x='60' y='940' font-family='monospace' font-size='34' fill='rgb(160,158,150)'%3ESOURCE 3200x2000 (16:10) / FOCUS 70% 35%%3C/text%3E%3C/svg%3E" alt="" style="object-position:50% 50%"></div><figcaption class="label label-xs dim">mobile, no focus (50% 50%): subject lost</figcaption></figure>
+    <figure><div class="fr" style="aspect-ratio:9/19.5;outline:2px solid var(--color-accent);outline-offset:-2px"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 1000'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.7' cy='.35' r='.8'%3E%3Cstop offset='0' stop-color='rgb(74,72,66)'/%3E%3Cstop offset='1' stop-color='rgb(20,19,17)'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='1600' height='1000' fill='url(%23g)'/%3E%3Crect x='0' y='760' width='1600' height='240' fill='rgb(14,14,13)'/%3E%3Crect x='1010' y='250' width='220' height='280' rx='26' fill='rgb(236,235,229)'/%3E%3Cpath d='M1060 250 q60 -90 120 0' fill='none' stroke='rgb(236,235,229)' stroke-width='16'/%3E%3Ccircle cx='1120' cy='350' r='14' fill='rgb(240,103,61)'/%3E%3Cline x1='1120' y1='300' x2='1120' y2='400' stroke='rgb(240,103,61)' stroke-width='3'/%3E%3Cline x1='1070' y1='350' x2='1170' y2='350' stroke='rgb(240,103,61)' stroke-width='3'/%3E%3Ctext x='60' y='940' font-family='monospace' font-size='34' fill='rgb(160,158,150)'%3ESOURCE 3200x2000 (16:10) / FOCUS 70% 35%%3C/text%3E%3C/svg%3E" alt="" style="object-position:70% 35%"></div><figcaption class="label label-xs rec">mobile, --focus 70% 35%: subject kept</figcaption></figure>
+  </div>
+<pre class="fm"># content/work/carry-01.md  (one file per language; images shared)
+cover:                      # -> frame-full on Home, Work index, case hero
+  src: ./carry-01/hero.jpg  # 3200x2000, 16:10
+  src_mobile: ./carry-01/hero-portrait.jpg   # optional, 1290x2580, 1:2
+  alt: "Carry 01 sling bag on a concrete ledge"
+  focus: "70% 35%"          # object-position; subject's x% y% in the source
+  focus_mobile: "64% 40%"   # optional; defaults to focus
+gallery:
+  - slot: full              # showcase break between text sections
+    src: ./carry-01/field.jpg
+    focus: "50% 60%"
+  - slot: inline-m          # explanatory, inside the 680 column
+    src: ./carry-01/pattern.svg
+    fit: contain            # diagrams: never crop
+    caption: "[ Fig. 01 ] Pattern layout"
+  - slot: inline-s          # two inline-s in a row render as a .frame-pair
+    src: ./carry-01/stitch.jpg
+    focus: "40% 50%"
+    caption: "[ Fig. 02 ] Bar-tack detail"
+
+&lt;!-- rendered --&gt;
+&lt;figure class="frame-full" style="--focus:70% 35%; --focus-m:64% 40%"&gt;
+  &lt;picture&gt;&lt;source media="(max-width: 800px)" srcset="hero-portrait.avif"&gt;&lt;img src="hero.avif" alt="..."&gt;&lt;/picture&gt;
+&lt;/figure&gt;</pre>
+  <p class="label label-xs dim" style="margin-top:var(--space-3)">Rules: a showcase image is never shrunk into a card or column; an explanatory image never goes full-bleed. No frame-wide: an in-between size would blur the two roles. Unknown slot or missing focus falls back to <code class="code">inline-m</code> / <code class="code">50% 50%</code>.</p>
+</section>
+
+<!-- 08 ------------------------------------------------------------------ -->
+<section class="block" id="motion">
+  <div class="sec-head">
+    <div class="num"><span class="brk">08</span></div>
+    <div class="ttl"><span class="label dim">Motion</span><h2>Slow-in, fast-settle. CSS only.</h2></div>
+    <div class="note">Reference easings are read from dyna.co's <code class="code">:root</code> custom properties. All share one shape: almost no ease-in, long tail. Oxy rounds them to four curves. Hover the cards.</div>
+  </div>
+  <div class="motion">
+    <div class="mcard"><span class="brk label-xs">01 Reveal on enter</span><div class="stage"><div class="rv"><i></i><i></i><i></i></div></div>
+      <div class="spec-l">ref <b>--reveal .6s cubic-bezier(.478,.003,.341,.994)</b><br>oxy <b>--dur-reveal 600ms --ease-reveal</b>, 16px rise, 80ms stagger</div></div>
+    <div class="mcard"><span class="brk label-xs">02 Button hover</span><div class="stage"><a class="btn" href="#motion">Start an inquiry <span class="ar">&rarr;</span></a></div>
+      <div class="spec-l">ref <b>--button-hover .4s cubic-bezier(.681,.006,.271,.999)</b>, icon +3px<br>oxy <b>400ms --ease-button</b>, fill to ink, arrow +4px</div></div>
+    <div class="mcard"><span class="brk label-xs">03 Signal pulse</span><div class="stage"><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      <div class="spec-l">ref <b>dynaDotPulse 2.42s linear</b> (logo dot grid)<br>oxy <b>--dur-pulse 2.4s</b>, used for "available" status + brand mark only</div></div>
+    <div class="mcard"><span class="brk label-xs">04 Text roll</span><div class="stage"><span class="roll"><span>View case</span><span>View case</span></span></div>
+      <div class="spec-l">ref <b>--dyna-flip .4s cubic-bezier(.68,.01,.27,1)</b><br>oxy <b>400ms --ease-button</b>, nav + work-index titles</div></div>
+    <div class="mcard"><span class="brk label-xs">05 Media wipe</span><div class="stage"><div class="wipe"></div></div>
+      <div class="spec-l">ref <b>--slide-reveal .5s cubic-bezier(.633,.006,.289,1)</b>; carousel 1s<br>oxy <b>clip-path inset, --ease-slide</b>, for case hero video</div></div>
+    <div class="mcard"><span class="brk label-xs">06 Accordion list</span><div class="stage"><div class="acc">
+      <details open><summary>Bags &amp; carry</summary><p>Active row goes full ink, others sit at 24%.</p></details>
+      <details><summary>Soft goods</summary><p>Rows expand with grid-template-rows .5s.</p></details>
+      <details><summary class="cjk">品牌與包裝</summary><p class="cjk">中文列同樣規則。</p></details>
+    </div></div>
+      <div class="spec-l">ref <b>grid-template-rows .5s cubic-bezier(.4,0,.2,1)</b>, inactive 24% alpha<br>oxy same pattern for services / capabilities</div></div>
+  </div>
+  <p class="label label-xs dim" style="margin-top:var(--space-4)">All motion collapses under <span class="code">prefers-reduced-motion: reduce</span> (ref does the same).</p>
+</section>
+
+<!-- 09 ------------------------------------------------------------------ -->
+<section class="block" id="lang">
+  <div class="sec-head">
+    <div class="num"><span class="brk">09</span></div>
+    <div class="ttl"><span class="label dim">Language switcher</span><h2>Bilingual without a flag in sight.</h2></div>
+    <div class="note">dyna.co is English-only, so there is no reference. <b>Decided:</b> zh-TW at <code class="code">/</code>, English at <code class="code">/en/</code>, no Accept-Language redirect. Switcher links to the same page in the other language; <code class="code">hreflang</code> pairs in &lt;head&gt;. Nav shows Taipei studio time (<code class="code">Asia/Taipei</code>).</div>
+  </div>
+  <div class="cmp">
+    <div class="col ref">
+      <div class="col-h"><span class="label">dyna.co</span><span class="arrow">nav anatomy</span></div>
+      <table class="kv">
+        <tr><td>Left</td><td>logo pill (44px glass) + nav pill: Company · Careers · Research · Blog; active item gets a green dot</td></tr>
+        <tr><td>Under nav</td><td>glass tagline panel, 12px</td></tr>
+        <tr><td>Right</td><td>"Contact" + live local time in a 210px glass button, opens the form panel in place</td></tr>
+        <tr><td>Mobile</td><td>logo + "Menu" full-width bar; Contact lives inside the menu</td></tr>
+      </table>
+    </div>
+    <div class="col oxy">
+      <div class="col-h"><span class="label">Oxy proposal</span><span class="arrow">3 variants</span></div>
+      <div class="navmock" data-surface="dark">
+        <div class="glass"><span>Oxy</span><span class="dim">Work</span><span class="dim">Studio</span><span class="dim">Journal</span></div>
+        <div class="glass"><span class="lang"><span class="b">[</span><a href="/work/t1-backpack/" hreflang="zh-Hant-TW" lang="zh-Hant-TW" class="zh">中</a><span class="b">/</span><a href="/en/work/t1-backpack/" hreflang="en" aria-current="true">EN</a><span class="b">]</span></span><span>Inquiry <span class="dim tpe">Taipei 11:42</span></span></div>
+      </div>
+      <table class="kv urlmap" style="margin-top:var(--space-4)">
+        <tr><td><code>oxydesigns.com/</code></td><td>繁體中文 (default, no redirect)</td></tr>
+        <tr><td><code>oxydesigns.com/en/</code></td><td>English</td></tr>
+        <tr><td><code>/work/t1-backpack/</code> &harr; <code>/en/work/t1-backpack/</code></td><td>switcher target on a deep page</td></tr>
+        <tr><td><code>hreflang</code></td><td><code>zh-Hant-TW</code> &rarr; <code>/</code>, <code>en</code> &rarr; <code>/en/</code>, <code>x-default</code> &rarr; <code>/</code></td></tr>
+        <tr><td>Time</td><td>Taipei studio time, <code>Intl.DateTimeFormat(…, {timeZone:"Asia/Taipei"})</code>, not visitor time</td></tr>
+      </table>
+      <div class="variant"><span class="label rec">A &middot; Recommended</span><p style="margin:8px 0">Bracket toggle inside the right nav pill, beside Inquiry. Mono, active full, inactive 62%. Matches the bracket-label language.</p><span class="lang"><span class="b">[</span><a href="/" hreflang="zh-Hant-TW" lang="zh-Hant-TW" class="zh" aria-current="true">中</a><span class="b">/</span><a href="/en/" hreflang="en">EN</a><span class="b">]</span></span> <span class="label label-xs dim">&nbsp;on oxydesigns.com/</span></div>
+      <div class="variant"><span class="label dim">B &middot; Segmented glass</span><p style="margin:8px 0">More obvious affordance; heavier, competes with the Inquiry button.</p><span class="seg glass"><a href="/" aria-current="true" class="cjk">繁中</a><a href="/en/">English</a></span></div>
+      <div class="variant"><span class="label dim">C &middot; Footer + mobile menu only</span><p style="margin:8px 0">Cleanest header, but switching from deep pages is hard to find. Use as the mobile-menu treatment for A.</p><span class="label label-xs">Language: <span class="cjk">繁體中文</span> &middot; <span class="dim">English</span></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 ------------------------------------------------------------------ -->
+<section class="block" id="modal">
+  <div class="sec-head">
+    <div class="num"><span class="brk">10</span></div>
+    <div class="ttl"><span class="label dim">Inquiry modal</span><h2>A form that feels like part of the chrome.</h2></div>
+    <div class="note">Reference opens a 356px glass panel top-right, over the page, no backdrop dim. Fields are borderless with dashed rules, mono labels, chip radios. Oxy keeps the pattern, adds bilingual labels, inquiry types fitting a studio, and a Turnstile slot. <b>Decided:</b> no budget or timeline fields.</div>
+  </div>
+  <div class="cmp">
+    <div class="col ref">
+      <div class="col-h"><span class="label">dyna.co</span><span class="arrow">computed styles</span></div>
+      <img class="refimg" src="ref/contact-desktop.jpg" alt="Reference: contact panel open over hero">
+      <table class="kv">
+        <tr><td>Panel</td><td>fixed top 8px, w 356px, glass #2c2c2c/56% + blur 12px, radius 4</td></tr>
+        <tr><td>Fields</td><td>name · email · company · team size (chips) · message · type (Business / Media / Investor / Other)</td></tr>
+        <tr><td>Field label</td><td>mono 12px upper, ivory 50%</td></tr>
+        <tr><td>Input</td><td>14px, no border/bg; row rule <code>1px dashed ivory/24%</code>; right-edge dot</td></tr>
+        <tr><td>Selected chip</td><td>accent #aef280 dot</td></tr>
+        <tr><td>Submit</td><td>separate glass button under panel; full-width on mobile</td></tr>
+        <tr><td>Enter</td><td>translate+opacity .5s cubic-bezier(.16,1,.3,1)</td></tr>
+      </table>
+    </div>
+    <div class="col oxy">
+      <div class="col-h"><span class="label">Oxy proposal</span><span class="arrow">static mock, not wired</span></div>
+      <div class="modal-stage" data-surface="dark">
+        <div class="modal">
+          <form class="glass" onsubmit="return false">
+            <div class="mh"><span><b>Inquiry</b> <span class="dim tpe">Taipei 11:42</span></span><span class="lang"><span class="b">[</span><a href="#modal" class="zh">中</a><span class="b">/</span><a href="#modal" aria-current="true">EN</a><span class="b">]</span></span></div>
+            <label class="fld"><span class="label">Name<span class="zh">姓名</span></span><input placeholder="Your name"></label>
+            <label class="fld"><span class="label">Email<span class="zh">電子郵件</span></span><input type="email" placeholder="you@company.com"></label>
+            <label class="fld"><span class="label">Company<span class="zh">公司</span></span><input placeholder="Optional"></label>
+            <div class="fld"><span class="label">Inquiry type<span class="zh">需求類型</span></span>
+              <div class="chips"><label><input type="radio" name="t" checked>Product design</label><label><input type="radio" name="t">Brand</label><label><input type="radio" name="t">OEM / ODM</label><label><input type="radio" name="t">Press</label><label><input type="radio" name="t">Other</label></div></div>
+            <label class="fld"><span class="label">Message<span class="zh">訊息</span></span><textarea rows="3" placeholder="What you are making, links"></textarea></label>
+            <div class="turnstile">[ Turnstile widget ]</div>
+          </form>
+          <button class="btn accent send" type="button">Send inquiry <span class="ar">&rarr;</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 ------------------------------------------------------------------ -->
+<section class="block" id="questions">
+  <div class="sec-head">
+    <div class="num"><span class="brk">11</span></div>
+    <div class="ttl"><span class="label dim">Owner decisions</span><h2>All open questions settled before phase 2.</h2></div>
+  </div>
+  <ol class="q">
+    <li><div><b><span class="ok">Revised</span>Light-first on ivory-gray #ecebe5, dark islands</b><p>Page is a warm ivory-gray (象牙灰, candidate B of three in 02 Color). Ink is the accent surface (<span class="code">data-surface="dark"</span>) for the footer, the inquiry modal and one featured section per page. Case-study long-form sits on a lighter paper sheet #fbfaf6 (<span class="code">data-surface="paper"</span>). Replaces the earlier dark-first decision.</p></div></li>
+    <li><div><b><span class="ok">Decided</span>Keep the orange accent #f0673d</b><p>Brand continuity with the current site. On light surfaces orange is a fill/dot/rule only; text and links use <span class="code">--color-accent-text</span> #ad401c (5.0:1). On dark islands orange may carry text (6.3:1).</p></div></li>
+    <li><div><b><span class="ok">Decided</span>zh-TW at <span class="code">/</span>, English at <span class="code">/en/</span></b><p>No Accept-Language redirect. Switcher links to the same page in the other language.</p></div></li>
+    <li><div><b><span class="ok">Decided</span>Inquiry form: no budget or timeline fields</b><p>Name, email, company, inquiry type (Product design / Brand / OEM-ODM / Press / Other), message.</p></div></li>
+    <li><div><b><span class="ok">Decided</span>Domain is oxydesigns.com</b><p>With an s. Used for canonical and hreflang URLs.</p></div></li>
+    <li><div><b><span class="ok">Decided</span>Static hero image, no video yet</b><p>Home and case heroes use a still in <span class="code">frame-full</span> (edge to edge). The muted-loop video slot stays as an optional future variant; R2 vs Stream hosting is deferred until footage exists.</p></div></li>
+    <li><div><b><span class="ok">Decided</span>Taipei studio time in the nav</b><p><span class="code">Asia/Taipei</span>, beside Inquiry. Signals location; not the visitor's local time.</p></div></li>
+    <li><div><b><span class="ok">Decided</span>IBM Plex Sans TC for CJK</b><p>Replaces Noto Sans TC. Self-hosted from <span class="code">@ibm/plex-sans-tc</span> (OFL); Noto kept on the board only for comparison (03 Fonts).</p></div></li>
+  </ol>
+</section>
+
+<footer class="bf" data-surface="dark">
+  <span class="brk label-xs">Oxy Design &middot; Style board v0.4 &middot; oxydesigns.com</span>
+  <a class="btn" href="wireframes.html">Wireframes <span class="ar">&rarr;</span></a>
+</footer>
+
+</main>
+<script>
+(function(){var f=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Taipei",hour:"2-digit",minute:"2-digit",hour12:false});
+function t(){var v=f.format(new Date());document.querySelectorAll(".tpe").forEach(function(e){e.textContent="Taipei "+v});document.querySelectorAll(".tpe-t").forEach(function(e){e.textContent=v})}
+t();setInterval(t,30000)})();
+</script>
+</body>
+</html>

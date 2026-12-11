@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import FrameFull from '../components/FrameFull.astro';
+import LongForm from '../components/LongForm.astro';
+import { t, href, type Lang } from '../lib/i18n';
+import { getPosts, slugOf, fmtDate, type Post } from '../lib/works';
+export interface Props { lang: Lang; post: Post }
+const { lang, post } = Astro.props;
+const d = post.data;
+const all = await getPosts(lang);
+const idx = all.findIndex((p) => p.id === post.id);
+const newer = all[idx - 1];
+const older = all[idx + 1];
+---
+<Base lang={lang} title={d.title} description={d.summary} image={d.cover?.src ?? undefined}>
+  <FrameFull image={d.cover} eager shade class="case-hero">
+    <p class="lbl brk" style="color:rgb(244 242 232 / .72)">{t(lang, 'journal')} · {fmtDate(d.date, lang)}</p>
+    <h1 data-split>{d.title}</h1>
+  </FrameFull>
+
+  <div class="wrap">
+    <dl class="meta">
+      <div><dt class="lbl">{lang === 'zh' ? '日期' : 'Date'}</dt><dd><time datetime={d.date.toISOString().slice(0, 10)}>{fmtDate(d.date, lang)}</time></dd></div>
+      <div><dt class="lbl">{lang === 'zh' ? '作者' : 'Author'}</dt><dd>{d.author}</dd></div>
+    </dl>
+  </div>
+
+  <LongForm lang={lang} html={post.rendered?.html ?? ''} headings={post.rendered?.metadata?.headings ?? []} gallery={d.gallery} summary={d.summary} />
+
+  <nav class="prevnext" data-surface="dark" aria-label={t(lang, 'journal')}>
+    {older
+      ? <a href={href(lang, `/journal/${slugOf(older)}/`)}><span class="lbl">← {t(lang, 'previous')}</span><span class="t">{older.data.title}</span></a>
+      : <a href={href(lang, '/journal/')}><span class="lbl">← {t(lang, 'journal')}</span><span class="t">{lang === 'zh' ? '所有文章' : 'All posts'}</span></a>}
+    {newer
+      ? <a href={href(lang, `/journal/${slugOf(newer)}/`)}><span class="lbl">{t(lang, 'next')} →</span><span class="t">{newer.data.title}</span></a>
+      : <a href={href(lang, '/work/')}><span class="lbl">{t(lang, 'work')} →</span><span class="t">{t(lang, 'allWork')}</span></a>}
+  </nav>
+</Base>

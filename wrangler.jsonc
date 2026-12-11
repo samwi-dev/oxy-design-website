@@ -1,0 +1,63 @@
+// Cloudflare Worker with static assets (Workers Builds, project "oxy-design-website").
+// Push a branch -> preview URL; merge to main -> production.
+// No secrets here (public repo): set them with `wrangler secret put` or the dashboard.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "oxy-design-website",
+  // Built by `npm run build` (Astro + Cloudflare adapter, source worker/index.ts,
+  // build-time config worker/wrangler.build.jsonc). Already bundled: no_bundle.
+  "main": "dist/server/entry.mjs",
+  "no_bundle": true,
+  "rules": [{ "type": "ESModule", "globs": ["**/*.js", "**/*.mjs"] }],
+  "compatibility_date": "2026-12-01",
+
+  // `npx wrangler deploy` (production) and `npx wrangler preview` (branches)
+  // both run this first, because the dashboard build command is empty.
+  "build": { "command": "npm run build" },
+
+  "assets": {
+    "directory": "./dist/client",
+    "binding": "ASSETS",
+    // Astro writes /about/index.html: /about -> 308 /about/
+    "html_handling": "auto-trailing-slash",
+    // Serves the nearest 404.html (dist/client/zh/404.html under /zh/, else /404.html)
+    "not_found_handling": "404-page",
+    // Pages and images are served as assets without running Worker code; the
+    // Worker sees /api/* and paths with no asset (/keystatic).
+    "run_worker_first": ["/api/*", "/keystatic", "/keystatic/*"]
+  },
+
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "inquiries",
+      "database_id": "d91371eb-aa71-4b13-bea8-a3f8e13e7cb3",
+      "migrations_dir": "migrations"
+    }
+  ],
+
+  // Worker Previews (`npx wrangler preview`, the non-production deploy command):
+  // every branch / PR gets its own preview, writing to a separate D1 database
+  // so test inquiries never land in production. `d1 migrations apply` only
+  // reads the top-level d1_databases, so create its tables with:
+  //   npx wrangler d1 execute inquiries-preview --remote --file migrations/0001_inquiries.sql
+  "previews": {
+    // Previews have no Turnstile widget of their own: the build falls back to the
+    // always-pass test site key (src/lib/site.ts) and the Worker verifies with
+    // Cloudflare's public always-pass test secret below. Not a real secret;
+    // production keeps TURNSTILE_SECRET_KEY as a Worker secret.
+    "vars": { "TURNSTILE_SECRET_KEY": "1x0000000000000000000000000000000AA" },
+    "d1_databases": [
+      {
+        "binding": "DB",
+        "database_name": "inquiries-preview",
+        "database_id": "4329cda7-edb3-4899-8727-f6e42e3690e6",
+        "migrations_dir": "migrations"
+      }
+    ]
+  },
+
+  // Keep plain-text vars set in the dashboard (NOTIFY_TO, NOTIFY_FROM) across deploys.
+  "keep_vars": true,
+  "observability": { "enabled": true }
+}

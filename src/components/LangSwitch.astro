@@ -1,0 +1,13 @@
+---
+// EN / 中文 toggle to the equivalent page. Lives at the top-right of the header
+// (desktop + mobile) and in the inquiry modal head. No auto-redirect anywhere.
+import { switchPath, type Lang } from '../lib/i18n';
+export interface Props { lang: Lang; hash?: string; class?: string }
+const { lang, hash = '', class: cls = '' } = Astro.props;
+const path = Astro.url.pathname;
+---
+<span class:list={['lang', cls]}>
+  <a href={switchPath(path, 'en') + hash} hreflang="en" lang="en" aria-current={lang === 'en' ? 'true' : undefined}>EN</a>
+  <span class="sep" aria-hidden="true">/</span>
+  <a href={switchPath(path, 'zh') + hash} hreflang="zh-TW" lang="zh-TW" aria-current={lang === 'zh' ? 'true' : undefined}>中文</a>
+</span>

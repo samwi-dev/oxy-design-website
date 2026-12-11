@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import InquiryForm from '../components/InquiryForm.astro';
+import { t, href, type Lang } from '../lib/i18n';
+import { SITE } from '../lib/site';
+export interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<Base lang={lang} title={t(lang, 'inquiry')} modal={false} description={lang === 'zh' ? '與 Oxy design 聯絡' : 'Contact Oxy design'}>
+  <div class="wrap page-head">
+    <a class="lbl" href={href(lang, '/')} style="text-decoration:none">← {t(lang, 'back')}</a>
+  </div>
+  <div class="wrap inq-page">
+    <div style="display:grid;gap:var(--space-4);align-content:start">
+      <p class="lbl brk">{t(lang, 'inquiry')}</p>
+      <h1 style="font-size:var(--text-h1)">{t(lang, 'inquiryBand')}</h1>
+      <p style="color:var(--color-fg-2);max-inline-size:32rem">
+        {lang === 'zh'
+          ? '告訴我們你想做什麼。產品設計、品牌、OEM / ODM 或媒體邀約都可以。'
+          : 'Tell us what you want to make: product design, brand, OEM / ODM, or press.'}
+      </p>
+      <p class="lbl">{t(lang, 'email')} · <a class="link" href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+      <p class="lbl">{t(lang, 'taipei')} <time data-taipei>--:--</time></p>
+    </div>
+    <InquiryForm lang={lang} id="p">
+      <div class="inq-head" slot="head"><b>{t(lang, 'inquiry')}</b></div>
+    </InquiryForm>
+  </div>
+</Base>

@@ -1,0 +1,311 @@
+/* ==========================================================================
+   Oxy Design: design tokens (DRAFT, phase 1 style board)
+   Single source of truth for fonts, colors, type, spacing, radius, motion.
+   Reference values were measured on dyna.co (see styleboard/index.html);
+   Oxy values below are our own proposal, not copies.
+   ========================================================================== */
+
+/* Fonts (owner decision): IBM Plex Sans for headings, body, nav, forms,
+   buttons; IBM Plex Mono for [ 01 ] labels, numbering, Taipei time, captions,
+   tags, footer. Both self-hosted via Astro's fonts API (astro.config.mjs sets
+   --font-plex-sans / --font-plex-mono). CJK: no webfont for now, /zh/ uses
+   system fonts (IBM Plex Sans TC via npm @ibm/plex-sans-tc@1.1.1 later).   */
+
+/* System Traditional Chinese fonts under one name, CJK ranges only, no
+   download (local() sources). Replace with IBM Plex Sans TC later.        */
+@font-face {
+  font-family: "Oxy CJK";
+  src: local("PingFang TC"), local("Noto Sans TC"), local("Noto Sans CJK TC"),
+    local("Microsoft JhengHei"), local("Heiti TC");
+  font-weight: 100 900;
+  unicode-range: U+2E80-2FDF, U+3000-30FF, U+3100-312F, U+3190-31FF, U+3400-4DBF,
+    U+4E00-9FFF, U+F900-FAFF, U+FE30-FE4F, U+FF00-FFEF, U+20000-2FA1F;
+}
+
+:root {
+  /* ---- Font families -------------------------------------------------- */
+  --font-sans: var(--font-plex-sans), system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+  /* zh-TW: "Oxy CJK" (below) maps Han/CJK glyphs to system Traditional
+     Chinese fonts; Latin glyphs fall through to IBM Plex Sans. */
+  --font-cjk: "Oxy CJK", var(--font-plex-sans);
+
+  /* ---- Font weights (IBM Plex: static 400 / 500 loaded) -------------- */
+  --weight-light: 400;    /* h2-h4 */
+  --weight-book: 400;     /* body, mono labels */
+  --weight-regular: 400;
+  --weight-medium: 500;   /* H1 / display, nav */
+  --weight-h1: 500;
+  --weight-nav: 500;
+
+  /* ---- Color: raw palette -------------------------------------------- */
+  /* Page: ivory white (象牙白), warm and white-leaning, close to dyna.co's
+     measured body bg #f6f5ee. Contrast on #f6f4ec (WCAG 2.x):
+       ink 16.6:1 · fg-2 7.0:1 · fg-3 4.9:1 · accent-text 5.4:1 · orange 2.8:1 (fill only)
+     Earlier ivory-gray candidates kept for reference: bone #f2f1ec,
+     ivory-gray #ecebe5, stone #e6e4dd.                                    */
+  --color-ivory-white: #f6f4ec;
+  --color-bone: #f2f1ec;
+  --color-ivory-gray: #ecebe5;
+  --color-stone: #e6e4dd;
+  --color-paper-white: #fefdfa; /* brighter reading sheet (18.0:1 body)  */
+  --color-ink-0: #0b0b0a;   /* dark island background */
+  --color-ink-1: #131312;   /* card on dark */
+  --color-ink-2: #1c1b19;   /* raised on dark, input fill */
+  --color-ink-3: #2a2927;   /* hover fill on dark */
+  --color-ink: #161513;     /* body text on light */
+  --color-ivory: #f4f2e8;   /* body text on dark */
+
+  /* ---- Color: semantic, light-first (page default) ------------------- */
+  /* Site is light: ivory-white page, ink type. Dark is an accent surface
+     for islands (footer, inquiry modal, one featured section per page),
+     the way dyna.co is ivory with dark islands. Use data-surface="dark". */
+  --color-bg: var(--color-ivory-white); /* page */
+  --color-bg-1: #eeebe2;                /* card / section surface (fg-3 4.8:1) */
+  --color-bg-2: #e6e3d9;                /* raised, input fill */
+  --color-bg-3: #dcd9ce;                /* hover fill */
+
+  /* Ink alpha ramp: text hierarchy (mirrors ref 100/75/62/50/24).
+     fg-3 is .62 so meta text still passes AA (4.9:1 on bg, 4.8:1 on bg-1).              */
+  --color-fg: var(--color-ink);
+  --color-fg-2: rgb(22 21 19 / 0.72);
+  --color-fg-3: rgb(22 21 19 / 0.62);
+  --color-fg-4: rgb(22 21 19 / 0.24);
+  --color-line: rgb(22 21 19 / 0.12);
+  --color-line-strong: rgb(22 21 19 / 0.24);
+
+  /* Accent: Oxy's signal orange, kept. On light it is a fill / dot / rule
+     only (2.8:1 on bg): text and links use accent-text (5.4:1 on bg).     */
+  --color-accent: #f0673d;
+  --color-accent-text: #ad401c;
+  --color-accent-soft: rgb(240 103 61 / 0.16);
+  --color-on-accent: var(--color-ink);  /* ink on orange fill, 5.8:1 */
+  --color-link: var(--color-accent-text);
+  --color-success: #276b31;
+  --color-danger: #c4302b;
+
+  /* Glass panel (nav, chips): translucent surface + blur */
+  --glass-bg: rgb(246 244 236 / 0.64);
+  --glass-blur: 12px;
+
+  /* Paper: kept, not merged. On the ivory-white page, paper is a brighter
+     near-white sheet (#fefdfa, 1.08:1 against the page) that lifts case-study
+     long-form off the page: it marks "reading mode" and gives body text the
+     highest contrast.                                                     */
+  --color-paper: var(--color-paper-white);
+  --color-paper-2: #f5f3ec;             /* inline figure / quote on paper */
+
+  /* ---- Type scale (px at 1440 → clamp down to 390) -------------------- */
+  --text-display: clamp(2.5rem, 1.2rem + 5.2vw, 6rem);         /* H1: 40 → 96 */
+  --text-h1: clamp(2.5rem, 1.2rem + 5.2vw, 6rem);              /* 40 → 96  */
+  --text-h2: clamp(1.75rem, 1.5rem + 0.8vw, 2.5rem);          /* 28 → 40  */
+  --text-h3: clamp(1.375rem, 1.3rem + 0.3vw, 1.625rem);       /* 22 → 26  */
+  --text-h4: 1.125rem;                                        /* 18 */
+  --text-body-lg: clamp(1rem, 0.95rem + 0.2vw, 1.0625rem);     /* body 16 → 17 */
+  --text-nav: 0.875rem;                                       /* 14 */
+  --text-body: 0.875rem;                                      /* 14 */
+  --text-small: 0.75rem;                                      /* 12 */
+  --text-label: 0.75rem;                                      /* 12 mono */
+  --text-label-xs: 0.75rem;                                   /* 12 mono (min) */
+
+  --leading-display: 1.02;
+  --leading-heading: 1.16;
+  --leading-body: 1.6;
+  --leading-label: 1.2;
+  --leading-cjk-heading: 1.3;
+  --leading-cjk-body: 1.8;
+
+  --tracking-display: -0.02em;  /* H1 */
+  --tracking-heading: -0.01em;
+  --tracking-body: 0;
+  --tracking-label: 0.08em;
+  --tracking-cjk: 0.04em;
+
+  /* ---- Spacing (4px base) -------------------------------------------- */
+  --space-1: 0.25rem;  /* 4 */
+  --space-2: 0.5rem;   /* 8  frame inset */
+  --space-3: 0.75rem;  /* 12 */
+  --space-4: 1rem;     /* 16 mobile gutter, grid gap */
+  --space-5: 1.5rem;   /* 24 */
+  --space-6: 2rem;     /* 32 desktop gutter */
+  --space-7: 3rem;     /* 48 */
+  --space-8: 4rem;     /* 64 */
+  --space-9: 6rem;     /* 96 */
+  --space-10: 10rem;   /* 160 section breathing room */
+
+  /* ---- Layout -------------------------------------------------------- */
+  --frame-inset: var(--space-2);           /* 8px inset for nav + panels only.
+                                              Media is never inset: see Frames. */
+  --gutter: clamp(1rem, 0.6rem + 1.6vw, 2rem);
+  --grid-columns: 12;
+  --grid-gap: var(--space-4);
+  --measure: 42.5rem;                      /* 680px reading column */
+  --container: 90rem;                      /* 1440 */
+  --section-y: clamp(5rem, 3rem + 6vw, 10rem);
+  --bp-page: 801px;                        /* single layout switch (ref: 801) */
+
+  /* ---- Radius / borders ---------------------------------------------- */
+  --radius-sm: 2px;
+  --radius: 4px;                           /* panels, buttons (ref: 4px) */
+  --radius-lg: 8px;
+  --border-dashed: 1px dashed var(--color-line-strong);
+
+  /* ---- Motion -------------------------------------------------------- */
+  --ease-reveal: cubic-bezier(0.48, 0, 0.34, 1);
+  --ease-slide: cubic-bezier(0.63, 0.01, 0.29, 1);
+  --ease-button: cubic-bezier(0.68, 0.01, 0.27, 1);
+  --ease-carousel: cubic-bezier(0.77, 0, 0.28, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --dur-fast: 150ms;
+  --dur-button: 400ms;
+  --dur-slide: 500ms;
+  --dur-reveal: 600ms;
+  --dur-carousel: 1000ms;
+  --dur-pulse: 2400ms;
+  --reveal-distance: 16px;
+  --stagger: 80ms;
+
+  /* ---- Image frames (see Frames section below) ---------------------- */
+  /* Showcase = full-bleed, explanatory = small inside the text grid.     */
+  --frame-full-h: 100svh;                  /* showcase: edge to edge, 1 viewport */
+  --frame-full-min-h: 30rem;               /* floor for landscape phones      */
+  --frame-inline-m-w: var(--measure);      /* 680: spans the reading column   */
+  --frame-inline-m-ratio: 3 / 2;
+  --frame-inline-s-w: calc((var(--measure) - var(--grid-gap)) / 2); /* 332 */
+  --frame-inline-s-ratio: 4 / 3;
+  --frame-radius: var(--radius);           /* explanatory only; showcase 0    */
+  --focus-default: 50% 50%;
+
+  /* ---- Z-index ------------------------------------------------------- */
+  --z-nav: 30;
+  --z-modal: 40;
+}
+
+/* Dark island: remaps the semantic tokens so components render on ink
+   unchanged. Use as <footer data-surface="dark">.                         */
+[data-surface="dark"] {
+  color-scheme: dark;
+  --color-bg: var(--color-ink-0);
+  --color-bg-1: var(--color-ink-1);
+  --color-bg-2: var(--color-ink-2);
+  --color-bg-3: var(--color-ink-3);
+  --color-fg: var(--color-ivory);
+  --color-fg-2: rgb(244 242 232 / 0.72);
+  --color-fg-3: rgb(244 242 232 / 0.62);
+  --color-fg-4: rgb(244 242 232 / 0.24);
+  --color-line: rgb(244 242 232 / 0.12);
+  --color-line-strong: rgb(244 242 232 / 0.24);
+  --color-link: var(--color-accent);    /* orange reads 6.3:1 on ink */
+  --color-on-accent: var(--color-ink-0);
+  --glass-bg: rgb(30 30 28 / 0.56);
+  --color-success: #8fd694;
+  --color-danger: #ff5a4f;
+  background: var(--color-bg);
+  color: var(--color-fg);
+}
+
+/* Paper: lifted reading sheet on the light page (case-study long-form).
+   Only the background changes; ink tokens carry over.                    */
+[data-surface="paper"] {
+  --color-bg: var(--color-paper);
+  --color-bg-1: var(--color-paper-2);
+  background: var(--color-bg);
+  color: var(--color-fg);
+}
+
+/* ==========================================================================
+   Frames: the only image slots on the site. Pick a slot, never a size.
+   Showcase (work / portfolio visuals) -> .frame-full, always.
+   Explanatory (process, diagrams, details, captioned) -> .frame-inline-m/-s.
+   Focal point comes from content front-matter and is passed inline:
+     <figure class="frame-full" style="--focus:62% 40%; --focus-m:55% 45%">
+       <picture>
+         <source media="(max-width: 800px)" srcset="hero-portrait.avif">
+         <img src="hero.avif" alt="...">
+       </picture>
+     </figure>
+   ========================================================================== */
+.frame-full,
+.frame-inline-m,
+.frame-inline-s {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  background: var(--color-bg-2);           /* shown while loading */
+}
+.frame-full img, .frame-full video,
+.frame-inline-m img, .frame-inline-s img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: var(--focus, var(--focus-default));
+}
+
+/* Showcase: 100vw x 100svh, no margin, no radius, no border. Place it as a
+   direct child of <main> / <body>, outside .wrap, so width:100% is the full
+   viewport (avoids the 100vw + scrollbar overflow on desktop).            */
+.frame-full {
+  inline-size: 100%;
+  block-size: 100vh;                       /* fallback */
+  block-size: var(--frame-full-h);
+  min-block-size: var(--frame-full-min-h);
+  border-radius: 0;
+}
+
+/* Explanatory: sits inside the 680 measure; fixed ratio, small radius. */
+.frame-inline-m,
+.frame-inline-s {
+  border-radius: var(--frame-radius);
+}
+.frame-inline-m {
+  inline-size: min(100%, var(--frame-inline-m-w));
+  aspect-ratio: var(--frame-inline-m-ratio);
+}
+.frame-inline-s {
+  inline-size: min(100%, var(--frame-inline-s-w));
+  aspect-ratio: var(--frame-inline-s-ratio);
+}
+/* Pair of -s frames: two-up inside the measure */
+.frame-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--grid-gap);
+  inline-size: min(100%, var(--measure));
+}
+.frame-pair > .frame-inline-s { inline-size: 100%; }
+
+/* Diagrams / UI shots: never crop. Letterbox on paper-2. */
+.frame-contain img { object-fit: contain; background: var(--color-paper-2); }
+
+@media (max-width: 800px) {
+  /* Showcase stays one full portrait viewport; uses the mobile focal point
+     (or the <source> portrait crop when the image has one).               */
+  .frame-full img, .frame-full video {
+    object-position: var(--focus-m, var(--focus, var(--focus-default)));
+  }
+  /* Explanatory: full text-column width, ratio kept; pairs stack. */
+  .frame-inline-s { inline-size: 100%; }
+  .frame-pair { grid-template-columns: 1fr; }
+}
+
+/* zh-TW pages: swap family + loosen leading/tracking for Han text */
+:root:lang(zh-TW) {
+  --font-sans: var(--font-cjk);
+  --leading-heading: var(--leading-cjk-heading);
+  --leading-body: var(--leading-cjk-body);
+  --tracking-body: var(--tracking-cjk);
+  --tracking-heading: 0.02em;
+  --tracking-display: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-button: 0ms;
+    --dur-slide: 0ms;
+    --dur-reveal: 0ms;
+    --dur-carousel: 0ms;
+    --reveal-distance: 0px;
+  }
+}

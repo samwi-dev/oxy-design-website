@@ -1,0 +1,23 @@
+---
+// Explanatory slot: inline-m (680 · 3:2) or inline-s (332 · 4:3) inside the text column.
+// fit="contain" for diagrams / UI shots: never crop, letterbox on paper-2.
+// No src: renders nothing.
+export interface Props {
+  size?: 'm' | 's';
+  src?: string | null;
+  alt?: string;
+  focus?: string;
+  fit?: 'cover' | 'contain';
+  caption?: string | null;
+}
+const { size = 'm', src, alt = '', focus = '50% 50%', fit = 'cover', caption } = Astro.props;
+---
+{src && <div class="figwrap">
+  <figure class:list={[`frame-inline-${size}`, { 'frame-contain': fit === 'contain' }]} style={`--focus:${focus}`}>
+    <img src={src} alt={alt} loading="lazy" decoding="async" />
+  </figure>
+  {caption && <p class="lbl xs cap">{caption}</p>}
+</div>}
+<style>
+  .figwrap { display: grid; gap: var(--space-2); }
+</style>

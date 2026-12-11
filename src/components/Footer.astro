@@ -1,0 +1,37 @@
+---
+import { t, href, type Lang } from '../lib/i18n';
+import { SITE } from '../lib/site';
+export interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<footer class="footer" data-surface="dark">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <p class="lbl brk">Oxy</p>
+        <h2 style="margin-top:var(--space-3)">{lang === 'zh' ? '氧氣設計有限公司' : 'Oxy Design LTD'}</h2>
+      </div>
+      <div>
+        <p class="lbl">{t(lang, 'discover')}</p>
+        <ul>
+          <li><a href={href(lang, '/work/')}>{t(lang, 'work')}</a></li>
+          <li><a href={href(lang, '/about/')}>{t(lang, 'studio')}</a></li>
+          <li><a href={href(lang, '/journal/')}>{t(lang, 'journal')}</a></li>
+          <li><a href={href(lang, '/inquiry/')} data-inquiry>{t(lang, 'inquiry')}</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="lbl">{SITE.social.length ? t(lang, 'social') : t(lang, 'contact')}</p>
+        <ul>
+          {SITE.social.length
+            ? SITE.social.map((s) => <li><a href={s.url} rel="me noopener" target="_blank">{s.label}</a></li>)
+            : <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>}
+        </ul>
+      </div>
+    </div>
+    <div class="footer-base lbl">
+      <span>© {new Date().getFullYear()} Oxy Design LTD</span>
+      <span>{SITE.domain}</span>
+    </div>
+  </div>
+</footer>

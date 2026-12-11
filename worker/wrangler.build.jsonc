@@ -1,0 +1,11 @@
+// Build-time Worker config for the Astro Cloudflare adapter (@cloudflare/vite-plugin).
+// The adapter bundles worker/index.ts (inquiry API + Keystatic routes) into
+// dist/server/entry.mjs and writes static pages to dist/client.
+// Deploy config (bindings, previews, assets rules) is ../wrangler.jsonc, which
+// points at those build outputs. Keep name and compatibility_date in sync.
+{
+  "name": "oxy-design-website",
+  "main": "./index.ts",
+  "compatibility_date": "2026-12-01",
+  "assets": { "binding": "ASSETS" }
+}

@@ -1,0 +1,56 @@
+---
+import { Font } from 'astro:assets';
+import { ClientRouter } from 'astro:transitions';
+import '../styles/tokens.css';
+import '../styles/site.css';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import InquiryModal from '../components/InquiryModal.astro';
+import { switchPath, type Lang } from '../lib/i18n';
+
+export interface Props {
+  lang: Lang;
+  title: string;
+  description?: string;
+  tagline?: string;
+  modal?: boolean;
+  image?: string;
+}
+const { lang, title, description = '', tagline, modal = true, image } = Astro.props;
+const path = Astro.url.pathname;
+const site = Astro.site!;
+const fullTitle = title.includes('Oxy') ? title : `${title} · Oxy design`;
+---
+<!doctype html>
+<html lang={lang === 'zh' ? 'zh-TW' : 'en'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    {description && <meta name="description" content={description} />}
+    <link rel="canonical" href={new URL(path, site)} />
+    <link rel="alternate" hreflang="zh-TW" href={new URL(switchPath(path, 'zh'), site)} />
+    <link rel="alternate" hreflang="en" href={new URL(switchPath(path, 'en'), site)} />
+    <link rel="alternate" hreflang="x-default" href={new URL(switchPath(path, 'en'), site)} />
+    <meta property="og:title" content={fullTitle} />
+    {description && <meta property="og:description" content={description} />}
+    {image && <meta property="og:image" content={new URL(image, site)} />}
+    <meta property="og:locale" content={lang === 'zh' ? 'zh_TW' : 'en_US'} />
+    <meta name="theme-color" content="#f6f4ec" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <Font cssVariable="--font-plex-sans" preload={[{ weight: 400 }]} />
+    <Font cssVariable="--font-plex-mono" />
+    <ClientRouter />
+  </head>
+  <body>
+    <Nav lang={lang} tagline={tagline} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+    {modal && <InquiryModal lang={lang} />}
+    <script>
+      import '../scripts/site.ts';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import FrameFull from '../components/FrameFull.astro';
+import LongForm from '../components/LongForm.astro';
+import { t, href, catLabel, serviceLabel, type Lang } from '../lib/i18n';
+import { getWorks, slugOf, pad, type Work } from '../lib/works';
+export interface Props { lang: Lang; work: Work }
+const { lang, work } = Astro.props;
+const d = work.data;
+const all = await getWorks(lang);
+const idx = all.findIndex((w) => w.id === work.id);
+const prev = all[(idx - 1 + all.length) % all.length];
+const next = all[(idx + 1) % all.length];
+
+---
+<Base lang={lang} title={d.title} description={d.summary} image={d.cover?.src ?? undefined}>
+  {/* Hero slot reserved for a future animation: no photo, plain ivory frame.
+       d.cover still feeds the Work list thumbnail and og:image. */}
+  <FrameFull image={null} class="case-hero on-light">
+    <p class="lbl brk">{t(lang, 'case')} {pad(d.order)} · {catLabel(d.category, lang)}</p>
+    <h1 data-split>{d.title}</h1>
+  </FrameFull>
+
+  <div class="wrap">
+    <dl class="meta">
+      <div><dt class="lbl">{t(lang, 'client')}</dt><dd>{d.client}</dd></div>
+      <div><dt class="lbl">{t(lang, 'year')}</dt><dd>{d.year}</dd></div>
+      <div><dt class="lbl">{t(lang, 'role')}</dt><dd>{d.role}</dd></div>
+      <div><dt class="lbl">{t(lang, 'services')}</dt><dd><ul class="tags">{d.services.map((v) => <li>{serviceLabel(v, lang)}</li>)}</ul></dd></div>
+    </dl>
+  </div>
+
+  {d.glb && (
+    <div class="wrap">
+      <figure class="model">
+        <model-viewer src={d.glb} alt={lang === 'zh' ? `${d.title} 3D 模型` : `${d.title}, 3D model`} camera-controls touch-action="pan-y" interaction-prompt="none" shadow-intensity="0.6" loading="lazy"></model-viewer>
+        <figcaption class="lbl xs">[ 3D ] {lang === 'zh' ? '拖曳旋轉，雙指縮放' : 'Drag to rotate, pinch to zoom'}</figcaption>
+      </figure>
+    </div>
+  )}
+
+  <LongForm lang={lang} html={work.rendered?.html ?? ''} headings={work.rendered?.metadata?.headings ?? []} gallery={d.gallery} summary={d.summary} />
+
+  {all.length > 1 && (
+    <nav class="prevnext" data-surface="dark" aria-label={lang === 'zh' ? '其他作品' : 'More work'}>
+      <a href={href(lang, `/work/${slugOf(prev)}/`)}><span class="lbl">← {t(lang, 'previous')}</span><span class="t">{prev.data.title}</span></a>
+      <a href={href(lang, `/work/${slugOf(next)}/`)}><span class="lbl">{t(lang, 'next')} →</span><span class="t">{next.data.title}</span></a>
+    </nav>
+  )}
+</Base>

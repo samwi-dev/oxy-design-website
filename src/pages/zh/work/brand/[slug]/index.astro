@@ -1,0 +1,10 @@
+---
+import V from '../../../../../views/BrandPage.astro';
+import { getBrandGroups, type BrandGroup } from '../../../../../lib/works';
+export async function getStaticPaths() {
+  const groups = await getBrandGroups('zh');
+  return groups.map((brand) => ({ params: { slug: brand.slug }, props: { brand } }));
+}
+const { brand } = Astro.props as { brand: BrandGroup };
+---
+<V lang="zh" brand={brand} />

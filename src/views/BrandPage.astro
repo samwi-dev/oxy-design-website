@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import WorkList from '../components/WorkList.astro';
+import { t, href, type Lang } from '../lib/i18n';
+import { pad, type BrandGroup } from '../lib/works';
+export interface Props { lang: Lang; brand: BrandGroup }
+const { lang, brand } = Astro.props;
+---
+<Base lang={lang} title={`${brand.name} · ${t(lang, 'work')}`} description={brand.description || (lang === 'zh' ? `Oxy design 為 ${brand.name} 做的作品` : `Work by Oxy design for ${brand.name}`)}>
+  <div class="wrap page-head brand-page-head">
+    <a class="lbl back-link" href={href(lang, '/work/')}><span class="ar">←</span> {t(lang, 'work')}</a>
+    {brand.logo ? <h1 class="brand-page-logo"><img src={brand.logo} alt={brand.name} /></h1> : <h1 data-split>{brand.name}</h1>}
+    <p class="lbl"><span class="brk">{brand.name}</span> {pad(brand.items.length)} {t(lang, 'projects')}</p>
+    {brand.description && <p>{brand.description}</p>}
+    {brand.website && <p class="lbl"><a href={brand.website} rel="noopener" target="_blank">{brand.website.replace(/^https?:\/\/|\/$/g, '')} ↗</a></p>}
+  </div>
+  <div class="wrap">
+    <div class="toolbar">
+      <div class="toggles" role="group" aria-label="View" data-views>
+        <button class="toggle" type="button" aria-pressed="true" data-set-view="grid"><span class="dot"></span>{t(lang, 'grid')}</button>
+        <button class="toggle" type="button" aria-pressed="false" data-set-view="list"><span class="dot"></span>{t(lang, 'list')}</button>
+      </div>
+    </div>
+  </div>
+  <div data-view="grid" data-work>
+    <WorkList lang={lang} works={brand.items} label={brand.name} eager />
+  </div>
+</Base>
