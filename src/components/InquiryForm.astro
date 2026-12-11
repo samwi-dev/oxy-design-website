@@ -1,6 +1,7 @@
 ---
 import { t, INQUIRY_TYPES, type Lang } from '../lib/i18n';
 import { SITE } from '../lib/site';
+import { ACCEPT, UPLOAD } from '../lib/uploads';
 export interface Props { lang: Lang; id: string }
 const { lang, id } = Astro.props;
 const msgs = {
@@ -9,9 +10,16 @@ const msgs = {
   generic: t(lang, 'errGeneric'),
   turnstile: t(lang, 'errTurnstile'),
   sending: t(lang, 'sending'),
+  uploading: t(lang, 'uploading'),
+  remove: t(lang, 'fileRemove'),
+  added: t(lang, 'fileAdded'),
+  type: t(lang, 'errFileType'),
+  too_large: t(lang, 'errFileSize'),
+  total_too_large: t(lang, 'errFileTotal'),
+  too_many: t(lang, 'errFileCount'),
 };
 ---
-<form class="inq" data-inquiry-form data-lang={lang} data-msgs={JSON.stringify(msgs)} data-sitekey={SITE.turnstileSiteKey} novalidate>
+<form class="inq" data-inquiry-form data-lang={lang} data-msgs={JSON.stringify(msgs)} data-sitekey={SITE.turnstileSiteKey} data-upload={JSON.stringify(UPLOAD)} novalidate>
   <div class="inq-panel" data-surface="dark">
     <slot name="head" />
     <div data-fields>
@@ -31,6 +39,17 @@ const msgs = {
       </div>
       <label class="fld"><span class="label">{t(lang, 'message')}</span>
         <textarea name="message" rows="4" required maxlength="5000" id={`${id}-message`}></textarea></label>
+      <div class="fld files" data-files>
+        <span class="label" id={`${id}-files-l`}>{t(lang, 'files')}<span>{t(lang, 'optional')}</span></span>
+        <div class="drop" data-drop tabindex="0" role="group" aria-labelledby={`${id}-files-l`} aria-describedby={`${id}-files-h`}>
+          <p>{t(lang, 'filesDrop')}</p>
+          <button class="lbl brk pick" type="button" data-pick>{t(lang, 'filesChoose')}</button>
+          <input type="file" multiple accept={ACCEPT} tabindex="-1" aria-hidden="true" hidden data-file-input />
+        </div>
+        <p class="hint" id={`${id}-files-h`}>{t(lang, 'filesHint')}</p>
+        <ul class="file-list" data-file-list aria-label={t(lang, 'files')}></ul>
+        <p class="err" data-file-error aria-live="polite"></p>
+      </div>
       <div class="ts" data-turnstile></div>
       <p class="form-error" data-form-error role="alert" hidden></p>
     </div>
