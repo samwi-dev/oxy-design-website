@@ -433,3 +433,12 @@ html.lenis, html.lenis body { height: auto; }
   .case-strip .case-strip-fig.reveal-frame[data-reveal] { transition: block-size .8s var(--ease-out-expo), min-block-size .8s var(--ease-out-expo), clip-path .9s cubic-bezier(0.22, 1, 0.36, 1); }
   .case-strip .case-strip-fig img { transition: object-position .8s var(--ease-out-expo), filter .8s var(--ease-out-expo), scale 1.2s cubic-bezier(0.22, 1, 0.36, 1); }
 }
+/* Shallow card-flip on hover (mouse only): image and caption tilt a few degrees
+   toward the pointer inside the clipped figure; the slight scale hides the
+   receding edges. --tilt-x/--tilt-y are set by the script in Home.astro. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .case-strip-fig { perspective: 1600px; }
+  .case-strip-fig > :is(.strip-btn, .strip-caption) { transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) scale(var(--tilt-s, 1)); transition: transform .7s var(--ease-out-expo); }
+  .case-strip-fig.is-tilting { --tilt-s: 1.05; }
+  .case-strip-fig.is-tilting > :is(.strip-btn, .strip-caption) { transition-duration: .25s; }
+}

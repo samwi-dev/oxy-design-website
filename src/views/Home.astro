@@ -122,4 +122,28 @@ const stripStyle = (w: (typeof featured)[number]) => {
       refresh();
     });
   });
+
+  // Shallow card-flip tilt while a mouse is over a strip (CSS in site.css).
+  const tiltOk = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+  let tilted: HTMLElement | null = null;
+  const untilt = () => {
+    if (!tilted) return;
+    tilted.classList.remove('is-tilting');
+    tilted.style.removeProperty('--tilt-x');
+    tilted.style.removeProperty('--tilt-y');
+    tilted = null;
+  };
+  document.addEventListener('pointermove', (e) => {
+    const fig = e.pointerType === 'mouse' && tiltOk.matches ? (e.target as Element).closest<HTMLElement>('.case-strip-fig') : null;
+    if (fig !== tilted) untilt();
+    if (!fig) return;
+    const r = fig.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    fig.style.setProperty('--tilt-x', `${(-y * 10).toFixed(2)}deg`);
+    fig.style.setProperty('--tilt-y', `${(x * 6).toFixed(2)}deg`);
+    fig.classList.add('is-tilting');
+    tilted = fig;
+  });
+  document.documentElement.addEventListener('pointerleave', untilt);
 </script>
