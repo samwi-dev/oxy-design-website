@@ -446,9 +446,9 @@ html.lenis, html.lenis body { height: auto; }
     transition: block-size .8s var(--ease-out-expo), min-block-size .8s var(--ease-out-expo), clip-path .9s cubic-bezier(0.22, 1, 0.36, 1), transform .7s var(--ease-out-expo), border-radius .7s var(--ease-out-expo), box-shadow .7s var(--ease-out-expo);
   }
   .case-strip.is-tilting .case-strip-fig.reveal-frame[data-reveal] {
-    --ts: .93;
+    --ts: .951;
     border-radius: 12px;
-    box-shadow: var(--sx, 0px) calc(var(--sy, 0px) + 18px) 44px -10px rgb(11 11 10 / .42);
+    box-shadow: var(--sx, 0px) calc(var(--sy, 0px) + 12.6px) 44px -10px rgb(11 11 10 / .42);
     transition-duration: .8s, .8s, .9s, .25s, .7s, .25s;
   }
 }

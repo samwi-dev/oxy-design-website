@@ -143,11 +143,11 @@ const stripStyle = (w: (typeof featured)[number]) => {
     const y = (e.clientY - r.top) / r.height - 0.5;
     // Tall expanded card: gentler angles so its corners stay on screen.
     const open = card.querySelector('.case-strip-fig')?.hasAttribute('data-open');
-    const ax = open ? 8 : 20, ay = open ? 5 : 10; // full range, i.e. ±4/±2.5 or ±10/±5 deg
+    const ax = open ? 5.6 : 14, ay = open ? 3.5 : 7; // full range, i.e. ±2.8/±1.75 or ±7/±3.5 deg
     card.style.setProperty('--tx', `${(-y * ax).toFixed(2)}deg`);
     card.style.setProperty('--ty', `${(x * ay).toFixed(2)}deg`);
-    card.style.setProperty('--sx', `${(-x * 24).toFixed(1)}px`);
-    card.style.setProperty('--sy', `${(-y * 16).toFixed(1)}px`);
+    card.style.setProperty('--sx', `${(-x * 16.8).toFixed(1)}px`);
+    card.style.setProperty('--sy', `${(-y * 11.2).toFixed(1)}px`);
     card.classList.add('is-tilting');
     tilted = card;
   });
