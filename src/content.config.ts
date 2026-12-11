@@ -56,6 +56,19 @@ const works = defineCollection({
   }),
 });
 
+// Brands: src/content/brands/<slug>.json, edited in Keystatic as「品牌 Brands」.
+// Works join a brand by name (work.brand || work.client), see lib/works getBrands.
+const brands = defineCollection({
+  loader: glob({ pattern: '*.json', base: './src/content/brands' }),
+  schema: z.object({
+    name: z.string(),
+    logo: z.string().optional().nullable(),
+    description_en: z.string().optional().nullable(),
+    description_zh: z.string().optional().nullable(),
+    website: z.string().optional().nullable(),
+  }),
+});
+
 const processItem = z.object({ title: z.string(), text: z.string(), image: image.optional() });
 
 // Page copy (Home / About) per language: src/content/pages/{zh,en}/{home,about}.json
@@ -95,4 +108,4 @@ const journal = defineCollection({
   }),
 });
 
-export const collections = { works, pages, journal };
+export const collections = { works, pages, journal, brands };

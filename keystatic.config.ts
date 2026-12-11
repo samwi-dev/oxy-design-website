@@ -91,7 +91,7 @@ const work = (lang: Lang) =>
         defaultValue: categories.items[0].value,
       }),
       client: fields.text({ label: '客戶 Client' }),
-      brand: fields.text({ label: '品牌 Brand（選填）', description: '作品頁「全部」分組標題用的短品牌名，例如 Gearlab；留空則用客戶欄位。' }),
+      brand: fields.text({ label: '品牌 Brand（選填）', description: '對應「品牌 Brands」的名稱，作品頁「全部」以品牌 logo 呈現；留空則用客戶欄位。' }),
       role: fields.text({ label: '角色 Role' }),
       services: fields.multiselect({
         label: '服務標籤 Services（可複選）',
@@ -171,6 +171,31 @@ const home = (lang: Lang) =>
     },
   });
 
+// Brands: one tile per brand on the Work index (All view), each with its own
+// page at /work/brand/<slug>/. Works link to a brand by name: the work's
+// 品牌 Brand field, or 客戶 Client when Brand is empty, matched case-insensitively.
+const brands = collection({
+  label: '品牌 Brands',
+  path: 'src/content/brands/*',
+  slugField: 'name',
+  format: { data: 'json' },
+  columns: ['name'],
+  schema: {
+    name: fields.slug({
+      name: { label: '名稱 Name', description: '必須和作品的「品牌 Brand」或「客戶 Client」欄位一致，作品才會歸到這個品牌。' },
+      slug: { label: '網址代稱 Slug', description: '品牌頁網址 /work/brand/<slug>/' },
+    }),
+    logo: fields.image({
+      label: 'Logo（建議 SVG，或透明背景 PNG／WebP）',
+      directory: 'public/images/brands',
+      publicPath: '/images/brands/',
+    }),
+    description_en: fields.text({ label: '簡介（英文）Short description EN（選填）', multiline: true }),
+    description_zh: fields.text({ label: '簡介（中文）Short description ZH（選填）', multiline: true }),
+    website: fields.url({ label: '官網 Website（選填）' }),
+  },
+});
+
 const listSettings = (label: string, file: string, hint: string) =>
   singleton({
     label,
@@ -221,13 +246,13 @@ export default config({
   ui: {
     brand: { name: 'Oxy design' },
     navigation: {
-      'Works 作品': ['worksEn', 'worksZh', 'categories', 'services'],
+      'Works 作品': ['worksEn', 'worksZh', 'brands', 'categories', 'services'],
       'Journal 誌': ['journalEn', 'journalZh'],
       'Pages 頁面': ['homeEn', 'homeZh', 'aboutEn', 'aboutZh'],
     },
   },
   // English is the default language (site root /); Chinese lives at /zh/.
-  collections: { worksEn: work('en'), worksZh: work('zh'), journalEn: journal('en'), journalZh: journal('zh') },
+  collections: { worksEn: work('en'), worksZh: work('zh'), brands, journalEn: journal('en'), journalZh: journal('zh') },
   singletons: {
     categories: listSettings('作品分類 Categories', 'categories', '分類（單選；順序即篩選按鈕順序）'),
     services: listSettings('服務標籤 Services', 'services', '服務標籤（可複選；順序即標籤順序）'),

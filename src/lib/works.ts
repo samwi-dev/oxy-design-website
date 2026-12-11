@@ -33,3 +33,33 @@ export function splitSections(html: string): string[] {
   if (!parts[0].startsWith('<h2')) return parts;
   return ['', ...parts];
 }
+
+export type BrandGroup = { slug: string; name: string; logo: string | null; description: string; website: string; items: Work[] };
+
+/** Works grouped by brand (work.brand → client), joined to the brands collection
+ *  by name (case-insensitive). Unlisted names still get a group (text wordmark);
+ *  works with no brand go to "other". Most works first, then A–Z, "other" last. */
+export async function getBrandGroups(lang: Lang): Promise<BrandGroup[]> {
+  const works = await getWorks(lang);
+  const entries = await getCollection('brands');
+  const key = (s: string) => s.trim().toLowerCase();
+  const slugify = (s: string) => key(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'brand';
+  const groups = new Map<string, BrandGroup>();
+  for (const w of works) {
+    const name = (w.data.brand || w.data.client).trim();
+    const k = key(name);
+    if (!groups.has(k)) {
+      const e = entries.find((b) => key(b.data.name) === k);
+      groups.set(k, {
+        slug: !name ? 'other' : e ? e.id : slugify(name),
+        name: !name ? (lang === 'zh' ? '其他' : 'Other') : e?.data.name ?? name,
+        logo: e?.data.logo || null,
+        description: (lang === 'zh' ? e?.data.description_zh : e?.data.description_en) || '',
+        website: e?.data.website || '',
+        items: [],
+      });
+    }
+    groups.get(k)!.items.push(w);
+  }
+  return [...groups.values()].sort((a, b) => Number(a.slug === 'other') - Number(b.slug === 'other') || b.items.length - a.items.length || a.name.localeCompare(b.name));
+}
