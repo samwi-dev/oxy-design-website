@@ -3,7 +3,7 @@ title: Paddle Bag
 summary: A slim, fully padded travel bag for a two-piece kayak paddle. 360° padding, a hard EVA tip shell and an adjustable length keep the paddle snug and protected on the way to the water.
 order: 4
 year: 2022
-category: bags
+category: bag
 client: Gearlab Outdoors
 role: Pattern design and prototype
 services:
