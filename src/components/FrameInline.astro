@@ -10,11 +10,15 @@ export interface Props {
   fit?: 'cover' | 'contain';
   caption?: string | null;
 }
+import { responsive, SMALL } from '../lib/img';
 const { size = 'm', src, alt = '', focus = '50% 50%', fit = 'cover', caption } = Astro.props;
+const r = src ? responsive(src, SMALL) : null;
+// Rendered width: m = min(100%, 680px); s = 332px, or the full text column at <=800px.
+const sizes = size === 'm' ? '(max-width: 760px) 100vw, 680px' : '(max-width: 800px) 100vw, 332px';
 ---
 {src && <div class="figwrap">
   <figure class:list={[`frame-inline-${size}`, { 'frame-contain': fit === 'contain' }]} style={`--focus:${focus}`}>
-    <img src={src} alt={alt} loading="lazy" decoding="async" />
+    <img src={r!.src} srcset={r!.srcset} sizes={r!.srcset ? sizes : undefined} width={r!.width} height={r!.height} alt={alt} loading="lazy" decoding="async" />
   </figure>
   {caption && <p class="lbl xs cap">{caption}</p>}
 </div>}

@@ -25,7 +25,7 @@ const img = (label: string, dir: string) =>
 const coverFields = (dir: string) =>
   fields.object(
     {
-      src: img('圖片 Image（橫式 16:10，建議 3200×2000）', dir),
+      src: img('圖片 Image（橫式，寬 ≥ 2560，見 docs/media-specs.md）', dir),
       src_mobile: img('手機直式圖 Mobile portrait（選填，1:2）', dir),
       alt: fields.text({ label: '替代文字 Alt text' }),
       focus: focusField('焦點 Focus'),
