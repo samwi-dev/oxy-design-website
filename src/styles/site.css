@@ -433,13 +433,22 @@ html.lenis, html.lenis body { height: auto; }
   .case-strip .case-strip-fig.reveal-frame[data-reveal] { transition: block-size .8s var(--ease-out-expo), min-block-size .8s var(--ease-out-expo), clip-path .9s cubic-bezier(0.22, 1, 0.36, 1); }
   .case-strip .case-strip-fig img { transition: object-position .8s var(--ease-out-expo), filter .8s var(--ease-out-expo), scale 1.2s cubic-bezier(0.22, 1, 0.36, 1); }
 }
-/* Shallow card-flip on hover (mouse only): the image tilts a few degrees toward
-   the pointer inside the clipped figure; the slight scale hides the receding
-   edges. Caption and hint stay flat so text and link never clip or skew.
-   --tilt-x/--tilt-y are set by the script in Home.astro. */
+/* Shallow card-flip on hover (mouse only): the whole strip tilts as one card
+   toward the pointer, pulls in from the viewport edges, rounds and casts a
+   shadow that follows the tilt. Hover is tracked on the untransformed
+   article so the hit area stays put. --tx/--ty (deg), --sx/--sy (px) are
+   set by the script in Home.astro. */
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .strip-btn { perspective: 1600px; }
-  .strip-btn picture { transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) scale(var(--tilt-s, 1)); transition: transform .7s var(--ease-out-expo); }
-  .case-strip-fig.is-tilting { --tilt-s: 1.05; }
-  .case-strip-fig.is-tilting .strip-btn picture { transition-duration: .25s; }
+  .case-strip { perspective: 1200px; }
+  .case-strip.is-tilting { position: relative; z-index: 2; }
+  .case-strip .case-strip-fig.reveal-frame[data-reveal] {
+    transform: rotateX(var(--tx, 0deg)) rotateY(var(--ty, 0deg)) scale(var(--ts, 1));
+    transition: block-size .8s var(--ease-out-expo), min-block-size .8s var(--ease-out-expo), clip-path .9s cubic-bezier(0.22, 1, 0.36, 1), transform .7s var(--ease-out-expo), border-radius .7s var(--ease-out-expo), box-shadow .7s var(--ease-out-expo);
+  }
+  .case-strip.is-tilting .case-strip-fig.reveal-frame[data-reveal] {
+    --ts: .93;
+    border-radius: 12px;
+    box-shadow: var(--sx, 0px) calc(var(--sy, 0px) + 18px) 44px -10px rgb(11 11 10 / .42);
+    transition-duration: .8s, .8s, .9s, .25s, .7s, .25s;
+  }
 }
