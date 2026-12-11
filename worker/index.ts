@@ -1,7 +1,7 @@
 /// <reference types="@cloudflare/workers-types" />
 // Worker entry (Cloudflare Workers + static assets, see wrangler.jsonc), built by
-// the Astro Cloudflare adapter. Static pages are served by the assets layer,
-// including 404.html pages; this code sees /api/* and paths with no asset.
+// the Astro Cloudflare adapter. Runs first on every request (www -> apex 301),
+// then hands everything except /api/* and /keystatic to the assets layer.
 //
 // /keystatic, /api/keystatic/*: Keystatic admin (GitHub mode), rendered by Astro.
 // POST /api/inquiry: validate -> verify Turnstile -> insert into D1 -> optional email.
@@ -126,7 +126,14 @@ async function handleInquiry(request: Request, env: Env, ctx: ExecutionContext):
 
 export default {
   async fetch(request, env, ctx) {
-    const { pathname } = new URL(request.url);
+    const url = new URL(request.url);
+    // One canonical host: www -> apex (301), so OAuth callbacks and canonical URLs match.
+    if (url.hostname === 'www.oxydesigns.com') {
+      url.protocol = 'https:';
+      url.hostname = 'oxydesigns.com';
+      return Response.redirect(url.toString(), 301);
+    }
+    const { pathname } = url;
     if (pathname === '/api/inquiry' || pathname === '/api/inquiry/') {
       if (request.method !== 'POST') return json({ ok: false, error: 'method_not_allowed' }, 405);
       return handleInquiry(request, env, ctx);

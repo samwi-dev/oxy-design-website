@@ -239,9 +239,13 @@ const about = (lang: Lang) =>
 export default config({
   // GitHub mode once the GitHub App exists (PUBLIC_KEYSTATIC_GITHUB_APP_SLUG set),
   // or PUBLIC_KEYSTATIC_STORAGE=github for the one-time setup flow; else local files.
+  // The admin opens on the repo's default branch (main): saving commits to main,
+  // which Workers Builds deploys to oxydesigns.com. branchPrefix hides every other
+  // branch (redesign/site etc.) from the branch picker; drafts the owner creates
+  // in the admin are named keystatic/<name> and get their own preview build.
   storage:
     import.meta.env.PUBLIC_KEYSTATIC_GITHUB_APP_SLUG || import.meta.env.PUBLIC_KEYSTATIC_STORAGE === 'github'
-      ? { kind: 'github', repo: 'samwi-dev/oxy-design-website' }
+      ? { kind: 'github', repo: 'samwi-dev/oxy-design-website', branchPrefix: 'keystatic/' }
       : { kind: 'local' },
   ui: {
     brand: { name: 'Oxy design' },

@@ -190,7 +190,7 @@ GitHub App 已建立（slug `samwi-dev-keystatic`）。運作方式：
    4. 依畫面把 App **安裝到 `samwi-dev/oxy-design-website`**（Only select repositories → 選這個 repo）。
 2. **加 callback URL**：GitHub → Settings → Developer settings → GitHub Apps → 這個 App → **Callback URL** 加入（GitHub 不支援萬用字元，要一條一條加）：
    - `https://redesign-site-oxy-design-website.samwi.workers.dev/api/keystatic/github/oauth/callback`（`redesign/site` 分支的固定預覽網址；每次 commit 的 `<hash>-oxy-design-website…` 網址會變，登入請用這個）
-   - `https://oxydesigns.com/api/keystatic/github/oauth/callback`（綁網域後）
+   - `https://oxydesigns.com/api/keystatic/github/oauth/callback`（正式站；`www.oxydesigns.com` 由 Worker 301 轉到 `oxydesigns.com`，不必另加 www）
    - `http://127.0.0.1:4321/api/keystatic/github/oauth/callback`（本機用；設定流程通常已自動加，沒有就補上）
 3. **Cloudflare 設定**（值都從 `.env` 複製）：
 
@@ -206,9 +206,8 @@ GitHub App 已建立（slug `samwi-dev-keystatic`）。運作方式：
 
 ### 存檔會 commit 到哪個分支
 
-- 後台左上有**分支選單**，存檔就 commit 到選的那個分支，跟後台開在哪個網址無關。預設是 repo 的預設分支（合併後是 `main`）。
-- commit 到 `main` → 自動部署正式站（每按一次 Save 就是一次部署，通常 1–2 分鐘生效）。
-- 現在 PR 還沒合併：在預覽的 `/keystatic` 把分支切到 `redesign/site`，存檔就 commit 到這個 PR，觸發新的預覽。也可以在後台開新分支，存成草稿再開 PR。
+- 後台一律開在 repo 的預設分支 `main`，不用選分支：存檔就 commit 到 `main` → 自動部署正式站（每按一次 Save 就是一次部署，通常 1–2 分鐘生效）。正式站 https://oxydesigns.com/keystatic 和預覽網址的後台都一樣，存檔位置跟後台開在哪個網址無關。
+- `keystatic.config.ts` 設了 `branchPrefix: 'keystatic/'`：分支選單只列 `main` 和 `keystatic/` 開頭的分支（`redesign/site` 等開發分支不會出現）。想先存草稿：在後台開新分支（自動命名 `keystatic/<名稱>`），Workers Builds 會為它建預覽，確認後在 GitHub 開 PR 合併到 `main`。
 - 圖片、3D 模型也一起 commit 進 repo（`public/images/`、`public/models/`），單檔請控制在 25 MB 內。
 
 ### 本機想回到 local 模式
