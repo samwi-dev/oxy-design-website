@@ -7,7 +7,7 @@ export const slugOf = (w: { id: string }) => w.id.split('/').pop()!;
 
 export async function getWorks(lang: Lang) {
   const all = await getCollection('works', (w) => w.id.startsWith(`${lang}/`));
-  return all.sort((a, b) => a.data.order - b.data.order || b.data.year - a.data.year);
+  return all.sort((a, b) => a.data.order - b.data.order || (b.data.year ?? 0) - (a.data.year ?? 0));
 }
 
 export type Post = CollectionEntry<'journal'>;

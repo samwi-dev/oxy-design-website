@@ -38,7 +38,7 @@ const cats = CATEGORIES.map((c) => c.value).filter((v) => works.some((w) => w.da
           <FrameFull image={w.data.cover} shade eager={i === 0}>
             <div class="panel-caption">
               <div class="chip">
-                <span class="lbl xs">[ {pad(w.data.order)} ] {w.data.year} · {catLabel(w.data.category, lang)}</span>
+                <span class="lbl xs">[ {pad(w.data.order)} ] {[w.data.year, catLabel(w.data.category, lang)].filter(Boolean).join(" · ")}</span>
                 <h2 style="font-size:var(--text-h3)">{w.data.title}</h2>
                 <ul class="tags">{w.data.services.map((v) => <li>{serviceLabel(v, lang)}</li>)}</ul>
               </div>

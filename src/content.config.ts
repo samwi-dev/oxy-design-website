@@ -42,7 +42,7 @@ const works = defineCollection({
     title: z.string(),
     summary: z.string().default(''),
     order: z.number().default(99),
-    year: z.number(),
+    year: z.number().nullable().optional(), // empty until the owner fills it in
     category: z.enum(CATEGORY_VALUES), // list lives in src/content/settings/categories.json
     client: z.string().default(''),
     role: z.string().default(''),
