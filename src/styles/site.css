@@ -132,6 +132,9 @@ figure figcaption { margin-top: var(--space-2); }
 .frame-full.is-empty.on-light .overlay { color: var(--color-fg); }
 .frame-full.is-empty.on-light .chip { background: var(--color-bg-1); backdrop-filter: none; -webkit-backdrop-filter: none; color: var(--color-fg); }
 .frame-full.is-empty.on-light .chip :is(.lbl, .tags) { color: var(--color-fg-3); }
+/* Case hero: empty slot kept at full showcase size for a future animation. */
+.frame-full.is-empty.on-light.case-hero { block-size: var(--frame-full-h); min-block-size: var(--frame-full-min-h); background: var(--color-bg-1); }
+.frame-full.is-empty.on-light.case-hero .lbl { color: var(--color-fg-3); }
 
 /* ---- Home --------------------------------------------------------------- */
 .hero .overlay { justify-content: flex-end; }
