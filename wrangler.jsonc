@@ -43,6 +43,10 @@
   // inquiries/<inquiry id>/<n>-<filename>; D1 table inquiry_files records them.
   "r2_buckets": [{ "binding": "UPLOADS", "bucket_name": "oxy-inquiry-uploads" }],
 
+  // POST /api/inquiry: 5 requests per 60 s per client IP (429 beyond that).
+  // namespace_id is any account-unique number; previews use their own below.
+  "ratelimits": [{ "name": "INQUIRY_RATE_LIMIT", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }],
+
   // Worker Previews (`npx wrangler preview`, the non-production deploy command):
   // every branch / PR gets its own preview, writing to a separate D1 database
   // so test inquiries never land in production. `d1 migrations apply` only
@@ -63,9 +67,12 @@
         "migrations_dir": "migrations"
       }
     ],
-    "r2_buckets": [{ "binding": "UPLOADS", "bucket_name": "oxy-inquiry-uploads-preview" }]
+    "r2_buckets": [{ "binding": "UPLOADS", "bucket_name": "oxy-inquiry-uploads-preview" }],
+    "ratelimits": [{ "name": "INQUIRY_RATE_LIMIT", "namespace_id": "1002", "simple": { "limit": 5, "period": 60 } }]
   },
 
+  // Secrets (dashboard or `wrangler secret put`): TURNSTILE_SECRET_KEY,
+  // FILE_LINK_SECRET (HMAC key for /api/files download links), RESEND_API_KEY.
   // Keep plain-text vars set in the dashboard (NOTIFY_TO, NOTIFY_FROM) across deploys.
   "keep_vars": true,
   "observability": { "enabled": true }

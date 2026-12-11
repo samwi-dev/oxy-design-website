@@ -10,17 +10,26 @@
 //   ASSETS                static assets (./dist)
 //   DB                    D1 database "inquiries"
 //   UPLOADS               R2 bucket for attachments (private); optional: without it
-//                         files are only attached to the email
+//                         only images and PDFs survive, as email attachments
+//   INQUIRY_RATE_LIMIT    Workers Rate Limiting binding (5 POSTs / 60 s per IP)
 //   TURNSTILE_SECRET_KEY  required (test key in .dev.vars.example)
+//   FILE_LINK_SECRET      HMAC key for /api/files download links (AI, EPS, SVG,
+//                         ZIP, XLSX, DOCX are linked, not attached); optional:
+//                         without it the email names those files but has no link
 //   RESEND_API_KEY, NOTIFY_TO, NOTIFY_FROM   optional; email is skipped when unset
+// Every response gets security headers (worker/headers.ts).
 
 import { handle } from '@astrojs/cloudflare/handler';
-import { UPLOAD, allowedName } from '../src/lib/uploads';
+import { UPLOAD, ATTACH_EXTS, allowedName, extOf } from '../src/lib/uploads';
+import { MIME, LINK_TTL, magicOk, safeName, serveFile, signedFileUrl } from './files';
+import { withSecurityHeaders } from './headers';
 
 interface Env {
   ASSETS: Fetcher;
   DB: D1Database;
   UPLOADS?: R2Bucket;
+  INQUIRY_RATE_LIMIT?: RateLimit;
+  FILE_LINK_SECRET?: string;
   TURNSTILE_SECRET_KEY?: string;
   RESEND_API_KEY?: string;
   NOTIFY_TO?: string;
@@ -58,29 +67,35 @@ function validate(raw: Record<string, unknown>): { data?: Input; errors?: Record
   return Object.keys(errors).length ? { errors } : { data };
 }
 
-function validateFiles(files: File[]): string | undefined {
-  if (files.length > UPLOAD.maxFiles) return 'too_many';
-  if (files.some((f) => !allowedName(f.name))) return 'type';
-  if (files.some((f) => f.size > UPLOAD.maxFileBytes)) return 'too_large';
-  if (files.reduce((n, f) => n + f.size, 0) > UPLOAD.maxTotalBytes) return 'total_too_large';
+type Upload = { filename: string; ext: string; size: number; bytes: ArrayBuffer };
+
+// Sizes and count first, then the extension of the cleaned name, then the
+// file's own magic bytes (the browser's MIME type is not trusted).
+async function readFiles(files: File[]): Promise<{ uploads?: Upload[]; error?: string }> {
+  if (files.length > UPLOAD.maxFiles) return { error: 'too_many' };
+  if (files.some((f) => f.size > UPLOAD.maxFileBytes)) return { error: 'too_large' };
+  if (files.reduce((n, f) => n + f.size, 0) > UPLOAD.maxTotalBytes) return { error: 'total_too_large' };
+  const uploads: Upload[] = [];
+  for (const f of files) {
+    const filename = safeName(f.name);
+    const ext = extOf(filename);
+    if (!allowedName(filename)) return { error: 'type' };
+    const bytes = await f.arrayBuffer();
+    if (!magicOk(ext, bytes)) return { error: 'type' };
+    uploads.push({ filename, ext, size: f.size, bytes });
+  }
+  return { uploads };
 }
 
-// Keep the name readable (Unicode is fine in R2 keys and email) but drop path
-// and control characters; keep the tail so the extension survives.
-const safeName = (name: string) =>
-  name.normalize('NFC').replace(/[\\/\u0000-\u001f<>:"|?*]+/g, '_').replace(/^[.\s]+/, '').slice(-120) || 'file';
+type Stored = Upload & { type: string; key: string | null };
 
-type Stored = { filename: string; type: string; size: number; key: string | null; bytes: ArrayBuffer };
-
-async function storeFiles(env: Env, id: number, files: File[]): Promise<Stored[]> {
+async function storeFiles(env: Env, id: number, files: Upload[]): Promise<Stored[]> {
   const out: Stored[] = [];
-  for (const [i, f] of files.entries()) {
-    const filename = safeName(f.name);
-    const type = f.type || 'application/octet-stream';
-    const bytes = await f.arrayBuffer();
+  for (const [i, { filename, ext, size, bytes }] of files.entries()) {
+    const type = MIME[ext];
     const key = env.UPLOADS ? `inquiries/${id}/${i + 1}-${filename}` : null;
     if (key) await env.UPLOADS!.put(key, bytes, { httpMetadata: { contentType: type } });
-    out.push({ filename, type, size: f.size, key, bytes });
+    out.push({ filename, ext, type, size, key, bytes });
   }
   if (out.length)
     await env.DB.batch(out.map((a) =>
@@ -109,8 +124,14 @@ async function verifyTurnstile(secret: string, token: string, ip: string | null)
   return out;
 }
 
-async function notify(env: Env, id: number, d: Input, files: Stored[]) {
+async function notify(env: Env, origin: string, id: number, d: Input, files: Stored[]) {
   if (!env.RESEND_API_KEY || !env.NOTIFY_TO) return false;
+  // Images and PDFs ride along as attachments; everything else stays in R2 and
+  // gets a signed download link (valid LINK_TTL).
+  const attach = files.filter((f) => ATTACH_EXTS.includes(f.ext));
+  const linked = files.filter((f) => !ATTACH_EXTS.includes(f.ext));
+  const links = await Promise.all(linked.map(async (f) =>
+    `- ${f.filename} (${kb(f.size)}): ${f.key && env.FILE_LINK_SECRET ? await signedFileUrl(origin, f.key, env.FILE_LINK_SECRET) : f.key ? `no link (FILE_LINK_SECRET unset), R2 key ${f.key}` : 'not stored (no R2 bucket)'}`));
   const text = [
     `#${id} ${d.inquiry_type} (${d.lang})`,
     `Name: ${d.name}`,
@@ -118,6 +139,7 @@ async function notify(env: Env, id: number, d: Input, files: Stored[]) {
     `Company: ${d.company || '-'}`,
     `Page: ${d.page || '-'}`,
     ...(files.length ? [`Files: ${files.map((f) => `${f.filename} (${kb(f.size)})`).join(', ')}`] : []),
+    ...(links.length ? ['', `Download links (valid ${LINK_TTL / 86400} days):`, ...links] : []),
     '',
     d.message,
   ].join('\n');
@@ -130,7 +152,7 @@ async function notify(env: Env, id: number, d: Input, files: Stored[]) {
       reply_to: d.email,
       subject: `[Oxy inquiry] ${d.inquiry_type} · ${d.name}${d.company ? ` · ${d.company}` : ''}`,
       text,
-      ...(files.length && { attachments: files.map((f) => ({ filename: f.filename, content: base64(f.bytes) })) }),
+      ...(attach.length && { attachments: attach.map((f) => ({ filename: f.filename, content: base64(f.bytes) })) }),
     }),
   });
   if (!res.ok) console.error('resend failed', res.status, await res.text());
@@ -138,6 +160,12 @@ async function notify(env: Env, id: number, d: Input, files: Stored[]) {
 }
 
 async function handleInquiry(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+  const ip = request.headers.get('cf-connecting-ip');
+  if (env.INQUIRY_RATE_LIMIT && !(await env.INQUIRY_RATE_LIMIT.limit({ key: ip || 'unknown' })).success) {
+    const res = json({ ok: false, error: 'rate_limited' }, 429);
+    res.headers.set('retry-after', '60');
+    return res;
+  }
   let raw: Record<string, unknown>;
   let files: File[] = [];
   try {
@@ -155,12 +183,11 @@ async function handleInquiry(request: Request, env: Env, ctx: ExecutionContext):
 
   // Checks only (nothing stored or sent) until Turnstile has passed below.
   const { data, errors } = validate(raw);
-  const fileError = validateFiles(files);
-  if (!data || fileError) return json({ ok: false, error: 'validation', errors: { ...errors, ...(fileError && { files: fileError }) } }, 422);
+  const { uploads, error: fileError } = await readFiles(files);
+  if (!data || !uploads) return json({ ok: false, error: 'validation', errors: { ...errors, ...(fileError && { files: fileError }) } }, 422);
 
   if (!env.TURNSTILE_SECRET_KEY) return json({ ok: false, error: 'server_misconfigured' }, 500);
   if (!data.token) return json({ ok: false, error: 'turnstile_missing' }, 400);
-  const ip = request.headers.get('cf-connecting-ip');
   const ts = await verifyTurnstile(env.TURNSTILE_SECRET_KEY, data.token, ip);
   if (!ts.success) return json({ ok: false, error: 'turnstile_failed', codes: ts['error-codes'] }, 403);
 
@@ -171,10 +198,10 @@ async function handleInquiry(request: Request, env: Env, ctx: ExecutionContext):
     .bind(data.name, data.email, data.company || null, data.inquiry_type, data.message, data.lang, data.page || null, ip, request.headers.get('user-agent'))
     .first<{ id: number }>();
   const id = row!.id;
-  const stored = await storeFiles(env, id, files);
+  const stored = await storeFiles(env, id, uploads);
 
   ctx.waitUntil(
-    notify(env, id, data, stored)
+    notify(env, new URL(request.url).origin, id, data, stored)
       .then(async (sent) => { if (sent) await env.DB.prepare('UPDATE inquiries SET notified = 1 WHERE id = ?1').bind(id).run(); })
       .catch((e) => console.error('notify error', e)),
   );
@@ -184,26 +211,31 @@ async function handleInquiry(request: Request, env: Env, ctx: ExecutionContext):
 
 export default {
   async fetch(request, env, ctx) {
-    const url = new URL(request.url);
-    // One canonical host: www -> apex (301), so OAuth callbacks and canonical URLs match.
-    if (url.hostname === 'www.oxydesigns.com') {
-      url.protocol = 'https:';
-      url.hostname = 'oxydesigns.com';
-      return Response.redirect(url.toString(), 301);
-    }
-    const { pathname } = url;
-    if (pathname === '/api/inquiry' || pathname === '/api/inquiry/') {
-      if (request.method !== 'POST') return json({ ok: false, error: 'method_not_allowed' }, 405);
-      return handleInquiry(request, env, ctx);
-    }
-    // Keystatic admin + API (on-demand Astro routes, GitHub mode only).
-    // Keystatic admin + API (Astro on-demand routes). Only in GitHub mode: local
-    // mode needs a filesystem, so without the GitHub App the admin is a 404.
-    if (pathname.startsWith('/api/keystatic') || pathname === '/keystatic' || pathname.startsWith('/keystatic/')) {
-      if (!import.meta.env.PUBLIC_KEYSTATIC_GITHUB_APP_SLUG) return env.ASSETS.fetch(request); // no such asset -> 404 page
-      return handle(request, env, ctx);
-    }
-    if (pathname.startsWith('/api/')) return json({ ok: false, error: 'not_found' }, 404);
-    return env.ASSETS.fetch(request);
+    return withSecurityHeaders(await route(request, env, ctx), new URL(request.url).pathname);
   },
 } satisfies ExportedHandler<Env>;
+
+async function route(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+  const url = new URL(request.url);
+  // One canonical host: www -> apex (301), so OAuth callbacks and canonical URLs match.
+  if (url.hostname === 'www.oxydesigns.com') {
+    url.protocol = 'https:';
+    url.hostname = 'oxydesigns.com';
+    return Response.redirect(url.toString(), 301);
+  }
+  const { pathname } = url;
+  if (pathname === '/api/inquiry' || pathname === '/api/inquiry/') {
+    if (request.method !== 'POST') return json({ ok: false, error: 'method_not_allowed' }, 405);
+    return handleInquiry(request, env, ctx);
+  }
+  if (pathname.startsWith('/api/files/')) return serveFile(request, url, env.UPLOADS, env.FILE_LINK_SECRET);
+  // Keystatic admin + API (on-demand Astro routes, GitHub mode only).
+  // Keystatic admin + API (Astro on-demand routes). Only in GitHub mode: local
+  // mode needs a filesystem, so without the GitHub App the admin is a 404.
+  if (pathname.startsWith('/api/keystatic') || pathname === '/keystatic' || pathname.startsWith('/keystatic/')) {
+    if (!import.meta.env.PUBLIC_KEYSTATIC_GITHUB_APP_SLUG) return env.ASSETS.fetch(request); // no such asset -> 404 page
+    return handle(request, env, ctx);
+  }
+  if (pathname.startsWith('/api/')) return json({ ok: false, error: 'not_found' }, 404);
+  return env.ASSETS.fetch(request);
+}

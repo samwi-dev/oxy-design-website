@@ -5,9 +5,14 @@ export const UPLOAD = {
   maxFiles: 5,
   maxFileBytes: 10 * 1024 * 1024,
   maxTotalBytes: 25 * 1024 * 1024,
-  // Extension decides (MIME types for .ai / .eps / .heic vary by OS).
+  // Extension decides (MIME types for .ai / .eps / .heic vary by OS); the
+  // Worker also checks each file's magic bytes against its extension.
   exts: ['jpg', 'jpeg', 'png', 'webp', 'heic', 'heif', 'pdf', 'ai', 'eps', 'svg', 'zip', 'xlsx', 'docx'],
 } as const;
+
+// Attached to the notification email. Every other type stays in R2 only and
+// the email carries a signed, time-limited download link instead.
+export const ATTACH_EXTS: readonly string[] = ['jpg', 'jpeg', 'png', 'webp', 'heic', 'heif', 'pdf'];
 
 export const ACCEPT = UPLOAD.exts.map((e) => `.${e}`).join(',');
 
