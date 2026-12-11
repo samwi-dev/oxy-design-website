@@ -31,6 +31,7 @@ const { lang } = Astro.props;
     </div>
     <div class="footer-base lbl">
       <span>© {new Date().getFullYear()} Oxy Design LTD</span>
+      <a href={href(lang, '/privacy/')}>{t(lang, 'privacy')}</a>
       <span>{SITE.domain}</span>
     </div>
   </div>

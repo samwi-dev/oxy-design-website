@@ -1,5 +1,5 @@
 ---
-import { t, INQUIRY_TYPES, type Lang } from '../lib/i18n';
+import { t, href, INQUIRY_TYPES, type Lang } from '../lib/i18n';
 import { SITE } from '../lib/site';
 import { ACCEPT, UPLOAD } from '../lib/uploads';
 export interface Props { lang: Lang; id: string }
@@ -53,6 +53,7 @@ const msgs = {
       </div>
       <div class="ts" data-turnstile></div>
       <p class="form-error" data-form-error role="alert" hidden></p>
+      <p class="consent">{t(lang, 'consent')} <a href={href(lang, '/privacy/')} target="_blank" rel="noopener">{t(lang, 'privacyNotice')}</a>{lang === 'zh' ? '。' : '.'}</p>
     </div>
     <div class="sent-note" data-sent hidden tabindex="-1">
       <p class="lbl brk">{t(lang, 'sent')}</p>

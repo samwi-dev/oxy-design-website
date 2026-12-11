@@ -10,6 +10,7 @@
     "db:migrate:local": "wrangler d1 migrations apply inquiries --local",
     "shots": "node scripts/screenshots.mjs",
     "check": "astro check",
+    "test:retention": "node --test scripts/retention-test.mjs",
     "deploy:dry": "wrangler deploy --dry-run --outdir .wrangler/dry-run"
   },
   "dependencies": {

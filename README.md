@@ -30,12 +30,13 @@ src/
 public/models/works/       作品 3D 模型 .glb（Keystatic 上傳時自動建立）
 public/images/             圖片（Keystatic 上傳時自動建立 works/、journal/、home/、about/；目前沒有任何圖）
 worker/index.ts            Worker 入口：/api/inquiry（驗證 → Turnstile → 寫入 D1 → 選擇性寄信）、Keystatic 後台路由，其餘交給靜態資源
+worker/retention.ts        每日排程：刪除 365 天前的洽詢與附件（見「洽詢資料保存期限」）
 worker/wrangler.build.jsonc  建置用設定（Astro Cloudflare adapter 讀；只有名稱、入口、日期）
 wrangler.jsonc             部署設定（main = dist/server/entry.mjs、靜態資源 dist/client、404、D1 binding、預覽、build 指令）
 migrations/                D1 資料表
 public/robots.txt          指向 sitemap-index.xml（建置時由 @astrojs/sitemap 產生，英文為預設語系）
 keystatic.config.ts        後台欄位定義
-scripts/                   screenshots.mjs（截圖＋表單端到端測試）
+scripts/                   screenshots.mjs（截圖＋表單端到端測試）、privacy-shots.mjs（隱私頁截圖＋CSP／溢出／cookie 檢查）、retention-test.mjs
 ```
 
 ## 本機開發
@@ -56,6 +57,21 @@ npm run preview                         # wrangler dev：先 npm run build，再
 # 查看收到的洽詢
 npx wrangler d1 execute inquiries --local --command "SELECT * FROM inquiries ORDER BY id DESC"
 ```
+
+## 洽詢資料保存期限
+
+隱私權聲明（`/privacy`、`/zh/privacy`）承諾：洽詢資料與附件保存 1 年後自動刪除。兩層機制：
+
+1. **Worker 排程**（`wrangler.jsonc` 的 `triggers.crons`，每天 03:17 UTC）：`worker/retention.ts` 刪除 `created_at` 早於 365 天的 `inquiries`、對應 `inquiry_files` 與 R2 物件。每次最多 20 批 × 50 筆，先刪 R2 再刪 D1（R2 失敗時資料列留著隔天重試），每個 DELETE 都再檢查一次 `created_at`，不會動到 365 天內的資料。結果寫進 Worker log：`{"job":"retention","cutoff":…,"inquiries":n,"files":n,"objects":n,"more":false}`。預覽版本不跑 cron。
+2. **R2 生命週期規則**（備援，wrangler.jsonc 無法設定，需在 Cloudflare 設一次）：bucket `oxy-inquiry-uploads`，前綴 `inquiries/`，上傳 365 天後刪除。
+   ```bash
+   npx wrangler r2 bucket lifecycle add oxy-inquiry-uploads inquiries-365d inquiries/ --expire-days 365
+   npx wrangler r2 bucket lifecycle list oxy-inquiry-uploads
+   ```
+
+測試：`npm run test:retention`（記憶體 SQLite＋真實 migrations）。本機實跑：`npx wrangler dev --test-scheduled` 後 `curl "http://127.0.0.1:8788/cdn-cgi/handler/scheduled"`。
+
+Google Workspace 信箱裡的通知信不在上述範圍，如需同步刪除請在 Workspace 設保留規則。
 
 `wrangler dev` 在本機不需要登入 Cloudflare。`npm run deploy:dry` 會完整建置並打包但不上傳，可用來檢查設定。
 
