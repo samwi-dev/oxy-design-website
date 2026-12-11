@@ -208,6 +208,13 @@ figure figcaption { margin-top: var(--space-2); }
 .archive a:hover { color: var(--color-link); }
 .archive .t { font-size: var(--text-h4); }
 [hidden] { display: none !important; }
+.brand-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-4); margin: 0; padding-block: var(--space-7) var(--space-4); font: inherit; }
+.brand-head .brk { color: var(--color-fg); }
+.brand-group:not(:first-child) .brand-head { border-top: 1px solid var(--color-line); margin-top: var(--space-7); }
+[data-cat-filter]:not([data-cat-filter="all"]) .brand-head { display: none; }
+.brand-group .archive { margin-top: 0; }
+[data-view="grid"] .brand-group .archive { margin-bottom: 0; }
+.brand-group:last-child .archive { margin-bottom: var(--space-9); }
 @media (max-width: 800px) { .archive a { grid-template-columns: 2.5rem 1fr auto; } .archive .cat { display: none; } }
 
 /* ---- Case study ------------------------------------------------------- */

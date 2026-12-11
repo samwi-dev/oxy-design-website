@@ -91,6 +91,7 @@ const work = (lang: Lang) =>
         defaultValue: categories.items[0].value,
       }),
       client: fields.text({ label: '客戶 Client' }),
+      brand: fields.text({ label: '品牌 Brand（選填）', description: '作品頁「全部」分組標題用的短品牌名，例如 Gearlab；留空則用客戶欄位。' }),
       role: fields.text({ label: '角色 Role' }),
       services: fields.multiselect({
         label: '服務標籤 Services（可複選）',

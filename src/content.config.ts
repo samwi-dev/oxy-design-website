@@ -45,6 +45,7 @@ const works = defineCollection({
     year: z.number().nullable().optional(), // empty until the owner fills it in
     category: z.enum(CATEGORY_VALUES), // list lives in src/content/settings/categories.json
     client: z.string().default(''),
+    brand: z.string().default(''), // optional short brand for Work index headings; falls back to client
     role: z.string().default(''),
     services: z.array(z.enum(SERVICE_VALUES)).default([]), // list lives in src/content/settings/services.json
     featured: z.boolean().default(false),

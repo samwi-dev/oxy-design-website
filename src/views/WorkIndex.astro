@@ -6,9 +6,18 @@ import { getWorks, slugOf, pad } from '../lib/works';
 export interface Props { lang: Lang }
 const { lang } = Astro.props;
 const works = await getWorks(lang);
-const featured = works.filter((w) => w.data.featured);
 const svcs = SERVICES.map((c) => c.value).filter((v) => works.some((w) => w.data.services.includes(v)));
 const cats = CATEGORIES.map((c) => c.value).filter((v) => works.some((w) => w.data.category === v));
+// Group by brand (brand → client fallback); most works first, then A–Z; no brand goes last.
+const other = lang === 'zh' ? '其他' : 'Other';
+const byBrand = new Map<string, typeof works>();
+for (const w of works) {
+  const b = (w.data.brand || w.data.client).trim();
+  byBrand.set(b, [...(byBrand.get(b) ?? []), w]);
+}
+const groups = [...byBrand]
+  .sort(([a, x], [b, y]) => Number(!a) - Number(!b) || y.length - x.length || a.localeCompare(b))
+  .map(([b, items]) => ({ name: b || other, items }));
 ---
 <Base lang={lang} title={t(lang, 'work')} description={lang === 'zh' ? 'Oxy design 作品集' : 'Work by Oxy design'}>
   <div class="wrap page-head">
@@ -31,36 +40,43 @@ const cats = CATEGORIES.map((c) => c.value).filter((v) => works.some((w) => w.da
       </div>
     </div>
   </div>
-  <div data-view="grid" data-work>
-    <div class="work-panels">
-      {featured.map((w, i) => (
-        <div data-cat={w.data.category} data-svcs={w.data.services.join(' ')}>
-          <FrameFull image={w.data.cover} shade eager={i === 0}>
-            <div class="panel-caption">
-              <div class="chip">
-                <span class="lbl xs">[ {pad(w.data.order)} ] {[w.data.year, catLabel(w.data.category, lang)].filter(Boolean).join(" · ")}</span>
-                <h2 style="font-size:var(--text-h3)">{w.data.title}</h2>
-                <ul class="tags">{w.data.services.map((v) => <li>{serviceLabel(v, lang)}</li>)}</ul>
-              </div>
-              <a class="btn accent" href={href(lang, `/work/${slugOf(w)}/`)}>{t(lang, 'viewCase')}<span class="ar">→</span></a>
-            </div>
-          </FrameFull>
+  <div data-view="grid" data-work data-cat-filter="all">
+    {groups.map((g, gi) => (
+      <section class="brand-group" data-brand-group aria-label={g.name}>
+        <div class="wrap">
+          <h2 class="brand-head"><span class="lbl brk">{g.name}</span><span class="lbl"><span data-brand-count>{pad(g.items.length)}</span> {t(lang, 'projects')}</span></h2>
         </div>
-      ))}
-    </div>
-    <div class="wrap">
-      <ol class="archive" aria-label={t(lang, 'archive')}>
-        {works.map((w) => (
-          <li class:list={['archive-row', { 'is-featured': w.data.featured }]} data-cat={w.data.category} data-svcs={w.data.services.join(' ')}>
-            <a href={href(lang, `/work/${slugOf(w)}/`)}>
-              <span class="lbl">{pad(w.data.order)}</span>
-              <span class="t">{w.data.title}<ul class="tags">{w.data.services.map((v) => <li>{serviceLabel(v, lang)}</li>)}</ul></span>
-              <span class="lbl cat">{catLabel(w.data.category, lang)}</span>
-              <span class="lbl" style="text-align:right">{w.data.year}</span>
-            </a>
-          </li>
-        ))}
-      </ol>
-    </div>
+        <div class="work-panels">
+          {g.items.filter((w) => w.data.featured).map((w, i) => (
+            <div data-cat={w.data.category} data-svcs={w.data.services.join(' ')}>
+              <FrameFull image={w.data.cover} shade eager={gi === 0 && i === 0}>
+                <div class="panel-caption">
+                  <div class="chip">
+                    <span class="lbl xs">[ {pad(w.data.order)} ] {[w.data.year, catLabel(w.data.category, lang)].filter(Boolean).join(" · ")}</span>
+                    <h2 style="font-size:var(--text-h3)">{w.data.title}</h2>
+                    <ul class="tags">{w.data.services.map((v) => <li>{serviceLabel(v, lang)}</li>)}</ul>
+                  </div>
+                  <a class="btn accent" href={href(lang, `/work/${slugOf(w)}/`)}>{t(lang, 'viewCase')}<span class="ar">→</span></a>
+                </div>
+              </FrameFull>
+            </div>
+          ))}
+        </div>
+        <div class="wrap">
+          <ol class="archive" aria-label={`${t(lang, 'archive')} · ${g.name}`}>
+            {g.items.map((w) => (
+              <li class:list={['archive-row', { 'is-featured': w.data.featured }]} data-cat={w.data.category} data-svcs={w.data.services.join(' ')}>
+                <a href={href(lang, `/work/${slugOf(w)}/`)}>
+                  <span class="lbl">{pad(w.data.order)}</span>
+                  <span class="t">{w.data.title}<ul class="tags">{w.data.services.map((v) => <li>{serviceLabel(v, lang)}</li>)}</ul></span>
+                  <span class="lbl cat">{catLabel(w.data.category, lang)}</span>
+                  <span class="lbl" style="text-align:right">{w.data.year}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+    ))}
   </div>
 </Base>

@@ -164,10 +164,18 @@ function initWorkIndex() {
   if (!root) return;
   const press = (group: Element, btn: Element) => group.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
   const state = { cat: 'all', svc: 'all' };
-  const apply = () =>
+  const apply = () => {
     root.querySelectorAll<HTMLElement>('[data-cat]').forEach((el) => {
       el.hidden = (state.cat !== 'all' && el.dataset.cat !== state.cat) || (state.svc !== 'all' && !el.dataset.svcs!.split(' ').includes(state.svc));
     });
+    // Brand headings show only under "All"; a brand with nothing left is hidden.
+    root.dataset.catFilter = state.cat;
+    root.querySelectorAll<HTMLElement>('[data-brand-group]').forEach((g) => {
+      const n = g.querySelectorAll('.archive-row:not([hidden])').length;
+      g.hidden = !n;
+      g.querySelector('[data-brand-count]')!.textContent = String(n).padStart(2, '0');
+    });
+  };
   document.querySelector('[data-filters]')!.addEventListener('click', (e) => {
     const btn = (e.target as Element).closest<HTMLElement>('[data-filter]');
     if (!btn) return;
