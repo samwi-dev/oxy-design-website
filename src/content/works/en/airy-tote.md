@@ -5,6 +5,10 @@ order: 8
 year:
 category: bags
 client: ORLO
+role: Product design
+services:
+  - product-design
+  - tech-pack
 featured: true
 cover:
   src: /images/works/airy-tote/pair.webp

@@ -5,6 +5,10 @@ order: 9
 year:
 category: bags
 client: ORLO
+role: 產品設計與版型
+services:
+  - product-design
+  - tech-pack
 featured: true
 cover:
   src: /images/works/moonquake-book-pouch/pair.webp
