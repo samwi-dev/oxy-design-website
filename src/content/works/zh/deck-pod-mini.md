@@ -5,8 +5,9 @@ order: 1
 year: 2022
 category: outdoor-gear
 client: Gearlab Outdoors
-role: ''
-services: []
+role: 版型設計與打樣
+services:
+  - product-design
 featured: true
 cover:
   src: /images/works/deck-pod-mini/kayak-topdown.webp
