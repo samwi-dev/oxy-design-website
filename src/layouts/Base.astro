@@ -7,6 +7,7 @@ import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import InquiryModal from '../components/InquiryModal.astro';
 import { switchPath, type Lang } from '../lib/i18n';
+import { ogImage } from '../lib/img';
 
 export interface Props {
   lang: Lang;
@@ -34,7 +35,7 @@ const fullTitle = title.includes('Oxy') ? title : `${title} · Oxy design`;
     <link rel="alternate" hreflang="x-default" href={new URL(switchPath(path, 'en'), site)} />
     <meta property="og:title" content={fullTitle} />
     {description && <meta property="og:description" content={description} />}
-    {image && <meta property="og:image" content={new URL(image, site)} />}
+    {image && <meta property="og:image" content={new URL(ogImage(image), site)} />}
     <meta property="og:locale" content={lang === 'zh' ? 'zh_TW' : 'en_US'} />
     <meta name="theme-color" content="#f6f4ec" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />

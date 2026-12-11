@@ -1,0 +1,39 @@
+# 圖片與影片規格 Media specs
+
+站上所有作品（Work）、誌（Journal）與頁面圖片都照這份規格。圖片的多尺寸版本由建置自動產生，上傳時只要放一張夠大的原圖（master）。
+
+## 怎麼運作
+
+1. **Master**：Keystatic 上傳（或手動放）到 `public/images/<works|journal|…>/…` 的檔案。路徑就是內容檔裡寫的 `src`，不用改。
+2. **建置**：`npm run build`／`npm run dev` 會先跑 `scripts/images.mjs`（也可單獨 `npm run images`）：
+   - 每張 master 產生 WebP（q78）寬度 600／640／1024／1200／1600／2560，**只產生不超過原圖寬度的尺寸**，最大一張＝原圖寬（上限 2560）。永不放大。
+   - 輸出到 `public/_img/`，清單寫到 `src/generated/images.json`（兩者都 gitignore，每次建置重建，已存在且比 master 新的檔會跳過）。
+   - 作品／誌的封面另外產生 og:image：1200×630 JPG（依封面 focus 裁切）。
+3. **元件**：`FrameFull`（滿版）、`FrameInline`（說明圖）、首頁 case strip 讀清單輸出 `srcset`、`sizes`、`width`／`height`；`Base` 的 og:image 改用 1200×630 JPG。清單沒有的圖（例如 `npm run dev` 執行中才上傳的圖）直接用原檔，重開 dev 就會補上。
+4. 除了首頁 hero（`eager`）外一律 `loading="lazy"`，並帶 `width`／`height`。
+
+## 圖片規格
+
+| 用途 | Master 寬 | 送出的寬度（srcset） | 檔案上限 |
+|---|---|---|---|
+| 滿版展示 full（`slot: full`、封面 cover、首頁／作品頁 panel） | 2560 | 640／1024／1600／2560 | 1600 ≤ 250 KB、2560 ≤ 400 KB |
+| 說明圖 inline-m／inline-s | 1200 | 600／1200 | 1200 ≤ 120 KB |
+| 封面／作品列表縮圖 | （同滿版 master） | 1024／1200 | ≤ 150 KB |
+| og:image | 自動 | 1200×630 JPG | ≤ 200 KB |
+
+- 格式：WebP q75–80（建置用 q78）。
+- `sizes`：滿版＝ `(min-aspect-ratio: W/H) 100vw, calc(100vh * W / H)`（frame 是 100vw × 100svh 的 `object-fit: cover`，圖比視窗瘦時以高度為準）；inline-m ＝ `(max-width: 760px) 100vw, 680px`；inline-s ＝ `(max-width: 800px) 100vw, 332px`。
+- 預算：首屏（above the fold）≤ 500 KB；整頁圖片 ≤ 3 MB；首屏以外 lazy-load。
+- **不放大**：來源圖比目標小就用原尺寸，並在 PR 列出。從 Shopify 取圖時抓原檔（網址去掉 `_1370x` 等尺寸後綴或 `?width=`，CDN 回傳上傳時的原尺寸）。
+- 手機直式圖 `src_mobile`（≤ 800px 視窗用）同滿版規則。
+- 案例頁 hero 保留給動畫，**不放照片**。
+- 裁切（例如滿版 16:7、直式 1:1.14）請在 master 就裁好；建置只縮放不裁切（og:image 除外）。
+
+## 影片規格（尚未使用，先定規則）
+
+- **Hero loop**：1920×1080，24–30 fps，6–15 秒，無音軌；H.264 MP4 ＋ WebM 各一，2–4 Mbps（約 3–5 MB）。
+- **手機版**：1280×720 或 1080×1350，≤ 2 MB。
+- 超過 30 秒：改用 Cloudflare Stream。
+- 標籤：`<video autoplay muted loop playsinline preload="metadata" poster="…webp">`，poster 用 WebP（照滿版圖規格）。
+- 存放：R2，網址填在 Keystatic 欄位。
+- 畫面內不放銷售字眼（價格、促銷、購買按鈕等）。

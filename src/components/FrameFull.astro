@@ -7,15 +7,18 @@ export interface Props {
   shade?: boolean;
   class?: string;
 }
+import { responsive, fullSizes, FULL } from '../lib/img';
 const { image, eager = false, shade = false, class: cls = '' } = Astro.props;
+const r = image?.src ? responsive(image.src, FULL) : null;
+const rm = image?.src_mobile ? responsive(image.src_mobile, FULL) : null;
 const hasOverlay = Astro.slots.has('default');
 const style = image?.src ? `--focus:${image.focus || '50% 50%'};${image.focus_mobile ? `--focus-m:${image.focus_mobile};` : ''}` : undefined;
 ---
 {image?.src ? (
   <figure class:list={['frame-full', { shade }, cls]} style={style} data-reveal={cls.includes('reveal-frame') ? '' : undefined}>
     <picture>
-      {image.src_mobile && <source media="(max-width: 800px)" srcset={image.src_mobile} />}
-      <img src={image.src} alt={image.alt ?? ''} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} decoding="async" />
+      {rm && <source media="(max-width: 800px)" srcset={rm.srcset ?? rm.src} sizes={fullSizes(rm)} width={rm.width} height={rm.height} />}
+      <img src={r!.src} srcset={r!.srcset} sizes={r!.srcset ? fullSizes(r!) : undefined} width={r!.width} height={r!.height} alt={image.alt ?? ''} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} decoding="async" />
     </picture>
     {hasOverlay && <div class="overlay"><slot /></div>}
   </figure>
