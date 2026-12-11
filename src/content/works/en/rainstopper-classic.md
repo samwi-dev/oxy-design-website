@@ -2,9 +2,13 @@
 title: Rainstopper Classic
 summary: A rainproof magnetic tank bag that turns into a cross-body sling bag. Welded waterproof fabric and YKK Aquaguard® zippers keep the contents dry with no rain cover, and the plain Classic shell is made to be carried everywhere, on and off the bike.
 order: 10
-year:
+year: 2024
 category: bags
 client: Uphill Brigade
+role: Pattern design and prototype
+services:
+  - product-design
+  - tech-pack
 featured: true
 cover:
   src: /images/works/rainstopper-classic/cover.webp
