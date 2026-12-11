@@ -11,6 +11,11 @@
   "rules": [{ "type": "ESModule", "globs": ["**/*.js", "**/*.mjs"] }],
   "compatibility_date": "2026-12-01",
 
+  // No default *.workers.dev URL (wrangler turns it back on unless this is false);
+  // branch / PR preview URLs stay on. Top-level only: `previews` rejects both keys.
+  "workers_dev": false,
+  "preview_urls": true,
+
   // `npx wrangler deploy` (production) and `npx wrangler preview` (branches)
   // both run this first, because the dashboard build command is empty.
   "build": { "command": "npm run build" },
