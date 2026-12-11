@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import FrameFull from '../components/FrameFull.astro';
 import { t, href, type Lang } from '../lib/i18n';
 import { getPage, pad } from '../lib/works';
+import { SITE } from '../lib/site';
 export interface Props { lang: Lang }
 const { lang } = Astro.props;
 const p = await getPage(lang, 'about');
@@ -31,6 +32,7 @@ const p = await getPage(lang, 'about');
         <p class="lbl brk">{t(lang, 'contact')}</p>
         <h2><a class="link" href={`mailto:${p.email}`}>{p.email}</a></h2>
         <p class="lbl" style="margin-top:var(--space-3);white-space:pre-line">{p.address}</p>
+        {SITE.social.map((s) => <p class="lbl" style="margin-top:var(--space-3)"><a class="link" href={s.url} rel="me noopener noreferrer" target="_blank">{s.label} @{s.url.split('/').filter(Boolean).pop()}</a></p>)}
       </div>
       <a class="btn accent" href={href(lang, '/inquiry/')} data-inquiry>{t(lang, 'startInquiry')}<span class="ar">→</span></a>
     </div>

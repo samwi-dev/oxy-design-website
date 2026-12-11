@@ -20,6 +20,7 @@ const { lang } = Astro.props;
           : 'Tell us what you want to make: product design, brand, OEM / ODM, or press.'}
       </p>
       <p class="lbl">{t(lang, 'email')} · <a class="link" href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+      {SITE.social.map((s) => <p class="lbl">{s.label} · <a class="link" href={s.url} rel="me noopener noreferrer" target="_blank">@{s.url.split('/').filter(Boolean).pop()}</a></p>)}
       <p class="lbl">{t(lang, 'taipei')} <time data-taipei>--:--</time></p>
     </div>
     <InquiryForm lang={lang} id="p">
