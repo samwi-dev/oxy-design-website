@@ -2,7 +2,7 @@
 title: Gear Tub
 summary: 偽裝成托特包的 71 L 防水裝備桶。可自行站立的 TPU 包身，搭配寬大且能維持形狀的開口，為潮濕、沾沙、裝備量大的水上與露營日子而做。
 order: 2
-year:
+year: 2025
 category: outdoor-gear
 client: Gearlab Outdoors
 role: 產品設計與生產

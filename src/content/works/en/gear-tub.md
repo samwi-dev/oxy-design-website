@@ -2,7 +2,7 @@
 title: Gear Tub
 summary: A 71 L waterproof gear bucket disguised as a tote. A stand-up TPU body with a wide, shape-holding opening, built for wet, sandy and gear-heavy days on the water and at camp.
 order: 2
-year:
+year: 2025
 category: outdoor-gear
 client: Gearlab Outdoors
 role: Product design and production
