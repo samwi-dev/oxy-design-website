@@ -205,8 +205,8 @@ function initForm(form: HTMLFormElement) {
       const sent = form.querySelector<HTMLElement>('[data-sent]')!;
       sent.hidden = false;
       sent.focus();
-    } catch {
-      formError.textContent = msgs.generic;
+    } catch (e) {
+      formError.textContent = (e as Error).message === 'rate_limited' ? msgs.rate_limited : msgs.generic;
       formError.hidden = false;
       if (slot.dataset.widget) { window.turnstile?.reset(slot.dataset.widget); delete slot.dataset.token; }
     } finally {

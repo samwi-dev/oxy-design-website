@@ -79,6 +79,7 @@ const dict = {
   errRequired: { zh: '必填', en: 'Required' },
   errEmail: { zh: 'Email 格式不正確', en: 'Check the email address' },
   errGeneric: { zh: '送出失敗，請稍後再試或直接寄信給我們。', en: 'Could not send. Try again, or email us directly.' },
+  errRateLimited: { zh: '送出次數太頻繁，請稍候一分鐘再試。', en: 'Too many attempts. Please wait a minute and try again.' },
   errTurnstile: { zh: '請完成驗證', en: 'Please complete the check' },
   files: { zh: '附件', en: 'Files' },
   filesDrop: { zh: '拖放檔案到這裡，或貼上（Ctrl／⌘ + V）', en: 'Drop files here, or paste (Ctrl / ⌘ + V)' },
