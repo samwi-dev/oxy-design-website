@@ -61,6 +61,91 @@ function setError(field: Element | null, msg: string) {
   }
 }
 
+// ---- Inquiry attachments: drop zone, file picker, paste --------------------
+type Upload = { maxFiles: number; maxFileBytes: number; maxTotalBytes: number; exts: string[] };
+const fmtSize = (n: number) => (n < 1024 * 1024 ? `${Math.max(1, Math.round(n / 1024))} KB` : `${(n / 1024 / 1024).toFixed(1)} MB`);
+const isTextField = (el: EventTarget | null) =>
+  el instanceof HTMLTextAreaElement || (el instanceof HTMLInputElement && !['radio', 'checkbox', 'file', 'button', 'submit'].includes(el.type));
+
+function initFiles(form: HTMLFormElement, msgs: Record<string, string>) {
+  const cfg: Upload = JSON.parse(form.dataset.upload!);
+  const drop = form.querySelector<HTMLElement>('[data-drop]')!;
+  const input = form.querySelector<HTMLInputElement>('[data-file-input]')!;
+  const list = form.querySelector<HTMLElement>('[data-file-list]')!;
+  const error = form.querySelector<HTMLElement>('[data-file-error]')!;
+  const files: File[] = [];
+
+  const render = () => {
+    list.replaceChildren(...files.map((f, i) => {
+      const li = document.createElement('li');
+      const name = document.createElement('span');
+      name.className = 'name';
+      name.textContent = f.name;
+      const size = document.createElement('span');
+      size.className = 'size';
+      size.textContent = fmtSize(f.size);
+      const x = document.createElement('button');
+      x.type = 'button';
+      x.className = 'x';
+      x.textContent = '×';
+      x.setAttribute('aria-label', `${msgs.remove} ${f.name}`);
+      x.addEventListener('click', () => {
+        files.splice(i, 1);
+        render();
+        error.textContent = '';
+        (list.querySelectorAll<HTMLButtonElement>('.x')[Math.min(i, files.length - 1)] ?? form.querySelector<HTMLButtonElement>('[data-pick]'))!.focus();
+      });
+      li.append(name, size, x);
+      return li;
+    }));
+  };
+
+  const add = (incoming: File[]) => {
+    const problems: string[] = [];
+    for (let f of incoming) {
+      // Pasted screenshots all arrive as "image.png": give each a unique name.
+      if (/^image\.(png|jpe?g|webp)$/i.test(f.name) || !f.name) {
+        const ext = (f.type.split('/')[1] || 'png').replace('jpeg', 'jpg');
+        f = new File([f], `pasted-${new Date().toISOString().replace(/\D/g, '').slice(0, 14)}-${files.length + 1}.${ext}`, { type: f.type });
+      }
+      const ext = (f.name.match(/\.([a-z0-9]+)$/i)?.[1] ?? '').toLowerCase();
+      const total = files.reduce((n, x) => n + x.size, 0) + f.size;
+      const why = !cfg.exts.includes(ext) ? msgs.type
+        : f.size > cfg.maxFileBytes ? msgs.too_large
+        : files.length >= cfg.maxFiles ? msgs.too_many
+        : total > cfg.maxTotalBytes ? msgs.total_too_large
+        : '';
+      if (why) problems.push(`${f.name}: ${why}`);
+      else files.push(f);
+    }
+    render();
+    error.textContent = problems.join(' · ') || (incoming.length ? `${msgs.added}: ${incoming.length}` : '');
+    error.classList.toggle('ok', !problems.length);
+  };
+
+  form.querySelector('[data-pick]')!.addEventListener('click', () => input.click());
+  input.addEventListener('change', () => { add([...(input.files ?? [])]); input.value = ''; });
+  drop.addEventListener('keydown', (e) => { if (e.target === drop && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); input.click(); } });
+  drop.addEventListener('dragover', (e) => { e.preventDefault(); drop.classList.add('over'); });
+  drop.addEventListener('dragleave', () => drop.classList.remove('over'));
+  drop.addEventListener('drop', (e) => { e.preventDefault(); drop.classList.remove('over'); add([...(e.dataTransfer?.files ?? [])]); });
+
+  // Ctrl/Cmd+V anywhere in the form. Text pasted into a text field stays a
+  // normal paste (Excel/Word also put an image of the cells on the clipboard).
+  form.addEventListener('paste', (e) => {
+    const cd = e.clipboardData;
+    if (!cd) return;
+    if (isTextField(e.target) && cd.getData('text/plain')) return;
+    let pasted = [...cd.files];
+    if (!pasted.length) pasted = [...cd.items].filter((it) => it.kind === 'file').map((it) => it.getAsFile()).filter((f): f is File => !!f);
+    if (!pasted.length) return;
+    e.preventDefault();
+    add(pasted);
+  });
+
+  return files;
+}
+
 function initForm(form: HTMLFormElement) {
   const msgs = JSON.parse(form.dataset.msgs!);
   const submit = form.querySelector<HTMLButtonElement>('[data-submit]')!;
@@ -68,6 +153,7 @@ function initForm(form: HTMLFormElement) {
   const formError = form.querySelector<HTMLElement>('[data-form-error]')!;
   const slot = form.querySelector<HTMLElement>('[data-turnstile]')!;
   if (!form.closest('[data-modal]')) renderTurnstile(form);
+  const files = initFiles(form, msgs);
 
   form.addEventListener('submit', async (ev) => {
     ev.preventDefault();
@@ -89,16 +175,29 @@ function initForm(form: HTMLFormElement) {
 
     const original = label.textContent;
     submit.disabled = true;
-    label.textContent = msgs.sending;
+    label.textContent = files.length ? msgs.uploading : msgs.sending;
+    const fileError = form.querySelector<HTMLElement>('[data-file-error]')!;
     try {
+      const fields = { ...data, lang: form.dataset.lang!, page: location.pathname, 'cf-turnstile-response': slot.dataset.token! };
+      let body: BodyInit = JSON.stringify(fields);
+      if (files.length) {
+        // Multipart only when there are files; text-only stays JSON.
+        const fd = new FormData();
+        for (const [k, v] of Object.entries(fields)) fd.append(k, v);
+        for (const f of files) fd.append('files', f, f.name);
+        body = fd;
+      }
       const res = await fetch('/api/inquiry', {
         method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ ...data, lang: form.dataset.lang, page: location.pathname, 'cf-turnstile-response': slot.dataset.token }),
+        headers: files.length ? {} : { 'content-type': 'application/json' },
+        body,
       });
       const json = await res.json().catch(() => ({}));
       if (!res.ok || !json.ok) {
-        for (const [k, v] of Object.entries(json.errors ?? {})) setError(form.elements.namedItem(k) as Element, String(v));
+        for (const [k, v] of Object.entries(json.errors ?? {})) {
+          if (k === 'files') { fileError.classList.remove('ok'); fileError.textContent = msgs[String(v)] ?? String(v); }
+          else setError(form.elements.namedItem(k) as Element, String(v));
+        }
         throw new Error(json.error || res.statusText);
       }
       form.querySelector<HTMLElement>('[data-fields]')!.hidden = true;

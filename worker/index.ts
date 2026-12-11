@@ -4,18 +4,23 @@
 // then hands everything except /api/* and /keystatic to the assets layer.
 //
 // /keystatic, /api/keystatic/*: Keystatic admin (GitHub mode), rendered by Astro.
-// POST /api/inquiry: validate -> verify Turnstile -> insert into D1 -> optional email.
+// POST /api/inquiry: validate -> verify Turnstile -> insert into D1 -> store files in
+// R2 -> optional email. JSON (text only) or multipart with up to 5 "files" fields.
 // Bindings / env (wrangler.jsonc + Worker secrets; locally .dev.vars):
 //   ASSETS                static assets (./dist)
 //   DB                    D1 database "inquiries"
+//   UPLOADS               R2 bucket for attachments (private); optional: without it
+//                         files are only attached to the email
 //   TURNSTILE_SECRET_KEY  required (test key in .dev.vars.example)
 //   RESEND_API_KEY, NOTIFY_TO, NOTIFY_FROM   optional; email is skipped when unset
 
 import { handle } from '@astrojs/cloudflare/handler';
+import { UPLOAD, allowedName } from '../src/lib/uploads';
 
 interface Env {
   ASSETS: Fetcher;
   DB: D1Database;
+  UPLOADS?: R2Bucket;
   TURNSTILE_SECRET_KEY?: string;
   RESEND_API_KEY?: string;
   NOTIFY_TO?: string;
@@ -53,6 +58,47 @@ function validate(raw: Record<string, unknown>): { data?: Input; errors?: Record
   return Object.keys(errors).length ? { errors } : { data };
 }
 
+function validateFiles(files: File[]): string | undefined {
+  if (files.length > UPLOAD.maxFiles) return 'too_many';
+  if (files.some((f) => !allowedName(f.name))) return 'type';
+  if (files.some((f) => f.size > UPLOAD.maxFileBytes)) return 'too_large';
+  if (files.reduce((n, f) => n + f.size, 0) > UPLOAD.maxTotalBytes) return 'total_too_large';
+}
+
+// Keep the name readable (Unicode is fine in R2 keys and email) but drop path
+// and control characters; keep the tail so the extension survives.
+const safeName = (name: string) =>
+  name.normalize('NFC').replace(/[\\/\u0000-\u001f<>:"|?*]+/g, '_').replace(/^[.\s]+/, '').slice(-120) || 'file';
+
+type Stored = { filename: string; type: string; size: number; key: string | null; bytes: ArrayBuffer };
+
+async function storeFiles(env: Env, id: number, files: File[]): Promise<Stored[]> {
+  const out: Stored[] = [];
+  for (const [i, f] of files.entries()) {
+    const filename = safeName(f.name);
+    const type = f.type || 'application/octet-stream';
+    const bytes = await f.arrayBuffer();
+    const key = env.UPLOADS ? `inquiries/${id}/${i + 1}-${filename}` : null;
+    if (key) await env.UPLOADS!.put(key, bytes, { httpMetadata: { contentType: type } });
+    out.push({ filename, type, size: f.size, key, bytes });
+  }
+  if (out.length)
+    await env.DB.batch(out.map((a) =>
+      env.DB.prepare('INSERT INTO inquiry_files (inquiry_id, r2_key, filename, content_type, size) VALUES (?1, ?2, ?3, ?4, ?5)')
+        .bind(id, a.key, a.filename, a.type, a.size)));
+  return out;
+}
+
+// Base64 in 3-byte-aligned chunks: no single huge binary string.
+function base64(buf: ArrayBuffer) {
+  const u = new Uint8Array(buf);
+  const parts: string[] = [];
+  for (let i = 0; i < u.length; i += 0xc000) parts.push(btoa(String.fromCharCode(...u.subarray(i, i + 0xc000))));
+  return parts.join('');
+}
+
+const kb = (n: number) => (n < 1024 * 1024 ? `${Math.ceil(n / 1024)} KB` : `${(n / 1024 / 1024).toFixed(1)} MB`);
+
 async function verifyTurnstile(secret: string, token: string, ip: string | null) {
   const body = new FormData();
   body.append('secret', secret);
@@ -63,7 +109,7 @@ async function verifyTurnstile(secret: string, token: string, ip: string | null)
   return out;
 }
 
-async function notify(env: Env, id: number, d: Input) {
+async function notify(env: Env, id: number, d: Input, files: Stored[]) {
   if (!env.RESEND_API_KEY || !env.NOTIFY_TO) return false;
   const text = [
     `#${id} ${d.inquiry_type} (${d.lang})`,
@@ -71,6 +117,7 @@ async function notify(env: Env, id: number, d: Input) {
     `Email: ${d.email}`,
     `Company: ${d.company || '-'}`,
     `Page: ${d.page || '-'}`,
+    ...(files.length ? [`Files: ${files.map((f) => `${f.filename} (${kb(f.size)})`).join(', ')}`] : []),
     '',
     d.message,
   ].join('\n');
@@ -83,6 +130,7 @@ async function notify(env: Env, id: number, d: Input) {
       reply_to: d.email,
       subject: `[Oxy inquiry] ${d.inquiry_type} · ${d.name}${d.company ? ` · ${d.company}` : ''}`,
       text,
+      ...(files.length && { attachments: files.map((f) => ({ filename: f.filename, content: base64(f.bytes) })) }),
     }),
   });
   if (!res.ok) console.error('resend failed', res.status, await res.text());
@@ -91,15 +139,24 @@ async function notify(env: Env, id: number, d: Input) {
 
 async function handleInquiry(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
   let raw: Record<string, unknown>;
+  let files: File[] = [];
   try {
     const type = request.headers.get('content-type') || '';
-    raw = type.includes('application/json') ? await request.json() : Object.fromEntries(await request.formData());
+    if (type.includes('application/json')) raw = await request.json();
+    else {
+      const form = await request.formData();
+      files = form.getAll('files').filter((f): f is File => typeof f !== 'string' && f.size > 0);
+      form.delete('files');
+      raw = Object.fromEntries(form);
+    }
   } catch {
     return json({ ok: false, error: 'bad_request' }, 400);
   }
 
+  // Checks only (nothing stored or sent) until Turnstile has passed below.
   const { data, errors } = validate(raw);
-  if (!data) return json({ ok: false, error: 'validation', errors }, 422);
+  const fileError = validateFiles(files);
+  if (!data || fileError) return json({ ok: false, error: 'validation', errors: { ...errors, ...(fileError && { files: fileError }) } }, 422);
 
   if (!env.TURNSTILE_SECRET_KEY) return json({ ok: false, error: 'server_misconfigured' }, 500);
   if (!data.token) return json({ ok: false, error: 'turnstile_missing' }, 400);
@@ -114,9 +171,10 @@ async function handleInquiry(request: Request, env: Env, ctx: ExecutionContext):
     .bind(data.name, data.email, data.company || null, data.inquiry_type, data.message, data.lang, data.page || null, ip, request.headers.get('user-agent'))
     .first<{ id: number }>();
   const id = row!.id;
+  const stored = await storeFiles(env, id, files);
 
   ctx.waitUntil(
-    notify(env, id, data)
+    notify(env, id, data, stored)
       .then(async (sent) => { if (sent) await env.DB.prepare('UPDATE inquiries SET notified = 1 WHERE id = ?1').bind(id).run(); })
       .catch((e) => console.error('notify error', e)),
   );

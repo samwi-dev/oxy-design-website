@@ -39,11 +39,16 @@
     }
   ],
 
+  // Inquiry attachments (private bucket, no public access). Keys:
+  // inquiries/<inquiry id>/<n>-<filename>; D1 table inquiry_files records them.
+  "r2_buckets": [{ "binding": "UPLOADS", "bucket_name": "oxy-inquiry-uploads" }],
+
   // Worker Previews (`npx wrangler preview`, the non-production deploy command):
   // every branch / PR gets its own preview, writing to a separate D1 database
   // so test inquiries never land in production. `d1 migrations apply` only
   // reads the top-level d1_databases, so create its tables with:
   //   npx wrangler d1 execute inquiries-preview --remote --file migrations/0001_inquiries.sql
+  //   npx wrangler d1 execute inquiries-preview --remote --file migrations/0002_inquiry_files.sql
   "previews": {
     // Previews have no Turnstile widget of their own: the build falls back to the
     // always-pass test site key (src/lib/site.ts) and the Worker verifies with
@@ -57,7 +62,8 @@
         "database_id": "4329cda7-edb3-4899-8727-f6e42e3690e6",
         "migrations_dir": "migrations"
       }
-    ]
+    ],
+    "r2_buckets": [{ "binding": "UPLOADS", "bucket_name": "oxy-inquiry-uploads-preview" }]
   },
 
   // Keep plain-text vars set in the dashboard (NOTIFY_TO, NOTIFY_FROM) across deploys.

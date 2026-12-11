@@ -153,7 +153,7 @@ Cloudflare 專案已建立：Worker `oxy-design-website`，連結 GitHub repo，
 
 1. 資料表：`npx wrangler login` 後
    - 正式：`npx wrangler d1 migrations apply inquiries --remote`
-   - 預覽：`npx wrangler d1 execute inquiries-preview --remote --file migrations/0001_inquiries.sql`（`migrations apply` 只認最上層的 `d1_databases`，預覽庫寫在 `previews` 區塊，所以用 execute；之後每個新 migration 檔也要這樣各跑一次）
+   - 預覽：`npx wrangler d1 execute inquiries-preview --remote --file migrations/0001_inquiries.sql`；`0002_inquiry_files.sql` 同樣跑一次（`migrations apply` 只認最上層的 `d1_databases`，預覽庫寫在 `previews` 區塊，所以用 execute；之後每個新 migration 檔也要這樣各跑一次）
 
    D1 binding 都寫在 `wrangler.jsonc`：正式站 `DB` → `inquiries`；分支預覽（`npx wrangler preview`）的 `DB` → `inquiries-preview`，測試資料不會進正式庫。
 2. Turnstile：Cloudflare 後台 → Turnstile 新增網站（網域 `oxydesigns.com` 及 Worker 的 `*.workers.dev` 預覽網域），拿到兩把金鑰：
@@ -161,6 +161,7 @@ Cloudflare 專案已建立：Worker `oxy-design-website`，連結 GitHub repo，
    - **Secret key** → Worker → Settings → Variables and Secrets 新增**正式**的 **Secret** `TURNSTILE_SECRET_KEY`（或 `npx wrangler secret put TURNSTILE_SECRET_KEY`）。
    - **預覽不用設**：沒有 `PUBLIC_TURNSTILE_SITE_KEY` 時，`src/lib/site.ts` 自動用 Cloudflare 一定通過的測試 site key；`wrangler.jsonc` 的 `previews.vars` 放公開的測試 secret `1x0000000000000000000000000000000AA`。所以預覽網址的表單可以完整送出，寫進 `inquiries-preview`。（測試金鑰是公開文件裡的，不是機密；正式 secret 絕不寫進 repo。）
 3. Email 通知（選用）：Resend 申請 API key、驗證寄件網域後，新增 **Secret** `RESEND_API_KEY`，以及一般變數 `NOTIFY_TO`（多個用逗號）、`NOTIFY_FROM`。沒設就只存 D1、不寄信。`wrangler.jsonc` 有 `keep_vars: true`，後台設的變數不會被部署覆蓋。
+   **附件**：表單可附最多 5 個檔（單檔 10 MB、合計 25 MB；圖片、PDF、AI/EPS/SVG、ZIP、XLSX、DOCX，清單在 `src/lib/uploads.ts`），可拖放、選檔或 Ctrl/⌘+V 貼上。檔案存在私有 R2 bucket（正式 `oxy-inquiry-uploads`、預覽 `oxy-inquiry-uploads-preview`，binding `UPLOADS`，key `inquiries/<洽詢 id>/<序號>-<檔名>`），D1 `inquiry_files` 記錄，並作為附件寄給 `NOTIFY_TO`。下載：`npx wrangler r2 object get oxy-inquiry-uploads/<key> --remote --file <本機檔名>`。端對端測試：`node scripts/inquiry-upload-test.mjs <網址>`（需測試金鑰的 Turnstile）。
 4. 建置用 Node 版本由 repo 的 `.node-version` 決定（Astro 7 需要 22.23.4 以上），不用另設。
 5. 自訂網域：Worker → Settings → Domains & Routes → 加 `oxydesigns.com`。
 
