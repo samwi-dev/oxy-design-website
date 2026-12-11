@@ -18,11 +18,14 @@
 //                         without it the email names those files but has no link
 //   RESEND_API_KEY, NOTIFY_TO, NOTIFY_FROM   optional; email is skipped when unset
 // Every response gets security headers (worker/headers.ts).
+// scheduled (cron, wrangler.jsonc): deletes inquiries + files older than 365 days
+// (worker/retention.ts).
 
 import { handle } from '@astrojs/cloudflare/handler';
 import { UPLOAD, ATTACH_EXTS, allowedName, extOf } from '../src/lib/uploads';
 import { MIME, LINK_TTL, magicOk, safeName, serveFile, signedFileUrl } from './files';
 import { withSecurityHeaders } from './headers';
+import { purgeExpired } from './retention';
 
 interface Env {
   ASSETS: Fetcher;
@@ -212,6 +215,10 @@ async function handleInquiry(request: Request, env: Env, ctx: ExecutionContext):
 export default {
   async fetch(request, env, ctx) {
     return withSecurityHeaders(await route(request, env, ctx), new URL(request.url).pathname);
+  },
+  async scheduled(controller, env) {
+    const r = await purgeExpired(env.DB, env.UPLOADS, new Date(controller.scheduledTime));
+    console.log(JSON.stringify({ job: 'retention', ...r }));
   },
 } satisfies ExportedHandler<Env>;
 

@@ -1,0 +1,67 @@
+---
+// Privacy notice (/privacy, /zh/privacy). Retention here must match
+// worker/retention.ts (RETENTION_DAYS) and the R2 lifecycle rule.
+import Base from '../layouts/Base.astro';
+import { t, href, type Lang } from '../lib/i18n';
+import { SITE } from '../lib/site';
+export interface Props { lang: Lang }
+const { lang } = Astro.props;
+const zh = lang === 'zh';
+const mail = `mailto:${SITE.email}`;
+const updated = '2026-12-11';
+---
+<Base lang={lang} title={t(lang, 'privacy')} description={zh ? '氧氣設計有限公司如何處理洽詢表單的個人資料。' : 'How Oxy Design LTD handles personal data sent through the inquiry form.'}>
+  <div class="wrap page-head">
+    <p class="lbl brk">{t(lang, 'privacy')}</p>
+    <h1>{zh ? '隱私權聲明' : 'Privacy notice'}</h1>
+    <p>
+      {zh
+        ? '氧氣設計有限公司（Oxy Design LTD，台北）依《個人資料保護法》說明本網站如何蒐集與使用你的個人資料。'
+        : 'Oxy Design LTD (氧氣設計有限公司, Taipei) explains here how this website collects and uses your personal data, under Taiwan’s Personal Data Protection Act.'}
+    </p>
+    <p class="lbl">{zh ? '最後更新' : 'Last updated'} · <time datetime={updated}>{updated}</time></p>
+  </div>
+  <section class="sheet legal" data-surface="paper">
+    <div class="wrap">
+      <div class="measure prose">
+        {zh ? (
+          <>
+            <h2>我們蒐集什麼</h2>
+            <p>只有你透過<a href={href(lang, '/inquiry/')}>洽詢表單</a>送出的內容：</p>
+            <ul>
+              <li>姓名、電子郵件、公司（選填）、需求類型、訊息</li>
+              <li>你附上的檔案</li>
+              <li>IP 位址與瀏覽器資訊，用於防止垃圾訊息與限制送出頻率</li>
+            </ul>
+            <h2>用途</h2>
+            <p>回覆並處理你的業務洽詢，以及防止濫用。不做行銷名單，不出售、不出租給任何人。</p>
+            <h2>保存多久</h2>
+            <p>洽詢資料與附件自送出起保存 1 年，之後自動刪除。若洽詢後續成為合作專案，相關往來信件會依法規需要另行保存。</p>
+            <h2>你的權利</h2>
+            <p>你可以查詢、閱覽、取得副本、更正、停止使用或刪除你的資料。寄信到 <a href={mail}>{SITE.email}</a>，我們會在合理期間內處理。</p>
+            <h2>Cookie 與追蹤</h2>
+            <p>本網站不使用追蹤或廣告 Cookie，也沒有網站分析工具。表單的 Cloudflare Turnstile 驗證只用來判斷是否為機器人。</p>
+          </>
+        ) : (
+          <>
+            <h2>What we collect</h2>
+            <p>Only what you send through the <a href={href(lang, '/inquiry/')}>inquiry form</a>:</p>
+            <ul>
+              <li>Name, email, company (optional), inquiry type, message</li>
+              <li>Files you attach</li>
+              <li>IP address and browser details, used to block spam and limit how often the form can be sent</li>
+            </ul>
+            <h2>Why</h2>
+            <p>To reply to and handle your business inquiry, and to prevent abuse. We do not build marketing lists, and we never sell or rent your data.</p>
+            <h2>How long we keep it</h2>
+            <p>Inquiries and attached files are kept for 1 year after you send them, then deleted automatically. If an inquiry turns into a project, related emails may be kept longer where the law requires business records.</p>
+            <h2>Your rights</h2>
+            <p>You can ask to see, get a copy of, correct, stop the use of, or delete your data. Email <a href={mail}>{SITE.email}</a> and we will handle it within a reasonable time.</p>
+            <h2>Cookies and tracking</h2>
+            <p>This site sets no tracking or advertising cookies and runs no analytics. The Cloudflare Turnstile check on the form is used only to tell people from bots.</p>
+          </>
+        )}
+      </div>
+    </div>
+  </section>
+</Base>

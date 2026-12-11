@@ -80,5 +80,10 @@
   // FILE_LINK_SECRET (HMAC key for /api/files download links), RESEND_API_KEY.
   // Keep plain-text vars set in the dashboard (NOTIFY_TO, NOTIFY_FROM) across deploys.
   "keep_vars": true,
+
+  // Daily 03:17 UTC (11:17 Taipei): delete inquiries + attachments older than
+  // 365 days (scheduled handler, worker/retention.ts). Production only: preview
+  // versions do not run cron triggers.
+  "triggers": { "crons": ["17 3 * * *"] },
   "observability": { "enabled": true }
 }
