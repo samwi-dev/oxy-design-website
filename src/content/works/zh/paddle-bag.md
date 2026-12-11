@@ -3,7 +3,7 @@ title: Paddle Bag
 summary: 為兩節式獨木舟槳設計的纖細全包覆槳袋。360° 襯墊、硬質 EVA 槳尖護殼與可調長度，讓槳在前往水邊的路上服貼又安全。
 order: 4
 year: 2022
-category: bag
+category: bags
 client: Gearlab Outdoors
 role: 版型設計與打樣
 services:
