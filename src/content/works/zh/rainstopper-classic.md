@@ -8,7 +8,6 @@ client: Uphill Brigade
 role: 版型設計與打樣
 services:
   - product-design
-  - tech-pack
 featured: true
 cover:
   src: /images/works/rainstopper-classic/cover.webp

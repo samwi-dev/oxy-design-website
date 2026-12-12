@@ -2,7 +2,6 @@
   "items": [
     { "value": "product-design", "zh": "產品設計", "en": "Product design" },
     { "value": "3d-prototyping", "zh": "3D 打樣", "en": "3D prototyping (CLO 3D)" },
-    { "value": "tech-pack", "zh": "技術包", "en": "Tech pack" },
     { "value": "brand", "zh": "品牌", "en": "Brand" },
     { "value": "oem-odm", "zh": "OEM-ODM", "en": "OEM-ODM" }
   ]
