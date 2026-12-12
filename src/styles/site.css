@@ -276,6 +276,9 @@ figure figcaption { margin-top: var(--space-2); }
   /* frosted-glass ivory: 80% ivory-white + blur; opaque-ish fallback below */
   background: rgb(246 244 236 / 0.94); color: var(--color-fg);
   border: 1px solid rgb(255 255 255 / 0.55);
+  /* glass can sit over dark page areas: lift muted ink so small text stays AA */
+  --color-fg-2: rgb(22 21 19 / 0.82);
+  --color-fg-3: rgb(22 21 19 / 0.74);
   box-shadow: 0 8px 32px rgb(22 21 19 / 0.10), inset 0 1px 0 rgb(255 255 255 / 0.6);
 }
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
