@@ -20,7 +20,7 @@ const stripStyle = (w: (typeof featured)[number]) => {
   return `--focus:${c.focus || '50% 50%'};${c.focus_mobile ? `--focus-m:${c.focus_mobile};` : ''}--strip-focus:${d};--strip-focus-m:${m};`;
 };
 ---
-<Base lang={lang} title="Oxy design" description={page.statement_body} tagline={page.tagline} image={page.hero?.src ?? undefined}>
+<Base lang={lang} title="Oxy design" description={page.statement_body} tagline={page.tagline} footerCta image={page.hero?.src ?? undefined}>
   {(
     <FrameFull image={page.hero} eager shade class="hero">
       <div class="hero-row">
@@ -89,15 +89,6 @@ const stripStyle = (w: (typeof featured)[number]) => {
     </div>
   </section>
 
-  <div class="home-band">
-    <div class="wrap band home-band-in" data-reveal>
-      <div>
-        <p class="lbl brk">{t(lang, 'inquiry')}</p>
-        <h2>{t(lang, 'inquiryBand')}</h2>
-      </div>
-      <a class="btn accent" href={href(lang, '/inquiry/')} data-inquiry data-magnetic>{t(lang, 'startInquiry')}<span class="ar">→</span></a>
-    </div>
-  </div>
 </Base>
 
 <script>
