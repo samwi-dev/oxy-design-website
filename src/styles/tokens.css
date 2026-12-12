@@ -157,7 +157,6 @@
   --radius-sm: 2px;
   --radius: 4px;                           /* panels, buttons (ref: 4px) */
   --radius-lg: 8px;
-  --radius-card: 1.75rem;                  /* 28: footer card top corners */
   --border-dashed: 1px dashed var(--color-line-strong);
 
   /* ---- Motion -------------------------------------------------------- */
