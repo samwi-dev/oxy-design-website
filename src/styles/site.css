@@ -178,7 +178,7 @@ figure figcaption { margin-top: var(--space-2); }
 .band h2 { font-size: var(--text-h2); margin-top: var(--space-3); }
 
 /* ---- Footer (dark island) ---------------------------------------------- */
-.footer { padding-block: var(--space-8) var(--space-6); font-family: var(--font-mono); }
+.footer { padding-block: var(--space-8) var(--space-6); font-family: var(--font-mono); border-top: 1px solid var(--color-line); }
 .footer-grid { display: grid; grid-template-columns: 2fr repeat(2, 1fr); gap: var(--space-6); }
 .footer h2 { font-size: var(--text-h3); }
 .footer ul { list-style: none; padding: 0; display: grid; gap: var(--space-2); margin-top: var(--space-3); font-size: var(--text-body); }
