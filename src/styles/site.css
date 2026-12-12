@@ -510,3 +510,36 @@ html.lenis, html.lenis body { height: auto; }
     transition-duration: .8s, .8s, .9s, .25s, .7s, .25s;
   }
 }
+
+/* ---- EXPERIMENT: refractive glass (amazing-glass core, scripts/glass.ts) ----
+   Only active once JS adds .ag-glass (Chromium, no reduced motion/transparency).
+   Material rules adapted from amazing-glass dist CSS (MIT). Every rule is scoped
+   to .ag-glass, so browsers without it keep the frosted look above untouched. */
+:where(.ag-glass) { position: relative; isolation: isolate; }
+.ag-glass > .ag-refract {
+  position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  background-color: var(--ag-tint, rgb(246 244 236 / .5)); background-size: 100% 100%;
+  transition: background-color .3s var(--ease-button);
+}
+/* The glass layer is the only backdrop-filter in the stack (nested ones hide the backdrop). */
+.ag-glass:is(.pill, .tagline-panel, .btn, .inq-panel) { background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.ag-glass:is(.pill, .tagline-panel, .btn) { box-shadow: 0 6px 20px -8px rgb(22 21 19 / .22); }
+.ag-glass.inq-panel {
+  --ag-tint: rgb(246 244 236 / .74); border-color: transparent;
+  box-shadow: 0 18px 50px -12px rgb(22 21 19 / .28);
+}
+.ag-glass.btn.accent { --ag-tint: rgb(240 103 61 / .93); }
+.ag-glass.btn:not(.accent):hover { --ag-tint: var(--color-fg); }
+.ag-glass.btn.accent:hover { --ag-tint: var(--color-fg); }
+/* `all: unset` controls: restore positioning, keep layout (padding is offset by margin). */
+.ag-glass.x { position: relative; isolation: isolate; --ag-tint: rgb(246 244 236 / .6); box-shadow: 0 2px 8px -2px rgb(22 21 19 / .25); }
+.ag-glass.x:hover { --ag-tint: rgb(255 255 255 / .85); }
+.ag-glass.x:focus-visible, .ag-glass.toggle:focus-visible, .chips label.ag-glass:has(input:focus-visible) { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.ag-glass.toggle { position: relative; isolation: isolate; padding: 6px 12px; margin: -6px -12px; border-radius: var(--radius); --ag-tint: rgb(246 244 236 / .35); box-shadow: 0 3px 10px -4px rgb(22 21 19 / .2); }
+.ag-glass.toggle[aria-pressed="true"] { --ag-tint: rgb(240 103 61 / .22); }
+.chips label.ag-glass { padding: 4px 10px; margin: -4px -10px; border-radius: var(--radius); --ag-tint: rgb(255 255 255 / .35); box-shadow: 0 3px 10px -4px rgb(22 21 19 / .18); }
+.chips label.ag-glass:has(input:checked) { --ag-tint: rgb(240 103 61 / .22); }
+/* Opacity on an ancestor hides the backdrop: slide the modal in without fading. */
+.ag-on .modal-box { animation-name: slide-in-glass; }
+@keyframes slide-in-glass { from { transform: translateY(var(--reveal-distance)); } }
+@media (prefers-contrast: more) { .ag-glass { outline: 1px solid var(--color-fg-3); } }

@@ -1,6 +1,7 @@
 // Client behaviour: Taipei clock, mobile menu, inquiry modal + form, motion loader.
 // Pages swap via Astro's ClientRouter, so this module runs once: document-level
 // listeners are delegated, and per-page setup runs on every astro:page-load.
+import { initGlass } from './glass';
 
 // ---- Taipei studio time --------------------------------------------------
 const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Taipei', hour: '2-digit', minute: '2-digit', hour12: false });
@@ -328,6 +329,7 @@ document.addEventListener('astro:page-load', () => {
   initWorkIndex();
   initReveal();
   initMagnetic();
+  initGlass();
 
   if (document.querySelector('[data-split], [data-pin], [data-panel]')) {
     import('./motion').then((m) => { if (g === gen) motionCleanup = m.init(); });
