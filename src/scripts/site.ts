@@ -40,7 +40,7 @@ async function renderTurnstile(form: HTMLFormElement) {
   await loadTurnstile();
   slot.dataset.widget = window.turnstile!.render(slot, {
     sitekey: form.dataset.sitekey,
-    theme: 'dark',
+    theme: 'light',
     language: form.dataset.lang === 'zh' ? 'zh-tw' : 'en',
     callback: (token: string) => (slot.dataset.token = token),
     'expired-callback': () => delete slot.dataset.token,
