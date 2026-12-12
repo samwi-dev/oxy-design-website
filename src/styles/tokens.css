@@ -144,6 +144,15 @@
   --section-y: clamp(5rem, 3rem + 6vw, 10rem);
   --bp-page: 801px;                        /* single layout switch (ref: 801) */
 
+  /* Mobile full-screen sections (<= 800px, home): one section = one screen.
+     Desktop ignores these. --section-h falls back to 100vh before svh.   */
+  --section-h: 100vh;
+  --pad-x: var(--gutter);
+  --nav-clear: 3.5rem;                     /* 56: fixed nav (8 + 40 + 8) */
+  --pad-y: var(--space-5);                 /* bottom breathing room per section */
+  --strip-min: 4rem;                       /* floor of a collapsed case strip (64) */
+  --process-thumb-w: 40%;                  /* process card image column */
+
   /* ---- Radius / borders ---------------------------------------------- */
   --radius-sm: 2px;
   --radius: 4px;                           /* panels, buttons (ref: 4px) */
@@ -181,6 +190,8 @@
   --z-nav: 30;
   --z-modal: 40;
 }
+
+@supports (height: 100svh) { :root { --section-h: 100svh; } }
 
 /* Dark island: remaps the semantic tokens so components render on ink
    unchanged. Use as <footer data-surface="dark">.                         */

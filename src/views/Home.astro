@@ -30,7 +30,7 @@ const stripStyle = (w: (typeof featured)[number]) => {
     </FrameFull>
   )}
 
-  <section class="section wrap">
+  <section class="section wrap home-sec">
     <div class="statement" data-reveal>
       <p class="lbl brk">{page.statement_label}</p>
       <h2><span class="sweep">{page.statement_lead}</span> <span class="tail">{page.statement_tail}</span></h2>
@@ -48,7 +48,7 @@ const stripStyle = (w: (typeof featured)[number]) => {
     </div>
   </section>
 
-  <section aria-labelledby="sel-h">
+  <section aria-labelledby="sel-h" class="home-sec" style={`--n:${n}`}>
     <div class="wrap selected-head" data-reveal>
       <div>
         <p class="lbl brk">{t(lang, 'selectedWork')} · {n}</p>
@@ -93,7 +93,7 @@ const stripStyle = (w: (typeof featured)[number]) => {
   </section>
 
   <div class="wrap">
-    <div class="band" data-reveal>
+    <div class="band home-band" data-reveal>
       <div>
         <p class="lbl brk">{t(lang, 'inquiry')}</p>
         <h2>{t(lang, 'inquiryBand')}</h2>
