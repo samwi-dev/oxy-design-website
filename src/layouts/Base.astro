@@ -15,9 +15,10 @@ export interface Props {
   description?: string;
   tagline?: string;
   modal?: boolean;
+  footerCta?: boolean;
   image?: string;
 }
-const { lang, title, description = '', tagline, modal = true, image } = Astro.props;
+const { lang, title, description = '', tagline, modal = true, image, footerCta = false } = Astro.props;
 const path = Astro.url.pathname;
 const site = Astro.site!;
 const fullTitle = title.includes('Oxy') ? title : `${title} · Oxy design`;
@@ -48,7 +49,7 @@ const fullTitle = title.includes('Oxy') ? title : `${title} · Oxy design`;
     <main id="main">
       <slot />
     </main>
-    <Footer lang={lang} />
+    <Footer lang={lang} cta={footerCta} />
     {modal && <InquiryModal lang={lang} />}
     <script>
       import '../scripts/site.ts';

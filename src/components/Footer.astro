@@ -1,11 +1,20 @@
 ---
 import { t, href, type Lang } from '../lib/i18n';
 import { SITE } from '../lib/site';
-export interface Props { lang: Lang }
-const { lang } = Astro.props;
+export interface Props { lang: Lang; cta?: boolean }
+const { lang, cta = false } = Astro.props;
 ---
 <footer class="footer" data-surface="dark">
   <div class="wrap">
+    {cta && (
+      <div class="footer-cta" data-reveal>
+        <div>
+          <p class="lbl brk">{t(lang, 'inquiry')}</p>
+          <h2>{t(lang, 'inquiryBand')}</h2>
+        </div>
+        <a class="btn accent" href={href(lang, '/inquiry/')} data-inquiry data-magnetic>{t(lang, 'startInquiry')}<span class="ar">→</span></a>
+      </div>
+    )}
     <div class="footer-grid">
       <div>
         <p class="lbl brk">Oxy</p>
