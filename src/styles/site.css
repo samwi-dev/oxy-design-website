@@ -511,8 +511,28 @@ html.lenis, html.lenis body { height: auto; }
   }
 }
 
+/* ---- Home: heading + case strips = ONE screen (all widths) ---------------
+   Section = nav clearance + heading (--work-head) + n collapsed strips + bottom
+   pad. Strip height is what is left of --section-h, floored at --strip-min
+   (tap target); only below that floor does the block grow past one screen. */
+.work-sec { min-block-size: var(--section-h); padding-block: var(--nav-clear) var(--pad-y); }
+.work-sec .selected-head { display: flex; flex-direction: column; justify-content: flex-end; block-size: var(--work-head); padding-block: 0 var(--space-4); }
+.work-sec .case-strip-fig.frame-full:not([data-open]) {
+  --strip-h: calc((var(--section-h) - var(--nav-clear) - var(--pad-y) - var(--work-head) - var(--n) * 1px) / var(--n));
+  block-size: max(var(--strip-min), var(--strip-h));
+  block-size: max(var(--strip-min), round(down, var(--strip-h), 1px)); /* whole px: no sub-pixel overflow */
+  min-block-size: 0;
+}
+
+@media (max-height: 700px) {
+  .work-sec .selected-head { padding-block-end: var(--space-2); }
+  .work-sec .selected-head h2 { font-size: var(--text-h3); margin-top: var(--space-1); }
+}
+@media (max-width: 800px) and (max-height: 700px) { .case-strip-fig:not([data-open]) .strip-caption .lbl { display: none; } } /* 45px strips: title only, no 2-line label */
+@media (min-width: 801px) and (max-height: 700px) { .tagline-panel { display: none; } } /* would cover the work heading */
+
 /* ---- Mobile home: every section fills one screen (<= 800px) ---------------
-   Sizes come from tokens.css (--section-h, --nav-clear, --pad-*, --strip-min).
+   Sizes come from tokens.css (--section-h, --nav-clear, --pad-*, --strip-min, --work-head).
    Content is centred and shrinks (never clipped, no overflow:hidden); a
    section only grows past one screen when its content cannot fit even at
    minimum tap-target sizes. No scroll-snap: it fights Lenis and tall strips. */
@@ -520,7 +540,7 @@ html.lenis, html.lenis body { height: auto; }
   body:has(.hero) { --frame-full-min-h: 0px; }
   .frame-full.is-empty.hero { block-size: var(--section-h); }
   .home-sec.section { padding-block: 0; }
-  .home-sec .statement, .home-sec .process, .home-sec .selected-head, .home-band, body:has(.hero) .footer {
+  .home-sec .statement, .home-sec .process, .home-band, body:has(.hero) .footer {
     min-block-size: var(--section-h);
     padding-block: var(--nav-clear) var(--pad-y);
   }
@@ -536,12 +556,8 @@ html.lenis, html.lenis body { height: auto; }
   .home-sec .process .frame-inline-s { grid-column: 1; grid-row: 1 / span 3; aspect-ratio: auto; block-size: 100%; min-block-size: 6rem; }
   .home-sec .process h3 { font-size: var(--text-h4); }
   .home-sec .process p:not(.lbl) { font-size: var(--text-small); line-height: 1.5; }
-  /* 4 Selected work: index list */
-  .home-sec .selected-head { align-content: center; gap: var(--space-4); }
+  /* 4+5 Selected work: heading + case strips, see .work-sec below */
   .selected-head h2 { margin-top: var(--space-2); }
-  .index-list a { align-items: center; min-block-size: 44px; padding-block: 0; }
-  /* 5 Case strips: all together fill one screen when collapsed */
-  .case-strip-fig.frame-full { block-size: max(var(--strip-min), calc((var(--section-h) - var(--n) * 1px) / var(--n))); }
   .case-strip-fig.frame-full[data-open] { block-size: var(--section-h); }
   .strip-caption { padding-block: var(--space-2); align-items: center; }
   .strip-caption .lbl { line-height: 1.2; letter-spacing: .04em; }
@@ -570,7 +586,7 @@ html.lenis, html.lenis body { height: auto; }
 
 /* ---- Desktop home: every section fills one screen (> 800px) ---------------
    Mirror of the mobile block above; sizes from tokens.css (desktop overrides of
-   --nav-clear, --pad-y, --strip-min, plus --strip-btn-w, --index-row-pad).
+   --nav-clear, --pad-y, --strip-min, --work-head, plus --strip-btn-w).
    Content is centred and shrinks with height (never clipped, no overflow:hidden);
    a section only grows past one screen when its content cannot fit at minimum
    sizes. No scroll-snap: it fights Lenis smooth scroll and the tall expanded
@@ -578,7 +594,7 @@ html.lenis, html.lenis body { height: auto; }
 @media (min-width: 801px) {
   .frame-full.is-empty.hero { block-size: var(--section-h); min-block-size: 0; }
   .home-sec.section { padding-block: 0; }
-  .home-sec .statement, .home-sec .process, .home-sec .selected-head, .home-band, body:has(.hero) .footer {
+  .home-sec .statement, .home-sec .process, .home-band, body:has(.hero) .footer {
     min-block-size: var(--section-h);
     padding-block: var(--nav-clear) var(--pad-y);
   }
@@ -589,17 +605,7 @@ html.lenis, html.lenis body { height: auto; }
   .home-sec .process article { min-block-size: 0; }
   .home-sec .process .figwrap { flex: 1 1 auto; min-block-size: 8rem; grid-template-rows: minmax(0, 1fr); }
   .home-sec .process .frame-inline-s { aspect-ratio: auto; min-block-size: 0; }
-  /* 4 Selected work: heading left, index right, centred */
-  .home-sec .selected-head { align-content: center; align-items: center; }
-  .index-list a { align-items: center; padding-block: 0; block-size: clamp(var(--index-row-min), calc((var(--section-h) - var(--nav-clear) - var(--pad-y)) / var(--n)), var(--index-row-max)); }
-  /* 5 Case strips: the whole block (nav clearance + n strips + bottom pad) is one screen */
-  .strips { padding-block: var(--nav-clear) var(--pad-y); }
-  .home-sec .case-strip-fig.frame-full:not([data-open]) {
-    --strip-h: calc((var(--section-h) - var(--nav-clear) - var(--pad-y) - var(--n) * 1px) / var(--n));
-    block-size: max(var(--strip-min), var(--strip-h));
-    block-size: max(var(--strip-min), round(down, var(--strip-h), 1px)); /* whole px: no sub-pixel overflow */
-    min-block-size: 0;
-  }
+  /* 4+5 Selected work: heading + case strips, see .work-sec above */
   .case-strip-fig:not([data-open]) .strip-caption .btn { min-block-size: 2rem; }
   .case-strip-fig:not([data-open]) .strip-caption { align-items: center; padding-inline: var(--pad-x); padding-block: var(--space-1); }
   .case-strip-fig:not([data-open]) .strip-caption .chip { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-4); }
