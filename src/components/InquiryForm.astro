@@ -21,7 +21,7 @@ const msgs = {
 };
 ---
 <form class="inq" data-inquiry-form data-lang={lang} data-msgs={JSON.stringify(msgs)} data-sitekey={SITE.turnstileSiteKey} data-upload={JSON.stringify(UPLOAD)} novalidate>
-  <div class="inq-panel" data-surface="dark">
+  <div class="inq-panel">
     <slot name="head" />
     <div data-fields>
       <label class="fld"><span class="label">{t(lang, 'name')}</span>

@@ -271,7 +271,20 @@ figure figcaption { margin-top: var(--space-2); }
 
 /* ---- Inquiry form / modal -------------------------------------------- */
 .inq { display: flex; flex-direction: column; gap: var(--space-2); }
-.inq-panel { padding: var(--space-4) var(--space-5); border-radius: var(--radius); background: var(--color-bg-1); }
+.inq-panel {
+  padding: var(--space-4) var(--space-5); border-radius: var(--radius);
+  /* frosted-glass ivory: 80% ivory-white + blur; opaque-ish fallback below */
+  background: rgb(246 244 236 / 0.94); color: var(--color-fg);
+  border: 1px solid rgb(255 255 255 / 0.55);
+  box-shadow: 0 8px 32px rgb(22 21 19 / 0.10), inset 0 1px 0 rgb(255 255 255 / 0.6);
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .inq-panel {
+    background: rgb(246 244 236 / 0.8);
+    -webkit-backdrop-filter: blur(20px) saturate(1.4);
+    backdrop-filter: blur(20px) saturate(1.4);
+  }
+}
 .inq-head { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); margin-bottom: var(--space-2); }
 .inq-head b { font-weight: var(--weight-regular); font-size: var(--text-body-lg); }
 .inq-head .tools { display: flex; align-items: center; gap: var(--space-3); font-size: var(--text-small); white-space: nowrap; }
@@ -335,7 +348,8 @@ figure figcaption { margin-top: var(--space-2); }
 }
 @keyframes slide-in { from { opacity: 0; transform: translateY(var(--reveal-distance)); } }
 @media (max-width: 800px) {
-  .modal-box { inset: 0; inline-size: 100%; max-block-size: none; block-size: 100%; padding: var(--frame-inset); background: var(--color-bg); }
+  .modal-box { inset: 0; inline-size: 100%; max-block-size: none; block-size: 100%; padding: var(--frame-inset); background: transparent; }
+  .modal-scrim { background: rgb(246 244 236 / 0.45); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 }
 .inq-page { display: grid; grid-template-columns: 1fr minmax(0, 420px); gap: var(--space-8); padding-bottom: var(--space-9); }
 @media (max-width: 800px) { .inq-page { grid-template-columns: 1fr; gap: var(--space-6); } }
