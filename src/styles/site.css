@@ -540,7 +540,7 @@ html.lenis, html.lenis body { height: auto; }
   body:has(.hero) { --frame-full-min-h: 0px; }
   .frame-full.is-empty.hero { block-size: var(--section-h); }
   .home-sec.section { padding-block: 0; }
-  .home-sec .statement, .home-sec .process, .home-band, body:has(.hero) .footer {
+  .home-sec .statement, .home-sec .process, body:has(.hero) .footer {
     min-block-size: var(--section-h);
     padding-block: var(--nav-clear) var(--pad-y);
   }
@@ -567,10 +567,6 @@ html.lenis, html.lenis body { height: auto; }
   .strip-caption .btn { min-block-size: 44px; padding-inline: var(--space-3); gap: var(--space-2); }
   .strip-hint { inset-block-start: 2px; padding-block: 0; }
   .case-strip-fig[data-open] .strip-hint { inset-block-start: var(--space-3); padding-block: var(--space-1); }
-  /* 6 Inquiry band */
-  .home-band { display: grid; align-content: center; }
-  .home-band-in { inline-size: 100%; flex-direction: column; align-items: flex-start; justify-content: center; border-top: 0; padding-block: 0; gap: var(--space-5); }
-  .home-band .btn { min-block-size: 44px; }
   /* 7 Footer: columns and legal row sit at the bottom of the screen */
   body:has(.hero) .footer { display: flex; flex-direction: column; }
   body:has(.hero) .footer > .wrap { flex: 1; display: flex; flex-direction: column; inline-size: 100%; }
@@ -595,7 +591,7 @@ html.lenis, html.lenis body { height: auto; }
 @media (min-width: 801px) {
   .frame-full.is-empty.hero { block-size: var(--section-h); min-block-size: 0; }
   .home-sec.section { padding-block: 0; }
-  .home-sec .statement, .home-sec .process, .home-band, body:has(.hero) .footer {
+  .home-sec .statement, .home-sec .process, body:has(.hero) .footer {
     min-block-size: var(--section-h);
     padding-block: var(--nav-clear) var(--pad-y);
   }
@@ -612,9 +608,6 @@ html.lenis, html.lenis body { height: auto; }
   .case-strip-fig:not([data-open]) .strip-caption .chip { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-4); }
   .case-strip-fig:not([data-open]) .strip-caption h3 { font-size: var(--text-h4); }
   .case-strip-fig:not([data-open]) .strip-hint { inset-block-start: 50%; translate: 0 -50%; inset-inline-end: calc(var(--pad-x) + var(--strip-btn-w)); }
-  /* 6 Inquiry band */
-  .home-band { display: grid; align-content: center; }
-  .home-band-in { inline-size: 100%; border-top: 0; padding-block: 0; }
   /* 7 Footer: columns and legal row sit at the bottom of the screen */
   body:has(.hero) .footer { display: flex; flex-direction: column; }
   body:has(.hero) .footer > .wrap { flex: 1; display: flex; flex-direction: column; inline-size: 100%; }
