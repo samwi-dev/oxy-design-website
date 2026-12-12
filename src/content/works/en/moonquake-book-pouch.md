@@ -8,7 +8,6 @@ client: ORLO
 role: Product design and pattern
 services:
   - product-design
-  - tech-pack
 featured: true
 cover:
   src: /images/works/moonquake-book-pouch/pair.webp

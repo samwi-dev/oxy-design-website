@@ -8,7 +8,6 @@ client: Uphill Brigade
 role: Pattern design and prototype
 services:
   - product-design
-  - tech-pack
 featured: true
 cover:
   src: /images/works/rainstopper-classic/cover.webp

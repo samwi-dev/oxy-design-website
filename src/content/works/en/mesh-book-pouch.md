@@ -8,7 +8,6 @@ client: ORLO
 role: Product design and pattern
 services:
   - product-design
-  - tech-pack
 featured: true
 cover:
   src: /images/works/mesh-book-pouch/pouch-tray.webp

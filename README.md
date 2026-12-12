@@ -139,7 +139,7 @@ Google Workspace 信箱裡的通知信不在上述範圍，如需同步刪除請
 每個作品有一個**分類**（單選）和多個**服務標籤**（複選），清單各只有一個正本：
 
 - 分類：`src/content/settings/categories.json`（後台「作品分類 Categories」），目前是包袋、服裝、戶外裝備、配件。
-- 服務標籤：`src/content/settings/services.json`（後台「服務標籤 Services」），目前是產品設計、3D 打樣（CLO 3D）、技術包、品牌、OEM-ODM。
+- 服務標籤：`src/content/settings/services.json`（後台「服務標籤 Services」），目前是產品設計、3D 打樣（CLO 3D）、品牌、OEM-ODM。
 
 每筆有 `value`（篩選用代碼，英文小寫）、中文、英文名稱；清單順序就是作品頁篩選按鈕和標籤的順序。作品頁可以依分類和服務標籤篩選，標籤也會顯示在作品卡片和案例頁。
 
