@@ -239,6 +239,24 @@
   color: var(--color-fg);
 }
 
+/* Light card inside a dark island: restores the :root light tokens. */
+[data-surface="light"] {
+  color-scheme: light;
+  --color-bg: var(--color-ivory-white);
+  --color-bg-1: #eeebe2;
+  --color-bg-2: #e6e3d9;
+  --color-bg-3: #dcd9ce;
+  --color-fg: var(--color-ink);
+  --color-fg-2: rgb(22 21 19 / 0.72);
+  --color-fg-3: rgb(22 21 19 / 0.62);
+  --color-fg-4: rgb(22 21 19 / 0.24);
+  --color-line: rgb(22 21 19 / 0.12);
+  --color-line-strong: rgb(22 21 19 / 0.24);
+  --color-link: var(--color-accent-text);
+  --color-on-accent: var(--color-ink);
+  color: var(--color-fg);
+}
+
 /* Paper: lifted reading sheet on the light page (case-study long-form).
    Only the background changes; ink tokens carry over.                    */
 [data-surface="paper"] {

@@ -154,6 +154,8 @@ figure figcaption { margin-top: var(--space-2); }
 .statement h2 .tail { color: var(--color-fg-3); }
 .statement p { color: var(--color-fg-2); max-inline-size: var(--measure); }
 
+/* Owner-approved black exception: full-bleed ink behind the Studio block. */
+.studio-sec { box-shadow: 0 0 0 100vmax var(--color-bg); clip-path: inset(0 -100vmax); }
 .process { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--grid-gap); margin-top: var(--space-9); }
 .process article { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-4); background: var(--color-bg-1); border-radius: var(--radius); }
 .process .frame-inline-s { inline-size: 100%; }

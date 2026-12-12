@@ -30,7 +30,7 @@ const stripStyle = (w: (typeof featured)[number]) => {
     </FrameFull>
   )}
 
-  <section class="section wrap home-sec">
+  <section class="section wrap home-sec studio-sec" data-surface="dark">
     <div class="statement" data-reveal>
       <p class="lbl brk">{page.statement_label}</p>
       <h2><span class="sweep">{page.statement_lead}</span> <span class="tail">{page.statement_tail}</span></h2>
@@ -38,7 +38,7 @@ const stripStyle = (w: (typeof featured)[number]) => {
     </div>
     <div class="process">
       {page.process?.map((p, i) => (
-        <article data-reveal style={`--i:${i}`}>
+        <article data-reveal data-surface="light" style={`--i:${i}`}>
           <FrameInline size="s" src={p.image?.src} alt={p.image?.alt} focus={p.image?.focus} />
           <p class="lbl">{pad(i + 1)}</p>
           <h3>{p.title}</h3>
