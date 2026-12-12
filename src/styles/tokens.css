@@ -151,7 +151,6 @@
   --nav-clear: 3.5rem;                     /* 56: fixed nav (8 + 40 + 8) */
   --pad-y: var(--space-5);                 /* bottom breathing room per section */
   --strip-min: 3.25rem;                    /* floor of a collapsed case strip (52: 44px tap target + air) */
-  --work-head: 5rem;                       /* heading block above the case strips (80) */
   --process-thumb-w: 40%;                  /* process card image column */
 
   /* ---- Radius / borders ---------------------------------------------- */
@@ -203,17 +202,16 @@
     --pad-y: var(--space-6);               /* 32 bottom breathing room */
     --strip-min: 2.5rem;                   /* 40: one-line strip, 32px button fits */
     --strip-btn-w: 10rem;                  /* room kept for the strip's case button */
-    --work-head: 5.5rem;                   /* 88 */
   }
 }
 
 /* Short viewports (home work block): tighter clearances so heading + 12 strips
    still fit one screen without dropping below tap-target strip heights.     */
 @media (min-width: 801px) and (max-height: 700px) {
-  :root { --nav-clear: 3.5rem; --pad-y: var(--space-3); --work-head: 4.5rem; }
+  :root { --nav-clear: 3.5rem; --pad-y: var(--space-3); }
 }
 @media (max-width: 800px) and (max-height: 700px) {
-  :root { --nav-clear: 3.25rem; --pad-y: var(--space-2); --work-head: 4rem; --strip-min: 2.75rem; }
+  :root { --nav-clear: 3.25rem; --pad-y: var(--space-2); --strip-min: 2.75rem; }
 }
 
 /* Dark island: remaps the semantic tokens so components render on ink

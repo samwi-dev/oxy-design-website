@@ -49,11 +49,16 @@ const stripStyle = (w: (typeof featured)[number]) => {
   </section>
 
   <section aria-labelledby="sel-h" class="home-sec work-sec" style={`--n:${n}`}>
-    <div class="wrap selected-head" data-reveal>
-      <div>
+    <div class="selected-head" data-reveal>
+      <div class="sel-title">
         <p class="lbl brk">{t(lang, 'selectedWork')} · {n}</p>
         <h2 id="sel-h">{lang === 'zh' ? '最近完成的幾件事。' : 'Recent things we made.'}</h2>
       </div>
+      <ol class="index-list" data-index>
+        {featured.map((w, i) => (
+          <li style={`--i:${i}`}><a href={href(lang, `/work/${slugOf(w)}/`)}><span class="lbl">{pad(i + 1)}</span><span class="ix-t">{w.data.title}<span class="ix-ar" aria-hidden="true">→</span></span><span class="lbl ix-m">{[w.data.year, catLabel(w.data.category, lang)].filter(Boolean).join(" · ")}</span></a></li>
+        ))}
+      </ol>
     </div>
     <div class="strips">
     {featured.map((w, i) => w.data.cover?.src ? (
