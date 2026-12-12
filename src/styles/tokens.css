@@ -193,6 +193,20 @@
 
 @supports (height: 100svh) { :root { --section-h: 100svh; } }
 
+/* Desktop full-screen sections (> 800px, home): same one-section = one-screen
+   rule as mobile, tuned for wide viewports. Overrides only the shared tokens
+   above, so every desktop size is controlled here.                         */
+@media (min-width: 801px) {
+  :root {
+    --nav-clear: 6.5rem;                   /* 104: nav pill + tagline panel under the logo */
+    --pad-y: var(--space-6);               /* 32 bottom breathing room */
+    --strip-min: 2.5rem;                   /* 40: one-line strip, 32px button fits */
+    --strip-btn-w: 10rem;                  /* room kept for the strip's case button */
+    --index-row-min: 2.25rem;              /* 36: index row floor (short screens) */
+    --index-row-max: 3.25rem;              /* 52: index row ceiling (tall screens) */
+  }
+}
+
 /* Dark island: remaps the semantic tokens so components render on ink
    unchanged. Use as <footer data-surface="dark">.                         */
 [data-surface="dark"] {

@@ -60,6 +60,7 @@ const stripStyle = (w: (typeof featured)[number]) => {
         ))}
       </ol>
     </div>
+    <div class="strips">
     {featured.map((w, i) => w.data.cover?.src ? (
       <article class="case-strip" id={`w-${slugOf(w)}`}>
         <figure class="frame-full case-strip-fig reveal-frame" data-reveal style={stripStyle(w)}>
@@ -90,6 +91,7 @@ const stripStyle = (w: (typeof featured)[number]) => {
         </div>
       </FrameFull>
     ))}
+    </div>
   </section>
 
   <div class="wrap">

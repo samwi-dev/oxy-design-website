@@ -567,3 +567,49 @@ html.lenis, html.lenis body { height: auto; }
   .home-sec .statement h2 { font-size: var(--text-h3); }
   .home-sec .statement { gap: var(--space-3); }
 }
+
+/* ---- Desktop home: every section fills one screen (> 800px) ---------------
+   Mirror of the mobile block above; sizes from tokens.css (desktop overrides of
+   --nav-clear, --pad-y, --strip-min, plus --strip-btn-w, --index-row-pad).
+   Content is centred and shrinks with height (never clipped, no overflow:hidden);
+   a section only grows past one screen when its content cannot fit at minimum
+   sizes. No scroll-snap: it fights Lenis smooth scroll and the tall expanded
+   strips. */
+@media (min-width: 801px) {
+  .frame-full.is-empty.hero { block-size: var(--section-h); min-block-size: 0; }
+  .home-sec.section { padding-block: 0; }
+  .home-sec .statement, .home-sec .process, .home-sec .selected-head, .home-band, body:has(.hero) .footer {
+    min-block-size: var(--section-h);
+    padding-block: var(--nav-clear) var(--pad-y);
+  }
+  /* 2 Statement */
+  .home-sec .statement { align-content: center; }
+  /* 3 Process: three columns share one screen; image slot grows to fill */
+  .home-sec .process { margin-top: 0; grid-template-rows: minmax(min-content, 1fr); }
+  .home-sec .process article { min-block-size: 0; }
+  .home-sec .process .figwrap { flex: 1 1 auto; min-block-size: 8rem; grid-template-rows: minmax(0, 1fr); }
+  .home-sec .process .frame-inline-s { aspect-ratio: auto; min-block-size: 0; }
+  /* 4 Selected work: heading left, index right, centred */
+  .home-sec .selected-head { align-content: center; align-items: center; }
+  .index-list a { align-items: center; padding-block: 0; block-size: clamp(var(--index-row-min), calc((var(--section-h) - var(--nav-clear) - var(--pad-y)) / var(--n)), var(--index-row-max)); }
+  /* 5 Case strips: the whole block (nav clearance + n strips + bottom pad) is one screen */
+  .strips { padding-block: var(--nav-clear) var(--pad-y); }
+  .home-sec .case-strip-fig.frame-full:not([data-open]) {
+    --strip-h: calc((var(--section-h) - var(--nav-clear) - var(--pad-y) - var(--n) * 1px) / var(--n));
+    block-size: max(var(--strip-min), var(--strip-h));
+    block-size: max(var(--strip-min), round(down, var(--strip-h), 1px)); /* whole px: no sub-pixel overflow */
+    min-block-size: 0;
+  }
+  .case-strip-fig:not([data-open]) .strip-caption .btn { min-block-size: 2rem; }
+  .case-strip-fig:not([data-open]) .strip-caption { align-items: center; padding-inline: var(--pad-x); padding-block: var(--space-1); }
+  .case-strip-fig:not([data-open]) .strip-caption .chip { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-4); }
+  .case-strip-fig:not([data-open]) .strip-caption h3 { font-size: var(--text-h4); }
+  .case-strip-fig:not([data-open]) .strip-hint { inset-block-start: 50%; translate: 0 -50%; inset-inline-end: calc(var(--pad-x) + var(--strip-btn-w)); }
+  /* 6 Inquiry band */
+  .home-band { border-top: 0; align-content: center; }
+  /* 7 Footer: columns centred, legal row pinned to the screen bottom */
+  body:has(.hero) .footer { display: flex; flex-direction: column; }
+  body:has(.hero) .footer > .wrap { flex: 1; display: flex; flex-direction: column; inline-size: 100%; }
+  body:has(.hero) .footer-grid { margin-block: auto; }
+  body:has(.hero) .footer-base { margin-top: var(--space-5); }
+}
