@@ -554,10 +554,10 @@ html.lenis, html.lenis body { height: auto; }
   /* 6 Inquiry band */
   .home-band { flex-direction: column; align-items: flex-start; justify-content: center; border-top: 0; gap: var(--space-5); }
   .home-band .btn { min-block-size: 44px; }
-  /* 7 Footer: columns centred, legal row pinned to the screen bottom */
+  /* 7 Footer: columns and legal row sit at the bottom of the screen */
   body:has(.hero) .footer { display: flex; flex-direction: column; }
   body:has(.hero) .footer > .wrap { flex: 1; display: flex; flex-direction: column; inline-size: 100%; }
-  body:has(.hero) .footer-grid { margin-block: auto; }
+  body:has(.hero) .footer-grid { margin-top: auto; }
   body:has(.hero) .footer-grid > :last-child { grid-column: 1 / -1; }
   body:has(.hero) .footer-base { margin-top: var(--space-5); }
   body:has(.hero) .footer li a { display: inline-block; padding-block: var(--space-2); }
@@ -607,9 +607,9 @@ html.lenis, html.lenis body { height: auto; }
   .case-strip-fig:not([data-open]) .strip-hint { inset-block-start: 50%; translate: 0 -50%; inset-inline-end: calc(var(--pad-x) + var(--strip-btn-w)); }
   /* 6 Inquiry band */
   .home-band { border-top: 0; align-content: center; }
-  /* 7 Footer: columns centred, legal row pinned to the screen bottom */
+  /* 7 Footer: columns and legal row sit at the bottom of the screen */
   body:has(.hero) .footer { display: flex; flex-direction: column; }
   body:has(.hero) .footer > .wrap { flex: 1; display: flex; flex-direction: column; inline-size: 100%; }
-  body:has(.hero) .footer-grid { margin-block: auto; }
+  body:has(.hero) .footer-grid { margin-top: auto; }
   body:has(.hero) .footer-base { margin-top: var(--space-5); }
 }
