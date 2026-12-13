@@ -119,14 +119,23 @@ const stripStyle = (w: (typeof featured)[number]) => {
     });
   });
 
-  // Touch: play the flip once each time a strip scrolls into view (CSS decides whether it shows).
-  const flipIn = new IntersectionObserver((es) => es.forEach((e) => { if (e.intersectionRatio >= .6) e.target.classList.add('is-flip'); }), { rootMargin: '0px 0px -10% 0px', threshold: .6 });
-  // Re-arm only after the strip has left the viewport completely.
-  const flipOut = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) e.target.classList.remove('is-flip'); }));
+  // Touch: flip a strip the first time it comes into view on a downward scroll, once per page view
+  // (CSS decides whether it shows). The class is dropped afterwards so collapsing can't replay it.
+  let lastY = scrollY, down = false;
+  addEventListener('scroll', () => { if (scrollY !== lastY) { down = scrollY > lastY; lastY = scrollY; } }, { passive: true });
+  const flip = new IntersectionObserver((es) => es.forEach((e) => {
+    const strip = e.target as HTMLElement;
+    if (!down || e.intersectionRatio < .6 || strip.querySelector('[data-open]')) return;
+    flip.unobserve(strip);
+    strip.dataset.flipped = '';
+    strip.classList.add('is-flip');
+  }), { rootMargin: '0px 0px -10% 0px', threshold: .6 });
+  const unflip = (e: AnimationEvent) => { if (e.animationName === 'strip-flip') (e.target as Element).closest('.case-strip')?.classList.remove('is-flip'); };
+  document.addEventListener('animationend', unflip);
+  document.addEventListener('animationcancel', unflip);
   const watchFlips = () => {
-    flipIn.disconnect();
-    flipOut.disconnect();
-    document.querySelectorAll('.case-strip').forEach((s) => { flipIn.observe(s); flipOut.observe(s); });
+    flip.disconnect();
+    document.querySelectorAll('.case-strip:not([data-flipped])').forEach((s) => flip.observe(s));
   };
   watchFlips();
   document.addEventListener('astro:page-load', watchFlips);
