@@ -69,11 +69,11 @@ const stripStyle = (w: (typeof featured)[number]) => {
               {w.data.cover.src_mobile && ((m) => <source media="(max-width: 800px)" srcset={m.srcset ?? m.src} sizes={fullSizes(m)} width={m.width} height={m.height} />)(responsive(w.data.cover.src_mobile, FULL))}
               {((r) => <img src={r.src} srcset={r.srcset} sizes={r.srcset ? fullSizes(r) : undefined} width={r.width} height={r.height} alt={w.data.cover!.alt ?? ''} loading="lazy" decoding="async" />)(responsive(w.data.cover.src, FULL))}
             </picture>
-            <span class="strip-hint lbl xs" aria-hidden="true"><span class="is-c">{lang === 'zh' ? '展開 +' : 'Expand +'}</span><span class="is-o">{lang === 'zh' ? '收合 −' : 'Collapse −'}</span></span>
+            <span class="strip-hint lbl xs" aria-hidden="true"><span class="is-c"><span class="hint-w">{lang === 'zh' ? '展開 ' : 'Expand '}</span>+</span><span class="is-o">{lang === 'zh' ? '收合 −' : 'Collapse −'}</span></span>
           </button>
           <div class="panel-caption strip-caption" data-panel>
             <div class="chip">
-              <span class="lbl xs">[ {[`${pad(i + 1)} / ${pad(n)}`, w.data.year, catLabel(w.data.category, lang)].filter(Boolean).join(" · ")} ]</span>
+              <span class="lbl xs">[ {pad(i + 1)}<span class="of-n"> / {pad(n)}</span>{[w.data.year, catLabel(w.data.category, lang)].filter(Boolean).map((x) => ` · ${x}`)} ]</span>
               <h3>{w.data.title}</h3>
             </div>
             <a class="btn accent" href={href(lang, `/work/${slugOf(w)}/`)}>{t(lang, 'viewCase')}<span class="ar">→</span></a>
