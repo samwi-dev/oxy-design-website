@@ -103,7 +103,7 @@ const stripStyle = (w: (typeof featured)[number]) => {
   document.addEventListener('click', (e) => {
     // While tilted the card is inset; a click in that margin still toggles (but never on a link).
     const el = e.target as Element;
-    const btn = el.closest<HTMLButtonElement>('[data-strip]') ?? (el.closest('a') ? null : el.closest('.case-strip.is-tilting')?.querySelector<HTMLButtonElement>('[data-strip]'));
+    const btn = el.closest<HTMLButtonElement>('[data-strip]') ?? (el.closest('a') ? null : el.closest('.case-strip:is(.is-tilting, .is-flip)')?.querySelector<HTMLButtonElement>('[data-strip]'));
     const fig = btn?.closest<HTMLElement>('.case-strip-fig');
     if (!btn || !fig) return;
     const open = btn.getAttribute('aria-expanded') !== 'true';
@@ -118,6 +118,18 @@ const stripStyle = (w: (typeof featured)[number]) => {
       refresh();
     });
   });
+
+  // Touch: play the flip once each time a strip scrolls into view (CSS decides whether it shows).
+  const flipIn = new IntersectionObserver((es) => es.forEach((e) => { if (e.intersectionRatio >= .6) e.target.classList.add('is-flip'); }), { rootMargin: '0px 0px -10% 0px', threshold: .6 });
+  // Re-arm only after the strip has left the viewport completely.
+  const flipOut = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) e.target.classList.remove('is-flip'); }));
+  const watchFlips = () => {
+    flipIn.disconnect();
+    flipOut.disconnect();
+    document.querySelectorAll('.case-strip').forEach((s) => { flipIn.observe(s); flipOut.observe(s); });
+  };
+  watchFlips();
+  document.addEventListener('astro:page-load', watchFlips);
 
   // Shallow card-flip: the whole strip tilts toward a mouse pointer (CSS in site.css).
   const tiltOk = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');

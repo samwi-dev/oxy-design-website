@@ -519,6 +519,16 @@ html.lenis, html.lenis body { height: auto; }
   }
 }
 
+/* Touch: the same tilt (angles, scale, shadow as above) plays once as each
+   strip scrolls into view; .is-flip is set by the script in Home.astro. */
+@media (hover: none) and (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+  .case-strip { perspective: 1200px; }
+  .case-strip.is-flip .case-strip-fig:not([data-open]) { animation: strip-flip 1.6s var(--ease-out-expo); }
+  @keyframes strip-flip {
+    35%, 50% { transform: rotateX(7deg) rotateY(-3.5deg) scale(.951); border-radius: 12px; box-shadow: 8.4px 18.2px 44px -10px rgb(11 11 10 / .42); }
+  }
+}
+
 /* ---- Home: heading, list, then full-width case strips (all widths) --------
    The n collapsed strips + nav clearance + bottom pad fill one screen. Strip height is what is left of --section-h, floored at --strip-min
    (tap target); only below that floor does the block grow past one screen. */
