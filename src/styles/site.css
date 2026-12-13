@@ -519,48 +519,41 @@ html.lenis, html.lenis body { height: auto; }
   }
 }
 
-/* ---- Home: heading + case strips = ONE screen (all widths) ---------------
-   Section = nav clearance + heading + n collapsed strips + bottom
-   pad. Strip height is what is left of --section-h, floored at --strip-min
+/* Touch: the hover tilt above, 30% stronger, plays once as each
+   strip scrolls into view; .is-flip is set by the script in Home.astro. */
+@media (hover: none) and (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+  .case-strip { perspective: 1200px; }
+  .case-strip.is-flip .case-strip-fig:not([data-open]) { animation: strip-flip 1.6s var(--ease-out-expo); }
+  @keyframes strip-flip {
+    35%, 50% { transform: rotateX(9.1deg) rotateY(-4.55deg) scale(.9363); border-radius: 12px; box-shadow: 10.9px 23.7px 44px -10px rgb(11 11 10 / .42); }
+  }
+}
+
+/* ---- Home: heading, list, then full-width case strips (all widths) --------
+   The n collapsed strips + nav clearance + bottom pad fill one screen. Strip height is what is left of --section-h, floored at --strip-min
    (tap target); only below that floor does the block grow past one screen. */
 .work-sec { min-block-size: var(--section-h); padding-block: var(--nav-clear) var(--pad-y); }
-.work-sec .selected-head { display: flex; flex-direction: column; padding-block: 0; gap: var(--space-4); }
+.work-sec .selected-head { display: flex; flex-direction: column; padding-block: 0 var(--space-5); gap: var(--space-4); margin-inline-start: max(var(--gutter), calc((100% - var(--container)) / 2 + var(--gutter))); }
 /* List width = heading width: head shrinks to the h2 line; the list is 0-wide for sizing, then stretched to 100% of that. */
-.work-sec .selected-head { inline-size: fit-content; max-inline-size: 100%; }
+.work-sec .selected-head { inline-size: fit-content; max-inline-size: calc(100% - 2 * var(--gutter)); }
 .work-sec .index-list { inline-size: 0; min-inline-size: 100%; }
 .work-sec .sel-title h2 { margin-top: var(--space-2); }
 .work-sec .index-list a { grid-template-columns: 2.5rem minmax(0, 1fr) auto; gap: var(--space-3); align-items: center; min-block-size: 44px; padding-block: 0; }
 .work-sec .index-list .ix-t { overflow-wrap: anywhere; line-height: 1.2; }
 .work-sec .index-list .ix-m { text-align: end; white-space: normal; max-inline-size: 11rem; line-height: 1.25; }
 .work-sec .case-strip-fig.frame-full:not([data-open]) {
-  --strip-h: calc((var(--section-h) - var(--nav-clear) - var(--pad-y) - var(--head-off, 0px) - var(--n) * 1px) / var(--n));
+  --strip-h: calc((var(--section-h) - var(--nav-clear) - var(--pad-y) - var(--n) * 1px) / var(--n));
   block-size: max(var(--strip-min), var(--strip-h));
   block-size: max(var(--strip-min), round(down, var(--strip-h), 1px)); /* whole px: no sub-pixel overflow */
   min-block-size: 0;
 }
-/* Mobile: list sits above the strips (section taller than one screen); strips alone fill one screen */
+/* Mobile: strips alone fill one screen (no nav clearance) */
 @media (max-width: 800px) {
-  .work-sec .selected-head { padding-block-end: var(--space-5); padding-inline: var(--gutter); }
   .work-sec .strips { --nav-clear: 0px; }
   /* list is heading-wide (narrow): meta drops under the title instead of squeezing it */
   .work-sec .index-list a { grid-template-columns: 2.5rem minmax(0, 1fr); row-gap: 0; padding-block: var(--space-1); }
   .work-sec .index-list .ix-m { grid-column: 2; text-align: start; max-inline-size: none; }
   .work-sec .index-list .ix-ar { display: none; }
-}
-/* Desktop: list left (sticky, one screen tall), strips right, together one screen */
-@media (min-width: 801px) {
-  .work-sec { display: grid; grid-template-columns: fit-content(41.6%) minmax(0, 1fr); column-gap: var(--space-6); row-gap: var(--space-4); grid-template-rows: auto 1fr; --head-off: calc(var(--head-h, 6rem) + var(--space-4)); padding-inline-start: max(var(--gutter), calc((100% - var(--container)) / 2 + var(--gutter))); }
-  /* Heading alone on row 1; list (left) + strips (right) both start on row 2, below it */
-  .work-sec .selected-head { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid; grid-row: 1 / 3; row-gap: var(--space-4); position: sticky; inset-block-start: var(--nav-clear); align-self: start; block-size: calc(var(--section-h) - var(--nav-clear) - var(--pad-y)); }
-  .work-sec .strips { grid-row: 2; grid-column: 2; }
-  .work-sec .index-list { min-block-size: 0; grid-auto-rows: minmax(2rem, 1fr); }
-  .work-sec .index-list a { min-block-size: 0; block-size: 100%; }
-  .work-sec .case-strip-fig:not([data-open]) .strip-caption .lbl { display: none; } /* list already shows number/year/category; frees the title */
-}
-/* Narrow desktop: heading-wide list wraps, so rows size to content instead of equal 1fr (keeps all 12 in one screen) */
-@media (min-width: 801px) and (max-width: 1100px) {
-  .work-sec .index-list { grid-auto-rows: minmax(2.25rem, auto); align-content: start; }
-  .work-sec .index-list a { font-size: var(--text-small); }
 }
 
 @media (min-width: 801px) and (max-height: 700px) {
@@ -605,10 +598,24 @@ html.lenis, html.lenis body { height: auto; }
   .strip-caption .chip { gap: 0; }
   .strip-caption h3 { font-size: .9375rem; line-height: 1.15; }
   .strip-caption .btn { min-block-size: 44px; padding-inline: var(--space-3); gap: var(--space-2); }
-  .strip-hint { inset-block-start: 2px; padding-block: 0; }
+  /* collapsed: hint sits beside the case button (strips are too short to stack them) */
+  .case-strip-fig { --hint-w: 4.75rem; --btn-w: 6.5rem; }
+  .case-strip-fig:not([data-open]) .strip-caption .btn { inline-size: var(--btn-w); justify-content: center; margin-inline-start: var(--hint-w); }
+  .case-strip-fig:not([data-open]) .strip-hint { inset-block-start: 50%; translate: 0 -50%; inset-inline-end: calc(var(--gutter) + var(--btn-w) + var(--space-2)); }
   .case-strip-fig[data-open] .strip-hint { inset-block-start: var(--space-3); padding-block: var(--space-1); }
   /* 7 Footer: shared one-screen rules are below, outside the media blocks */
   body:has(.hero) .footer li a { display: inline-block; padding-block: var(--space-2); }
+}
+/* Phones: just "+" so long titles keep their room */
+@media (max-width: 480px) {
+  .case-strip-fig { --hint-w: 1.25rem; --btn-w: 6.25rem; }
+  .case-strip-fig:not([data-open]) .strip-caption { gap: var(--space-1); }
+  .case-strip-fig:not([data-open]) .strip-caption .btn { white-space: nowrap; padding-inline: var(--space-2); gap: var(--space-1); }
+  .case-strip-fig:not([data-open]) .strip-hint { inline-size: var(--hint-w); padding-inline: 0; text-align: center; inset-inline-end: calc(var(--gutter) + var(--btn-w) + var(--space-1)); }
+  .case-strip-fig:not([data-open]) .strip-hint .hint-w { display: none; }
+  /* one-line meta, so a two-line title still fits the strip */
+  .case-strip-fig:not([data-open]) .strip-caption .lbl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-inline-size: 100%; letter-spacing: 0; }
+  .case-strip-fig:not([data-open]) .strip-caption .of-n { display: none; }
 }
 @media (max-width: 800px) and (max-height: 700px) {
   .home-sec .process article { padding: var(--space-2); }

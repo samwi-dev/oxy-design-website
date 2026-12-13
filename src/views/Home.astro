@@ -69,11 +69,11 @@ const stripStyle = (w: (typeof featured)[number]) => {
               {w.data.cover.src_mobile && ((m) => <source media="(max-width: 800px)" srcset={m.srcset ?? m.src} sizes={fullSizes(m)} width={m.width} height={m.height} />)(responsive(w.data.cover.src_mobile, FULL))}
               {((r) => <img src={r.src} srcset={r.srcset} sizes={r.srcset ? fullSizes(r) : undefined} width={r.width} height={r.height} alt={w.data.cover!.alt ?? ''} loading="lazy" decoding="async" />)(responsive(w.data.cover.src, FULL))}
             </picture>
-            <span class="strip-hint lbl xs" aria-hidden="true"><span class="is-c">{lang === 'zh' ? '展開 +' : 'Expand +'}</span><span class="is-o">{lang === 'zh' ? '收合 −' : 'Collapse −'}</span></span>
+            <span class="strip-hint lbl xs" aria-hidden="true"><span class="is-c"><span class="hint-w">{lang === 'zh' ? '展開 ' : 'Expand '}</span>+</span><span class="is-o">{lang === 'zh' ? '收合 −' : 'Collapse −'}</span></span>
           </button>
           <div class="panel-caption strip-caption" data-panel>
             <div class="chip">
-              <span class="lbl xs">[ {[`${pad(i + 1)} / ${pad(n)}`, w.data.year, catLabel(w.data.category, lang)].filter(Boolean).join(" · ")} ]</span>
+              <span class="lbl xs">[ {pad(i + 1)}<span class="of-n"> / {pad(n)}</span>{[w.data.year, catLabel(w.data.category, lang)].filter(Boolean).map((x) => ` · ${x}`)} ]</span>
               <h3>{w.data.title}</h3>
             </div>
             <a class="btn accent" href={href(lang, `/work/${slugOf(w)}/`)}>{t(lang, 'viewCase')}<span class="ar">→</span></a>
@@ -97,24 +97,13 @@ const stripStyle = (w: (typeof featured)[number]) => {
 </Base>
 
 <script>
-  // Desktop: strips start under the heading; expose its height so strip heights still fill one screen.
-  const syncHeadH = () => {
-    const t = document.querySelector<HTMLElement>('.work-sec .sel-title');
-    if (!t) return;
-    const set = () => t.closest<HTMLElement>('.work-sec')!.style.setProperty('--head-h', `${t.offsetHeight}px`);
-    set();
-    new ResizeObserver(set).observe(t);
-  };
-  syncHeadH();
-  document.addEventListener('astro:page-load', syncHeadH);
-
   // Case strips: click/tap/Enter/Space on the image toggles strip <-> full size.
   // Delegated once on document, so it survives ClientRouter swaps.
   const refresh = () => import('gsap/ScrollTrigger').then((m) => m.ScrollTrigger.refresh());
   document.addEventListener('click', (e) => {
     // While tilted the card is inset; a click in that margin still toggles (but never on a link).
     const el = e.target as Element;
-    const btn = el.closest<HTMLButtonElement>('[data-strip]') ?? (el.closest('a') ? null : el.closest('.case-strip.is-tilting')?.querySelector<HTMLButtonElement>('[data-strip]'));
+    const btn = el.closest<HTMLButtonElement>('[data-strip]') ?? (el.closest('a') ? null : el.closest('.case-strip:is(.is-tilting, .is-flip)')?.querySelector<HTMLButtonElement>('[data-strip]'));
     const fig = btn?.closest<HTMLElement>('.case-strip-fig');
     if (!btn || !fig) return;
     const open = btn.getAttribute('aria-expanded') !== 'true';
@@ -129,6 +118,27 @@ const stripStyle = (w: (typeof featured)[number]) => {
       refresh();
     });
   });
+
+  // Touch: flip a strip the first time it comes into view on a downward scroll, once per page view
+  // (CSS decides whether it shows). The class is dropped afterwards so collapsing can't replay it.
+  let lastY = scrollY, down = false;
+  addEventListener('scroll', () => { if (scrollY !== lastY) { down = scrollY > lastY; lastY = scrollY; } }, { passive: true });
+  const flip = new IntersectionObserver((es) => es.forEach((e) => {
+    const strip = e.target as HTMLElement;
+    if (!down || e.intersectionRatio < .6 || strip.querySelector('[data-open]')) return;
+    flip.unobserve(strip);
+    strip.dataset.flipped = '';
+    strip.classList.add('is-flip');
+  }), { rootMargin: '0px 0px -10% 0px', threshold: .6 });
+  const unflip = (e: AnimationEvent) => { if (e.animationName === 'strip-flip') (e.target as Element).closest('.case-strip')?.classList.remove('is-flip'); };
+  document.addEventListener('animationend', unflip);
+  document.addEventListener('animationcancel', unflip);
+  const watchFlips = () => {
+    flip.disconnect();
+    document.querySelectorAll('.case-strip:not([data-flipped])').forEach((s) => flip.observe(s));
+  };
+  watchFlips();
+  document.addEventListener('astro:page-load', watchFlips);
 
   // Shallow card-flip: the whole strip tilts toward a mouse pointer (CSS in site.css).
   const tiltOk = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
