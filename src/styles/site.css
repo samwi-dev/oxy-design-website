@@ -240,6 +240,7 @@ figure figcaption { margin-top: var(--space-2); }
 /* ---- Case study ------------------------------------------------------- */
 .case-hero .overlay { justify-content: center; align-items: center; text-align: center; gap: var(--space-4); }
 .case-hero h1 { font-size: var(--text-h1); max-inline-size: 18ch; }
+figure.case-hero .lbl { color: var(--color-ivory); } /* on a photo, not the ivory frame */
 .meta { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-5); padding-block: var(--space-6); border-bottom: var(--border-dashed); }
 .meta dd { margin: var(--space-2) 0 0; font-size: var(--text-body); }
 @media (max-width: 800px) { .meta { grid-template-columns: 1fr 1fr; } }

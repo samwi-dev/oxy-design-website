@@ -50,6 +50,7 @@ const works = defineCollection({
     services: z.array(z.enum(SERVICE_VALUES)).default([]), // list lives in src/content/settings/services.json
     featured: z.boolean().default(false),
     cover: image.optional(),
+    hero: image.optional(), // case page title photo; cover stays the thumbnail / og:image
     gallery,
     // Optional 3D model (CLO 3D export, .glb) shown with <model-viewer> on the case study.
     glb: z.string().nullable().optional(),

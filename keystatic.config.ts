@@ -22,7 +22,7 @@ const focusField = (label: string) =>
 const img = (label: string, dir: string) =>
   fields.image({ label, directory: `public/images/${dir}`, publicPath: `/images/${dir}/` });
 
-const coverFields = (dir: string) =>
+const coverFields = (dir: string, label = '封面 Cover（frame-full）') =>
   fields.object(
     {
       src: img('圖片 Image（橫式，寬 ≥ 2560，見 docs/media-specs.md）', dir),
@@ -31,7 +31,7 @@ const coverFields = (dir: string) =>
       focus: focusField('焦點 Focus'),
       focus_mobile: fields.text({ label: '手機焦點 Mobile focus（選填）', description: FOCUS_HINT }),
     },
-    { label: '封面 Cover（frame-full）' },
+    { label },
   );
 
 const galleryField = (dir: string) =>
@@ -99,6 +99,7 @@ const work = (lang: Lang) =>
       }),
       featured: fields.checkbox({ label: '精選 Featured（首頁與作品頁滿版展示）' }),
       cover: coverFields('works'),
+      hero: coverFields('works', '案例頁主視覺 Case hero（選填；不影響列表縮圖）'),
       gallery: galleryField('works'),
       glb: fields.file({
         label: '3D 模型 3D model（選填，CLO 3D 匯出 .glb）',
