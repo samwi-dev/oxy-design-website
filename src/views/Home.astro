@@ -97,17 +97,6 @@ const stripStyle = (w: (typeof featured)[number]) => {
 </Base>
 
 <script>
-  // Desktop: strips start under the heading; expose its height so strip heights still fill one screen.
-  const syncHeadH = () => {
-    const t = document.querySelector<HTMLElement>('.work-sec .sel-title');
-    if (!t) return;
-    const set = () => t.closest<HTMLElement>('.work-sec')!.style.setProperty('--head-h', `${t.offsetHeight}px`);
-    set();
-    new ResizeObserver(set).observe(t);
-  };
-  syncHeadH();
-  document.addEventListener('astro:page-load', syncHeadH);
-
   // Case strips: click/tap/Enter/Space on the image toggles strip <-> full size.
   // Delegated once on document, so it survives ClientRouter swaps.
   const refresh = () => import('gsap/ScrollTrigger').then((m) => m.ScrollTrigger.refresh());
