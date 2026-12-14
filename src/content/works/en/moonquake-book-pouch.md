@@ -15,6 +15,11 @@ cover:
   alt: Two canvas book pouches side by side on white, one black and one off white, each with a moonquake script on the flap, an orlo mark and a button with a cord loop
   focus: 50% 50%
   focus_mobile: 50% 50%
+hero:
+  src: /images/works/moonquake-book-pouch/hero.webp
+  alt: A black and a white moonquake canvas book pouch laid flat side by side on a pale grey surface
+  focus: 50% 50%
+  focus_mobile: 20% 50%
 gallery:
   - slot: inline-m
     src: /images/works/moonquake-book-pouch/white.webp

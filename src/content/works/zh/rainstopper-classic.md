@@ -15,6 +15,11 @@ cover:
   alt: 白底上的黑色 Rainstopper 簡約經典款，肩背帶展開，包蓋上壓印三角形標誌
   focus: 50% 50%
   focus_mobile: 50% 50%
+hero:
+  src: /images/works/rainstopper-classic/hero.webp
+  alt: 沾著雨珠的 Rainstopper Classic 放在濕木桌上，背帶旁是安全帽與手套
+  focus: 50% 65%
+  focus_mobile: 51% 50%
 gallery:
   - slot: inline-m
     src: /images/works/rainstopper-classic/front.webp

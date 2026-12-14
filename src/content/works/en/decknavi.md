@@ -15,6 +15,11 @@ cover:
   alt: View along the front deck of a white sea kayak on open water, the DeckNavi compass strapped to the deck lines, another kayaker ahead
   focus: 50% 70%
   focus_mobile: 50% 55%
+hero:
+  src: /images/works/decknavi/hero.webp
+  alt: The DeckNavi compass resting on a nautical chart on a wooden table, a hand holding one strap, beside paddling gloves and a dry bag
+  focus: 50% 100%
+  focus_mobile: 50% 50%
 gallery:
   - slot: inline-m
     src: /images/works/decknavi/front.webp

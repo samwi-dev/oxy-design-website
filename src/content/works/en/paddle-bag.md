@@ -15,6 +15,11 @@ cover:
   alt: Two black Paddle Bags on white, one from the front with the large silver graphic and shoulder sling, one from the back with the length straps
   focus: 50% 50%
   focus_mobile: 50% 50%
+hero:
+  src: /images/works/paddle-bag/hero.webp
+  alt: Two hands zipping the black Paddle Bag laid lengthwise on a concrete garage floor, sandals and a dry bag beside it
+  focus: 50% 60%
+  focus_mobile: 49% 50%
 gallery:
   - slot: inline-m
     src: /images/works/paddle-bag/front.webp

@@ -15,6 +15,11 @@ cover:
   alt: 從黃色獨木舟船首望向開闊水面，前甲板上的 Paddle Clutch 固定著一支兩節式備用槳，遠方是城市天際線
   focus: 50% 50%
   focus_mobile: 50% 70%
+hero:
+  src: /images/works/paddle-clutch/hero.webp
+  alt: 滿是刮痕的工作台上，雙手收緊 Paddle Clutch 的中央扣具，固定住兩支槳桿
+  focus: 50% 65%
+  focus_mobile: 32% 50%
 gallery:
   - slot: inline-m
     src: /images/works/paddle-clutch/three-quarter.webp

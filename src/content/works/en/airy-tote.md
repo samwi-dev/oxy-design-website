@@ -15,6 +15,11 @@ cover:
   alt: Two canvas totes hanging on a pale wall, one beige with dark red print, one brown with pale blue print, both reading born on the ground & live in the air
   focus: 50% 50%
   focus_mobile: 50% 50%
+hero:
+  src: /images/works/airy-tote/hero.webp
+  alt: A fog blue Airy Tote standing on a worn wooden chair by a window, a navy mesh pouch and notebooks poking out of the top
+  focus: 54% 60%
+  focus_mobile: 54% 50%
 gallery:
   - slot: inline-m
     src: /images/works/airy-tote/worn.webp

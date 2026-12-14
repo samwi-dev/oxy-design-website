@@ -15,6 +15,11 @@ cover:
   alt: Black Deck Pod 2 strapped to the foredeck of a sand-coloured kayak, a GPS in the front pouch, a bilge pump and a paddle float tucked in at the sides
   focus: 50% 50%
   focus_mobile: 50% 45%
+hero:
+  src: /images/works/deck-pod-2/hero.webp
+  alt: The Deck Pod 2 bag on the floor of an open car boot, a hand routing the blue hydration hose under its bungee lacing, paddle shafts and a red dry bag beside it
+  focus: 50% 90%
+  focus_mobile: 50% 50%
 gallery:
   - slot: inline-m
     src: /images/works/deck-pod-2/three-quarter.webp

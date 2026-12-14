@@ -15,6 +15,11 @@ cover:
   alt: 白底上的黑色 Rainstopper Plus+，肩背帶展開，包蓋整面是黑色魔鬼氈絨面與三角形標誌
   focus: 50% 50%
   focus_mobile: 50% 50%
+hero:
+  src: /images/works/rainstopper-plus/hero.webp
+  alt: 碎石路肩上，戴手套的手把臂章貼到油箱上的 Rainstopper Plus+ 蓋面
+  focus: 55% 60%
+  focus_mobile: 57% 50%
 gallery:
   - slot: inline-m
     src: /images/works/rainstopper-plus/front.webp

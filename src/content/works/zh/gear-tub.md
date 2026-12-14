@@ -15,6 +15,11 @@ cover:
   alt: 黑色 Gear Tub 立在營地草地上，裝滿睡袋、營燈與炊具，後方是一頂鐘形帳
   focus: 40% 60%
   focus_mobile: 50% 60%
+hero:
+  src: /images/works/gear-tub/hero.webp
+  alt: 濕碎石停車場上，一隻手伸進裝著頭盔、手套和防水袋的 Gear Tub，後方汽車尾門敞開
+  focus: 50% 65%
+  focus_mobile: 50% 50%
 gallery:
   - slot: inline-m
     src: /images/works/gear-tub/three-quarter.webp

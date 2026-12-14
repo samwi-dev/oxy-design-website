@@ -15,6 +15,11 @@ cover:
   alt: A black Rainstopper Plus+ on white with its shoulder strap looped out, the lid covered in black hook-and-loop with a triangle logo
   focus: 50% 50%
   focus_mobile: 50% 50%
+hero:
+  src: /images/works/rainstopper-plus/hero.webp
+  alt: A gloved hand pressing a morale patch onto the lid of the Rainstopper Plus+, held on a motorcycle tank in a gravel lay-by
+  focus: 55% 60%
+  focus_mobile: 57% 50%
 gallery:
   - slot: inline-m
     src: /images/works/rainstopper-plus/front.webp

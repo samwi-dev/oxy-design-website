@@ -15,6 +15,11 @@ cover:
   alt: A black Rainstopper Classic on white with its shoulder strap looped out, the triangle logo debossed on the lid
   focus: 50% 50%
   focus_mobile: 50% 50%
+hero:
+  src: /images/works/rainstopper-classic/hero.webp
+  alt: The Rainstopper Classic beaded with rain on a wet wooden table, its shoulder strap beside a motorcycle helmet and gloves
+  focus: 50% 65%
+  focus_mobile: 51% 50%
 gallery:
   - slot: inline-m
     src: /images/works/rainstopper-classic/front.webp

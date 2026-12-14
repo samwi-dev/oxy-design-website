@@ -15,6 +15,11 @@ cover:
   alt: 黑色 Deck Pod 2 綁在沙色獨木舟的前甲板，前袋插著 GPS，兩側塞著排水幫浦與槳浮（paddle float）
   focus: 50% 50%
   focus_mobile: 50% 45%
+hero:
+  src: /images/works/deck-pod-2/hero.webp
+  alt: Deck Pod 2 甲板包放在打開的後車廂裡，一隻手把藍色水管穿到彈力繩下，旁邊是槳桿和紅色防水袋
+  focus: 50% 90%
+  focus_mobile: 50% 50%
 gallery:
   - slot: inline-m
     src: /images/works/deck-pod-2/three-quarter.webp
