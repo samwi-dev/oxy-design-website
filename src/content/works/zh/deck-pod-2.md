@@ -17,9 +17,9 @@ cover:
   focus_mobile: 50% 45%
 hero:
   src: /images/works/deck-pod-2/hero.webp
-  alt: 海邊舊野餐桌上，雙手把餐盒放進 Deck Pod 2，旁邊是抽水幫浦、吸水管與 GPS
-  focus: 50% 60%
-  focus_mobile: 47% 50%
+  alt: Deck Pod 2 甲板包放在打開的後車廂裡，一隻手把藍色水管穿到彈力繩下，旁邊是槳桿和紅色防水袋
+  focus: 50% 90%
+  focus_mobile: 50% 50%
 gallery:
   - slot: inline-m
     src: /images/works/deck-pod-2/three-quarter.webp

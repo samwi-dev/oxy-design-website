@@ -17,9 +17,9 @@ cover:
   focus_mobile: 50% 50%
 hero:
   src: /images/works/moonquake-book-pouch/hero.webp
-  alt: A hand lifting the cord loop of the off white moonquake book pouch on a wooden table, beside a notebook, fountain pen and glasses
-  focus: 50% 60%
-  focus_mobile: 50% 50%
+  alt: A black and a white moonquake canvas book pouch laid flat side by side on a pale grey surface
+  focus: 50% 50%
+  focus_mobile: 79% 50%
 gallery:
   - slot: inline-m
     src: /images/works/moonquake-book-pouch/white.webp

@@ -17,9 +17,9 @@ cover:
   focus_mobile: 50% 50%
 hero:
   src: /images/works/moonquake-book-pouch/hero.webp
-  alt: 木桌上，一隻手解開米白色 moonquake 書袋的扣繩，旁邊是筆記本、鋼筆與眼鏡
-  focus: 50% 60%
-  focus_mobile: 50% 50%
+  alt: 黑、白兩色 moonquake 帆布書袋並排平放在淺灰底上
+  focus: 50% 50%
+  focus_mobile: 79% 50%
 gallery:
   - slot: inline-m
     src: /images/works/moonquake-book-pouch/white.webp
