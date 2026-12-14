@@ -15,6 +15,11 @@ cover:
   alt: 白底上的黑色 Rainstopper 手機觸控導航款，肩背帶展開，包蓋上是一片透明視窗
   focus: 50% 50%
   focus_mobile: 50% 50%
+hero:
+  src: /images/works/rainstopper-touchscreen/hero.webp
+  alt: 濕漉漉的荒原道路旁，戴手套的手指點著 Rainstopper Touchscreen 透明視窗裡的地圖，包固定在油箱上
+  focus: 50% 65%
+  focus_mobile: 51% 50%
 gallery:
   - slot: inline-m
     src: /images/works/rainstopper-touchscreen/phone.webp

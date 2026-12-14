@@ -15,6 +15,11 @@ cover:
   alt: Black Gear Tub standing on a lawn at a campsite, loaded with sleeping bags, a lantern and cookware, a bell tent behind it
   focus: 40% 60%
   focus_mobile: 50% 60%
+hero:
+  src: /images/works/gear-tub/hero.webp
+  alt: A hand reaching into the Gear Tub packed with a helmet, gloves and a dry bag on a wet gravel car park, a car with its tailgate open behind
+  focus: 50% 65%
+  focus_mobile: 50% 50%
 gallery:
   - slot: inline-m
     src: /images/works/gear-tub/three-quarter.webp

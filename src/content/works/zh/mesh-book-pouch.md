@@ -15,6 +15,11 @@ cover:
   alt: 黑底上，一個金屬托盤放著深藍手帳、鉛筆、耳機與電子閱讀器，旁邊是透出筆記本的深藍網紗書袋
   focus: 50% 50%
   focus_mobile: 50% 50%
+hero:
+  src: /images/works/mesh-book-pouch/hero.webp
+  alt: 窗邊橡木桌上，一隻手拉著深藍網布書袋的拉繩，網布下看得到手帳、尺和筆
+  focus: 50% 60%
+  focus_mobile: 50% 50%
 gallery:
   - slot: inline-m
     src: /images/works/mesh-book-pouch/planner-stack.webp

@@ -15,6 +15,11 @@ cover:
   alt: Black Deck Pod 2 strapped to the foredeck of a sand-coloured kayak, a GPS in the front pouch, a bilge pump and a paddle float tucked in at the sides
   focus: 50% 50%
   focus_mobile: 50% 45%
+hero:
+  src: /images/works/deck-pod-2/hero.webp
+  alt: Two hands packing a lunch box into the Deck Pod 2 on a weathered picnic table by the shore, beside a bilge pump, hydration hose and GPS
+  focus: 50% 60%
+  focus_mobile: 47% 50%
 gallery:
   - slot: inline-m
     src: /images/works/deck-pod-2/three-quarter.webp

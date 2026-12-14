@@ -15,6 +15,11 @@ cover:
   alt: 白底上的兩個黑色 Paddle Bag，一個是正面，有大型銀色圖樣與肩背帶，另一個是背面，可見調整長度的織帶
   focus: 50% 50%
   focus_mobile: 50% 50%
+hero:
+  src: /images/works/paddle-bag/hero.webp
+  alt: 車庫水泥地上，雙手拉上直放的黑色 Paddle Bag 拉鍊，旁邊是涼鞋與防水袋
+  focus: 50% 60%
+  focus_mobile: 49% 50%
 gallery:
   - slot: inline-m
     src: /images/works/paddle-bag/front.webp

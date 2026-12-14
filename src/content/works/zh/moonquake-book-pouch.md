@@ -15,6 +15,11 @@ cover:
   alt: 白底上並排的兩只帆布書袋，一黑一白，袋蓋上寫著 moonquake 草寫字，附 orlo 標誌與繩圈圓釦
   focus: 50% 50%
   focus_mobile: 50% 50%
+hero:
+  src: /images/works/moonquake-book-pouch/hero.webp
+  alt: 木桌上，一隻手解開米白色 moonquake 書袋的扣繩，旁邊是筆記本、鋼筆與眼鏡
+  focus: 50% 60%
+  focus_mobile: 50% 50%
 gallery:
   - slot: inline-m
     src: /images/works/moonquake-book-pouch/white.webp

@@ -15,6 +15,11 @@ cover:
   alt: 沿著白色海洋獨木舟前甲板望向開闊水面，DeckNavi 羅盤固定在甲板繩上，前方還有另一位划手
   focus: 50% 70%
   focus_mobile: 50% 55%
+hero:
+  src: /images/works/decknavi/hero.webp
+  alt: DeckNavi 指北針放在木桌的海圖上，一手拉著固定帶，旁邊是划船手套與防水袋
+  focus: 50% 65%
+  focus_mobile: 50% 50%
 gallery:
   - slot: inline-m
     src: /images/works/decknavi/front.webp

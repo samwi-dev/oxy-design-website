@@ -15,6 +15,11 @@ cover:
   alt: View over the bow of a yellow kayak on open water, a spare two-piece paddle held on the foredeck by the Paddle Clutch, a city skyline on the horizon
   focus: 50% 50%
   focus_mobile: 50% 70%
+hero:
+  src: /images/works/paddle-clutch/hero.webp
+  alt: Hands tightening the centre buckle of the Paddle Clutch around two paddle shafts on a scratched workbench
+  focus: 50% 65%
+  focus_mobile: 32% 50%
 gallery:
   - slot: inline-m
     src: /images/works/paddle-clutch/three-quarter.webp

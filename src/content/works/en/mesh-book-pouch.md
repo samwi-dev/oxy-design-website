@@ -15,6 +15,11 @@ cover:
   alt: On black, a metal tray holding a navy planner, a pencil, earphones and an e-reader, beside a navy mesh book pouch with a journal showing through
   focus: 50% 50%
   focus_mobile: 50% 50%
+hero:
+  src: /images/works/mesh-book-pouch/hero.webp
+  alt: A hand pulling the zip cord of the navy mesh book pouch on an oak desk by a window, a planner, ruler and pen visible through the mesh
+  focus: 50% 60%
+  focus_mobile: 50% 50%
 gallery:
   - slot: inline-m
     src: /images/works/mesh-book-pouch/planner-stack.webp

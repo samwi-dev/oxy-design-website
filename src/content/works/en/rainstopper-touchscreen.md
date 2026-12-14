@@ -15,6 +15,11 @@ cover:
   alt: A black Rainstopper Touchscreen on white with its shoulder strap looped out, a clear window across the lid
   focus: 50% 50%
   focus_mobile: 50% 50%
+hero:
+  src: /images/works/rainstopper-touchscreen/hero.webp
+  alt: A gloved finger on the clear window of the Rainstopper Touchscreen showing a map, the bag on a motorcycle tank by a wet moorland road
+  focus: 50% 65%
+  focus_mobile: 51% 50%
 gallery:
   - slot: inline-m
     src: /images/works/rainstopper-touchscreen/phone.webp

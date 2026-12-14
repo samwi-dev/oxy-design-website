@@ -15,6 +15,11 @@ cover:
   alt: 淺色牆上掛著兩只帆布托特包，一只米色印暗紅字，一只棕色印淺藍字，都寫著 born on the ground & live in the air
   focus: 50% 50%
   focus_mobile: 50% 50%
+hero:
+  src: /images/works/airy-tote/hero.webp
+  alt: 霧藍色 Airy Tote 立在窗邊的舊木椅上，深藍網布書袋和筆記本從袋口露出
+  focus: 54% 60%
+  focus_mobile: 54% 50%
 gallery:
   - slot: inline-m
     src: /images/works/airy-tote/worn.webp
