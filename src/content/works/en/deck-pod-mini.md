@@ -15,6 +15,10 @@ cover:
   alt: Top-down view of a turquoise sea kayak, the black Deck Pod Mini strapped flat to the front deck between the cockpit and the hatch
   focus: 35% 50%
   focus_mobile: 50% 55%
+hero:
+  src: /images/works/deck-pod-mini/hero.webp
+  alt: Hands sliding a green bottle into the Deck Pod Mini on a wooden dock, beside a bilge pump, gloves, GPS and sunglasses
+  focus: 45% 45%
 gallery:
   - slot: inline-m
     src: /images/works/deck-pod-mini/three-quarter.webp

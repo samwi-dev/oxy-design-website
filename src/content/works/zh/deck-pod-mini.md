@@ -15,6 +15,10 @@ cover:
   alt: 俯視湖水綠海洋獨木舟，黑色 Deck Pod Mini 平貼在座艙與艙蓋之間的前甲板
   focus: 35% 50%
   focus_mobile: 50% 55%
+hero:
+  src: /images/works/deck-pod-mini/hero.webp
+  alt: 雙手把綠色水瓶放進木棧板上的 Deck Pod Mini，旁邊是抽水幫浦、手套、GPS 與太陽眼鏡
+  focus: 45% 45%
 gallery:
   - slot: inline-m
     src: /images/works/deck-pod-mini/three-quarter.webp
