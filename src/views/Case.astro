@@ -11,18 +11,16 @@ const all = await getWorks(lang);
 const idx = all.findIndex((w) => w.id === work.id);
 const prev = all[(idx - 1 + all.length) % all.length];
 const next = all[(idx + 1) % all.length];
-// DeckNavi's photo is a light chart: dark plate behind its title, lifted above the product.
-const Plate = slugOf(work) === 'decknavi' ? 'div' : Fragment;
+// DeckNavi's photo has a light chart below: its title sits higher, over the dark wood.
+const lift = slugOf(work) === 'decknavi';
 
 ---
 <Base lang={lang} title={d.title} description={d.summary} image={d.cover?.src ?? undefined}>
   {/* Optional hero photo; without one, the plain ivory frame (reserved for a
        future animation). d.cover feeds the Work list thumbnail and og:image. */}
-  <FrameFull image={d.hero} eager shade={!!d.hero?.src} class={d.hero?.src ? 'case-hero' : 'case-hero on-light'}>
-    <Plate class="plate">
-      <p class="lbl brk">{t(lang, 'case')} {pad(d.order)} · {catLabel(d.category, lang)}</p>
-      <h1 data-split>{d.title}</h1>
-    </Plate>
+  <FrameFull image={d.hero} eager shade={!!d.hero?.src} class={d.hero?.src ? (lift ? 'case-hero lift' : 'case-hero') : 'case-hero on-light'}>
+    <p class="lbl brk">{t(lang, 'case')} {pad(d.order)} · {catLabel(d.category, lang)}</p>
+    <h1 data-split>{d.title}</h1>
   </FrameFull>
 
   <div class="wrap">
