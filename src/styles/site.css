@@ -652,6 +652,11 @@ html.lenis, html.lenis body { height: auto; }
   .case-strip-fig:not([data-open]) .strip-caption .chip { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-4); }
   .case-strip-fig:not([data-open]) .strip-caption h3 { font-size: var(--text-h4); }
   .case-strip-fig:not([data-open]) .strip-hint { inset-block-start: 50%; translate: 0 -50%; inset-inline-end: calc(var(--pad-x) + var(--strip-btn-w)); }
+  /* Owner-tuned section rhythm: gap between sections, then inner padding */
+  .home-sec .statement, .home-sec .process, .work-sec, body:has(.hero) .footer {
+    margin-top: 30px;
+    padding-block: var(--space-6) 50px;
+  }
 }
 
 /* 7 Footer (all widths): columns and legal row sit at the bottom of the screen */
