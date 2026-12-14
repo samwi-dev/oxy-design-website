@@ -17,9 +17,10 @@ cover:
   focus_mobile: 50% 55%
 hero:
   src: /images/works/decknavi/hero.webp
+  src_mobile: /images/works/decknavi/hero-mobile.webp
   alt: DeckNavi 指北針放在木桌的海圖上，一手拉著固定帶，旁邊是划船手套與防水袋
   focus: 50% 100%
-  focus_mobile: 50% 50%
+  focus_mobile: 50% 100%
 gallery:
   - slot: inline-m
     src: /images/works/decknavi/front.webp
