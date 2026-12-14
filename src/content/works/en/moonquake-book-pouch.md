@@ -19,7 +19,7 @@ hero:
   src: /images/works/moonquake-book-pouch/hero.webp
   alt: A black and a white moonquake canvas book pouch laid flat side by side on a pale grey surface
   focus: 50% 50%
-  focus_mobile: 79% 50%
+  focus_mobile: 20% 50%
 gallery:
   - slot: inline-m
     src: /images/works/moonquake-book-pouch/white.webp
