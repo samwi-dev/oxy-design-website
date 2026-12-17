@@ -41,6 +41,7 @@ const works = defineCollection({
   loader: glob({ pattern: '{zh,en}/*.md', base: './src/content/works' }),
   schema: z.object({
     title: z.string(),
+    heading: z.string().optional(), // case page h1 only, one line per line; else the title
     summary: z.string().default(''),
     order: z.number().default(99),
     year: z.number().nullable().optional(), // empty until the owner fills it in

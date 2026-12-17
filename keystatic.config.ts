@@ -84,6 +84,7 @@ const work = (lang: Lang) =>
         name: { label: '標題 Title' },
         slug: { label: '網址代稱 Slug', description: '中英文版本必須用同一個 slug，語言切換才對得上。' },
       }),
+      heading: fields.text({ label: '案例頁大標分行（選填）', description: '只影響案例頁大標；每行一段。留空用標題。', multiline: true }),
       summary: fields.text({ label: '摘要 Summary', multiline: true }),
       order: fields.integer({ label: '排序 Order（小的在前）', defaultValue: 99 }),
       year: fields.integer({ label: '年份 Year', defaultValue: new Date().getFullYear() }),

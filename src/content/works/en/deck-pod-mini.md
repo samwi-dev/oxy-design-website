@@ -1,5 +1,8 @@
 ---
 title: Deck Pod Mini (Deck Ray)
+heading: |-
+  Deck Pod Mini
+  (Deck Ray)
 summary: An ultralight kayak deck bag that keeps essentials within reach on the deck. Its low profile leaves the deck clear for extreme paddling and rolling. All in one envelope.
 order: 1
 year: 2022

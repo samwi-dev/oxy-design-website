@@ -1,5 +1,8 @@
 ---
 title: Deck Pod Mini（Deck Ray）
+heading: |-
+  Deck Pod Mini
+  （Deck Ray）
 summary: 超輕量獨木舟甲板包，把需要隨手取用的裝備收在甲板上。低矮外型讓甲板保持淨空，適合極限划行與翻滾（rolling）。一個信封，全部收納。
 order: 1
 year: 2022
