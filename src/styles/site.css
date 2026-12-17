@@ -487,6 +487,11 @@ html.lenis, html.lenis body { height: auto; }
 .strip-btn { all: unset; display: block; position: relative; inline-size: 100%; block-size: 100%; cursor: zoom-in; }
 .case-strip-fig[data-open] .strip-btn { cursor: zoom-out; }
 .strip-btn picture { display: block; block-size: 100%; }
+.strip-btn video { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; object-position: var(--focus); pointer-events: none; }
+.case-strip-fig:not([data-open]) video { object-position: var(--strip-focus); filter: grayscale(1); }
+/* Light footage: darken behind the label and title only, so the product stays clear. */
+.case-strip-fig:has(video):not([data-open]) .strip-caption { background: linear-gradient(to right, rgb(11 11 10 / .7), rgb(11 11 10 / .48) 30%, transparent 46%); }
+.case-strip-fig[data-open]:has(video) .strip-caption { background: linear-gradient(to top, rgb(11 11 10 / .76), rgb(11 11 10 / .5) 14%, transparent 34%); }
 .strip-btn:focus-visible { outline: 2px solid var(--color-accent); outline-offset: -4px; }
 .strip-hint { position: absolute; inset-block-start: var(--space-3); inset-inline-end: var(--gutter); z-index: 2; padding: var(--space-1) var(--space-2); border-radius: var(--radius); background: rgb(30 30 28 / .56); backdrop-filter: blur(var(--glass-blur)); -webkit-backdrop-filter: blur(var(--glass-blur)); color: var(--color-ivory); }
 .strip-btn[aria-expanded="true"] .is-c, .strip-btn[aria-expanded="false"] .is-o { display: none; }
@@ -500,10 +505,14 @@ html.lenis, html.lenis body { height: auto; }
   .case-strip-fig.frame-full { block-size: clamp(120px, 34vw, 140px); }
   .strip-caption { gap: var(--space-3); }
   .case-strip-fig:not([data-open]) img { object-position: var(--strip-focus-m, var(--strip-focus, var(--focus-default))); }
+  .strip-btn video { object-position: var(--focus-m); }
+  .case-strip-fig:not([data-open]) video { object-position: var(--strip-focus-m); }
+  .case-strip-fig:has(video):not([data-open]) .strip-caption { background: linear-gradient(to right, rgb(11 11 10 / .7), rgb(11 11 10 / .55) 52%, transparent 74%); }
+  .work-sec .case-strip-fig[data-open]:has(video) .strip-caption { align-items: flex-end; padding-block-end: var(--space-4); }
 }
 @media (prefers-reduced-motion: no-preference) {
   .case-strip .case-strip-fig.reveal-frame[data-reveal] { transition: block-size .8s var(--ease-out-expo), min-block-size .8s var(--ease-out-expo), clip-path .9s cubic-bezier(0.22, 1, 0.36, 1); }
-  .case-strip .case-strip-fig img { transition: object-position .8s var(--ease-out-expo), filter .8s var(--ease-out-expo), scale 1.2s cubic-bezier(0.22, 1, 0.36, 1); }
+  .case-strip .case-strip-fig :is(img, video) { transition: object-position .8s var(--ease-out-expo), filter .8s var(--ease-out-expo), scale 1.2s cubic-bezier(0.22, 1, 0.36, 1); }
 }
 /* Shallow card-flip on hover (mouse only): the whole strip tilts as one card
    toward the pointer, pulls in from the viewport edges, rounds and casts a

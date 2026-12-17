@@ -339,8 +339,11 @@ function initVideos() {
     if (!v.childElementCount) {
       v.muted = true;
       v.autoplay = !still;
-      v.controls = still;
-      v.poster = v.dataset.poster!;
+      // A video inside a button (home card) gets no controls: poster only when still.
+      const inButton = !!v.closest('button');
+      v.controls = still && !inButton;
+      v.poster = (size === 720 && v.dataset.posterMobile) || v.dataset.poster!;
+      if (still && inButton) return;
       for (const type of ['webm', 'mp4']) {
         const src = document.createElement('source');
         src.src = `${v.dataset.video}-${size}.${type}`;
