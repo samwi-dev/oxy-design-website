@@ -22,7 +22,7 @@ const focusField = (label: string) =>
 const img = (label: string, dir: string) =>
   fields.image({ label, directory: `public/images/${dir}`, publicPath: `/images/${dir}/` });
 
-const coverFields = <T extends Record<string, ReturnType<typeof fields.checkbox> | ReturnType<typeof fields.text> | ReturnType<typeof img>>>(dir: string, label = '封面 Cover（frame-full）', extra = {} as T) =>
+const coverFields = <T extends Record<string, ReturnType<typeof fields.checkbox> | ReturnType<typeof fields.text>>>(dir: string, label = '封面 Cover（frame-full）', extra = {} as T) =>
   fields.object(
     {
       src: img('圖片 Image（橫式，寬 ≥ 2560，見 docs/media-specs.md）', dir),
@@ -103,9 +103,7 @@ const work = (lang: Lang) =>
       cover: coverFields('works'),
       hero: coverFields('works', '案例頁主視覺 Case hero（選填；不影響列表縮圖）', {
         pale: fields.checkbox({ label: '淺色照片 Pale photo（標題加陰影）' }),
-        video: fields.text({ label: '影片 Video（選填）', description: '/media/… 路徑，不含 -768.mp4 等結尾；上面的圖片是不播放時顯示的靜圖。見 docs/media-specs.md' }),
-        poster: img('影片首幀 Video poster', 'works'),
-        poster_mobile: img('手機影片首幀 Mobile video poster', 'works'),
+        video: fields.text({ label: '影片 Video（選填）', description: '/media/… 路徑，不含 -desktop.mp4 等結尾；上面的圖片放影片首幀。見 docs/media-specs.md' }),
       }),
       gallery: galleryField('works'),
       glb: fields.file({

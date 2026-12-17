@@ -328,9 +328,7 @@ function initVideos() {
     if (reduced()) return;
     v.muted = true;
     v.play().catch((e) => {
-      if (e.name !== 'NotAllowedError') return;
-      v.parentElement!.querySelectorAll('source[data-poster]').forEach((s) => s.remove());
-      v.remove();
+      if (e.name === 'NotAllowedError') v.remove();
     });
   });
   const size = matchMedia('(max-width: 800px)').matches ? 720 : 768;

@@ -42,5 +42,5 @@
   ```
   手機版把 `scale` 改成 `1260:720`。本機 `npm run preview` 測試時，把 `--remote` 換成 `--local`。
 - 行為：`autoplay muted loop playsinline preload="metadata"`，接近視窗才載入；系統設「減少動態」時不自動播放，改顯示控制列。
-- **案例頁 hero 影片**：`hero.video`（同上路徑規則，`-768`／`-720`），`hero.src` 是不播放時的靜圖（減少動態、自動播放被擋），`poster`／`poster_mobile` 是影片首幀。頁面一開就載入並自動播放。手機版可用直式（寬 720）。超過 30 秒改用 Cloudflare Stream。
+- **案例頁 hero 影片**：`hero.video`，檔案 `<名稱>-v1-desktop.{mp4,webm}`（≤ 5 MB）與 `-mobile`（≤ 2 MB，≤ 800px 或直立視窗用）。`hero.src`／`src_mobile` 放影片首幀（載入中、減少動態、自動播放被擋時顯示）。產品要完整入鏡時，不要靠 cover 裁切：把 16:9 畫面整格放進較高的畫布（桌機 1920×1200、手機 1080×2400），上下延伸背景。頁面一開就載入並自動播放。超過 30 秒改用 Cloudflare Stream。
 - 畫面內不放銷售字眼（價格、促銷、購買按鈕等）。

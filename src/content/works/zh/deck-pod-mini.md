@@ -19,12 +19,9 @@ hero:
   src: /images/works/deck-pod-mini/hero.webp
   src_mobile: /images/works/deck-pod-mini/hero-mobile.webp
   pale: true
-  alt: Deck Pod Mini 落入清水的瞬間，扁平黑色包身周圍激起皇冠狀水花，固定帶旁帶著氣泡，背景為淺白色
-  focus: 50% 80%
-  focus_mobile: 50% 50%
-  video: /media/deck-pod-mini/hero-v3
-  poster: /images/works/deck-pod-mini/hero-poster.webp
-  poster_mobile: /images/works/deck-pod-mini/hero-poster-mobile.webp
+  alt: Deck Pod Mini 在淺灰攝影棚背景中翻轉，帶出近拍、正面、側面與背面；扁平黑色甲板包，四條固定帶
+  focus: 50% 50%
+  video: /media/deck-pod-mini/hero-turn-v1
 gallery:
   - slot: inline-m
     src: /images/works/deck-pod-mini/three-quarter.webp
