@@ -40,16 +40,17 @@ const galleryField = (dir: string) =>
     fields.object({
       slot: fields.select({
         label: '版位 Slot',
-        description: 'full = 滿版展示圖；inline-m = 文字欄內說明圖 3:2；inline-s = 小圖 4:3，連續兩張自動並排',
+        description: 'full = 滿版展示圖；half = 只給影片，連續兩支在寬螢幕並排；inline-m = 文字欄內說明圖 3:2；inline-s = 小圖 4:3，連續兩張自動並排',
         options: [
           { label: 'full（滿版 showcase）', value: 'full' },
+          { label: 'half（影片半版，連續兩支並排）', value: 'half' },
           { label: 'inline-m（說明圖 680 · 3:2）', value: 'inline-m' },
           { label: 'inline-s（小圖 332 · 4:3）', value: 'inline-s' },
         ],
         defaultValue: 'inline-m',
       }),
       src: img('圖片 Image', dir),
-      video: fields.text({ label: '影片 Video（選填，只限 full）', description: '/media/… 路徑，不含 -768.mp4 等結尾；上面的圖片當封面。見 docs/media-specs.md' }),
+      video: fields.text({ label: '影片 Video（選填，只限 full／half）', description: '/media/… 路徑，不含 -768.mp4 等結尾；上面的圖片當封面。見 docs/media-specs.md' }),
       alt: fields.text({ label: '替代文字 Alt text' }),
       focus: focusField('焦點 Focus'),
       fit: fields.select({

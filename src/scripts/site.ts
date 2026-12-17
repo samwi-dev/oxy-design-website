@@ -320,7 +320,7 @@ function initMagnetic() {
 let gen = 0;
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// ---- Gallery videos (FrameVideo): load near the viewport, pause off it -----
+// ---- Gallery videos (FrameVideo): load near the viewport, play in it -----
 function initVideos() {
   // Hero: autoplays from markup; after a ClientRouter swap `muted` must be set
   // again. If the browser refuses (iOS low power mode), fall back to the still.
@@ -335,10 +335,10 @@ function initVideos() {
   const still = reduced(); // reduced motion: poster + native controls, no autoplay
   const near = new IntersectionObserver((entries) => entries.forEach((e) => {
     const v = e.target as HTMLVideoElement;
-    if (!e.isIntersecting) return v.pause();
+    if (!e.isIntersecting) return;
     if (!v.childElementCount) {
       v.muted = true;
-      v.autoplay = !still;
+      v.autoplay = false; // playback is driven by the `seen` observer below
       // A video inside a button (home card) gets no controls: poster only when still.
       const inButton = !!v.closest('button');
       v.controls = still && !inButton;
@@ -351,10 +351,17 @@ function initVideos() {
         v.append(src);
       }
       v.load();
+      // load() drops an earlier play(), so replay if `seen` already fired.
+      if (!still && v.hasAttribute('data-seen')) v.play().catch(() => {});
     }
-    if (!still) v.play().catch(() => {}); // blocked (e.g. low power mode): the poster stays
   }), { rootMargin: '50% 0px' });
-  document.querySelectorAll('video[data-video]').forEach((v) => near.observe(v));
+  const seen = new IntersectionObserver((entries) => entries.forEach((e) => {
+    const v = e.target as HTMLVideoElement;
+    v.toggleAttribute('data-seen', e.isIntersecting);
+    if (!e.isIntersecting) v.pause();
+    else if (!still) v.play().catch(() => {}); // blocked (e.g. low power mode): the poster stays
+  }));
+  document.querySelectorAll('video[data-video]').forEach((v) => { near.observe(v); seen.observe(v); });
 }
 
 document.addEventListener('astro:page-load', () => {

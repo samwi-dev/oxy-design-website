@@ -1,18 +1,18 @@
 ---
-// Full-bleed gallery video (gallery slot "full" with a `video` value). `base` is
+// Gallery video (slot "full", or "half" for a side-by-side pair). `base` is
 // a /media/... path without the suffix; R2 holds <base>-{768,720}.{webm,mp4}.
 // Poster and sources are attached by scripts/site.ts near the viewport. Shown
-// at its own 1344x768 ratio, uncropped on every screen.
+// uncropped at the poster's ratio, so the poster must match the video frame.
 import { responsive, FULL } from '../lib/img';
 export interface Props { base: string; poster: string; alt?: string; caption?: string | null }
 const { base, poster, alt = '', caption } = Astro.props;
 const r = responsive(poster, FULL);
 ---
 <figure class="frame-video">
-  <video data-video={base} data-poster={r.src} width="1344" height="768" autoplay muted loop playsinline preload="metadata" aria-label={alt}></video>
+  <video data-video={base} data-poster={r.src} width={r.width} height={r.height} style={`aspect-ratio: ${r.width} / ${r.height}`} autoplay muted loop playsinline preload="metadata" aria-label={alt}></video>
   {caption && <figcaption class="wrap lbl xs">{caption}</figcaption>}
 </figure>
 <style>
   .frame-video { margin: 0; padding-block-end: var(--space-3); }
-  video { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 1344 / 768; max-block-size: 100svh; object-fit: contain; }
+  video { display: block; inline-size: 100%; block-size: auto; max-block-size: 100svh; object-fit: contain; }
 </style>
