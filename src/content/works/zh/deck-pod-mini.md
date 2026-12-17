@@ -22,7 +22,7 @@ hero:
   alt: Deck Pod Mini 落入清水的瞬間，扁平黑色包身周圍激起皇冠狀水花，固定帶旁帶著氣泡，背景為淺白色
   focus: 50% 80%
   focus_mobile: 50% 50%
-  video: /media/deck-pod-mini/hero-v2
+  video: /media/deck-pod-mini/hero-v3
   poster: /images/works/deck-pod-mini/hero-poster.webp
   poster_mobile: /images/works/deck-pod-mini/hero-poster-mobile.webp
 gallery:
