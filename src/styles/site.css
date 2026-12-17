@@ -241,6 +241,11 @@ figure figcaption { margin-top: var(--space-2); }
 .case-hero .overlay { justify-content: center; align-items: center; text-align: center; gap: var(--space-4); }
 .case-hero h1 { font-size: var(--text-h1); max-inline-size: 18ch; }
 figure.case-hero .lbl { color: var(--color-ivory); } /* on a photo, not the ivory frame */
+/* Hero video: covers the still (tokens.css sizes and focuses both alike). */
+.frame-full video[data-hero-video] { position: absolute; inset: 0; }
+/* Pale hero photo: keep the ivory title readable without a shade or box. */
+figure.case-hero.pale .overlay { filter: drop-shadow(0 0 1px rgb(11 11 10 / .9)) drop-shadow(0 0 3px rgb(11 11 10 / .6)) drop-shadow(0 0 18px rgb(11 11 10 / .6)); }
+figure.case-hero.pale .lbl { text-shadow: 0 0 2px rgb(11 11 10), 0 0 6px rgb(11 11 10 / .9); } /* 12px mono needs more */
 .meta { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-5); padding-block: var(--space-6); border-bottom: var(--border-dashed); }
 .meta dd { margin: var(--space-2) 0 0; font-size: var(--text-body); }
 @media (max-width: 800px) { .meta { grid-template-columns: 1fr 1fr; } }

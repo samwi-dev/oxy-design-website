@@ -3,10 +3,11 @@
 // H2, gallery figures placed by `after`; full-slot images break out edge to
 // edge between paper sheets. Shared by case studies and journal posts.
 import FrameFull from './FrameFull.astro';
+import FrameVideo from './FrameVideo.astro';
 import FrameInline from './FrameInline.astro';
 import { t, type Lang } from '../lib/i18n';
 import { splitSections } from '../lib/works';
-type G = { slot: 'full' | 'inline-m' | 'inline-s'; src?: string | null; alt: string; focus: string; fit: 'cover' | 'contain'; caption?: string | null; after: number };
+type G = { slot: 'full' | 'inline-m' | 'inline-s'; src?: string | null; video?: string | null; alt: string; focus: string; fit: 'cover' | 'contain'; caption?: string | null; after: number };
 export interface Props {
   lang: Lang;
   html: string;
@@ -45,7 +46,9 @@ if (!chunks.length || chunks[0].kind !== 'paper') chunks.unshift({ kind: 'paper'
 ---
   <div class="case-body">
     {chunks.map((c, ci) =>
-      c.kind === 'full' ? (
+      c.kind === 'full' && c.g.video ? (
+        <FrameVideo base={c.g.video} poster={c.g.src!} alt={c.g.alt} caption={c.g.caption} />
+      ) : c.kind === 'full' ? (
         <FrameFull image={c.g} shade={!!c.g.caption}>
           {c.g.caption && <div><span class="chip"><span class="lbl xs">{c.g.caption}</span></span></div>}
         </FrameFull>

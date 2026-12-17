@@ -29,11 +29,18 @@
 - 案例頁 hero 用作品的 `hero` 欄位（選填，同滿版規則）；留空維持素色框，保留給動畫。
 - 裁切（例如滿版 16:7、直式 1:1.14）請在 master 就裁好；建置只縮放不裁切（og:image 除外）。
 
-## 影片規格（尚未使用，先定規則）
+## 影片規格
 
-- **Hero loop**：1920×1080，24–30 fps，6–15 秒，無音軌；H.264 MP4 ＋ WebM 各一，2–4 Mbps（約 3–5 MB）。
-- **手機版**：1280×720 或 1080×1350，≤ 2 MB。
-- 超過 30 秒：改用 Cloudflare Stream。
-- 標籤：`<video autoplay muted loop playsinline preload="metadata" poster="…webp">`，poster 用 WebP（照滿版圖規格）。
-- 存放：R2，網址填在 Keystatic 欄位。
+- **圖庫影片**（案例頁滿版版位）：`slot: full` 加 `video: /media/<slug>/<名稱>-v1`，`src` 放 WebP 封面（poster）。原比例完整顯示、不裁切。
+- **檔案**：`<名稱>-v1-768.{mp4,webm}`（桌機，≤ 5 MB）、`<名稱>-v1-720.{mp4,webm}`（≤ 800px 視窗，≤ 2 MB）。H.264／VP9、無音軌、不放大來源。
+- **存放**：私有 R2 bucket `oxy-media`（正式與預覽共用），由 Worker 的 `/media/*` 提供（只接受 GET／HEAD，支援 Range）。快取一年，換影片要換檔名（`-v2`）。
+- **上傳**：
+  ```bash
+  ffmpeg -i in.mp4 -an -vf scale=1344:768,format=yuv420p -c:v libx264 -preset slow -crf 23 -movflags +faststart name-v1-768.mp4
+  ffmpeg -i in.mp4 -an -vf scale=1344:768,format=yuv420p -c:v libvpx-vp9 -crf 33 -b:v 0 name-v1-768.webm
+  npx wrangler r2 object put oxy-media/<slug>/name-v1-768.mp4 --file name-v1-768.mp4 --content-type video/mp4 --remote
+  ```
+  手機版把 `scale` 改成 `1260:720`。本機 `npm run preview` 測試時，把 `--remote` 換成 `--local`。
+- 行為：`autoplay muted loop playsinline preload="metadata"`，接近視窗才載入；系統設「減少動態」時不自動播放，改顯示控制列。
+- **案例頁 hero 影片**：`hero.video`，檔案 `<名稱>-v1-desktop.{mp4,webm}`（≤ 5 MB）與 `-mobile`（≤ 2 MB，≤ 800px 或直立視窗用）。`hero.src`／`src_mobile` 放影片首幀（載入中、減少動態、自動播放被擋時顯示）。產品要完整入鏡時，不要靠 cover 裁切：把 16:9 畫面整格放進較高的畫布（桌機 1920×1200、手機 1080×2400），上下延伸背景。頁面一開就載入並自動播放。超過 30 秒改用 Cloudflare Stream。
 - 畫面內不放銷售字眼（價格、促銷、購買按鈕等）。

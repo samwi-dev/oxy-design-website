@@ -11,6 +11,7 @@
 //   DB                    D1 database "inquiries"
 //   UPLOADS               R2 bucket for attachments (private); optional: without it
 //                         only images and PDFs survive, as email attachments
+//   MEDIA                 R2 bucket "oxy-media" (private), served at /media/*
 //   INQUIRY_RATE_LIMIT    Workers Rate Limiting binding (5 POSTs / 60 s per IP)
 //   TURNSTILE_SECRET_KEY  required (test key in .dev.vars.example)
 //   FILE_LINK_SECRET      HMAC key for /api/files download links (AI, EPS, SVG,
@@ -25,12 +26,14 @@ import { handle } from '@astrojs/cloudflare/handler';
 import { UPLOAD, ATTACH_EXTS, allowedName, extOf } from '../src/lib/uploads';
 import { MIME, LINK_TTL, magicOk, safeName, serveFile, signedFileUrl } from './files';
 import { withSecurityHeaders } from './headers';
+import { serveMedia } from './media';
 import { purgeExpired } from './retention';
 
 interface Env {
   ASSETS: Fetcher;
   DB: D1Database;
   UPLOADS?: R2Bucket;
+  MEDIA?: R2Bucket;
   INQUIRY_RATE_LIMIT?: RateLimit;
   FILE_LINK_SECRET?: string;
   TURNSTILE_SECRET_KEY?: string;
@@ -236,6 +239,7 @@ async function route(request: Request, env: Env, ctx: ExecutionContext): Promise
     return handleInquiry(request, env, ctx);
   }
   if (pathname.startsWith('/api/files/')) return serveFile(request, url, env.UPLOADS, env.FILE_LINK_SECRET);
+  if (pathname.startsWith('/media/')) return serveMedia(request, pathname, env.MEDIA);
   // Keystatic admin + API (on-demand Astro routes, GitHub mode only).
   // Keystatic admin + API (Astro on-demand routes). Only in GitHub mode: local
   // mode needs a filesystem, so without the GitHub App the admin is a 404.
