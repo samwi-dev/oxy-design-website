@@ -36,92 +36,92 @@ gallery:
     fit: cover
     caption: '[ Fig. 02 ] Waterproof TPU, wide structured opening — built to stand open on its own.'
     after: 0
-  - slot: half
-    src: /images/works/gear-tub/design-studio-poster.webp
-    video: /media/gear-tub/design-studio-v1
-    alt: Designers comparing materials around a GEAR TUB prototype in the studio
-    focus: 50% 50%
-    fit: cover
-    caption: '[ Fig. 03 ] Materials compared by hand in the studio before the design is locked.'
-    after: 0
-  - slot: half
-    src: /images/works/gear-tub/in-use-poster.webp
-    video: /media/gear-tub/in-use-v1
-    alt: GEAR TUB in use at the beach, coast, campsite and snow
-    focus: 50% 50%
-    fit: cover
-    caption: '[ Fig. 04 ] Beach changing mat, gear hauler, campsite storage — one tub, every trip.'
-    after: 0
   - slot: full
     src: /images/works/gear-tub/snow.webp
     alt: Gear Tub packed with paddles and gear on snow beside a pickup truck carrying kayaks on its rack
     focus: 50% 75%
     fit: cover
-    caption: '[ Fig. 05 ] Shoreline, car, home'
+    caption: '[ Fig. 03 ] Shoreline, car, home'
     after: 1
   - slot: inline-s
     src: /images/works/gear-tub/packed-clear.webp
     alt: See-through rendering of the tote packed full with paddling gear, a helmet and a PFD
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 06 ] One load'
+    caption: '[ Fig. 04 ] One load'
     after: 2
   - slot: inline-s
     src: /images/works/gear-tub/load-flatlay.webp
     alt: Flat lay of what goes inside, a spray skirt, hood, gloves, socks, cap, towel, dry bag, cag, helmet and PFD
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 07 ] What goes in'
+    caption: '[ Fig. 05 ] What goes in'
+    after: 2
+  - slot: full
+    src: /images/works/gear-tub/design-studio-poster.webp
+    video: /media/gear-tub/design-studio-v1
+    alt: Designers comparing materials around a GEAR TUB prototype in the studio
+    focus: 50% 50%
+    fit: cover
+    caption: '[ Fig. 06 ] Materials compared by hand in the studio before the design is locked.'
     after: 2
   - slot: inline-s
     src: /images/works/gear-tub/front.webp
     alt: Front view of the Gear Tub standing on its own, a rectangular black body with the Gearlab Outdoors label
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 08 ] Front'
+    caption: '[ Fig. 07 ] Front'
     after: 3
   - slot: inline-s
     src: /images/works/gear-tub/side.webp
     alt: Side view of the Gear Tub, a narrow upright body with the strap folded over the top
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 09 ] Side'
+    caption: '[ Fig. 08 ] Side'
     after: 3
   - slot: inline-m
     src: /images/works/gear-tub/opening.webp
     alt: Looking down into the Gear Tub on grass, the oval opening held wide with gear packed inside
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 10 ] The opening stays open'
+    caption: '[ Fig. 09 ] The opening stays open'
     after: 4
   - slot: inline-m
     src: /images/works/gear-tub/buckle.webp
     alt: Close-up of the rim with the white buckle strap and the carry strap attachments
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 11 ] Top buckle'
+    caption: '[ Fig. 10 ] Top buckle'
     after: 5
   - slot: inline-m
     src: /images/works/gear-tub/open-closed.webp
     alt: Two top-down views of a packed Gear Tub, one open and one with the buckle strap fastened across the top
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 12 ] Open and buckled'
+    caption: '[ Fig. 11 ] Open and buckled'
     after: 5
   - slot: inline-m
     src: /images/works/gear-tub/pocket.webp
     alt: Interior sleeve pocket holding sunscreen, a phone and sunglasses
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 13 ] Interior sleeve pocket'
+    caption: '[ Fig. 12 ] Interior sleeve pocket'
     after: 6
   - slot: full
     src: /images/works/gear-tub/shore-carry.webp
     alt: Two paddlers on a rocky shore, one carrying the Gear Tub over the shoulder and one by hand, paddles sticking out of the top
     focus: 25% 50%
     fit: cover
-    caption: '[ Fig. 14 ] By hand or over the shoulder'
+    caption: '[ Fig. 13 ] By hand or over the shoulder'
     after: 7
+  - slot: full
+    src: /images/works/gear-tub/in-use-poster.webp
+    video: /media/gear-tub/in-use-v1
+    alt: GEAR TUB in use at the beach, coast, campsite and snow
+    focus: 50% 50%
+    fit: cover
+    caption: '[ Fig. 14 ] Beach changing mat, gear hauler, campsite storage — one tub, every trip.'
+    after: 8
   - slot: full
     src: /images/works/gear-tub/change-zone.webp
     alt: A surfer in a wetsuit standing inside the Gear Tub on a boardwalk by the beach, surfboards behind

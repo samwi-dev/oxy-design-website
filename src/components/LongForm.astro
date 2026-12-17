@@ -1,14 +1,13 @@
 ---
 // Editorial long-form on the paper reading sheet: Markdown body split at each
 // H2, gallery figures placed by `after`; full-slot images break out edge to
-// edge between paper sheets; consecutive half-slot videos sit side by side.
-// Shared by case studies and journal posts.
+// edge between paper sheets. Shared by case studies and journal posts.
 import FrameFull from './FrameFull.astro';
 import FrameVideo from './FrameVideo.astro';
 import FrameInline from './FrameInline.astro';
 import { t, type Lang } from '../lib/i18n';
 import { splitSections } from '../lib/works';
-type G = { slot: 'full' | 'half' | 'inline-m' | 'inline-s'; src?: string | null; video?: string | null; alt: string; focus: string; fit: 'cover' | 'contain'; caption?: string | null; after: number };
+type G = { slot: 'full' | 'inline-m' | 'inline-s'; src?: string | null; video?: string | null; alt: string; focus: string; fit: 'cover' | 'contain'; caption?: string | null; after: number };
 export interface Props {
   lang: Lang;
   html: string;
@@ -23,7 +22,7 @@ const headings = Astro.props.headings.filter((h) => h.depth === 2);
 // Build the reading sequence: paper chunks of text + explanatory figures,
 // broken by full-bleed showcase frames. Two consecutive inline-s = a pair.
 type Item = { html: string } | { fig: G } | { pair: [G, G] };
-type Chunk = { kind: 'paper'; items: Item[] } | { kind: 'full'; g: G } | { kind: 'duo'; gs: G[] };
+type Chunk = { kind: 'paper'; items: Item[] } | { kind: 'full'; g: G };
 const chunks: Chunk[] = [];
 const paper = () => {
   const last = chunks.at(-1);
@@ -39,11 +38,6 @@ sections.forEach((html, i) => {
   for (let k = 0; k < figs.length; k++) {
     const g = figs[k];
     if (g.slot === 'full') chunks.push({ kind: 'full', g });
-    else if (g.slot === 'half' && g.video) {
-      const last = chunks.at(-1);
-      if (last?.kind === 'duo') last.gs.push(g);
-      else chunks.push({ kind: 'duo', gs: [g] });
-    }
     else if (g.slot === 'inline-s' && figs[k + 1]?.slot === 'inline-s') paper().push({ pair: [g, figs[++k]] });
     else paper().push({ fig: g });
   }
@@ -52,11 +46,7 @@ if (!chunks.length || chunks[0].kind !== 'paper') chunks.unshift({ kind: 'paper'
 ---
   <div class="case-body">
     {chunks.map((c, ci) =>
-      c.kind === 'duo' ? (
-        <div class="video-duo">
-          {c.gs.map((g) => <FrameVideo base={g.video!} poster={g.src!} alt={g.alt} caption={g.caption} />)}
-        </div>
-      ) : c.kind === 'full' && c.g.video ? (
+      c.kind === 'full' && c.g.video ? (
         <FrameVideo base={c.g.video} poster={c.g.src!} alt={c.g.alt} caption={c.g.caption} />
       ) : c.kind === 'full' ? (
         <FrameFull image={c.g} shade={!!c.g.caption}>
@@ -94,7 +84,3 @@ if (!chunks.length || chunks[0].kind !== 'paper') chunks.unshift({ kind: 'paper'
     )}
   </div>
 
-<style>
-  .video-duo { display: grid; column-gap: var(--space-3); }
-  @media (min-width: 900px) { .video-duo { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-</style>
