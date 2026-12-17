@@ -22,7 +22,7 @@ const focusField = (label: string) =>
 const img = (label: string, dir: string) =>
   fields.image({ label, directory: `public/images/${dir}`, publicPath: `/images/${dir}/` });
 
-const coverFields = (dir: string, label = '封面 Cover（frame-full）') =>
+const coverFields = <T extends Record<string, ReturnType<typeof fields.checkbox>>>(dir: string, label = '封面 Cover（frame-full）', extra = {} as T) =>
   fields.object(
     {
       src: img('圖片 Image（橫式，寬 ≥ 2560，見 docs/media-specs.md）', dir),
@@ -30,6 +30,7 @@ const coverFields = (dir: string, label = '封面 Cover（frame-full）') =>
       alt: fields.text({ label: '替代文字 Alt text' }),
       focus: focusField('焦點 Focus'),
       focus_mobile: fields.text({ label: '手機焦點 Mobile focus（選填）', description: FOCUS_HINT }),
+      ...extra,
     },
     { label },
   );
@@ -48,6 +49,7 @@ const galleryField = (dir: string) =>
         defaultValue: 'inline-m',
       }),
       src: img('圖片 Image', dir),
+      video: fields.text({ label: '影片 Video（選填，只限 full）', description: '/media/… 路徑，不含 -768.mp4 等結尾；上面的圖片當封面。見 docs/media-specs.md' }),
       alt: fields.text({ label: '替代文字 Alt text' }),
       focus: focusField('焦點 Focus'),
       fit: fields.select({
@@ -99,7 +101,7 @@ const work = (lang: Lang) =>
       }),
       featured: fields.checkbox({ label: '精選 Featured（首頁與作品頁滿版展示）' }),
       cover: coverFields('works'),
-      hero: coverFields('works', '案例頁主視覺 Case hero（選填；不影響列表縮圖）'),
+      hero: coverFields('works', '案例頁主視覺 Case hero（選填；不影響列表縮圖）', { pale: fields.checkbox({ label: '淺色照片 Pale photo（標題加陰影）' }) }),
       gallery: galleryField('works'),
       glb: fields.file({
         label: '3D 模型 3D model（選填，CLO 3D 匯出 .glb）',

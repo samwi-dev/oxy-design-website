@@ -320,7 +320,33 @@ function initMagnetic() {
 let gen = 0;
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+// ---- Gallery videos (FrameVideo): load near the viewport, pause off it -----
+function initVideos() {
+  const size = matchMedia('(max-width: 800px)').matches ? 720 : 768;
+  const still = reduced(); // reduced motion: poster + native controls, no autoplay
+  const near = new IntersectionObserver((entries) => entries.forEach((e) => {
+    const v = e.target as HTMLVideoElement;
+    if (!e.isIntersecting) return v.pause();
+    if (!v.childElementCount) {
+      v.muted = true;
+      v.autoplay = !still;
+      v.controls = still;
+      v.poster = v.dataset.poster!;
+      for (const type of ['webm', 'mp4']) {
+        const src = document.createElement('source');
+        src.src = `${v.dataset.video}-${size}.${type}`;
+        src.type = `video/${type}`;
+        v.append(src);
+      }
+      v.load();
+    }
+    if (!still) v.play().catch(() => {}); // blocked (e.g. low power mode): the poster stays
+  }), { rootMargin: '50% 0px' });
+  document.querySelectorAll('video[data-video]').forEach((v) => near.observe(v));
+}
+
 document.addEventListener('astro:page-load', () => {
+  initVideos();
   const g = ++gen;
   tick();
   document.querySelectorAll<HTMLFormElement>('[data-inquiry-form]').forEach(initForm);

@@ -25,6 +25,7 @@ const gallery = z
     z.object({
       slot: z.enum(['full', 'inline-m', 'inline-s']).default('inline-m'),
       src: z.string().optional().nullable(),
+      video: z.string().optional().nullable(), // /media/... base path; src is then the poster
       alt: z.string().default(''),
       focus,
       fit: z.enum(['cover', 'contain']).default('cover'),
@@ -50,7 +51,8 @@ const works = defineCollection({
     services: z.array(z.enum(SERVICE_VALUES)).default([]), // list lives in src/content/settings/services.json
     featured: z.boolean().default(false),
     cover: image.optional(),
-    hero: image.optional(), // case page title photo; cover stays the thumbnail / og:image
+    // case page title photo; cover stays the thumbnail / og:image. pale: light photo, shadow the title.
+    hero: image.extend({ pale: z.boolean().default(false) }).optional(),
     gallery,
     // Optional 3D model (CLO 3D export, .glb) shown with <model-viewer> on the case study.
     glb: z.string().nullable().optional(),

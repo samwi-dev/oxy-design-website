@@ -17,8 +17,10 @@ cover:
   focus_mobile: 50% 55%
 hero:
   src: /images/works/deck-pod-mini/hero.webp
-  alt: 雙手把綠色水瓶放進木棧板上的 Deck Pod Mini，旁邊是抽水幫浦、手套、GPS 與太陽眼鏡
-  focus: 45% 45%
+  src_mobile: /images/works/deck-pod-mini/hero-mobile.webp
+  pale: true
+  alt: Deck Pod Mini 落入清水的瞬間，扁平黑色包身周圍激起皇冠狀水花，固定帶旁帶著氣泡，背景為淺白色
+  focus: 50% 50%
 gallery:
   - slot: inline-m
     src: /images/works/deck-pod-mini/three-quarter.webp
@@ -42,74 +44,83 @@ gallery:
     caption: '[ Fig. 03 ] 1.5 L 容量，1 cm 高'
     after: 1
   - slot: full
-    src: /images/works/deck-pod-mini/loadout.webp
-    alt: Deck Pod Mini 平放，旁邊是排水幫浦、能量棒、GPS、太陽眼鏡、鐵盒、手套與水壺
+    src: /images/works/deck-pod-mini/loadout-poster.webp
+    video: /media/deck-pod-mini/loadout-v1
+    alt: 俯視畫面：Deck Pod Mini 先落在白底上，排水幫浦、GPS、能量棒、太陽眼鏡、鐵盒、手套與水壺依序落到四周
     focus: 50% 50%
     fit: cover
     caption: '[ Fig. 04 ] 裝備一覽'
     after: 1
+  - slot: full
+    src: /images/works/deck-pod-mini/dock-bottle.webp
+    alt: 雙手把綠色水瓶放進木棧板上的 Deck Pod Mini，旁邊是抽水幫浦、手套、GPS 與太陽眼鏡
+    focus: 45% 45%
+    fit: cover
+    caption: '[ Fig. 05 ] 水瓶放進中央膠囊'
+    after: 2
   - slot: inline-m
     src: /images/works/deck-pod-mini/packed-flatlay.webp
     alt: Deck Pod Mini 平放，旁邊是測試時裝入的物品：三條能量棒、GPS、水壺、太陽眼鏡、鐵盒與一雙手套
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 05 ] 測試裝載'
+    caption: '[ Fig. 06 ] 測試裝載'
     after: 2
   - slot: inline-s
     src: /images/works/deck-pod-mini/gps-pocket.webp
     alt: 手持 GPS 以繩繫在中央膠囊旁的固定點上
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 06 ] 繫繩 GPS'
+    caption: '[ Fig. 07 ] 繫繩 GPS'
     after: 2
   - slot: inline-s
     src: /images/works/deck-pod-mini/bilge-pump.webp
     alt: 中央膠囊收著排水幫浦（bilge pump）的 Deck Pod Mini
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 07 ] 膠囊收納排水幫浦'
+    caption: '[ Fig. 08 ] 膠囊收納排水幫浦'
     after: 2
   - slot: full
     src: /images/works/deck-pod-mini/deckhand-fastening.webp
     alt: 雙手把 Deckhand 扣具扣上湖水綠獨木舟的甲板繩
     focus: 55% 55%
     fit: cover
-    caption: '[ Fig. 08 ] Deckhand 扣上甲板繩'
+    caption: '[ Fig. 09 ] Deckhand 扣上甲板繩'
     after: 3
   - slot: inline-s
     src: /images/works/deck-pod-mini/front-flat.webp
     alt: 平放的 Deck Pod Mini 正面，可見中央膠囊束帶與兩側網袋
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 09 ] 正面'
+    caption: '[ Fig. 10 ] 正面'
     after: 4
   - slot: inline-s
     src: /images/works/deck-pod-mini/back-flat.webp
     alt: 平放的 Deck Pod Mini 背面，X-Pac 面板、網布窗與 Gearlab 標誌
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 10 ] 背面'
+    caption: '[ Fig. 11 ] 背面'
     after: 4
   - slot: inline-m
     src: /images/works/deck-pod-mini/xpac-mesh.webp
     alt: X-Pac 布料邊緣與標籤的特寫，下方是快乾彈性網布
     focus: 50% 30%
     fit: cover
-    caption: '[ Fig. 11 ] X-Pac 與快乾網布'
+    caption: '[ Fig. 12 ] X-Pac 與快乾網布'
     after: 4
   - slot: full
-    src: /images/works/deck-pod-mini/deck-closeup.webp
-    alt: 獨木舟甲板上的 Deck Pod Mini 特寫，膠囊插著水壺，固定點扣著鉤環
+    src: /images/works/deck-pod-mini/deck-closeup-poster.webp
+    video: /media/deck-pod-mini/deck-closeup-v1
+    alt: 水滴打在獨木舟甲板的 Deck Pod Mini 上，中央膠囊插著水壺，固定點扣著鉤環
     focus: 50% 55%
     fit: cover
-    caption: '[ Fig. 12 ] 固定點實際使用'
+    caption: '[ Fig. 13 ] 固定點實際使用'
     after: 5
   - slot: inline-m
     src: /images/works/deck-pod-mini/hidden-handle.webp
     alt: 包身底面提把的特寫
     focus: 50% 20%
     fit: cover
-    caption: '[ Fig. 13 ] 隱藏式提把'
+    caption: '[ Fig. 14 ] 隱藏式提把'
     after: 6
 ---
 
