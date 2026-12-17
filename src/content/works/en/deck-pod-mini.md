@@ -20,7 +20,11 @@ hero:
   src_mobile: /images/works/deck-pod-mini/hero-mobile.webp
   pale: true
   alt: Deck Pod Mini caught dropping into clear water, a crown of splash rising around the flat black bag and air bubbles trailing from its straps, on a pale white backdrop
-  focus: 50% 50%
+  focus: 50% 80%
+  focus_mobile: 50% 50%
+  video: /media/deck-pod-mini/hero-v2
+  poster: /images/works/deck-pod-mini/hero-poster.webp
+  poster_mobile: /images/works/deck-pod-mini/hero-poster-mobile.webp
 gallery:
   - slot: inline-m
     src: /images/works/deck-pod-mini/three-quarter.webp

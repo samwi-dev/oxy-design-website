@@ -322,6 +322,17 @@ const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // ---- Gallery videos (FrameVideo): load near the viewport, pause off it -----
 function initVideos() {
+  // Hero: autoplays from markup; after a ClientRouter swap `muted` must be set
+  // again. If the browser refuses (iOS low power mode), fall back to the still.
+  document.querySelectorAll<HTMLVideoElement>('video[data-hero-video]').forEach((v) => {
+    if (reduced()) return;
+    v.muted = true;
+    v.play().catch((e) => {
+      if (e.name !== 'NotAllowedError') return;
+      v.parentElement!.querySelectorAll('source[data-poster]').forEach((s) => s.remove());
+      v.remove();
+    });
+  });
   const size = matchMedia('(max-width: 800px)').matches ? 720 : 768;
   const still = reduced(); // reduced motion: poster + native controls, no autoplay
   const near = new IntersectionObserver((entries) => entries.forEach((e) => {

@@ -42,5 +42,5 @@
   ```
   手機版把 `scale` 改成 `1260:720`。本機 `npm run preview` 測試時，把 `--remote` 換成 `--local`。
 - 行為：`autoplay muted loop playsinline preload="metadata"`，接近視窗才載入；系統設「減少動態」時不自動播放，改顯示控制列。
-- **Hero loop**（尚未使用）：1920×1080，6–15 秒，無音軌，2–4 Mbps；超過 30 秒改用 Cloudflare Stream。
+- **案例頁 hero 影片**：`hero.video`（同上路徑規則，`-768`／`-720`），`hero.src` 是不播放時的靜圖（減少動態、自動播放被擋），`poster`／`poster_mobile` 是影片首幀。頁面一開就載入並自動播放。手機版可用直式（寬 720）。超過 30 秒改用 Cloudflare Stream。
 - 畫面內不放銷售字眼（價格、促銷、購買按鈕等）。

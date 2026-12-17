@@ -2,7 +2,7 @@
 // Showcase slot: 100% x 100svh, edge to edge, no radius. Focus from content.
 // No image: renders a plain dark block holding the overlay (if any), or nothing.
 export interface Props {
-  image?: { src?: string | null; src_mobile?: string | null; alt?: string; focus?: string; focus_mobile?: string | null } | null;
+  image?: { src?: string | null; src_mobile?: string | null; alt?: string; focus?: string; focus_mobile?: string | null; video?: string | null; poster?: string | null; poster_mobile?: string | null } | null;
   eager?: boolean;
   shade?: boolean;
   class?: string;
@@ -12,14 +12,30 @@ const { image, eager = false, shade = false, class: cls = '' } = Astro.props;
 const r = image?.src ? responsive(image.src, FULL) : null;
 const rm = image?.src_mobile ? responsive(image.src_mobile, FULL) : null;
 const hasOverlay = Astro.slots.has('default');
+// Hero video, drawn over the still. Every video source and first-frame poster is
+// gated on motion being allowed, so reduced motion gets the still and no download.
+const video = image?.video;
+const MOTION = '(prefers-reduced-motion: no-preference)';
+const NARROW = '(max-width: 800px)';
+const poster = video && image?.poster ? responsive(image.poster, FULL) : null;
+const posterM = video && image?.poster_mobile ? responsive(image.poster_mobile, FULL) : null;
 const style = image?.src ? `--focus:${image.focus || '50% 50%'};${image.focus_mobile ? `--focus-m:${image.focus_mobile};` : ''}` : undefined;
 ---
 {image?.src ? (
   <figure class:list={['frame-full', { shade }, cls]} style={style} data-reveal={cls.includes('reveal-frame') ? '' : undefined}>
     <picture>
+      {posterM && <source data-poster media={`${MOTION} and ${NARROW}`} srcset={posterM.srcset ?? posterM.src} sizes={fullSizes(posterM)} width={posterM.width} height={posterM.height} />}
+      {poster && <source data-poster media={MOTION} srcset={poster.srcset ?? poster.src} sizes={fullSizes(poster)} width={poster.width} height={poster.height} />}
       {rm && <source media="(max-width: 800px)" srcset={rm.srcset ?? rm.src} sizes={fullSizes(rm)} width={rm.width} height={rm.height} />}
       <img src={r!.src} srcset={r!.srcset} sizes={r!.srcset ? fullSizes(r!) : undefined} width={r!.width} height={r!.height} alt={image.alt ?? ''} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} decoding="async" />
     </picture>
+    {video && (
+      <video data-hero-video autoplay muted loop playsinline preload="auto" aria-hidden="true">
+        {[[720, NARROW], [768, null]].flatMap(([size, narrow]) => ['webm', 'mp4'].map((type) => (
+          <source src={`${video}-${size}.${type}`} type={`video/${type}`} media={narrow ? `${MOTION} and ${narrow}` : MOTION} />
+        )))}
+      </video>
+    )}
     {hasOverlay && <div class="overlay"><slot /></div>}
   </figure>
 ) : hasOverlay ? (
