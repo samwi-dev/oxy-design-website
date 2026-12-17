@@ -6,13 +6,14 @@
 // Turnstile: script + iframe from challenges.cloudflare.com.
 // <model-viewer> (case pages with a .glb): Draco / Basis decoders from
 // www.gstatic.com (script + wasm, run in blob: workers).
+// Cloudflare Web Analytics: beacon.min.js, reporting to cloudflareinsights.com.
 const SITE_CSP = [
   "default-src 'self'",
-  "script-src 'self' https://challenges.cloudflare.com https://www.gstatic.com 'wasm-unsafe-eval'",
+  "script-src 'self' https://challenges.cloudflare.com https://www.gstatic.com https://static.cloudflareinsights.com 'wasm-unsafe-eval'",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self'",
-  "connect-src 'self' https://www.gstatic.com",
+  "connect-src 'self' https://www.gstatic.com https://cloudflareinsights.com",
   "frame-src https://challenges.cloudflare.com",
   "worker-src 'self' blob:",
   "media-src 'self'",

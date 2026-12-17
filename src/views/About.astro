@@ -8,7 +8,7 @@ export interface Props { lang: Lang }
 const { lang } = Astro.props;
 const p = await getPage(lang, 'about');
 ---
-<Base lang={lang} title={p.title ?? t(lang, 'studio')} description={p.intro} image={p.hero?.src ?? undefined}>
+<Base lang={lang} title={p.title ?? t(lang, 'studio')} description={[p.intro, p.paragraphs?.[0]].filter(Boolean).join(lang === 'zh' ? '' : ' ')} image={p.hero?.src ?? undefined}>
   <div class="wrap page-head">
     <p class="lbl brk">{t(lang, 'studio')}</p>
     <h1 data-split>{p.title}</h1>
@@ -31,7 +31,7 @@ const p = await getPage(lang, 'about');
       <div>
         <p class="lbl brk">{t(lang, 'contact')}</p>
         <h2><a class="link" href={`mailto:${p.email}`}>{p.email}</a></h2>
-        <p class="lbl" style="margin-top:var(--space-3);white-space:pre-line">{p.address}</p>
+        {p.address && <p class="lbl" style="margin-top:var(--space-3);white-space:pre-line">{p.address}</p>}
         {SITE.social.map((s) => <p class="lbl" style="margin-top:var(--space-3)"><a class="link" href={s.url} rel="me noopener noreferrer" target="_blank">{s.label} @{s.url.split('/').filter(Boolean).pop()}</a></p>)}
       </div>
       <a class="btn accent" href={href(lang, '/inquiry/')} data-inquiry>{t(lang, 'startInquiry')}<span class="ar">→</span></a>

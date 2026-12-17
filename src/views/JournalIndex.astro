@@ -8,7 +8,7 @@ const { lang } = Astro.props;
 const posts = await getPosts(lang);
 const [latest] = posts;
 ---
-<Base lang={lang} title={t(lang, 'journal')} description={lang === 'zh' ? 'Oxy design 的工作筆記' : 'Notes from the Oxy design studio'}>
+<Base lang={lang} title={t(lang, 'journal')} description={lang === 'zh' ? '誌：Oxy design 台北產品設計工作室的筆記與田野紀錄，關於背包、軟件與隨身用品的設計。' : 'Journal: notes and field records from Oxy design, a product design studio for bags and everyday carry in Taipei.'}>
   <div class="wrap page-head">
     <p class="lbl brk">{t(lang, 'journal')} · {posts.length} {t(lang, 'posts')}</p>
     <h1 data-split>{lang === 'zh' ? '工作室的筆記與田野紀錄。' : 'Notes and field records from the studio.'}</h1>
@@ -25,6 +25,7 @@ const [latest] = posts;
     </FrameFull>
   )}
   <div class="wrap">
+    {!latest && <p style="color:var(--color-fg-2);padding-bottom:var(--space-9)">{lang === 'zh' ? '目前還沒有文章。' : 'No posts yet.'}</p>}
     <ol class="journal-list">
       {posts.map((p) => (
         <li>

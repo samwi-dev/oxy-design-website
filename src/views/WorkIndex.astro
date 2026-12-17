@@ -12,7 +12,7 @@ const cats = CATEGORIES.map((c) => c.value).filter((v) => works.some((w) => w.da
 // any category or service filter shows the works as a list.
 const brands = await getBrandGroups(lang);
 ---
-<Base lang={lang} title={t(lang, 'work')} description={lang === 'zh' ? 'Oxy design 作品集' : 'Work by Oxy design'}>
+<Base lang={lang} title={t(lang, 'work')} description={lang === 'zh' ? 'Oxy design 作品集：台北產品設計工作室設計、開發與量產的背包、戶外裝備與配件。' : 'Work by Oxy design: bags, outdoor gear and accessories designed, developed and produced by a product design studio in Taipei.'}>
   <div class="wrap page-head">
     <p class="lbl brk">{t(lang, 'work')} · {works.length} {t(lang, 'projects')}</p>
     <h1 data-split>{lang === 'zh' ? '設計、開發、量產的紀錄。' : 'Designed, developed, produced.'}</h1>

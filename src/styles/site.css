@@ -56,6 +56,7 @@ h1 { font-weight: var(--weight-h1); letter-spacing: var(--tracking-display); }
 .btn.accent { background: var(--color-accent); color: var(--color-on-accent); }
 .btn.accent:hover { background: var(--color-fg); color: var(--color-bg); }
 .btn.solid { background: var(--color-bg-2); backdrop-filter: none; }
+.btn.solid:hover { background: var(--color-fg); }
 .btn[disabled] { cursor: progress; animation: pulse var(--dur-pulse) ease-in-out infinite; }
 @keyframes pulse { 50% { opacity: .55; } }
 
@@ -403,7 +404,7 @@ time[data-taipei] { font-family: var(--font-mono); font-variant-numeric: tabular
 @keyframes reveal-rise { from { opacity: 0; translate: 0 1.5rem; } }
 @keyframes frame-in { from { opacity: 0; scale: 1.05; } }
 @supports (animation-timeline: view()) {
-  :is(.statement, .selected-head, .band, .meta, .sheet, .archive li, .journal-list li, .model, .prevnext):not([data-reveal]) {
+  :is(.statement, .selected-head, .band, .meta, .sheet:not(.legal), .archive li, .journal-list li, .model, .prevnext):not([data-reveal]) {
     animation: reveal-fade linear backwards;
     animation-timeline: view();
     animation-range: entry 0% entry 70%;
@@ -412,7 +413,7 @@ time[data-taipei] { font-family: var(--font-mono); font-variant-numeric: tabular
   figure.frame-full { overflow: clip; }
   .frame-full:not([data-reveal]) img { animation: reveal-fade linear backwards; animation-timeline: view(); animation-range: entry 0% cover 35%; }
   @media (prefers-reduced-motion: no-preference) {
-    :is(.statement, .selected-head, .band, .meta, .sheet, .archive li, .journal-list li, .model, .prevnext):not([data-reveal]) { animation-name: reveal-rise; }
+    :is(.statement, .selected-head, .band, .meta, .sheet:not(.legal), .archive li, .journal-list li, .model, .prevnext):not([data-reveal]) { animation-name: reveal-rise; }
     .frame-full:not([data-reveal]) img { animation-name: frame-in; }
   }
 }
@@ -686,3 +687,17 @@ body:has(.hero) .footer-base { margin-top: var(--space-5); }
   body:has(.hero) .footer-cta { padding-bottom: var(--space-3); }
   body:has(.hero) .footer-base { margin-top: var(--space-3); }
 }
+
+/* ---- Accessibility ---------------------------------------------------- */
+.skip { position: fixed; inset-block-start: var(--frame-inset); inset-inline-start: var(--frame-inset); z-index: calc(var(--z-modal) + 1); padding: var(--space-3) var(--space-4); border-radius: var(--radius); background: var(--color-fg); color: var(--color-bg); font-size: var(--text-body); }
+.skip:not(:focus) { clip-path: inset(50%); inline-size: 1px; block-size: 1px; padding: 0; overflow: hidden; }
+main:focus { outline: none; }
+/* Small text links and controls: an invisible overlay makes the hit area at
+   least 24px each way without changing the layout. */
+:is(.pill a, .footer a, .toggle, a.lbl, .lbl a, .brand-page-head p a, .consent a, .inq-head .tools a, .chips label) { position: relative; }
+:is(.pill a, .footer a, .toggle, a.lbl, .lbl a, .brand-page-head p a, .consent a, .inq-head .tools a, .chips label)::after { content: ""; position: absolute; inset: min(0px, calc(50% - 12px)); }
+.files .pick { padding-block: 5px; margin-block: -1px; }
+.fld input:focus-visible, .fld textarea:focus-visible { outline: 2px solid var(--color-link); outline-offset: 3px; }
+/* Captions on photos: AA even over a white photo. */
+.chip.photo-cap { background: rgb(30 30 28 / .72); }
+.chip.photo-cap .lbl { color: rgb(244 242 232 / .9); }

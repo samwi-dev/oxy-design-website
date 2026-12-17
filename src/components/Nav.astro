@@ -1,9 +1,11 @@
 ---
 import LangSwitch from './LangSwitch.astro';
 import { t, href, type Lang } from '../lib/i18n';
+import { getPosts } from '../lib/works';
 export interface Props { lang: Lang; tagline?: string }
 const { lang, tagline } = Astro.props;
 const path = Astro.url.pathname;
+const hasPosts = (await getPosts(lang)).length > 0;
 const cur = (p: string) => (path.startsWith(href(lang, p)) ? 'page' : undefined);
 ---
 <header class="nav">
@@ -14,7 +16,7 @@ const cur = (p: string) => (path.startsWith(href(lang, p)) ? 'page' : undefined)
   <nav class="pill nav-mid" aria-label={lang === 'zh' ? '主選單' : 'Main'}>
     <a href={href(lang, '/work/')} aria-current={cur('/work/')}>{t(lang, 'work')}</a>
     <a href={href(lang, '/about/')} aria-current={cur('/about/')}>{t(lang, 'studio')}</a>
-    <a href={href(lang, '/journal/')} aria-current={cur('/journal/')}>{t(lang, 'journal')}</a>
+    {hasPosts && <a href={href(lang, '/journal/')} aria-current={cur('/journal/')}>{t(lang, 'journal')}</a>}
   </nav>
   <div class="nav-right">
     <div class="pill nav-inq">
@@ -28,7 +30,7 @@ const cur = (p: string) => (path.startsWith(href(lang, p)) ? 'page' : undefined)
   <div class="menu-sheet" id="menu-sheet" data-surface="dark">
     <a href={href(lang, '/work/')}>{t(lang, 'work')}</a>
     <a href={href(lang, '/about/')}>{t(lang, 'studio')}</a>
-    <a href={href(lang, '/journal/')}>{t(lang, 'journal')}</a>
+    {hasPosts && <a href={href(lang, '/journal/')}>{t(lang, 'journal')}</a>}
     <a href={href(lang, '/inquiry/')} data-inquiry>{t(lang, 'inquiry')}</a>
     <span class="lbl">{t(lang, 'taipei')} <time data-taipei>--:--</time></span>
   </div>

@@ -1,8 +1,10 @@
 ---
 import { t, href, type Lang } from '../lib/i18n';
 import { SITE } from '../lib/site';
+import { getPosts } from '../lib/works';
 export interface Props { lang: Lang; cta?: boolean }
 const { lang, cta = false } = Astro.props;
+const hasPosts = (await getPosts(lang)).length > 0;
 ---
 <footer class="footer" data-surface="dark">
   <div class="wrap">
@@ -25,7 +27,7 @@ const { lang, cta = false } = Astro.props;
         <ul>
           <li><a href={href(lang, '/work/')}>{t(lang, 'work')}</a></li>
           <li><a href={href(lang, '/about/')}>{t(lang, 'studio')}</a></li>
-          <li><a href={href(lang, '/journal/')}>{t(lang, 'journal')}</a></li>
+          {hasPosts && <li><a href={href(lang, '/journal/')}>{t(lang, 'journal')}</a></li>}
           <li><a href={href(lang, '/inquiry/')} data-inquiry>{t(lang, 'inquiry')}</a></li>
         </ul>
       </div>

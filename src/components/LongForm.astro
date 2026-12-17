@@ -50,7 +50,7 @@ if (!chunks.length || chunks[0].kind !== 'paper') chunks.unshift({ kind: 'paper'
         <FrameVideo base={c.g.video} poster={c.g.src!} alt={c.g.alt} caption={c.g.caption} />
       ) : c.kind === 'full' ? (
         <FrameFull image={c.g} shade={!!c.g.caption}>
-          {c.g.caption && <div><span class="chip"><span class="lbl xs">{c.g.caption}</span></span></div>}
+          {c.g.caption && <div><span class="chip photo-cap"><span class="lbl xs">{c.g.caption}</span></span></div>}
         </FrameFull>
       ) : (
         <section class="sheet" data-surface="paper">

@@ -6,7 +6,7 @@ import { SITE } from '../lib/site';
 export interface Props { lang: Lang }
 const { lang } = Astro.props;
 ---
-<Base lang={lang} title={t(lang, 'inquiry')} modal={false} description={lang === 'zh' ? '與 Oxy design 聯絡' : 'Contact Oxy design'}>
+<Base lang={lang} title={t(lang, 'inquiry')} modal={false} description={lang === 'zh' ? '與 Oxy design 聯絡：產品設計、品牌、OEM / ODM 或媒體邀約，告訴我們你想做什麼。' : 'Contact Oxy design about product design, brand, OEM / ODM or press. Tell us what you want to make.'}>
   <div class="wrap page-head">
     <a class="lbl" href={href(lang, '/')} style="text-decoration:none">← {t(lang, 'back')}</a>
   </div>

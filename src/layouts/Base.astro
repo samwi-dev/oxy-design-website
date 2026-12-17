@@ -8,6 +8,8 @@ import Footer from '../components/Footer.astro';
 import InquiryModal from '../components/InquiryModal.astro';
 import { switchPath, type Lang } from '../lib/i18n';
 import { ogImage } from '../lib/img';
+import { metaDescription } from '../lib/meta';
+import { SITE } from '../lib/site';
 
 export interface Props {
   lang: Lang;
@@ -18,10 +20,22 @@ export interface Props {
   footerCta?: boolean;
   image?: string;
 }
-const { lang, title, description = '', tagline, modal = true, image, footerCta = false } = Astro.props;
+const { lang, title, description: rawDescription = '', tagline, modal = true, image, footerCta = false } = Astro.props;
+const description = metaDescription(rawDescription, lang);
+// Share card: the cover's 1200x630 JPG, else a product photo that has one.
+const shareImage = [image, '/images/works/deck-pod-mini/kayak-topdown.webp'].map((s) => s && ogImage(s)).find((s) => s?.endsWith('-og.jpg'));
 const path = Astro.url.pathname;
 const site = Astro.site!;
 const fullTitle = title.includes('Oxy') ? title : `${title} · Oxy design`;
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Oxy Design LTD',
+  alternateName: '氧氣設計有限公司',
+  url: site.href,
+  email: SITE.email,
+  sameAs: SITE.social.map((s) => s.url),
+};
 ---
 <!doctype html>
 <html lang={lang === 'zh' ? 'zh-TW' : 'en'}>
@@ -36,7 +50,13 @@ const fullTitle = title.includes('Oxy') ? title : `${title} · Oxy design`;
     <link rel="alternate" hreflang="x-default" href={new URL(switchPath(path, 'en'), site)} />
     <meta property="og:title" content={fullTitle} />
     {description && <meta property="og:description" content={description} />}
-    {image && <meta property="og:image" content={new URL(ogImage(image), site)} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={new URL(path, site)} />
+    {shareImage && <meta property="og:image" content={new URL(shareImage, site)} />}
+    {shareImage && <meta property="og:image:width" content="1200" />}
+    {shareImage && <meta property="og:image:height" content="630" />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(organization)} />
     <meta property="og:locale" content={lang === 'zh' ? 'zh_TW' : 'en_US'} />
     <meta name="theme-color" content="#f6f4ec" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -45,8 +65,9 @@ const fullTitle = title.includes('Oxy') ? title : `${title} · Oxy design`;
     <ClientRouter />
   </head>
   <body>
+    <a class="skip" href="#main">{lang === 'zh' ? '跳到主要內容' : 'Skip to content'}</a>
     <Nav lang={lang} tagline={tagline} />
-    <main id="main">
+    <main id="main" tabindex="-1">
       <slot />
     </main>
     <Footer lang={lang} cta={footerCta} />
