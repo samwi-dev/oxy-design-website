@@ -10,6 +10,16 @@ const { lang } = Astro.props;
 const page = await getPage(lang, 'home');
 const featured = (await getWorks(lang)).filter((w) => w.data.featured);
 const n = featured.length;
+// Hero film (bag, fabric, buckle, zipper close-ups), used until the home page
+// has its own hero photo. R2 holds <video>-{desktop,mobile}.{webm,mp4}; the
+// posters are its first frame. New cut: upload it as -v2.
+const HERO_FILM = {
+  src: '/images/home/hero-poster-v1.webp',
+  src_mobile: '/images/home/hero-poster-mobile-v1.webp',
+  video: '/media/home/hero-v1',
+  alt: lang === 'zh' ? '桌上的黑色 Gear Tub 防水提袋' : 'A black Gear Tub waterproof tote standing on a wooden table',
+};
+const hero = page.hero?.src ? page.hero : HERO_FILM;
 // Cards that play a video instead of the cover (this list only). `base` is a
 // /media/... path (R2 holds <base>-{768,720}.{webm,mp4}; 720 is the portrait cut
 // for <= 800px). focus: [open, open mobile, collapsed, collapsed mobile].
@@ -30,7 +40,7 @@ const stripStyle = (w: (typeof featured)[number]) => {
 ---
 <Base lang={lang} title="Oxy design" description={page.statement_body} tagline={page.tagline} footerCta image={page.hero?.src ?? undefined}>
   {(
-    <FrameFull image={page.hero} eager shade class="hero">
+    <FrameFull image={hero} eager shade class={hero === HERO_FILM ? 'hero film' : 'hero'}>
       <div class="hero-row">
         <h1 class="display hero-lines">{page.headline.split('\n').map((l, i) => <span style={`--i:${i}`}><span>{l}</span></span>)}</h1>
         <span class="lbl scroll-cue">{t(lang, 'scroll')} ↓</span>
