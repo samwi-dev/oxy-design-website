@@ -71,7 +71,7 @@ gallery:
     fit: cover
     caption: '[ Fig. 07 ] 大尺寸高對比錶盤'
     after: 4
-  - slot: full
+  - slot: inline-m
     src: /images/works/decknavi/deck-lines.webp
     alt: 濕漉漉的獨木舟甲板，DeckNavi 壓在黑色甲板繩下，羅盤指向西方，船身布滿水珠
     focus: 50% 60%

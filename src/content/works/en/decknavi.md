@@ -71,7 +71,7 @@ gallery:
     fit: cover
     caption: '[ Fig. 07 ] Large, high-contrast dial'
     after: 4
-  - slot: full
+  - slot: inline-m
     src: /images/works/decknavi/deck-lines.webp
     alt: Wet kayak deck with DeckNavi held under the black deck lines, the compass reading west, water droplets on the hull
     focus: 50% 60%
