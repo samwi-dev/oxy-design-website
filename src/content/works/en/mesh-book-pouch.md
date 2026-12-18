@@ -1,7 +1,7 @@
 ---
 title: 2027 ikigai Set & Mesh Book Pouch
 summary: A year of writing in one set. The 2027 ikigai planner, two bullet journals and a letter set share one colour spectrum, and a see-through mesh book pouch with two layers and a leather pull cord carries them through the day.
-order: 7
+order: 8
 year: 2027
 category: accessories
 client: ORLO

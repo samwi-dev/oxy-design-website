@@ -1,7 +1,7 @@
 ---
 title: Rainstopper Plus+ 魔鬼氈臂章款
 summary: 擁有簡約經典款防雨油箱包的所有功能，並在包蓋加上可黏貼魔鬼氈的絨面。車隊與軍事單位成員可以把識別章貼在包上，雷射切割的 MOLLE 插槽也能接上你現有的戰術包袋配件。
-order: 12
+order: 13
 year: 2024
 category: bags
 client: Uphill Brigade

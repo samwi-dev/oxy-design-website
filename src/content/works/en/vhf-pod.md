@@ -1,7 +1,7 @@
 ---
 title: Gearlab VHF Pod
 summary: A waterproof protective case for handheld VHF radios, walkie-talkies and compact GPS devices. A clear TPU front, a matte black back, a roll-top closure and an antenna-friendly shape keep the device protected, visible and within reach on the water.
-order: 13
+order: 7
 year: 2026
 category: outdoor-gear
 client: Gearlab Outdoors
