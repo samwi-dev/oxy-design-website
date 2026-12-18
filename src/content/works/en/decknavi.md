@@ -37,46 +37,39 @@ gallery:
     caption: '[ Fig. 02 ] On the water'
     after: 1
   - slot: inline-m
-    src: /images/works/decknavi/top-down.webp
-    alt: DeckNavi seen from directly above on white, the teardrop base centred with the compass, a strap with a buckle running out to each side
-    focus: 50% 50%
-    fit: cover
-    caption: '[ Fig. 03 ] Top view'
-    after: 1
-  - slot: inline-m
     src: /images/works/decknavi/mount.webp
     alt: A hand clipping the DeckNavi buckle onto the deck line of an orange kayak, the compass already sitting on the deck
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 04 ] Clips to the deck lines'
+    caption: '[ Fig. 03 ] Clips to the deck lines'
     after: 2
   - slot: inline-m
     src: /images/works/decknavi/placement.webp
     alt: Line drawing of a kayak deck from above showing DeckNavi in three different positions along the deck
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 05 ] Position along the deck'
+    caption: '[ Fig. 04 ] Position along the deck'
     after: 3
   - slot: full
     src: /images/works/decknavi/detail-front.webp
     alt: Close-up of the DeckNavi dome compass and black teardrop base on white, the webbing strap with its buckle and woven label running off to the left
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 06 ] Strap, buckle and dial up close'
+    caption: '[ Fig. 05 ] Strap, buckle and dial up close'
     after: 3
   - slot: inline-m
     src: /images/works/decknavi/dial.webp
     alt: Close-up of the domed compass with large white bearings on a black dial, the white heading line on the base below
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 07 ] Large, high-contrast dial'
+    caption: '[ Fig. 06 ] Large, high-contrast dial'
     after: 4
   - slot: inline-m
     src: /images/works/decknavi/deck-lines.webp
     alt: Wet kayak deck with DeckNavi held under the black deck lines, the compass reading west, water droplets on the hull
     focus: 50% 60%
     fit: cover
-    caption: '[ Fig. 08 ] Salt, spray and sun'
+    caption: '[ Fig. 07 ] Salt, spray and sun'
     after: 5
 ---
 
