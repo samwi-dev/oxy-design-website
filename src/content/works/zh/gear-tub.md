@@ -18,7 +18,7 @@ cover:
 hero:
   src: /images/works/gear-tub/hero-v1-poster.webp
   src_mobile: /images/works/gear-tub/hero-v1-poster-mobile.webp
-  alt: Gear Tub 攝影棚短片：Gearlab Outdoors 標籤、縫線與扣帶特寫，鏡頭拉遠後呈現白背景上的整只托特包
+  alt: Gear Tub 攝影棚短片，Gearlab Outdoors 標籤、縫線與扣帶特寫，鏡頭拉遠後呈現白背景上的整只托特包
   focus: 50% 50%
   video: /media/gear-tub/hero-v1
 gallery:

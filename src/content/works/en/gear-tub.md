@@ -18,7 +18,7 @@ cover:
 hero:
   src: /images/works/gear-tub/hero-v1-poster.webp
   src_mobile: /images/works/gear-tub/hero-v1-poster-mobile.webp
-  alt: Studio film of the black Gear Tub: close-ups of the Gearlab Outdoors label, stitching and buckle strap, then the camera pulls back to the whole tote on a white seamless
+  alt: Studio film of the black Gear Tub, close-ups of the Gearlab Outdoors label, stitching and buckle strap, then the camera pulls back to the whole tote on a white seamless
   focus: 50% 50%
   video: /media/gear-tub/hero-v1
 gallery:
