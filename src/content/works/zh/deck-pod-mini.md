@@ -21,10 +21,9 @@ cover:
 hero:
   src: /images/works/deck-pod-mini/hero.webp
   src_mobile: /images/works/deck-pod-mini/hero-mobile.webp
-  pale: true
-  alt: Deck Pod Mini 在淺灰攝影棚背景中翻轉，帶出近拍、正面、側面與背面；扁平黑色甲板包，四條固定帶
+  alt: Deck Pod Mini 攝影棚短片：X-Pac 織紋特寫、手指扣上中央束帶、雙手托起包身，最後包體懸浮在鏡頭前
   focus: 50% 50%
-  video: /media/deck-pod-mini/hero-turn-v1
+  video: /media/deck-pod-mini/hero-v2
 gallery:
   - slot: inline-m
     src: /images/works/deck-pod-mini/three-quarter.webp
