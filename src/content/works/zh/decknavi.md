@@ -16,11 +16,11 @@ cover:
   focus: 50% 70%
   focus_mobile: 50% 55%
 hero:
-  src: /images/works/decknavi/hero.webp
-  src_mobile: /images/works/decknavi/hero-mobile.webp
-  alt: DeckNavi 指北針放在木桌的海圖上，一手拉著固定帶，旁邊是划船手套與防水袋
-  focus: 50% 100%
-  focus_mobile: 50% 100%
+  src: /images/works/decknavi/hero-v1-poster.webp
+  src_mobile: /images/works/decknavi/hero-v1-poster-mobile.webp
+  alt: DeckNavi 指北針在黑色亮面上的黑白短片，先是圓頂與織帶特寫，鏡頭拉遠後呈現整個指北針與底座
+  focus: 50% 50%
+  video: /media/decknavi/hero-v1
 gallery:
   - slot: inline-m
     src: /images/works/decknavi/front.webp
@@ -64,12 +64,20 @@ gallery:
     fit: cover
     caption: '[ Fig. 06 ] 大尺寸高對比錶盤'
     after: 4
+  - slot: full
+    src: /images/works/decknavi/in-use-poster.webp
+    video: /media/decknavi/in-use-v1
+    alt: 黃昏時分的海上獨木舟船頭，DeckNavi 指北針固定在濕潤的甲板上，鏡頭向後拉開，望向夕陽下的海面
+    focus: 50% 50%
+    fit: cover
+    caption: '[ Fig. 07 ] 夕陽下的海上'
+    after: 4
   - slot: inline-m
     src: /images/works/decknavi/deck-lines.webp
     alt: 濕漉漉的獨木舟甲板，DeckNavi 壓在黑色甲板繩下，羅盤指向西方，船身布滿水珠
     focus: 50% 60%
     fit: cover
-    caption: '[ Fig. 07 ] 海水、浪花與日曬'
+    caption: '[ Fig. 08 ] 海水、浪花與日曬'
     after: 5
 ---
 
