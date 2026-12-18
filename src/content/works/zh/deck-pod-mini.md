@@ -20,7 +20,7 @@ cover:
   focus_mobile: 50% 55%
 hero:
   src: /images/works/deck-pod-mini/hero.webp
-  src_mobile: /images/works/deck-pod-mini/hero-mobile.webp
+  src_mobile: /images/works/deck-pod-mini/hero-v4-poster.webp
   alt: Deck Pod Mini 攝影棚短片：X-Pac 織紋特寫、手指扣上中央束帶、雙手托起包身，最後包體懸浮在鏡頭前
   focus: 50% 50%
   video: /media/deck-pod-mini/hero-v2
