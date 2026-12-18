@@ -16,10 +16,11 @@ cover:
   focus: 40% 60%
   focus_mobile: 50% 60%
 hero:
-  src: /images/works/gear-tub/hero.webp
-  alt: A hand reaching into the Gear Tub packed with a helmet, gloves and a dry bag on a wet gravel car park, a car with its tailgate open behind
-  focus: 50% 65%
-  focus_mobile: 50% 50%
+  src: /images/works/gear-tub/hero-v1-poster.webp
+  src_mobile: /images/works/gear-tub/hero-v1-poster-mobile.webp
+  alt: Studio film of the black Gear Tub: close-ups of the Gearlab Outdoors label, stitching and buckle strap, then the camera pulls back to the whole tote on a white seamless
+  focus: 50% 50%
+  video: /media/gear-tub/hero-v1
 gallery:
   - slot: inline-m
     src: /images/works/gear-tub/three-quarter.webp

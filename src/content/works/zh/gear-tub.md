@@ -16,10 +16,11 @@ cover:
   focus: 40% 60%
   focus_mobile: 50% 60%
 hero:
-  src: /images/works/gear-tub/hero.webp
-  alt: 濕碎石停車場上，一隻手伸進裝著頭盔、手套和防水袋的 Gear Tub，後方汽車尾門敞開
-  focus: 50% 65%
-  focus_mobile: 50% 50%
+  src: /images/works/gear-tub/hero-v1-poster.webp
+  src_mobile: /images/works/gear-tub/hero-v1-poster-mobile.webp
+  alt: Gear Tub 攝影棚短片：Gearlab Outdoors 標籤、縫線與扣帶特寫，鏡頭拉遠後呈現白背景上的整只托特包
+  focus: 50% 50%
+  video: /media/gear-tub/hero-v1
 gallery:
   - slot: inline-m
     src: /images/works/gear-tub/three-quarter.webp
