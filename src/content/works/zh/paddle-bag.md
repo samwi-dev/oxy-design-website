@@ -16,10 +16,11 @@ cover:
   focus: 50% 50%
   focus_mobile: 50% 50%
 hero:
-  src: /images/works/paddle-bag/hero.webp
-  alt: 車庫水泥地上，雙手拉上直放的黑色 Paddle Bag 拉鍊，旁邊是涼鞋與防水袋
-  focus: 50% 60%
-  focus_mobile: 49% 50%
+  src: /images/works/paddle-bag/hero-v1-poster.webp
+  src_mobile: /images/works/paddle-bag/hero-v1-poster-mobile.webp
+  alt: Paddle Bag 的黑白影片：銀色圖樣、拉鍊與標籤的特寫，敞開的袋內可見碳纖維槳桿，最後拉遠到整個袋子躺在亮黑檯面上
+  focus: 50% 50%
+  video: /media/paddle-bag/hero-v1
 gallery:
   - slot: inline-m
     src: /images/works/paddle-bag/front.webp
