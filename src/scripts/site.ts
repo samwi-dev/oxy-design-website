@@ -346,7 +346,7 @@ function initVideos() {
       if (still && inButton) return;
       for (const type of ['webm', 'mp4']) {
         const src = document.createElement('source');
-        src.src = `${v.dataset.video}-${size}.${type}`;
+        src.src = `${(size === 720 && v.dataset.videoMobile) || v.dataset.video}-${size}.${type}`;
         src.type = `video/${type}`;
         v.append(src);
       }

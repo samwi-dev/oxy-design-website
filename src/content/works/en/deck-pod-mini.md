@@ -20,7 +20,7 @@ cover:
   focus_mobile: 50% 55%
 hero:
   src: /images/works/deck-pod-mini/hero.webp
-  src_mobile: /images/works/deck-pod-mini/hero-mobile.webp
+  src_mobile: /images/works/deck-pod-mini/hero-v4-poster.webp
   alt: Deck Pod Mini (Deck Ray), close-ups of the X-Pac weave, a hand clipping the centre strap, and two hands lifting the bag on a grey studio table before it floats in front of the camera
   focus: 50% 50%
   video: /media/deck-pod-mini/hero-v2

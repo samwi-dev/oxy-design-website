@@ -13,12 +13,13 @@ const n = featured.length;
 // Cards that play a video instead of the cover (this list only). `base` is a
 // /media/... path (R2 holds <base>-{768,720}.{webm,mp4}; 720 is the portrait cut
 // for <= 800px). focus: [open, open mobile, collapsed, collapsed mobile].
-const STRIP_VIDEO: Record<string, { base: string; poster: string; posterMobile: string; focus: string[] }> = {
+const STRIP_VIDEO: Record<string, { base: string; baseMobile?: string; poster: string; posterMobile: string; focus: string[] }> = {
   'deck-pod-mini': {
     base: '/media/deck-pod-mini/home-hero-v3',
     poster: '/images/works/deck-pod-mini/home-hero-v3-poster.webp',
-    posterMobile: '/images/works/deck-pod-mini/home-hero-v3-poster-mobile.webp',
-    focus: ['50% 55%', '50% 50%', '50% 55%', '50% 48%'],
+    baseMobile: '/media/deck-pod-mini/home-hero-v4', // true portrait crop of the 4K master (720x1280)
+    posterMobile: '/images/works/deck-pod-mini/home-hero-v4-poster-mobile.webp',
+    focus: ['50% 55%', '50% 50%', '50% 55%', '50% 50%'],
   },
 };
 const stripStyle = (w: (typeof featured)[number]) => {
@@ -73,7 +74,7 @@ const stripStyle = (w: (typeof featured)[number]) => {
       <article class="case-strip" id={`w-${slugOf(w)}`}>
         <figure class="frame-full case-strip-fig reveal-frame" data-reveal style={stripStyle(w)}>
           <button type="button" class="strip-btn" data-strip aria-expanded="false" aria-label={lang === 'zh' ? `${w.data.title}：展開完整圖片` : `${w.data.title}: show full image`}>
-            {STRIP_VIDEO[slugOf(w)] ? ((v) => <video data-video={v.base} data-poster={v.poster} data-poster-mobile={v.posterMobile} muted loop playsinline preload="metadata" aria-hidden="true" />)(STRIP_VIDEO[slugOf(w)]) : <picture>
+            {STRIP_VIDEO[slugOf(w)] ? ((v) => <video data-video={v.base} data-video-mobile={v.baseMobile} data-poster={v.poster} data-poster-mobile={v.posterMobile} muted loop playsinline preload="metadata" aria-hidden="true" />)(STRIP_VIDEO[slugOf(w)]) : <picture>
               {w.data.cover.src_mobile && ((m) => <source media="(max-width: 800px)" srcset={m.srcset ?? m.src} sizes={fullSizes(m)} width={m.width} height={m.height} />)(responsive(w.data.cover.src_mobile, FULL))}
               {((r) => <img src={r.src} srcset={r.srcset} sizes={r.srcset ? fullSizes(r) : undefined} width={r.width} height={r.height} alt={w.data.cover!.alt ?? ''} loading="lazy" decoding="async" />)(responsive(w.data.cover.src, FULL))}
             </picture>}
