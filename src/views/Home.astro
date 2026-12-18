@@ -8,8 +8,10 @@ import { responsive, fullSizes, FULL } from '../lib/img';
 export interface Props { lang: Lang }
 const { lang } = Astro.props;
 const page = await getPage(lang, 'home');
-const featured = (await getWorks(lang)).filter((w) => w.data.featured);
+const all = await getWorks(lang);
+const featured = all.filter((w) => w.data.featured);
 const n = featured.length;
+const total = all.length; // case numbers are the real `order`, so the denominator is all works
 // Cards that play a video instead of the cover (this list only). `base` is a
 // /media/... path (R2 holds <base>-{768,720}.{webm,mp4}; 720 is the portrait cut
 // for <= 800px). focus: [open, open mobile, collapsed, collapsed mobile].
@@ -65,7 +67,7 @@ const stripStyle = (w: (typeof featured)[number]) => {
       </div>
       <ol class="index-list" data-index>
         {featured.map((w, i) => (
-          <li style={`--i:${i}`}><a href={href(lang, `/work/${slugOf(w)}/`)}><span class="lbl">{pad(i + 1)}</span><span class="ix-t">{w.data.title}<span class="ix-ar" aria-hidden="true">→</span></span><span class="lbl ix-m">{[w.data.year, catLabel(w.data.category, lang)].filter(Boolean).join(" · ")}</span></a></li>
+          <li style={`--i:${i}`}><a href={href(lang, `/work/${slugOf(w)}/`)}><span class="lbl">{pad(w.data.order)}</span><span class="ix-t">{w.data.title}<span class="ix-ar" aria-hidden="true">→</span></span><span class="lbl ix-m">{[w.data.year, catLabel(w.data.category, lang)].filter(Boolean).join(" · ")}</span></a></li>
         ))}
       </ol>
     </div>
@@ -82,7 +84,7 @@ const stripStyle = (w: (typeof featured)[number]) => {
           </button>
           <div class="panel-caption strip-caption" data-panel>
             <div class="chip">
-              <span class="lbl xs">[ {pad(i + 1)}<span class="of-n"> / {pad(n)}</span>{[w.data.year, catLabel(w.data.category, lang)].filter(Boolean).map((x) => ` · ${x}`)} ]</span>
+              <span class="lbl xs">[ {pad(w.data.order)}<span class="of-n"> / {pad(total)}</span>{[w.data.year, catLabel(w.data.category, lang)].filter(Boolean).map((x) => ` · ${x}`)} ]</span>
               <h3>{w.data.title}</h3>
             </div>
             <a class="btn accent" href={href(lang, `/work/${slugOf(w)}/`)}>{t(lang, 'viewCase')}<span class="ar">→</span></a>
@@ -93,7 +95,7 @@ const stripStyle = (w: (typeof featured)[number]) => {
       <FrameFull image={w.data.cover} shade class="reveal-frame on-light">
         <div class="panel-caption" data-panel id={`w-${slugOf(w)}`}>
           <div class="chip">
-            <span class="lbl xs">[ {[`${pad(i + 1)} / ${pad(n)}`, w.data.year, catLabel(w.data.category, lang)].filter(Boolean).join(" · ")} ]</span>
+            <span class="lbl xs">[ {[`${pad(w.data.order)} / ${pad(total)}`, w.data.year, catLabel(w.data.category, lang)].filter(Boolean).join(" · ")} ]</span>
             <h3>{w.data.title}</h3>
           </div>
           <a class="btn accent" href={href(lang, `/work/${slugOf(w)}/`)}>{t(lang, 'viewCase')}<span class="ar">→</span></a>

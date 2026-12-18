@@ -1,7 +1,7 @@
 ---
 title: Airy Tote
 summary: 一只素面帆布托特包，長肩背提把，只印一行安靜的字：born on the ground & live in the air。輕到可以天天背，也大到裝得下手帳、書袋與一整天的東西。
-order: 8
+order: 9
 year:
 category: bags
 client: ORLO

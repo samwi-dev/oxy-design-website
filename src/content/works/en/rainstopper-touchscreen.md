@@ -1,7 +1,7 @@
 ---
 title: Rainstopper Touchscreen
 summary: The rainproof magnetic tank bag with a fully enclosed touchscreen phone pocket on top. It works like a phone mount for navigation, scrolling and typing, damps vibration, and keeps the phone dry on long highway rides; off the bike it is a cross-body sling bag.
-order: 11
+order: 12
 year: 2024
 category: bags
 client: Uphill Brigade

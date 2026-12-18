@@ -1,7 +1,7 @@
 ---
 title: moonquake 帆布書袋
 summary: 一只為手帳而做的扁平帆布書袋，以圓釦與繩圈扣合。手帳和相關的小物收在一起，隨身帶著，隨處都能寫。
-order: 9
+order: 10
 year:
 category: bags
 client: ORLO

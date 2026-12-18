@@ -1,7 +1,7 @@
 ---
 title: Gearlab VHF Pod
 summary: 專為手持 VHF 無線電、對講機與小型 GPS 設計的防水保護套。透明 TPU 正面、霧黑背面、捲頂封口與避讓天線的造型，讓通訊裝置在水上受到保護、看得見、伸手就拿得到。
-order: 13
+order: 7
 year: 2026
 category: outdoor-gear
 client: Gearlab Outdoors

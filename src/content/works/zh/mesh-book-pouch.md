@@ -1,7 +1,7 @@
 ---
 title: 2027 ikigai 手帳組與網紗拉鍊書袋
 summary: 一整年的書寫，收在同一組裡。2027 ikigai 手帳本、兩本子彈筆記本與書信套組共用同一道光譜色，再由一只雙層、附皮革拉繩的透明網紗書袋，陪它們走過每一天。
-order: 7
+order: 8
 year: 2027
 category: accessories
 client: ORLO

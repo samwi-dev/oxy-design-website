@@ -1,7 +1,7 @@
 ---
 title: Rainstopper 手機觸控導航款
 summary: 包蓋上多了一個密閉式手機觸控口袋的防雨磁吸油箱包。像手機支架一樣可以導航、多指觸控與打字，還能抗震減震，長途與快速道路騎乘時手機也不怕淋雨；下了車，就是一只斜肩包。
-order: 11
+order: 12
 year: 2024
 category: bags
 client: Uphill Brigade
