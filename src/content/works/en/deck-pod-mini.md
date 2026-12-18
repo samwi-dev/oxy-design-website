@@ -21,10 +21,9 @@ cover:
 hero:
   src: /images/works/deck-pod-mini/hero.webp
   src_mobile: /images/works/deck-pod-mini/hero-mobile.webp
-  pale: true
-  alt: Deck Pod Mini, a flat black kayak deck bag with four strap arms, turning on a light grey studio background and shown close up and from the front, side and back
+  alt: Deck Pod Mini (Deck Ray), close-ups of the X-Pac weave, a hand clipping the centre strap, and two hands lifting the bag on a grey studio table before it floats in front of the camera
   focus: 50% 50%
-  video: /media/deck-pod-mini/hero-turn-v1
+  video: /media/deck-pod-mini/hero-v2
 gallery:
   - slot: inline-m
     src: /images/works/deck-pod-mini/three-quarter.webp
