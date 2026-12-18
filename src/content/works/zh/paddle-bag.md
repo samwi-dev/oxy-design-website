@@ -57,32 +57,39 @@ gallery:
     caption: '[ Fig. 05 ] 全長拉鍊'
     after: 3
   - slot: inline-m
+    src: /images/works/paddle-bag/open-top.webp
+    alt: 俯視全長拉鍊拉開的 Paddle Bag，可見灰色襯墊內裡與一支槳，背帶垂向圓弧端
+    focus: 50% 50%
+    fit: cover
+    caption: '[ Fig. 06 ] 從頭到尾打開'
+    after: 3
+  - slot: inline-m
     src: /images/works/paddle-bag/pocket.webp
     alt: 槳袋一端的前口袋拉鍊，旁邊放著兩片白色 ProTek 槳尖護片、螺絲與六角扳手
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 06 ] 前口袋'
+    caption: '[ Fig. 07 ] 前口袋'
     after: 4
   - slot: inline-m
     src: /images/works/paddle-bag/buckles.webp
     alt: 槳袋中段，手提把、肩背帶與兩個套在袋身織帶環上的側扣
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 07 ] 外掛扣具'
+    caption: '[ Fig. 08 ] 外掛扣具'
     after: 5
   - slot: inline-m
     src: /images/works/paddle-bag/length.webp
     alt: 槳袋拉鍊端向後反折，由織帶與梯形扣固定，把袋身縮短
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 08 ] 可調長度'
+    caption: '[ Fig. 09 ] 可調長度'
     after: 6
   - slot: inline-m
     src: /images/works/paddle-bag/tip-shell.webp
     alt: 槳袋圓弧末端的特寫，印有銀色圖樣，內部是硬質 EVA 護殼的位置
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 09 ] EVA 槳尖護殼'
+    caption: '[ Fig. 10 ] EVA 槳尖護殼'
     after: 7
 ---
 

@@ -57,32 +57,39 @@ gallery:
     caption: '[ Fig. 05 ] Full-length zip'
     after: 3
   - slot: inline-m
+    src: /images/works/paddle-bag/open-top.webp
+    alt: Paddle Bag seen from above with the long zip open, the grey padded lining and a paddle inside, the strap trailing off the rounded end
+    focus: 50% 50%
+    fit: cover
+    caption: '[ Fig. 06 ] Opened end to end'
+    after: 3
+  - slot: inline-m
     src: /images/works/paddle-bag/pocket.webp
     alt: Bag end with the front pocket zip, two white ProTek paddle tips, screws and a hex key laid out beside it
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 06 ] Front pocket'
+    caption: '[ Fig. 07 ] Front pocket'
     after: 4
   - slot: inline-m
     src: /images/works/paddle-bag/buckles.webp
     alt: Middle of the bag with the carry handle, the sling and two side-release buckles on webbing loops around the tube
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 07 ] Attachment buckles'
+    caption: '[ Fig. 08 ] Attachment buckles'
     after: 5
   - slot: inline-m
     src: /images/works/paddle-bag/length.webp
     alt: Zip end of the bag folded back, a strap and ladder buckle holding the fold to shorten the bag
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 08 ] Adjustable length'
+    caption: '[ Fig. 09 ] Adjustable length'
     after: 6
   - slot: inline-m
     src: /images/works/paddle-bag/tip-shell.webp
     alt: Close-up of the rounded bag end with the silver graphic, where the hard EVA shell sits inside
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 09 ] EVA tip shell'
+    caption: '[ Fig. 10 ] EVA tip shell'
     after: 7
 ---
 
