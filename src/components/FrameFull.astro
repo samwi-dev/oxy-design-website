@@ -19,21 +19,12 @@ const hasOverlay = Astro.slots.has('default');
 const video = image?.video;
 const narrow = video ? ['(max-width: 800px)', '(max-aspect-ratio: 1/1)'] : ['(max-width: 800px)'];
 const MOTION = '(prefers-reduced-motion: no-preference)';
-// TEST (PR "CASE 01 hero 4K tiers"): videos listed here get 1080p / 4K desktop
-// tiers instead of the 720p desktop file. Remove this map and the ?hero= block in
-// initVideos (scripts/site.ts) to go back.
-const TIERS: Record<string, string> = { '/media/deck-pod-mini/hero-v2': '/media/deck-pod-mini/hero-v3' };
-const tier = video ? TIERS[video] : undefined;
-const MOBILE = narrow.map((q) => `${MOTION} and ${q}`).join(', ');
-const K4 = `${MOTION} and (min-width: 1920px), ${MOTION} and (min-width: 1280px) and (min-resolution: 2dppx)`;
+// Desktop file override (1080p, downscaled from the 4K master); default is <video>-desktop.
+const DESKTOP: Record<string, string> = { '/media/deck-pod-mini/hero-v2': '/media/deck-pod-mini/hero-v3-1080' };
+const desktop = video ? DESKTOP[video] ?? `${video}-desktop` : '';
 const videoSources = [
-  ...['webm', 'mp4'].map((type) => ({ type, src: `${video}-mobile.${type}`, media: MOBILE })),
-  ...(tier
-    ? ['webm', 'mp4'].flatMap((type) => [
-        { type, src: `${tier}-4k.${type}`, media: K4 },
-        { type, src: `${tier}-1080.${type}`, media: MOTION },
-      ])
-    : ['webm', 'mp4'].map((type) => ({ type, src: `${video}-desktop.${type}`, media: MOTION }))),
+  ...['webm', 'mp4'].map((type) => ({ type, src: `${video}-mobile.${type}`, media: narrow.map((q) => `${MOTION} and ${q}`).join(', ') })),
+  ...['webm', 'mp4'].map((type) => ({ type, src: `${desktop}.${type}`, media: MOTION })),
 ];
 const style = image?.src ? `--focus:${image.focus || '50% 50%'};${image.focus_mobile ? `--focus-m:${image.focus_mobile};` : ''}` : undefined;
 ---
@@ -44,7 +35,7 @@ const style = image?.src ? `--focus:${image.focus || '50% 50%'};${image.focus_mo
       <img src={r!.src} srcset={r!.srcset} sizes={r!.srcset ? fullSizes(r!) : undefined} width={r!.width} height={r!.height} alt={image.alt ?? ''} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} decoding="async" />
     </picture>
     {video && (
-      <video data-hero-video autoplay muted loop playsinline preload="auto" aria-hidden="true" data-tier={tier} data-v2={video}>
+      <video data-hero-video autoplay muted loop playsinline preload="auto" aria-hidden="true">
         {videoSources.map((v) => <source src={v.src} type={`video/${v.type}`} media={v.media} />)}
       </video>
     )}
