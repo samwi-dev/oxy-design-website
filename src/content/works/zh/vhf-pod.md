@@ -2,6 +2,7 @@
 title: Gearlab VHF Pod
 summary: 專為手持 VHF 無線電、對講機與小型 GPS 設計的防水保護套。透明 TPU 正面、霧黑背面、捲頂封口與避讓天線的造型，讓通訊裝置在水上受到保護、看得見、伸手就拿得到。
 order: 13
+year: 2026
 category: outdoor-gear
 client: Gearlab Outdoors
 cover:
@@ -10,13 +11,6 @@ cover:
   alt: 一位穿著救生衣的獨木舟玩家在湖上划紅色獨木舟，肩帶上夾著裝有手持無線電的透明保護套
   focus: 60% 50%
   focus_mobile: 60% 50%
-hero:
-  src: /images/works/vhf-pod/hero.webp
-  src_mobile: /images/works/vhf-pod/hero-mobile.webp
-  light: true
-  alt: 白色背景上的 Gearlab VHF Pod，左邊是裝著無線電的透明正面，右邊是黑色背面
-  focus: 50% 50%
-  focus_mobile: 50% 50%
 gallery:
   - slot: inline-m
     src: /images/works/vhf-pod/front-right.webp
@@ -25,8 +19,8 @@ gallery:
     fit: contain
     caption: '[ Fig. 01 ] Gearlab VHF Pod，右側天線款'
     after: 0
-  - slot: full
-    src: /images/works/vhf-pod/water.webp
+  - slot: inline-m
+    src: /images/works/vhf-pod/water-small.webp
     alt: 一隻手握著裝有無線電的 VHF Pod 舉在水面上，周圍水花四濺
     focus: 50% 50%
     fit: cover
@@ -46,8 +40,8 @@ gallery:
     fit: contain
     caption: '[ Fig. 04 ] 附束帶的背面'
     after: 2
-  - slot: full
-    src: /images/works/vhf-pod/lookout.webp
+  - slot: inline-m
+    src: /images/works/vhf-pod/lookout-small.webp
     alt: 一位穿藍色外套的男子轉頭望向遠方，手裡拿著 VHF Pod，身後是山丘
     focus: 50% 50%
     fit: cover
@@ -60,8 +54,8 @@ gallery:
     fit: contain
     caption: '[ Fig. 06 ] 左側天線款'
     after: 3
-  - slot: full
-    src: /images/works/vhf-pod/hiker.webp
+  - slot: inline-m
+    src: /images/works/vhf-pod/hiker-small.webp
     alt: 一位背著橘色背包、拿著登山杖的健行者，肩帶上夾著 VHF Pod，身後是群山
     focus: 50% 50%
     fit: cover

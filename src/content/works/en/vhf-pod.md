@@ -2,6 +2,7 @@
 title: Gearlab VHF Pod
 summary: A waterproof protective case for handheld VHF radios, walkie-talkies and compact GPS devices. A clear TPU front, a matte black back, a roll-top closure and an antenna-friendly shape keep the device protected, visible and within reach on the water.
 order: 13
+year: 2026
 category: outdoor-gear
 client: Gearlab Outdoors
 cover:
@@ -10,13 +11,6 @@ cover:
   alt: A kayaker in a PFD paddling a red kayak on a lake, a handheld radio in a clear case clipped to the shoulder strap
   focus: 60% 50%
   focus_mobile: 60% 50%
-hero:
-  src: /images/works/vhf-pod/hero.webp
-  src_mobile: /images/works/vhf-pod/hero-mobile.webp
-  light: true
-  alt: Gearlab VHF Pod on plain white, the clear front with a radio inside on the left and the black back on the right
-  focus: 50% 50%
-  focus_mobile: 50% 50%
 gallery:
   - slot: inline-m
     src: /images/works/vhf-pod/front-right.webp
@@ -25,8 +19,8 @@ gallery:
     fit: contain
     caption: '[ Fig. 01 ] Gearlab VHF Pod, right-side antenna'
     after: 0
-  - slot: full
-    src: /images/works/vhf-pod/water.webp
+  - slot: inline-m
+    src: /images/works/vhf-pod/water-small.webp
     alt: A hand holding the VHF Pod with a radio inside above the water, spray splashing around it
     focus: 50% 50%
     fit: cover
@@ -46,8 +40,8 @@ gallery:
     fit: contain
     caption: '[ Fig. 04 ] Back with strap'
     after: 2
-  - slot: full
-    src: /images/works/vhf-pod/lookout.webp
+  - slot: inline-m
+    src: /images/works/vhf-pod/lookout-small.webp
     alt: A man in a blue jacket looking away from the camera with a VHF Pod in his hand, hills behind him
     focus: 50% 50%
     fit: cover
@@ -60,8 +54,8 @@ gallery:
     fit: contain
     caption: '[ Fig. 06 ] Left-side antenna version'
     after: 3
-  - slot: full
-    src: /images/works/vhf-pod/hiker.webp
+  - slot: inline-m
+    src: /images/works/vhf-pod/hiker-small.webp
     alt: A hiker with an orange pack and trekking poles, a VHF Pod clipped to her shoulder strap, mountains behind
     focus: 50% 50%
     fit: cover
