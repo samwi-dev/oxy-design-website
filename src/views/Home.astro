@@ -41,6 +41,12 @@ const STRIP_VIDEO: Record<string, { base: string; baseMobile?: string; poster: s
     posterMobile: '/images/works/paddle-bag/home-hero-v1-poster-mobile.webp',
     focus: ['50% 50%', '50% 50%', '50% 58%', '50% 60%'], // collapsed strip sits on the bag in the wide closing shot
   },
+  'paddle-clutch': {
+    base: '/media/paddle-clutch/home-hero-v1', // 768 = 1280x720; 720 = 4:5 portrait crop (576x720, native 720p source, not upscaled) panning from the label to the buckle
+    poster: '/images/works/paddle-clutch/home-hero-v1-poster.webp',
+    posterMobile: '/images/works/paddle-clutch/home-hero-v1-poster-mobile.webp',
+    focus: ['50% 50%', '50% 50%', '50% 58%', '50% 58%'], // collapsed strip sits on the strap and buckle in the wide shot
+  },
 };
 const stripStyle = (w: (typeof featured)[number]) => {
   const c = w.data.cover!;

@@ -16,10 +16,11 @@ cover:
   focus: 50% 50%
   focus_mobile: 50% 70%
 hero:
-  src: /images/works/paddle-clutch/hero.webp
-  alt: Hands tightening the centre buckle of the Paddle Clutch around two paddle shafts on a scratched workbench
-  focus: 50% 65%
-  focus_mobile: 32% 50%
+  src: /images/works/paddle-clutch/hero-v1-poster.webp
+  src_mobile: /images/works/paddle-clutch/hero-v1-poster-mobile.webp
+  alt: 'Black-and-white film of the Paddle Clutch: macro of the sleeve with the Gearlab Outdoors label, the strap and black buckle, then a wide view of both sleeves joined by the strap on a glossy black surface'
+  focus: 50% 50%
+  video: /media/paddle-clutch/hero-v1
 gallery:
   - slot: inline-m
     src: /images/works/paddle-clutch/three-quarter.webp
@@ -78,11 +79,12 @@ gallery:
     caption: '[ Fig. 08 ] Deckhand fastening'
     after: 4
   - slot: full
-    src: /images/works/paddle-clutch/on-water.webp
-    alt: Bow of a yellow kayak on open water with a spare paddle held on the foredeck by the Paddle Clutch, a city skyline on the horizon
+    src: /images/works/paddle-clutch/in-use-poster.webp
+    video: /media/paddle-clutch/in-use-v1
+    alt: Golden-hour kayak deck, hands fastening the Paddle Clutch straps onto spare paddles, then a low shot of the bow wave against the sun and a wide view of a kayaker on calm water with a city skyline
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 09 ] On the water'
+    caption: '[ Fig. 09 ] On the water at golden hour'
     after: 4
 ---
 
