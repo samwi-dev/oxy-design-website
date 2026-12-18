@@ -308,8 +308,21 @@
 }
 .frame-pair > .frame-inline-s { inline-size: 100%; }
 
-/* Diagrams / UI shots: never crop. Letterbox on paper-2. */
-.frame-contain img { object-fit: contain; background: var(--color-paper-2); }
+/* CASE 02 full-image presentation: never crop or add a letterbox block.
+   Center the unmodified image inside the existing frame. */
+.frame-contain {
+  background: transparent;
+}
+.frame-contain picture {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+.frame-contain img {
+  object-fit: contain;
+  object-position: 50% 50%;
+  background: transparent;
+}
 
 @media (max-width: 800px) {
   /* Showcase stays one full portrait viewport; uses the mobile focal point
@@ -317,6 +330,7 @@
   .frame-full img, .frame-full video {
     object-position: var(--focus-m, var(--focus, var(--focus-default)));
   }
+  .frame-contain img { object-position: 50% 50%; }
   /* Explanatory: full text-column width, ratio kept; pairs stack. */
   .frame-inline-s { inline-size: 100%; }
   .frame-pair { grid-template-columns: 1fr; }
