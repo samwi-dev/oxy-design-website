@@ -50,19 +50,26 @@ gallery:
     fit: cover
     caption: '[ Fig. 04 ] 甲板上的位置'
     after: 3
+  - slot: full
+    src: /images/works/decknavi/detail-front.webp
+    alt: 白底上的 DeckNavi 圓頂羅盤與黑色水滴形底座特寫，左側是織帶、扣具與織標
+    focus: 50% 50%
+    fit: cover
+    caption: '[ Fig. 05 ] 織帶、扣具與錶盤特寫'
+    after: 3
   - slot: inline-m
     src: /images/works/decknavi/dial.webp
     alt: 圓頂羅盤特寫，黑色錶盤上的大號白色方位刻度，下方底座有白色航向線
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 05 ] 大尺寸高對比錶盤'
+    caption: '[ Fig. 06 ] 大尺寸高對比錶盤'
     after: 4
-  - slot: full
+  - slot: inline-m
     src: /images/works/decknavi/deck-lines.webp
     alt: 濕漉漉的獨木舟甲板，DeckNavi 壓在黑色甲板繩下，羅盤指向西方，船身布滿水珠
     focus: 50% 60%
     fit: cover
-    caption: '[ Fig. 06 ] 海水、浪花與日曬'
+    caption: '[ Fig. 07 ] 海水、浪花與日曬'
     after: 5
 ---
 

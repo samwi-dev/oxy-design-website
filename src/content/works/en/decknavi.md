@@ -50,19 +50,26 @@ gallery:
     fit: cover
     caption: '[ Fig. 04 ] Position along the deck'
     after: 3
+  - slot: full
+    src: /images/works/decknavi/detail-front.webp
+    alt: Close-up of the DeckNavi dome compass and black teardrop base on white, the webbing strap with its buckle and woven label running off to the left
+    focus: 50% 50%
+    fit: cover
+    caption: '[ Fig. 05 ] Strap, buckle and dial up close'
+    after: 3
   - slot: inline-m
     src: /images/works/decknavi/dial.webp
     alt: Close-up of the domed compass with large white bearings on a black dial, the white heading line on the base below
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 05 ] Large, high-contrast dial'
+    caption: '[ Fig. 06 ] Large, high-contrast dial'
     after: 4
-  - slot: full
+  - slot: inline-m
     src: /images/works/decknavi/deck-lines.webp
     alt: Wet kayak deck with DeckNavi held under the black deck lines, the compass reading west, water droplets on the hull
     focus: 50% 60%
     fit: cover
-    caption: '[ Fig. 06 ] Salt, spray and sun'
+    caption: '[ Fig. 07 ] Salt, spray and sun'
     after: 5
 ---
 
