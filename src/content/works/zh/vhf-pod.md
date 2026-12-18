@@ -5,6 +5,7 @@ order: 7
 year: 2026
 category: outdoor-gear
 client: Gearlab Outdoors
+featured: true
 cover:
   src: /images/works/vhf-pod/kayak.webp
   src_mobile: /images/works/vhf-pod/kayak-portrait.webp
