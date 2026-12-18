@@ -326,6 +326,20 @@ function initVideos() {
   // again. If the browser refuses (iOS low power mode), fall back to the still.
   document.querySelectorAll<HTMLVideoElement>('video[data-hero-video]').forEach((v) => {
     if (reduced()) return;
+    // TEST: ?hero=4k|1080|720 forces a desktop tier (see FrameFull.astro TIERS).
+    const forced = { '4k': 'hero-v3-4k', '1080': 'hero-v3-1080', '720': 'hero-v2-desktop' }[new URLSearchParams(location.search).get('hero') ?? ''];
+    if (forced && v.dataset.tier && !v.dataset.forced) {
+      v.dataset.forced = forced;
+      const base = forced === 'hero-v2-desktop' ? `${v.dataset.v2}-desktop` : v.dataset.tier.replace(/hero-v3$/, forced);
+      v.querySelectorAll('source').forEach((s) => s.remove());
+      for (const type of ['webm', 'mp4']) {
+        const src = document.createElement('source');
+        src.src = `${base}.${type}`;
+        src.type = `video/${type}`;
+        v.append(src);
+      }
+      v.load();
+    }
     v.muted = true;
     v.play().catch((e) => {
       if (e.name === 'NotAllowedError') v.remove();

@@ -20,13 +20,12 @@ const video = image?.video;
 const narrow = video ? ['(max-width: 800px)', '(max-aspect-ratio: 1/1)'] : ['(max-width: 800px)'];
 const MOTION = '(prefers-reduced-motion: no-preference)';
 // TEST (PR "CASE 01 hero 4K tiers"): videos listed here get 1080p / 4K desktop
-// tiers instead of the 720p desktop file. Remove this map, TIER_SOURCES and the
-// inline ?hero= script below to go back.
+// tiers instead of the 720p desktop file. Remove this map and the ?hero= block in
+// initVideos (scripts/site.ts) to go back.
 const TIERS: Record<string, string> = { '/media/deck-pod-mini/hero-v2': '/media/deck-pod-mini/hero-v3' };
 const tier = video ? TIERS[video] : undefined;
 const MOBILE = narrow.map((q) => `${MOTION} and ${q}`).join(', ');
 const K4 = `${MOTION} and (min-width: 1920px), ${MOTION} and (min-width: 1280px) and (min-resolution: 2dppx)`;
-const FORCE = `(function(){var v=document.currentScript.previousElementSibling,f={'4k':'hero-v3-4k','1080':'hero-v3-1080','720':'hero-v2-desktop'}[new URLSearchParams(location.search).get('hero')];if(!f)return;var b=f=='hero-v2-desktop'?v.dataset.v2+'-desktop':v.dataset.tier.replace(/hero-v3$/,f);v.querySelectorAll('source').forEach(function(s){s.remove()});['webm','mp4'].forEach(function(t){var s=document.createElement('source');s.src=b+'.'+t;s.type='video/'+t;v.append(s)});v.load()})()`;
 const videoSources = [
   ...['webm', 'mp4'].map((type) => ({ type, src: `${video}-mobile.${type}`, media: MOBILE })),
   ...(tier
@@ -44,12 +43,11 @@ const style = image?.src ? `--focus:${image.focus || '50% 50%'};${image.focus_mo
       {rm && <source media={narrow.join(', ')} srcset={rm.srcset ?? rm.src} sizes={fullSizes(rm)} width={rm.width} height={rm.height} />}
       <img src={r!.src} srcset={r!.srcset} sizes={r!.srcset ? fullSizes(r!) : undefined} width={r!.width} height={r!.height} alt={image.alt ?? ''} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} decoding="async" />
     </picture>
-    {video && (<>
+    {video && (
       <video data-hero-video autoplay muted loop playsinline preload="auto" aria-hidden="true" data-tier={tier} data-v2={video}>
         {videoSources.map((v) => <source src={v.src} type={`video/${v.type}`} media={v.media} />)}
       </video>
-      {tier && <script is:inline set:html={FORCE} />}
-    </>)}
+    )}
     {hasOverlay && <div class="overlay"><slot /></div>}
   </figure>
 ) : hasOverlay ? (
