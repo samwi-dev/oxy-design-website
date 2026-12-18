@@ -25,7 +25,7 @@ gallery:
     src: /images/works/gear-tub/three-quarter.webp
     alt: Gear Tub at a three-quarter angle, an open black tote with a wide oval rim, two carry straps and a white buckle strap across the top
     focus: 50% 50%
-    fit: cover
+    fit: contain
     caption: '[ Fig. 01 ] Gear Tub'
     after: 0
   - slot: full
@@ -40,22 +40,36 @@ gallery:
     src: /images/works/gear-tub/snow.webp
     alt: Gear Tub packed with paddles and gear on snow beside a pickup truck carrying kayaks on its rack
     focus: 50% 75%
-    fit: cover
+    fit: contain
     caption: '[ Fig. 03 ] Shoreline, car, home'
+    after: 1
+  - slot: inline-m
+    src: /images/works/gear-tub/stand-up.gif
+    alt: Animated demonstration of the Gear Tub stand-up structure holding its shape
+    focus: 50% 50%
+    fit: contain
+    caption: '[ Animated detail ] Stand-up structure'
     after: 1
   - slot: inline-s
     src: /images/works/gear-tub/packed-clear.webp
     alt: See-through rendering of the tote packed full with paddling gear, a helmet and a PFD
     focus: 50% 50%
-    fit: cover
+    fit: contain
     caption: '[ Fig. 04 ] One load'
     after: 2
   - slot: inline-s
     src: /images/works/gear-tub/load-flatlay.webp
     alt: Flat lay of what goes inside, a spray skirt, hood, gloves, socks, cap, towel, dry bag, cag, helmet and PFD
     focus: 50% 50%
-    fit: cover
+    fit: contain
     caption: '[ Fig. 05 ] What goes in'
+    after: 2
+  - slot: inline-m
+    src: /images/works/gear-tub/wide-opening.gif
+    alt: Animated demonstration of the Gear Tub wide reinforced opening staying open
+    focus: 50% 50%
+    fit: contain
+    caption: '[ Animated detail ] Wide reinforced opening'
     after: 2
   - slot: full
     src: /images/works/gear-tub/design-studio-poster.webp
@@ -69,49 +83,49 @@ gallery:
     src: /images/works/gear-tub/front.webp
     alt: Front view of the Gear Tub standing on its own, a rectangular black body with the Gearlab Outdoors label
     focus: 50% 50%
-    fit: cover
+    fit: contain
     caption: '[ Fig. 07 ] Front'
     after: 3
   - slot: inline-s
     src: /images/works/gear-tub/side.webp
     alt: Side view of the Gear Tub, a narrow upright body with the strap folded over the top
     focus: 50% 50%
-    fit: cover
+    fit: contain
     caption: '[ Fig. 08 ] Side'
     after: 3
   - slot: inline-m
     src: /images/works/gear-tub/opening.webp
     alt: Looking down into the Gear Tub on grass, the oval opening held wide with gear packed inside
     focus: 50% 50%
-    fit: cover
+    fit: contain
     caption: '[ Fig. 09 ] The opening stays open'
     after: 4
   - slot: inline-m
     src: /images/works/gear-tub/buckle.webp
     alt: Close-up of the rim with the white buckle strap and the carry strap attachments
     focus: 50% 50%
-    fit: cover
+    fit: contain
     caption: '[ Fig. 10 ] Top buckle'
     after: 5
   - slot: inline-m
     src: /images/works/gear-tub/open-closed.webp
     alt: Two top-down views of a packed Gear Tub, one open and one with the buckle strap fastened across the top
     focus: 50% 50%
-    fit: cover
+    fit: contain
     caption: '[ Fig. 11 ] Open and buckled'
     after: 5
   - slot: inline-m
     src: /images/works/gear-tub/pocket.webp
     alt: Interior sleeve pocket holding sunscreen, a phone and sunglasses
     focus: 50% 50%
-    fit: cover
+    fit: contain
     caption: '[ Fig. 12 ] Interior sleeve pocket'
     after: 6
   - slot: full
     src: /images/works/gear-tub/shore-carry.webp
     alt: Two paddlers on a rocky shore, one carrying the Gear Tub over the shoulder and one by hand, paddles sticking out of the top
     focus: 25% 50%
-    fit: cover
+    fit: contain
     caption: '[ Fig. 13 ] By hand or over the shoulder'
     after: 7
   - slot: full
@@ -126,14 +140,14 @@ gallery:
     src: /images/works/gear-tub/change-zone.webp
     alt: A surfer in a wetsuit standing inside the Gear Tub on a boardwalk by the beach, surfboards behind
     focus: 65% 55%
-    fit: cover
+    fit: contain
     caption: '[ Fig. 15 ] Clean change zone'
     after: 9
   - slot: full
     src: /images/works/gear-tub/camp.webp
     alt: Gear Tub on a campsite lawn holding sleeping bags, a lantern and cookware, a bell tent and camp chairs behind
     focus: 40% 60%
-    fit: cover
+    fit: contain
     caption: '[ Fig. 16 ] Camp in one load'
     after: 10
 ---

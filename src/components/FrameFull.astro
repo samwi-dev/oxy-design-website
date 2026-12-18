@@ -2,7 +2,7 @@
 // Showcase slot: 100% x 100svh, edge to edge, no radius. Focus from content.
 // No image: renders a plain dark block holding the overlay (if any), or nothing.
 export interface Props {
-  image?: { src?: string | null; src_mobile?: string | null; alt?: string; focus?: string; focus_mobile?: string | null; video?: string | null } | null;
+  image?: { src?: string | null; src_mobile?: string | null; alt?: string; focus?: string; focus_mobile?: string | null; video?: string | null; fit?: 'cover' | 'contain' } | null;
   eager?: boolean;
   shade?: boolean;
   class?: string;
@@ -26,7 +26,7 @@ const videoSources = [
 const style = image?.src ? `--focus:${image.focus || '50% 50%'};${image.focus_mobile ? `--focus-m:${image.focus_mobile};` : ''}` : undefined;
 ---
 {image?.src ? (
-  <figure class:list={['frame-full', { shade }, cls]} style={style} data-reveal={cls.includes('reveal-frame') ? '' : undefined}>
+  <figure class:list={['frame-full', { shade, 'frame-contain': image?.fit === 'contain' }, cls]} style={style} data-reveal={cls.includes('reveal-frame') ? '' : undefined}>
     <picture>
       {rm && <source media={narrow.join(', ')} srcset={rm.srcset ?? rm.src} sizes={fullSizes(rm)} width={rm.width} height={rm.height} />}
       <img src={r!.src} srcset={r!.srcset} sizes={r!.srcset ? fullSizes(r!) : undefined} width={r!.width} height={r!.height} alt={image.alt ?? ''} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} decoding="async" />

@@ -25,7 +25,7 @@ gallery:
     src: /images/works/gear-tub/three-quarter.webp
     alt: 斜側角度的 Gear Tub，敞開的黑色托特包，寬大的橢圓開口，兩條提帶與橫跨頂部的白色扣帶
     focus: 50% 50%
-    fit: cover
+    fit: contain
     caption: '[ Fig. 01 ] Gear Tub'
     after: 0
   - slot: full
@@ -40,22 +40,36 @@ gallery:
     src: /images/works/gear-tub/snow.webp
     alt: 雪地上裝滿槳與裝備的 Gear Tub，旁邊是車頂架載著獨木舟的皮卡車
     focus: 50% 75%
-    fit: cover
+    fit: contain
     caption: '[ Fig. 03 ] 岸邊、車上、家裡'
+    after: 1
+  - slot: inline-m
+    src: /images/works/gear-tub/stand-up.gif
+    alt: Gear Tub 自立結構保持形狀的動態示意
+    focus: 50% 50%
+    fit: contain
+    caption: '[ 動態細節 ] 自立結構'
     after: 1
   - slot: inline-s
     src: /images/works/gear-tub/packed-clear.webp
     alt: 透視示意圖，包內塞滿划槳裝備、頭盔與 PFD
     focus: 50% 50%
-    fit: cover
+    fit: contain
     caption: '[ Fig. 04 ] 一趟帶走'
     after: 2
   - slot: inline-s
     src: /images/works/gear-tub/load-flatlay.webp
     alt: 包內裝備平鋪：防浪裙、頭套、手套、襪子、帽子、毛巾、防水袋、防潑水外套、頭盔與 PFD
     focus: 50% 50%
-    fit: cover
+    fit: contain
     caption: '[ Fig. 05 ] 裝進去的東西'
+    after: 2
+  - slot: inline-m
+    src: /images/works/gear-tub/wide-opening.gif
+    alt: Gear Tub 寬大補強開口保持撐開的動態示意
+    focus: 50% 50%
+    fit: contain
+    caption: '[ 動態細節 ] 寬大補強開口'
     after: 2
   - slot: full
     src: /images/works/gear-tub/design-studio-poster.webp
@@ -69,50 +83,50 @@ gallery:
     src: /images/works/gear-tub/front.webp
     alt: Gear Tub 正面，自行站立的黑色長方形包身與 Gearlab Outdoors 標籤
     focus: 50% 50%
-    fit: cover
+    fit: contain
     caption: '[ Fig. 07 ] 正面'
     after: 3
   - slot: inline-s
     src: /images/works/gear-tub/side.webp
     alt: Gear Tub 側面，窄而直立的包身，提帶收在頂部
     focus: 50% 50%
-    fit: cover
+    fit: contain
     caption: '[ Fig. 08 ] 側面'
     after: 3
   - slot: inline-m
     src: /images/works/gear-tub/opening.webp
     alt: 俯視草地上的 Gear Tub，橢圓開口保持撐開，內有裝備
     focus: 50% 50%
-    fit: cover
-    caption: '[ Fig. 09 ] 開口自己撐開'
+    fit: contain
+    caption: '[ 圖 09 ] 開口自己撐開'
     after: 4
   - slot: inline-m
     src: /images/works/gear-tub/buckle.webp
     alt: 開口邊緣特寫，白色扣帶與提帶接點
     focus: 50% 50%
-    fit: cover
-    caption: '[ Fig. 10 ] 頂部扣帶'
+    fit: contain
+    caption: '[ 圖 10 ] 頂部扣帶'
     after: 5
   - slot: inline-m
     src: /images/works/gear-tub/open-closed.webp
     alt: 兩張裝滿的 Gear Tub 俯視圖，一張敞開，一張扣上頂部扣帶
     focus: 50% 50%
-    fit: cover
-    caption: '[ Fig. 11 ] 敞開與扣上'
+    fit: contain
+    caption: '[ 圖 11 ] 敞開與扣上'
     after: 5
   - slot: inline-m
     src: /images/works/gear-tub/pocket.webp
     alt: 內側插袋，放著防曬乳、手機與太陽眼鏡
     focus: 50% 50%
-    fit: cover
-    caption: '[ Fig. 12 ] 內側插袋'
+    fit: contain
+    caption: '[ 圖 12 ] 內側插袋'
     after: 6
   - slot: full
     src: /images/works/gear-tub/shore-carry.webp
     alt: 兩位划手站在礁岸上，一人肩背、一人手提 Gear Tub，槳從開口伸出
     focus: 25% 50%
-    fit: cover
-    caption: '[ Fig. 13 ] 手提或肩背'
+    fit: contain
+    caption: '[ 圖 13 ] 手提或肩背'
     after: 7
   - slot: full
     src: /images/works/gear-tub/in-use-poster.webp
@@ -120,21 +134,21 @@ gallery:
     alt: Gear Tub 在海灘、海岸、營地與雪地上使用
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 14 ] 海灘換衣墊、裝備搬運、營地收納：一個桶，每趟都用得上。'
+    caption: '[ 圖 14 ] 海灘換衣墊、裝備搬運、營地收納：一個桶，每趟都用得上。'
     after: 8
   - slot: full
     src: /images/works/gear-tub/change-zone.webp
     alt: 穿防寒衣的衝浪者站在海灘木棧道上的 Gear Tub 裡，後方立著衝浪板
     focus: 65% 55%
-    fit: cover
-    caption: '[ Fig. 15 ] 乾淨的換衣區'
+    fit: contain
+    caption: '[ 圖 15 ] 乾淨的換衣區'
     after: 9
   - slot: full
     src: /images/works/gear-tub/camp.webp
     alt: 營地草地上的 Gear Tub，裝著睡袋、營燈與炊具，後方是鐘形帳與露營椅
     focus: 40% 60%
-    fit: cover
-    caption: '[ Fig. 16 ] 營地裝備一次帶'
+    fit: contain
+    caption: '[ 圖 16 ] 營地裝備一次帶'
     after: 10
 ---
 
