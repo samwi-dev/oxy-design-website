@@ -18,7 +18,7 @@ cover:
 hero:
   src: /images/works/paddle-bag/hero-v1-poster.webp
   src_mobile: /images/works/paddle-bag/hero-v1-poster-mobile.webp
-  alt: Black-and-white film of the Paddle Bag: macro of the silver graphic, zip and label, the open bag with carbon paddle shafts, then a wide view of the whole bag on a glossy black surface
+  alt: 'Black-and-white film of the Paddle Bag: macro of the silver graphic, zip and label, the open bag with carbon paddle shafts, then a wide view of the whole bag on a glossy black surface'
   focus: 50% 50%
   video: /media/paddle-bag/hero-v1
 gallery:
