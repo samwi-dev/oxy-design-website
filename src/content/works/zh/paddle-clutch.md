@@ -16,10 +16,11 @@ cover:
   focus: 50% 50%
   focus_mobile: 50% 70%
 hero:
-  src: /images/works/paddle-clutch/hero.webp
-  alt: 滿是刮痕的工作台上，雙手收緊 Paddle Clutch 的中央扣具，固定住兩支槳桿
-  focus: 50% 65%
-  focus_mobile: 32% 50%
+  src: /images/works/paddle-clutch/hero-v1-poster.webp
+  src_mobile: /images/works/paddle-clutch/hero-v1-poster-mobile.webp
+  alt: 'Paddle Clutch 的黑白影片：Gearlab Outdoors 標籤袖套的特寫，織帶與黑色扣具，最後拉遠到兩個袖套以織帶相連、躺在亮黑檯面上'
+  focus: 50% 50%
+  video: /media/paddle-clutch/hero-v1
 gallery:
   - slot: inline-m
     src: /images/works/paddle-clutch/three-quarter.webp
@@ -78,11 +79,12 @@ gallery:
     caption: '[ Fig. 08 ] Deckhand 固定'
     after: 4
   - slot: full
-    src: /images/works/paddle-clutch/on-water.webp
-    alt: 開闊水面上的黃色獨木舟船首，Paddle Clutch 在前甲板上固定著備用槳，遠方是城市天際線
+    src: /images/works/paddle-clutch/in-use-poster.webp
+    video: /media/paddle-clutch/in-use-v1
+    alt: 黃金時刻的獨木舟甲板，雙手將 Paddle Clutch 的織帶扣在備用槳上，接著是迎著太陽的低角度船首浪花，最後拉遠到平靜水面上的獨木舟與城市天際線
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 09 ] 水上'
+    caption: '[ Fig. 09 ] 黃金時刻的水上'
     after: 4
 ---
 
