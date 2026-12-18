@@ -64,12 +64,20 @@ gallery:
     fit: cover
     caption: '[ Fig. 06 ] 大尺寸高對比錶盤'
     after: 4
+  - slot: full
+    src: /images/works/decknavi/in-use-poster.webp
+    video: /media/decknavi/in-use-v1
+    alt: 黃昏時分的海上獨木舟船頭，DeckNavi 指北針固定在濕潤的甲板上，鏡頭向後拉開，望向夕陽下的海面
+    focus: 50% 50%
+    fit: cover
+    caption: '[ Fig. 07 ] 夕陽下的海上'
+    after: 4
   - slot: inline-m
     src: /images/works/decknavi/deck-lines.webp
     alt: 濕漉漉的獨木舟甲板，DeckNavi 壓在黑色甲板繩下，羅盤指向西方，船身布滿水珠
     focus: 50% 60%
     fit: cover
-    caption: '[ Fig. 07 ] 海水、浪花與日曬'
+    caption: '[ Fig. 08 ] 海水、浪花與日曬'
     after: 5
 ---
 

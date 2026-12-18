@@ -64,12 +64,20 @@ gallery:
     fit: cover
     caption: '[ Fig. 06 ] Large, high-contrast dial'
     after: 4
+  - slot: full
+    src: /images/works/decknavi/in-use-poster.webp
+    video: /media/decknavi/in-use-v1
+    alt: Sea kayak bow at golden hour with the DeckNavi compass strapped to the wet deck, then pulling back over the water toward the sunset
+    focus: 50% 50%
+    fit: cover
+    caption: '[ Fig. 07 ] On the water at sunset'
+    after: 4
   - slot: inline-m
     src: /images/works/decknavi/deck-lines.webp
     alt: Wet kayak deck with DeckNavi held under the black deck lines, the compass reading west, water droplets on the hull
     focus: 50% 60%
     fit: cover
-    caption: '[ Fig. 07 ] Salt, spray and sun'
+    caption: '[ Fig. 08 ] Salt, spray and sun'
     after: 5
 ---
 
