@@ -240,7 +240,10 @@ figure figcaption { margin-top: var(--space-2); }
 /* ---- Case study ------------------------------------------------------- */
 .case-hero .overlay { justify-content: center; align-items: center; text-align: center; gap: var(--space-4); }
 .case-hero h1 { font-size: var(--text-h1); max-inline-size: 18ch; }
-figure.case-hero .lbl { color: var(--color-ivory); } /* on a photo, not the ivory frame */
+figure.case-hero .lbl { color: var(--color-ivory); }
+/* Light hero (product on plain white): ink title, no shade. */
+figure.case-hero.light .overlay { color: var(--color-fg); }
+figure.case-hero.light .lbl { color: var(--color-fg-3); }
 /* Hero video: covers the still (tokens.css sizes and focuses both alike). */
 .frame-full video[data-hero-video] { position: absolute; inset: 0; }
 /* Pale hero photo: keep the ivory title readable without a shade or box. */

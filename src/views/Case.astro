@@ -15,7 +15,7 @@ const next = all[(idx + 1) % all.length];
 <Base lang={lang} title={d.title} description={d.summary} image={d.cover?.src ?? undefined}>
   {/* Optional hero photo; without one, the plain ivory frame (reserved for a
        future animation). d.cover feeds the Work list thumbnail and og:image. */}
-  <FrameFull image={d.hero} eager shade={!!d.hero?.src} class={d.hero?.src ? (d.hero.pale ? 'case-hero pale' : 'case-hero') : 'case-hero on-light'}>
+  <FrameFull image={d.hero} eager shade={!!d.hero?.src} class={d.hero?.src ? (d.hero.light ? 'case-hero light' : d.hero.pale ? 'case-hero pale' : 'case-hero') : 'case-hero on-light'}>
     <p class="lbl brk">{t(lang, 'case')} {pad(d.order)} · {catLabel(d.category, lang)}</p>
     <h1 data-split>{d.heading ? d.heading.trim().split('\n').map((line, i) => <>{i > 0 && <> <br /></>}{line}</>) : d.title}</h1>
   </FrameFull>
@@ -23,9 +23,9 @@ const next = all[(idx + 1) % all.length];
   <div class="wrap">
     <dl class="meta">
       <div><dt class="lbl">{t(lang, 'client')}</dt><dd>{d.client}</dd></div>
-      <div><dt class="lbl">{t(lang, 'year')}</dt><dd>{d.year}</dd></div>
-      <div><dt class="lbl">{t(lang, 'role')}</dt><dd>{d.role}</dd></div>
-      <div><dt class="lbl">{t(lang, 'services')}</dt><dd><ul class="tags">{d.services.map((v) => <li>{serviceLabel(v, lang)}</li>)}</ul></dd></div>
+      {d.year && <div><dt class="lbl">{t(lang, 'year')}</dt><dd>{d.year}</dd></div>}
+      {d.role && <div><dt class="lbl">{t(lang, 'role')}</dt><dd>{d.role}</dd></div>}
+      {d.services.length > 0 && <div><dt class="lbl">{t(lang, 'services')}</dt><dd><ul class="tags">{d.services.map((v) => <li>{serviceLabel(v, lang)}</li>)}</ul></dd></div>}
     </dl>
   </div>
 
