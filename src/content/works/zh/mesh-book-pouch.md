@@ -78,12 +78,20 @@ gallery:
     fit: cover
     caption: '[ Fig. 08 ] 夾在臂下'
     after: 7
+  - slot: full
+    src: /images/works/mesh-book-pouch/in-use-poster.webp
+    video: /media/mesh-book-pouch/in-use-v1
+    alt: '深藍網紗書袋的影片：穿白衣的人把書袋提在身側，接著特寫手握書袋、拉鍊頭與皮革拉繩'
+    focus: 50% 50%
+    fit: cover
+    caption: '[ Fig. 09 ] 提在手上'
+    after: 7
   - slot: inline-m
     src: /images/works/mesh-book-pouch/pull-cord.webp
     alt: 書袋一角的特寫，深藍拉鍊與拉頭上打了結的皮革拉繩
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 09 ] 皮革拉繩'
+    caption: '[ Fig. 10 ] 皮革拉繩'
     after: 8
 ---
 
