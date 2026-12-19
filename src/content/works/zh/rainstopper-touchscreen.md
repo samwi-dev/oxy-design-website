@@ -42,47 +42,47 @@ gallery:
     fit: cover
     caption: '[ Fig. 03 ] 包蓋內側'
     after: 1
+  - slot: inline-m
+    src: /images/works/rainstopper-touchscreen/insert-options.webp
+    alt: 襯墊內袋有 Racer Orange、Ripstop Black、Sakura Pink 與 Foliage Green 四色，另有附隔板的相機內袋
+    focus: 50% 50%
+    fit: cover
+    caption: '[ Fig. 04 ] 內袋選項'
+    after: 1
+  - slot: inline-m
+    src: /images/works/rainstopper-touchscreen/sling.webp
+    alt: 從正面看包身，肩背帶攤開，前方魔鬼氈面板上夾著兩個選配磁吸扣
+    focus: 50% 50%
+    fit: cover
+    caption: '[ Fig. 05 ] 肩背帶'
+    after: 1
   - slot: full
     src: /images/works/rainstopper-touchscreen/ride-rain.webp
     alt: 騎士視角看出去，機車上淋濕的油箱包，前方是濕滑路面與黃色車道線
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 04 ] 雨中上路'
+    caption: '[ Fig. 06 ] 雨中上路'
     after: 2
   - slot: inline-m
     src: /images/works/rainstopper-touchscreen/on-tank.webp
     alt: 油箱包以磁吸背板吸附在淋濕的 Husqvarna 油箱上
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 05 ] 吸在油箱上'
+    caption: '[ Fig. 07 ] 吸在油箱上'
     after: 2
-  - slot: inline-s
-    src: /images/works/rainstopper-touchscreen/plate-t.webp
-    alt: 直立的包身，背面是有兩片寬翅膀的 T 型磁吸背板
+  - slot: inline-m
+    src: /images/works/rainstopper-touchscreen/on-bike.webp
+    alt: 從上方俯視的四張照片，打開的油箱包配橘色內袋固定在機車油箱上，依序是空包、裝著飲料、手套與相機
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 06 ] T 型背板'
-    after: 3
-  - slot: inline-s
-    src: /images/works/rainstopper-touchscreen/plate-mini-t.webp
-    alt: 直立的包身，背面是翅膀較短的小 T 型磁吸背板
+    caption: '[ Fig. 08 ] 裝滿上路'
+    after: 2
+  - slot: inline-m
+    src: /images/works/rainstopper-touchscreen/back-plates.webp
+    alt: 包身上的四款磁吸背板，T 型、小 T 型、X 型與鑽石型，分別呈現展開、翅膀收合與翻轉的樣子
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 07 ] 小 T 型背板'
-    after: 3
-  - slot: inline-s
-    src: /images/works/rainstopper-touchscreen/plate-x.webp
-    alt: 直立的包身，背面是四顆磁鐵呈對角排列的 X 型磁吸背板
-    focus: 50% 50%
-    fit: cover
-    caption: '[ Fig. 08 ] X 型背板'
-    after: 3
-  - slot: inline-s
-    src: /images/works/rainstopper-touchscreen/plate-diamond.webp
-    alt: 直立的包身，背面是小巧的鑽石型磁吸背板
-    focus: 50% 50%
-    fit: cover
-    caption: '[ Fig. 09 ] 鑽石型背板'
+    caption: '[ Fig. 09 ] 磁吸背板'
     after: 3
   - slot: inline-m
     src: /images/works/rainstopper-touchscreen/plate-specs.webp
@@ -99,18 +99,46 @@ gallery:
     caption: '[ Fig. 11 ] 按扣與魔鬼氈'
     after: 4
   - slot: inline-s
+    src: /images/works/rainstopper-touchscreen/insert-open.webp
+    alt: 包身整個打開，內側襯著灰色襯墊內袋
+    focus: 50% 50%
+    fit: cover
+    caption: '[ Fig. 12 ] 襯墊內袋'
+    after: 4
+  - slot: inline-s
+    src: /images/works/rainstopper-touchscreen/back-panel.webp
+    alt: 包身背面，按扣面板被掀開，露出固定背板的魔鬼氈與黃銅按扣
+    focus: 50% 50%
+    fit: cover
+    caption: '[ Fig. 13 ] 背面按扣'
+    after: 4
+  - slot: inline-s
     src: /images/works/rainstopper-touchscreen/pulls.webp
     alt: 包身轉角處圈型拉鍊拉環的特寫
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 12 ] 圈型拉環'
+    caption: '[ Fig. 14 ] 圈型拉環'
     after: 5
   - slot: inline-s
     src: /images/works/rainstopper-touchscreen/d-ring.webp
-    alt: 包身側邊三角形背帶環的特寫，織帶穿過環中
+    alt: 包身側邊三角形背帶環的特寫，織帶穿過其中
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 13 ] 背帶環'
+    caption: '[ Fig. 15 ] 背帶環'
+    after: 5
+  - slot: inline-s
+    src: /images/works/rainstopper-touchscreen/zipper-top.webp
+    alt: 包身頂端，兩個圈型拉鍊拉環、一塊魔鬼氈面板與一個三角形背帶環
+    focus: 50% 50%
+    fit: cover
+    caption: '[ Fig. 16 ] 包身頂端'
+    after: 5
+  - slot: inline-s
+    src: /images/works/rainstopper-touchscreen/logo.webp
+    alt: 包蓋布面上壓印的三角形標誌
+    focus: 50% 50%
+    fit: cover
+    caption: '[ Fig. 17 ] 壓印標誌'
     after: 5
 ---
 

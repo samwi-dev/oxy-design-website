@@ -42,47 +42,47 @@ gallery:
     fit: cover
     caption: '[ Fig. 03 ] Under the lid'
     after: 1
-  - slot: full
-    src: /images/works/rainstopper-touchscreen/ride-rain.webp
-    alt: A rider's view over a rain-soaked tank bag on a motorcycle, wet road and yellow lane lines ahead
+  - slot: inline-m
+    src: /images/works/rainstopper-touchscreen/insert-options.webp
+    alt: The padded insert in Racer Orange, Ripstop Black, Sakura Pink and Foliage Green, plus a camera insert with dividers
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 04 ] On the road in the rain'
+    caption: '[ Fig. 04 ] Insert options'
+    after: 1
+  - slot: inline-m
+    src: /images/works/rainstopper-touchscreen/sling.webp
+    alt: The bag seen from the front with its shoulder strap laid out, two optional magnetic buckles clipped to the front hook-and-loop panel
+    focus: 50% 50%
+    fit: cover
+    caption: '[ Fig. 05 ] Sling strap'
+    after: 1
+  - slot: full
+    src: /images/works/rainstopper-touchscreen/ride-rain.webp
+    alt: 'A rider''s view over a rain-soaked tank bag on a motorcycle, wet road and yellow lane lines ahead'
+    focus: 50% 50%
+    fit: cover
+    caption: '[ Fig. 06 ] On the road in the rain'
     after: 2
   - slot: inline-m
     src: /images/works/rainstopper-touchscreen/on-tank.webp
     alt: The bag held by its magnetic back plate on a wet Husqvarna gas tank
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 05 ] On the tank'
+    caption: '[ Fig. 07 ] On the tank'
     after: 2
-  - slot: inline-s
-    src: /images/works/rainstopper-touchscreen/plate-t.webp
-    alt: The bag standing upright showing the T-plate on its back, with two wide wings
+  - slot: inline-m
+    src: /images/works/rainstopper-touchscreen/on-bike.webp
+    alt: Four views from above of the open bag with its orange insert mounted on a motorcycle tank, empty and then holding a drink, gloves and a camera
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 06 ] T-plate'
-    after: 3
-  - slot: inline-s
-    src: /images/works/rainstopper-touchscreen/plate-mini-t.webp
-    alt: The bag standing upright showing the Mini T-plate, with shorter wings
+    caption: '[ Fig. 08 ] Loaded for the ride'
+    after: 2
+  - slot: inline-m
+    src: /images/works/rainstopper-touchscreen/back-plates.webp
+    alt: The four magnetic back plates on the bag, T-Plate, Mini T-Plate, X-Plate and Diamond-Plate, shown open, with wings folded and inverted
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 07 ] Mini T-plate'
-    after: 3
-  - slot: inline-s
-    src: /images/works/rainstopper-touchscreen/plate-x.webp
-    alt: The bag standing upright showing the X-plate, four magnets set on the diagonals
-    focus: 50% 50%
-    fit: cover
-    caption: '[ Fig. 08 ] X-plate'
-    after: 3
-  - slot: inline-s
-    src: /images/works/rainstopper-touchscreen/plate-diamond.webp
-    alt: The bag standing upright showing the compact Diamond-plate
-    focus: 50% 50%
-    fit: cover
-    caption: '[ Fig. 09 ] Diamond-plate'
+    caption: '[ Fig. 09 ] Back plates'
     after: 3
   - slot: inline-m
     src: /images/works/rainstopper-touchscreen/plate-specs.webp
@@ -99,18 +99,46 @@ gallery:
     caption: '[ Fig. 11 ] Snaps and hook-and-loop'
     after: 4
   - slot: inline-s
+    src: /images/works/rainstopper-touchscreen/insert-open.webp
+    alt: The bag opened wide with its grey padded insert lining the inside
+    focus: 50% 50%
+    fit: cover
+    caption: '[ Fig. 12 ] Padded insert'
+    after: 4
+  - slot: inline-s
+    src: /images/works/rainstopper-touchscreen/back-panel.webp
+    alt: The back of the bag with the snap-button panel peeled open, showing the hook-and-loop and brass snap buttons that hold the back plate
+    focus: 50% 50%
+    fit: cover
+    caption: '[ Fig. 13 ] Back panel'
+    after: 4
+  - slot: inline-s
     src: /images/works/rainstopper-touchscreen/pulls.webp
     alt: Close-up of the ring-shaped zipper pulls at the corner of the bag
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 12 ] Ring pulls'
+    caption: '[ Fig. 14 ] Ring pulls'
     after: 5
   - slot: inline-s
     src: /images/works/rainstopper-touchscreen/d-ring.webp
     alt: Close-up of the triangular strap ring on the side of the bag, the webbing strap looped through it
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 13 ] Strap ring'
+    caption: '[ Fig. 15 ] Strap ring'
+    after: 5
+  - slot: inline-s
+    src: /images/works/rainstopper-touchscreen/zipper-top.webp
+    alt: Top end of the bag with the two ring-shaped zipper pulls, a hook-and-loop panel and a triangular strap ring
+    focus: 50% 50%
+    fit: cover
+    caption: '[ Fig. 16 ] Top end'
+    after: 5
+  - slot: inline-s
+    src: /images/works/rainstopper-touchscreen/logo.webp
+    alt: The triangle logo debossed into the fabric of the lid
+    focus: 50% 50%
+    fit: cover
+    caption: '[ Fig. 17 ] Debossed logo'
     after: 5
 ---
 
