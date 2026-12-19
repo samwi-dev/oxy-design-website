@@ -16,10 +16,11 @@ cover:
   focus: 50% 50%
   focus_mobile: 50% 50%
 hero:
-  src: /images/works/airy-tote/hero.webp
-  alt: 霧藍色 Airy Tote 立在窗邊的舊木椅上，深藍網布書袋和筆記本從袋口露出
-  focus: 54% 60%
-  focus_mobile: 54% 50%
+  src: /images/works/airy-tote/hero-v1-poster.webp
+  src_mobile: /images/works/airy-tote/hero-v1-poster-mobile.webp
+  alt: 'Airy Tote 影片，米色與深棕色帆布托特包並排掛在淺色牆面，印著 born on the ground & live in the air，鏡頭推近米色包、暖色窗光掃過，再拉遠到兩只包吊在棕黃灰泥牆前'
+  focus: 50% 50%
+  video: /media/airy-tote/hero-v1
 gallery:
   - slot: inline-m
     src: /images/works/airy-tote/worn.webp

@@ -59,6 +59,12 @@ const STRIP_VIDEO: Record<string, { base: string; baseMobile?: string; poster: s
     posterMobile: '/images/works/vhf-pod/home-hero-v1-poster-mobile.webp',
     focus: ['50% 50%', '50% 50%', '50% 60%', '50% 56%'], // collapsed strip sits on the LCD and keys of the pod
   },
+  'airy-tote': {
+    base: '/media/airy-tote/home-hero-v1', // 768 = 1280x720; 720 = 4:5 portrait crop (720x900) of the 4K master, following the cream bag then the pair
+    poster: '/images/works/airy-tote/home-hero-v1-poster.webp',
+    posterMobile: '/images/works/airy-tote/home-hero-v1-poster-mobile.webp',
+    focus: ['50% 50%', '50% 50%', '50% 62%', '50% 62%'], // collapsed strip sits on the printed line across both bags
+  },
 };
 const stripStyle = (w: (typeof featured)[number]) => {
   const c = w.data.cover!;
