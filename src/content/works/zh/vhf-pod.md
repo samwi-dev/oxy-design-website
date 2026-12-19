@@ -12,6 +12,12 @@ cover:
   alt: 一位穿著救生衣的獨木舟玩家在湖上划紅色獨木舟，肩帶上夾著裝有手持無線電的透明保護套
   focus: 60% 50%
   focus_mobile: 60% 50%
+hero:
+  src: /images/works/vhf-pod/hero-v1-poster.webp
+  src_mobile: /images/works/vhf-pod/hero-v1-poster-mobile.webp
+  alt: 'VHF Pod 的影片：先是透明正面後手持無線電與液晶螢幕的模糊特寫，接著是霧黑背面的 Gearlab Outdoors 標誌與束帶，黑色布面上的水珠，最後拉遠到保護套直立在亮面黑檯面上、四周水珠漂浮'
+  focus: 50% 50%
+  video: /media/vhf-pod/hero-v1
 gallery:
   - slot: inline-m
     src: /images/works/vhf-pod/front-right.webp

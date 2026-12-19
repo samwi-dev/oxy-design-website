@@ -12,6 +12,12 @@ cover:
   alt: A kayaker in a PFD paddling a red kayak on a lake, a handheld radio in a clear case clipped to the shoulder strap
   focus: 60% 50%
   focus_mobile: 60% 50%
+hero:
+  src: /images/works/vhf-pod/hero-v1-poster.webp
+  src_mobile: /images/works/vhf-pod/hero-v1-poster-mobile.webp
+  alt: 'Film of the VHF Pod: a blurred macro of the handheld radio and its LCD behind the clear front, the black back panel with the Gearlab Outdoors logo and strap, water drops on the black fabric, then a wide view of the pod upright on a glossy black surface with drops floating around it'
+  focus: 50% 50%
+  video: /media/vhf-pod/hero-v1
 gallery:
   - slot: inline-m
     src: /images/works/vhf-pod/front-right.webp
