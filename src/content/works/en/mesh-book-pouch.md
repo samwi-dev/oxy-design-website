@@ -16,10 +16,11 @@ cover:
   focus: 50% 50%
   focus_mobile: 50% 50%
 hero:
-  src: /images/works/mesh-book-pouch/hero.webp
-  alt: The navy mesh book pouch on black beside a metal tray holding a planner, an e-reader, earphones, a pencil, hand cream and a train ticket
+  src: /images/works/mesh-book-pouch/hero-v1-poster.webp
+  src_mobile: /images/works/mesh-book-pouch/hero-v1-poster-mobile.webp
+  alt: 'Film of the mesh book pouch: from above on black, hands rearrange a planner, an e-reader, earphones, a pencil, hand cream and a train ticket on a metal tray beside the navy orlo pouch, then the camera pushes in on the pouch'
   focus: 50% 50%
-  focus_mobile: 84% 50%
+  video: /media/mesh-book-pouch/hero-v1
 gallery:
   - slot: inline-m
     src: /images/works/mesh-book-pouch/planner-stack.webp
