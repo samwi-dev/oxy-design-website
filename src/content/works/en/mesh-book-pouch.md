@@ -77,12 +77,20 @@ gallery:
     fit: cover
     caption: '[ Fig. 08 ] Under the arm'
     after: 7
+  - slot: full
+    src: /images/works/mesh-book-pouch/in-use-poster.webp
+    video: /media/mesh-book-pouch/in-use-v1
+    alt: 'Film of the navy mesh pouch: a person in white holding it at their side, then a close-up of the hand gripping the pouch with the zip pull and leather cord'
+    focus: 50% 50%
+    fit: cover
+    caption: '[ Fig. 09 ] Carried by hand'
+    after: 7
   - slot: inline-m
     src: /images/works/mesh-book-pouch/pull-cord.webp
     alt: Close-up of the pouch corner, the navy zip and a knotted leather pull cord hanging from the slider
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 09 ] Leather pull cord'
+    caption: '[ Fig. 10 ] Leather pull cord'
     after: 8
 ---
 
