@@ -16,10 +16,11 @@ cover:
   focus: 50% 50%
   focus_mobile: 50% 50%
 hero:
-  src: /images/works/airy-tote/hero.webp
-  alt: A fog blue Airy Tote standing on a worn wooden chair by a window, a navy mesh pouch and notebooks poking out of the top
-  focus: 54% 60%
-  focus_mobile: 54% 50%
+  src: /images/works/airy-tote/hero-v1-poster.webp
+  src_mobile: /images/works/airy-tote/hero-v1-poster-mobile.webp
+  alt: 'Film of the Airy Tote, a cream and a dark brown canvas tote printed born on the ground & live in the air hang side by side on a pale wall, the camera pushes in on the cream bag as warm window light sweeps across, then pulls back to the pair hanging from threads against a tan plaster wall'
+  focus: 50% 50%
+  video: /media/airy-tote/hero-v1
 gallery:
   - slot: inline-m
     src: /images/works/airy-tote/worn.webp
