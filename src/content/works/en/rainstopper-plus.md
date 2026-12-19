@@ -23,87 +23,143 @@ hero:
 gallery:
   - slot: inline-m
     src: /images/works/rainstopper-plus/front.webp
-    alt: The Rainstopper Plus+ on white, the lid faced with black loop fabric held by four snaps, a triangle logo at the top
+    alt: 'The Rainstopper Plus+ on white, the lid faced with black loop fabric held by four snaps, a triangle logo at the top'
     focus: 50% 50%
     fit: cover
     caption: '[ Fig. 01 ] Rainstopper Plus+'
     after: 0
-  - slot: inline-m
-    src: /images/works/rainstopper-plus/patches.webp
-    alt: The Plus+ lid covered with morale patches, round, square and shield-shaped, in red, olive and white
+  - slot: inline-s
+    src: /images/works/rainstopper-plus/lid-top.webp
+    alt: 'The Plus+ seen from above, the loop-faced lid with its four snaps and the triangle logo'
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 02 ] Patched up'
+    caption: '[ Fig. 02 ] Loop-faced lid'
+    after: 1
+  - slot: inline-s
+    src: /images/works/rainstopper-plus/logo.webp
+    alt: 'Close-up of the triangle logo debossed into the dark fabric of the lid'
+    focus: 50% 50%
+    fit: cover
+    caption: '[ Fig. 03 ] Debossed logo'
+    after: 1
+  - slot: inline-m
+    src: /images/works/rainstopper-plus/patches.webp
+    alt: 'The Plus+ lid covered with morale patches, round, square and shield-shaped, in red, olive and white'
+    focus: 50% 50%
+    fit: cover
+    caption: '[ Fig. 04 ] Patched up'
     after: 1
   - slot: inline-m
     src: /images/works/rainstopper-plus/patch-styles.webp
-    alt: Twenty numbered 3D rubber patches laid out in four rows, cats, planes, badges and lettering
+    alt: 'Twenty numbered 3D rubber patches laid out in four rows, cats, planes, badges and lettering'
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 03 ] Twenty patch styles'
+    caption: '[ Fig. 05 ] Twenty patch styles'
     after: 2
   - slot: full
     src: /images/works/rainstopper-plus/rider.webp
-    alt: Black and white photo of a gloved hand resting on the bag on a motorcycle tank
+    alt: 'Black and white photo of a gloved hand resting on the bag on a motorcycle tank'
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 04 ] On the bike'
+    caption: '[ Fig. 06 ] On the bike'
     after: 2
   - slot: inline-m
     src: /images/works/rainstopper-plus/back.webp
-    alt: The back of the bag on white, a row of laser-cut MOLLE slots across the side panel
+    alt: 'The back of the bag on white, a row of laser-cut MOLLE slots across the side panel'
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 05 ] MOLLE slots'
+    caption: '[ Fig. 07 ] MOLLE slots'
     after: 3
   - slot: inline-m
     src: /images/works/rainstopper-plus/molle-buckles.webp
-    alt: The bag with two magnetic MOLLE buckles fitted to the slots and the shoulder strap hanging below
+    alt: 'The bag with two magnetic MOLLE buckles fitted to the slots and the shoulder strap hanging below'
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 06 ] Magnetic buckles'
+    caption: '[ Fig. 08 ] Magnetic buckles'
     after: 3
   - slot: inline-s
     src: /images/works/rainstopper-plus/side.webp
-    alt: The short end of the bag with the hook-and-loop side surface and a webbing tab
+    alt: 'The short end of the bag with the hook-and-loop side surface and a webbing tab'
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 07 ] Side surface'
+    caption: '[ Fig. 09 ] Side surface'
     after: 3
   - slot: inline-s
     src: /images/works/rainstopper-plus/top-zip.webp
-    alt: Close-up of the top corner, the Aquaguard zipper with two ring pulls and a triangular strap ring
+    alt: 'Close-up of the top corner, the Aquaguard zipper with two ring pulls and a triangular strap ring'
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 08 ] Zipper and strap ring'
+    caption: '[ Fig. 10 ] Zipper and strap ring'
     after: 3
   - slot: full
     src: /images/works/rainstopper-plus/cover.webp
-    alt: The Rainstopper Plus+ on white with its QuickWrap shoulder strap let out
+    alt: 'The Rainstopper Plus+ on white with its QuickWrap shoulder strap let out'
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 09 ] QuickWrap strap'
+    caption: '[ Fig. 11 ] QuickWrap strap'
+    after: 4
+  - slot: inline-m
+    src: /images/works/rainstopper-plus/sling.webp
+    alt: 'The Plus+ on white with the shoulder strap laid out in front, ready to wear cross-body'
+    focus: 50% 50%
+    fit: cover
+    caption: '[ Fig. 12 ] Sling carry'
+    after: 4
+  - slot: inline-m
+    src: /images/works/rainstopper-plus/strap-hook.webp
+    alt: 'Close-up of the strap hook clipped to a loop on the hook-and-loop panel at the end of the bag'
+    focus: 50% 50%
+    fit: cover
+    caption: '[ Fig. 13 ] Strap hook'
     after: 4
   - slot: inline-m
     src: /images/works/rainstopper-plus/handle.webp
-    alt: Close-up of the grab handle and the back plate lifted away from the bag, showing the snap buttons
+    alt: 'Close-up of the grab handle and the back plate lifted away from the bag, showing the snap buttons'
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 10 ] Handle and back plate'
+    caption: '[ Fig. 14 ] Handle and back plate'
+    after: 4
+  - slot: inline-m
+    src: /images/works/rainstopper-plus/back-plates.webp
+    alt: 'The magnetic back plates, T-Plate, Mini T-Plate, X-Plate and Diamond-Plate, shown open, with wings folded and inverted'
+    focus: 50% 50%
+    fit: cover
+    caption: '[ Fig. 15 ] Magnetic back plates'
     after: 4
   - slot: inline-m
     src: /images/works/rainstopper-plus/open.webp
-    alt: The bag unzipped and opened wide, the black lining inside
+    alt: 'The bag unzipped and opened wide, the black lining inside'
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 11 ] Open'
+    caption: '[ Fig. 16 ] Open'
+    after: 5
+  - slot: inline-m
+    src: /images/works/rainstopper-plus/interior.webp
+    alt: 'The bag opened with the grey padded insert in place'
+    focus: 50% 50%
+    fit: cover
+    caption: '[ Fig. 17 ] Padded insert'
+    after: 5
+  - slot: inline-m
+    src: /images/works/rainstopper-plus/on-tank.webp
+    alt: 'Four views from above of the open bag with an orange insert on a motorcycle tank, empty and then holding a drink, gloves and a camera'
+    focus: 50% 50%
+    fit: cover
+    caption: '[ Fig. 18 ] On the tank'
+    after: 5
+  - slot: inline-m
+    src: /images/works/rainstopper-plus/insert-options.webp
+    alt: 'The padded insert in Racer Orange, Ripstop Black, Sakura Pink and Foliage Green, plus a camera insert with dividers'
+    focus: 50% 50%
+    fit: cover
+    caption: '[ Fig. 19 ] Insert options'
     after: 5
   - slot: inline-m
     src: /images/works/rainstopper-plus/camera-insert.webp
-    alt: The black camera insert with dividers holding a camera with a large lens and a small action camera
+    alt: 'The black camera insert with dividers holding a camera with a large lens and a small action camera'
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 12 ] Camera insert'
+    caption: '[ Fig. 20 ] Camera insert'
     after: 5
 ---
 

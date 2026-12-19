@@ -23,87 +23,143 @@ hero:
 gallery:
   - slot: inline-m
     src: /images/works/rainstopper-plus/front.webp
-    alt: 白底上的 Rainstopper Plus+，包蓋覆著黑色絨面，四角以按扣固定，上方有三角形標誌
+    alt: '白底上的 Rainstopper Plus+，包蓋覆著黑色絨面，四角以按扣固定，上方有三角形標誌'
     focus: 50% 50%
     fit: cover
     caption: '[ Fig. 01 ] Rainstopper Plus+'
     after: 0
-  - slot: inline-m
-    src: /images/works/rainstopper-plus/patches.webp
-    alt: Plus+ 包蓋上貼滿士氣章，有圓形、方形與盾形，紅、橄欖綠與白色
+  - slot: inline-s
+    src: /images/works/rainstopper-plus/lid-top.webp
+    alt: '從上方看 Plus+，包蓋的絨面、四顆按扣與三角形標誌'
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 02 ] 貼上臂章'
+    caption: '[ Fig. 02 ] 絨面包蓋'
+    after: 1
+  - slot: inline-s
+    src: /images/works/rainstopper-plus/logo.webp
+    alt: '包蓋深色布料上壓印的三角形標誌特寫'
+    focus: 50% 50%
+    fit: cover
+    caption: '[ Fig. 03 ] 壓印標誌'
+    after: 1
+  - slot: inline-m
+    src: /images/works/rainstopper-plus/patches.webp
+    alt: 'Plus+ 包蓋上貼滿士氣章，有圓形、方形與盾形，紅、橄欖綠與白色'
+    focus: 50% 50%
+    fit: cover
+    caption: '[ Fig. 04 ] 貼上臂章'
     after: 1
   - slot: inline-m
     src: /images/works/rainstopper-plus/patch-styles.webp
-    alt: 排成四列、編號 01 到 20 的立體橡膠臂章，有貓、飛機、徽章與文字
+    alt: '排成四列、編號 01 到 20 的立體橡膠臂章，有貓、飛機、徽章與文字'
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 03 ] 二十款臂章'
+    caption: '[ Fig. 05 ] 二十款臂章'
     after: 2
   - slot: full
     src: /images/works/rainstopper-plus/rider.webp
-    alt: 黑白照片，戴著手套的手放在機車油箱上的騎士包上
+    alt: '黑白照片，戴著手套的手放在機車油箱上的騎士包上'
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 04 ] 在車上'
+    caption: '[ Fig. 06 ] 在車上'
     after: 2
   - slot: inline-m
     src: /images/works/rainstopper-plus/back.webp
-    alt: 白底上的包身背面，側板上一排雷射切割的 MOLLE 插槽
+    alt: '白底上的包身背面，側板上一排雷射切割的 MOLLE 插槽'
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 05 ] MOLLE 插槽'
+    caption: '[ Fig. 07 ] MOLLE 插槽'
     after: 3
   - slot: inline-m
     src: /images/works/rainstopper-plus/molle-buckles.webp
-    alt: 包身插槽上裝了兩組磁吸 MOLLE 扣，肩背帶垂在下方
+    alt: '包身插槽上裝了兩組磁吸 MOLLE 扣，肩背帶垂在下方'
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 06 ] 磁吸扣'
+    caption: '[ Fig. 08 ] 磁吸扣'
     after: 3
   - slot: inline-s
     src: /images/works/rainstopper-plus/side.webp
-    alt: 包身短邊的魔鬼氈側面與織帶拉耳
+    alt: '包身短邊的魔鬼氈側面與織帶拉耳'
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 07 ] 側面'
+    caption: '[ Fig. 09 ] 側面'
     after: 3
   - slot: inline-s
     src: /images/works/rainstopper-plus/top-zip.webp
-    alt: 包身上方轉角特寫，Aquaguard 拉鍊、兩個圈型拉環與三角形背帶環
+    alt: '包身上方轉角特寫，Aquaguard 拉鍊、兩個圈型拉環與三角形背帶環'
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 08 ] 拉鍊與背帶環'
+    caption: '[ Fig. 10 ] 拉鍊與背帶環'
     after: 3
   - slot: full
     src: /images/works/rainstopper-plus/cover.webp
-    alt: 白底上的 Rainstopper Plus+，QuickWrap 肩背帶展開
+    alt: '白底上的 Rainstopper Plus+，QuickWrap 肩背帶展開'
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 09 ] QuickWrap 肩背帶'
+    caption: '[ Fig. 11 ] QuickWrap 肩背帶'
+    after: 4
+  - slot: inline-m
+    src: /images/works/rainstopper-plus/sling.webp
+    alt: '白底上的 Plus+，肩背帶攤在前方，可斜肩背'
+    focus: 50% 50%
+    fit: cover
+    caption: '[ Fig. 12 ] 斜肩背'
+    after: 4
+  - slot: inline-m
+    src: /images/works/rainstopper-plus/strap-hook.webp
+    alt: '背帶掛勾扣在包身末端魔鬼氈面上環帶的特寫'
+    focus: 50% 50%
+    fit: cover
+    caption: '[ Fig. 13 ] 背帶掛勾'
     after: 4
   - slot: inline-m
     src: /images/works/rainstopper-plus/handle.webp
-    alt: 提把與從包身掀起的背板特寫，可見按扣
+    alt: '提把與從包身掀起的背板特寫，可見按扣'
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 10 ] 提把與背板'
+    caption: '[ Fig. 14 ] 提把與背板'
+    after: 4
+  - slot: inline-m
+    src: /images/works/rainstopper-plus/back-plates.webp
+    alt: '磁吸背板 T 型、小 T 型、X 型與鑽石型，分別展開、翼片收折與反向'
+    focus: 50% 50%
+    fit: cover
+    caption: '[ Fig. 15 ] 磁吸背板'
     after: 4
   - slot: inline-m
     src: /images/works/rainstopper-plus/open.webp
-    alt: 拉鍊全開、攤開的包身，內部是黑色內裏
+    alt: '拉鍊全開、攤開的包身，內部是黑色內裏'
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 11 ] 打開'
+    caption: '[ Fig. 16 ] 打開'
+    after: 5
+  - slot: inline-m
+    src: /images/works/rainstopper-plus/interior.webp
+    alt: '包身打開，灰色防撞內襯放在包內'
+    focus: 50% 50%
+    fit: cover
+    caption: '[ Fig. 17 ] 防撞內襯'
+    after: 5
+  - slot: inline-m
+    src: /images/works/rainstopper-plus/on-tank.webp
+    alt: '從上方拍攝機車油箱上打開的包身與橘色內襯，依序是空的、放入飲料、手套與相機'
+    focus: 50% 50%
+    fit: cover
+    caption: '[ Fig. 18 ] 在油箱上'
+    after: 5
+  - slot: inline-m
+    src: /images/works/rainstopper-plus/insert-options.webp
+    alt: '防撞內襯有競速橘、寂靜黑、櫻花粉與枯葉綠，另有附分隔片的相機內襯'
+    focus: 50% 50%
+    fit: cover
+    caption: '[ Fig. 19 ] 內襯選項'
     after: 5
   - slot: inline-m
     src: /images/works/rainstopper-plus/camera-insert.webp
-    alt: 黑色相機內襯以分隔片固定一台裝大鏡頭的相機與一台小型運動攝影機
+    alt: '黑色相機內襯以分隔片固定一台裝大鏡頭的相機與一台小型運動攝影機'
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 12 ] 相機內襯'
+    caption: '[ Fig. 20 ] 相機內襯'
     after: 5
 ---
 
