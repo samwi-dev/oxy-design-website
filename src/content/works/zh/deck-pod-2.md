@@ -16,10 +16,11 @@ cover:
   focus: 50% 50%
   focus_mobile: 50% 45%
 hero:
-  src: /images/works/deck-pod-2/hero.webp
-  alt: Deck Pod 2 甲板包放在打開的後車廂裡，一隻手把藍色水管穿到彈力繩下，旁邊是槳桿和紅色防水袋
-  focus: 50% 90%
-  focus_mobile: 50% 50%
+  src: /images/works/deck-pod-2/hero-v1-poster.webp
+  src_mobile: /images/works/deck-pod-2/hero-v1-poster-mobile.webp
+  alt: 'Deck Pod 2 的影片：黑色袋子懸浮在灰色攝影棚背景前，接著是 Gearlab Outdoors 標誌、彈力繩與水管上水珠的特寫，一隻手把 GPS 滑入前袋，最後拉遠到袋子綁在藍綠色獨木舟前甲板上'
+  focus: 50% 50%
+  video: /media/deck-pod-2/hero-v1
 gallery:
   - slot: inline-m
     src: /images/works/deck-pod-2/three-quarter.webp

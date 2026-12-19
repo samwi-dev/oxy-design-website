@@ -16,10 +16,11 @@ cover:
   focus: 50% 50%
   focus_mobile: 50% 45%
 hero:
-  src: /images/works/deck-pod-2/hero.webp
-  alt: The Deck Pod 2 bag on the floor of an open car boot, a hand routing the blue hydration hose under its bungee lacing, paddle shafts and a red dry bag beside it
-  focus: 50% 90%
-  focus_mobile: 50% 50%
+  src: /images/works/deck-pod-2/hero-v1-poster.webp
+  src_mobile: /images/works/deck-pod-2/hero-v1-poster-mobile.webp
+  alt: 'Film of the Deck Pod 2: the black bag floating on a grey studio sweep, a macro of the Gearlab Outdoors logo, bungee cord and hose with water drops, a hand sliding a GPS into the front pocket, then a wide view of the bag on a teal kayak foredeck'
+  focus: 50% 50%
+  video: /media/deck-pod-2/hero-v1
 gallery:
   - slot: inline-m
     src: /images/works/deck-pod-2/three-quarter.webp
