@@ -16,10 +16,11 @@ cover:
   focus: 50% 50%
   focus_mobile: 50% 50%
 hero:
-  src: /images/works/mesh-book-pouch/hero.webp
-  alt: 黑底上的深藍網紗書袋，旁邊的金屬托盤放著手帳、電子書閱讀器、耳機、鉛筆、護手霜與車票
+  src: /images/works/mesh-book-pouch/hero-v1-poster.webp
+  src_mobile: /images/works/mesh-book-pouch/hero-v1-poster-mobile.webp
+  alt: '網紗書袋的影片：黑底俯拍，一雙手在金屬托盤上整理手帳、電子書閱讀器、耳機、鉛筆、護手霜與車票，旁邊是深藍色 orlo 書袋，接著鏡頭推近書袋'
   focus: 50% 50%
-  focus_mobile: 84% 50%
+  video: /media/mesh-book-pouch/hero-v1
 gallery:
   - slot: inline-m
     src: /images/works/mesh-book-pouch/planner-stack.webp
