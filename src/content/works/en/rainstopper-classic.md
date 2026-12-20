@@ -23,66 +23,108 @@ hero:
 gallery:
   - slot: inline-m
     src: /images/works/rainstopper-classic/front.webp
-    alt: The Rainstopper Classic on white, a black rounded box with a matte lid, the debossed triangle logo and a grab handle at the front
+    alt: 'The Rainstopper Classic on white, a black rounded box with a matte lid, the debossed triangle logo and a grab handle at the front'
     focus: 50% 50%
     fit: cover
     caption: '[ Fig. 01 ] Rainstopper Classic'
     after: 0
-  - slot: full
-    src: /images/works/rainstopper-classic/rain.webp
-    alt: Raindrops beading on the dark waterproof fabric of the bag's lid
+  - slot: inline-m
+    src: /images/works/rainstopper-classic/on-bike.webp
+    alt: 'Four views from above of the open bag with its orange insert mounted on a motorcycle tank, empty and then holding a drink, gloves and a camera'
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 02 ] Rain on the shell'
+    caption: '[ Fig. 02 ] On the tank'
+    after: 0
+  - slot: inline-m
+    src: /images/works/rainstopper-classic/back-plates.webp
+    alt: 'The magnetic back plates on the bag, T-Plate, Mini T-Plate, X-Plate and Diamond-Plate, shown open, with wings folded and inverted'
+    focus: 50% 50%
+    fit: cover
+    caption: '[ Fig. 03 ] Magnetic back plates'
+    after: 0
+  - slot: full
+    src: /images/works/rainstopper-classic/rain.webp
+    alt: 'Raindrops beading on the dark waterproof fabric of the bag''s lid'
+    focus: 50% 50%
+    fit: cover
+    caption: '[ Fig. 04 ] Rain on the shell'
+    after: 1
+  - slot: inline-m
+    src: /images/works/rainstopper-classic/sling.webp
+    alt: 'The bag seen from the front with its shoulder strap laid out, two optional magnetic buckles clipped to the front hook-and-loop panel'
+    focus: 50% 50%
+    fit: cover
+    caption: '[ Fig. 05 ] Sling strap'
+    after: 1
+  - slot: inline-s
+    src: /images/works/rainstopper-classic/strap-hook.webp
+    alt: 'Close-up of the strap hook clipped to a loop on the hook-and-loop panel at the end of the bag'
+    focus: 50% 50%
+    fit: cover
+    caption: '[ Fig. 06 ] Strap hook'
+    after: 1
+  - slot: inline-s
+    src: /images/works/rainstopper-classic/back-panel.webp
+    alt: 'The back of the bag with the snap-button panel peeled open, showing the hook-and-loop and brass snap buttons that hold the back plate'
+    focus: 50% 50%
+    fit: cover
+    caption: '[ Fig. 07 ] Back panel'
     after: 1
   - slot: inline-s
     src: /images/works/rainstopper-classic/zipper.webp
-    alt: Close-up of the YKK Aquaguard coil zipper with two ring-shaped zipper pulls
+    alt: 'Top end of the bag with the two ring-shaped zipper pulls, a hook-and-loop panel and a triangular strap ring'
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 03 ] Aquaguard® zipper'
+    caption: '[ Fig. 08 ] Aquaguard® zipper'
     after: 3
   - slot: inline-s
     src: /images/works/rainstopper-classic/logo.webp
-    alt: The triangle logo debossed into the waxed-canvas texture of the lid
+    alt: 'The triangle logo debossed into the waxed-canvas texture of the lid'
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 04 ] Debossed logo'
+    caption: '[ Fig. 09 ] Debossed logo'
     after: 3
   - slot: inline-m
     src: /images/works/rainstopper-classic/interior.webp
-    alt: The bag unzipped and opened wide, a grey padded insert lining the inside
+    alt: 'The bag unzipped and opened wide, a grey padded insert lining the inside'
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 05 ] Inside'
+    caption: '[ Fig. 10 ] Inside'
+    after: 4
+  - slot: inline-m
+    src: /images/works/rainstopper-classic/insert-options.webp
+    alt: 'The padded insert in Racer Orange, Ripstop Black, Sakura Pink and Foliage Green, plus a camera insert with dividers'
+    focus: 50% 50%
+    fit: cover
+    caption: '[ Fig. 11 ] Insert options'
     after: 4
   - slot: inline-s
     src: /images/works/rainstopper-classic/insert-orange.webp
-    alt: The Racer Orange padded insert on its own, a bright orange lined tray
+    alt: 'The Racer Orange padded insert on its own, a bright orange lined tray'
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 06 ] Racer Orange'
+    caption: '[ Fig. 12 ] Racer Orange'
     after: 4
   - slot: inline-s
     src: /images/works/rainstopper-classic/insert-black.webp
-    alt: The Rip-Stop Black padded insert on its own
+    alt: 'The Rip-Stop Black padded insert on its own'
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 07 ] Rip-Stop Black'
+    caption: '[ Fig. 13 ] Rip-Stop Black'
     after: 4
   - slot: inline-s
     src: /images/works/rainstopper-classic/insert-green.webp
-    alt: The Foliage Green padded insert on its own
+    alt: 'The Foliage Green padded insert on its own'
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 08 ] Foliage Green'
+    caption: '[ Fig. 14 ] Foliage Green'
     after: 4
   - slot: inline-s
     src: /images/works/rainstopper-classic/insert-pink.webp
-    alt: The Sakura Pink padded insert on its own
+    alt: 'The Sakura Pink padded insert on its own'
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 09 ] Sakura Pink'
+    caption: '[ Fig. 15 ] Sakura Pink'
     after: 4
 ---
 
