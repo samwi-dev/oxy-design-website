@@ -23,66 +23,108 @@ hero:
 gallery:
   - slot: inline-m
     src: /images/works/rainstopper-classic/front.webp
-    alt: 白底上的 Rainstopper 簡約經典款，圓角的黑色包身，霧面包蓋上有壓印三角形標誌，前方有提把
+    alt: '白底上的 Rainstopper 簡約經典款，圓角的黑色包身，霧面包蓋上有壓印三角形標誌，前方有提把'
     focus: 50% 50%
     fit: cover
     caption: '[ Fig. 01 ] Rainstopper 簡約經典款'
     after: 0
-  - slot: full
-    src: /images/works/rainstopper-classic/rain.webp
-    alt: 雨滴停留在包蓋深色防水布料上的特寫
+  - slot: inline-m
+    src: /images/works/rainstopper-classic/on-bike.webp
+    alt: '四格俯視圖，打開的包裝著橘色內襯固定在機車油箱上，分別是空的、放飲料、放手套、放相機'
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 02 ] 雨落在外殼上'
+    caption: '[ Fig. 02 ] 裝在油箱上'
+    after: 0
+  - slot: inline-m
+    src: /images/works/rainstopper-classic/back-plates.webp
+    alt: '裝上磁吸背板的包，有 T 型、迷你 T 型、X 型與菱形背板，分別是展開、翼片收折與倒置'
+    focus: 50% 50%
+    fit: cover
+    caption: '[ Fig. 03 ] 磁吸背板'
+    after: 0
+  - slot: full
+    src: /images/works/rainstopper-classic/rain.webp
+    alt: '雨滴停留在包蓋深色防水布料上的特寫'
+    focus: 50% 50%
+    fit: cover
+    caption: '[ Fig. 04 ] 雨落在外殼上'
+    after: 1
+  - slot: inline-m
+    src: /images/works/rainstopper-classic/sling.webp
+    alt: '從正面看包，肩背帶攤開，前方魔鬼氈面板上扣著兩個選配磁扣'
+    focus: 50% 50%
+    fit: cover
+    caption: '[ Fig. 05 ] 斜肩背帶'
+    after: 1
+  - slot: inline-s
+    src: /images/works/rainstopper-classic/strap-hook.webp
+    alt: '背帶掛鉤扣在包側魔鬼氈面板環帶上的特寫'
+    focus: 50% 50%
+    fit: cover
+    caption: '[ Fig. 06 ] 背帶掛鉤'
+    after: 1
+  - slot: inline-s
+    src: /images/works/rainstopper-classic/back-panel.webp
+    alt: '包背面的背板翻開，露出固定背板用的魔鬼氈與黃銅暗扣'
+    focus: 50% 50%
+    fit: cover
+    caption: '[ Fig. 07 ] 背面'
     after: 1
   - slot: inline-s
     src: /images/works/rainstopper-classic/zipper.webp
-    alt: YKK Aquaguard 防潑水拉鍊與兩個圈型拉環的特寫
+    alt: '包身一端的兩個圈型拉環、魔鬼氈面板與三角形背帶環'
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 03 ] Aquaguard® 拉鍊'
+    caption: '[ Fig. 08 ] Aquaguard® 拉鍊'
     after: 3
   - slot: inline-s
     src: /images/works/rainstopper-classic/logo.webp
-    alt: 壓印在包蓋上蠟帆布質感布面上的三角形標誌
+    alt: '壓印在包蓋上蠟帆布質感布面上的三角形標誌'
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 04 ] 壓印標誌'
+    caption: '[ Fig. 09 ] 壓印標誌'
     after: 3
   - slot: inline-m
     src: /images/works/rainstopper-classic/interior.webp
-    alt: 拉鍊全開、攤開的包身，內部鋪著灰色防撞內襯
+    alt: '拉鍊全開、攤開的包身，內部鋪著灰色防撞內襯'
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 05 ] 包內'
+    caption: '[ Fig. 10 ] 包內'
+    after: 4
+  - slot: inline-m
+    src: /images/works/rainstopper-classic/insert-options.webp
+    alt: '競速橘、寂靜黑、櫻花粉、枯葉綠四色防撞內襯，以及附隔板的相機內襯'
+    focus: 50% 50%
+    fit: cover
+    caption: '[ Fig. 11 ] 內襯選項'
     after: 4
   - slot: inline-s
     src: /images/works/rainstopper-classic/insert-orange.webp
-    alt: 單獨擺放的競速橘防撞內襯，鮮橘色的襯墊托盤
+    alt: '單獨擺放的競速橘防撞內襯，鮮橘色的襯墊托盤'
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 06 ] 競速橘'
+    caption: '[ Fig. 12 ] 競速橘'
     after: 4
   - slot: inline-s
     src: /images/works/rainstopper-classic/insert-black.webp
-    alt: 單獨擺放的寂靜黑防撞內襯
+    alt: '單獨擺放的寂靜黑防撞內襯'
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 07 ] 寂靜黑'
+    caption: '[ Fig. 13 ] 寂靜黑'
     after: 4
   - slot: inline-s
     src: /images/works/rainstopper-classic/insert-green.webp
-    alt: 單獨擺放的枯葉綠防撞內襯
+    alt: '單獨擺放的枯葉綠防撞內襯'
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 08 ] 枯葉綠'
+    caption: '[ Fig. 14 ] 枯葉綠'
     after: 4
   - slot: inline-s
     src: /images/works/rainstopper-classic/insert-pink.webp
-    alt: 單獨擺放的櫻花粉防撞內襯
+    alt: '單獨擺放的櫻花粉防撞內襯'
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 09 ] 櫻花粉'
+    caption: '[ Fig. 15 ] 櫻花粉'
     after: 4
 ---
 
