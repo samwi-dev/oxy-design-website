@@ -2,7 +2,7 @@
 title: Airy Tote
 summary: A plain canvas tote with long shoulder handles and one quiet printed line, born on the ground & live in the air. Light enough to carry every day and big enough for a planner, a book pouch and the rest of the day.
 order: 9
-year:
+year: 2025
 category: bags
 client: ORLO
 role: Product design
