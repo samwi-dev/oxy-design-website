@@ -2,12 +2,12 @@
 title: moonquake 帆布書袋
 summary: 一只為手帳而做的扁平帆布書袋，以圓釦與繩圈扣合。手帳和相關的小物收在一起，隨身帶著，隨處都能寫。
 order: 10
-year:
+year: 2025
 category: bags
 client: ORLO
-role: 產品設計與版型
+role: 產品生產
 services:
-  - product-design
+  - product-production
 featured: true
 cover:
   src: /images/works/moonquake-book-pouch/pair.webp

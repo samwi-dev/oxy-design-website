@@ -2,12 +2,12 @@
 title: moonquake Canvas Book Pouch
 summary: A flat canvas sleeve for a planner, closed with a round button and a looped cord. It holds the book and the few things that go with it, so writing can come along anywhere.
 order: 10
-year:
+year: 2025
 category: bags
 client: ORLO
-role: Product design and pattern
+role: Product production
 services:
-  - product-design
+  - product-production
 featured: true
 cover:
   src: /images/works/moonquake-book-pouch/pair.webp
