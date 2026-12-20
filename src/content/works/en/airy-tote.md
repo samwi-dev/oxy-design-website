@@ -5,9 +5,9 @@ order: 9
 year: 2025
 category: bags
 client: ORLO
-role: Product design
+role: Product production
 services:
-  - product-design
+  - product-production
 featured: true
 cover:
   src: /images/works/airy-tote/pair.webp

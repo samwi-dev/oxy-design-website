@@ -5,9 +5,9 @@ order: 10
 year: 2025
 category: bags
 client: ORLO
-role: 產品設計與版型
+role: 產品生產
 services:
-  - product-design
+  - product-production
 featured: true
 cover:
   src: /images/works/moonquake-book-pouch/pair.webp
