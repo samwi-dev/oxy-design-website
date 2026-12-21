@@ -16,11 +16,11 @@ cover:
   focus: 50% 50%
   focus_mobile: 50% 50%
 hero:
-  src: /images/works/moonquake-book-pouch/hero-v1-poster.webp
-  src_mobile: /images/works/moonquake-book-pouch/hero-v1-poster-mobile.webp
-  alt: 'Film of the moonquake pouches, a black and an off white canvas book pouch lie side by side on a pale grey ground, the flaps lift and settle again over the button and cord loop'
+  src: /images/works/moonquake-book-pouch/hero-v2-poster.webp
+  src_mobile: /images/works/moonquake-book-pouch/hero-v2-poster-mobile.webp
+  alt: 'Film of the moonquake pouches, a black and an off white canvas book pouch lie side by side on a pale grey ground, the flaps settle shut and the camera pushes in on the button, cord loop and orlo marks'
   focus: 50% 50%
-  video: /media/moonquake-book-pouch/hero-v1
+  video: /media/moonquake-book-pouch/hero-v2
 gallery:
   - slot: inline-m
     src: /images/works/moonquake-book-pouch/white.webp
