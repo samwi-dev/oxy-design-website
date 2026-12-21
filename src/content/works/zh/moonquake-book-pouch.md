@@ -16,10 +16,11 @@ cover:
   focus: 50% 50%
   focus_mobile: 50% 50%
 hero:
-  src: /images/works/moonquake-book-pouch/hero.webp
-  alt: 黑、白兩色 moonquake 帆布書袋並排平放在淺灰底上
+  src: /images/works/moonquake-book-pouch/hero-v1-poster.webp
+  src_mobile: /images/works/moonquake-book-pouch/hero-v1-poster-mobile.webp
+  alt: 'moonquake 書袋影片，黑、米白兩只帆布書袋並排平放在淺灰底上，袋蓋掀起後再落下，蓋住釦子與繩圈'
   focus: 50% 50%
-  focus_mobile: 20% 50%
+  video: /media/moonquake-book-pouch/hero-v1
 gallery:
   - slot: inline-m
     src: /images/works/moonquake-book-pouch/white.webp

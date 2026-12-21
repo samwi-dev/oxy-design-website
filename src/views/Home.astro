@@ -71,6 +71,12 @@ const STRIP_VIDEO: Record<string, { base: string; baseMobile?: string; poster: s
     posterMobile: '/images/works/mesh-book-pouch/home-hero-v1-poster-mobile.webp',
     focus: ['50% 50%', '50% 50%', '50% 46%', '50% 44%'], // collapsed strip sits on the tray edge and the orlo patch of the pouch
   },
+  'moonquake-book-pouch': {
+    base: '/media/moonquake-book-pouch/home-hero-v1', // 768 = 1280x720; 720 = 4:5 portrait crop (720x900) of the 4K master, panning from the black pouch to the off white one
+    poster: '/images/works/moonquake-book-pouch/home-hero-v1-poster.webp',
+    posterMobile: '/images/works/moonquake-book-pouch/home-hero-v1-poster-mobile.webp',
+    focus: ['50% 50%', '50% 50%', '50% 50%', '50% 50%'], // collapsed strip sits on the button, cord loop and orlo marks
+  },
 };
 const stripStyle = (w: (typeof featured)[number]) => {
   const c = w.data.cover!;
