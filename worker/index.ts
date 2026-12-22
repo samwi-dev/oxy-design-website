@@ -43,7 +43,10 @@ interface Env {
 }
 
 const TYPES = ['product', 'brand', 'oem-odm', 'press', 'other'] as const;
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// No whitespace, control chars or , ; < > " anywhere: reply_to must stay one address.
+const EMAIL_RE = /^[^\s@,;<>"\u0000-\u001f\u007f]+@[^\s@,;<>"\u0000-\u001f\u007f]+\.[^\s@,;<>"\u0000-\u001f\u007f]+$/;
+// Line breaks and other control chars would end up in the mail subject.
+const CONTROL_RE = /[\u0000-\u001f\u007f]/;
 const LIMITS = { name: 120, email: 200, company: 200, message: 5000, page: 300 } as const;
 
 const json = (body: unknown, status = 200) =>
@@ -68,6 +71,7 @@ function validate(raw: Record<string, unknown>): { data?: Input; errors?: Record
   if (!data.email) errors.email = 'required';
   else if (!EMAIL_RE.test(data.email)) errors.email = 'invalid';
   if (!data.message) errors.message = 'required';
+  for (const k of ['name', 'company'] as const) if (CONTROL_RE.test(data[k])) errors[k] = 'invalid';
   if (!(TYPES as readonly string[]).includes(data.inquiry_type)) errors.inquiry_type = 'invalid';
   for (const k of ['name', 'email', 'company', 'message'] as const) if (data[k].length > LIMITS[k]) errors[k] = 'too_long';
   return Object.keys(errors).length ? { errors } : { data };
@@ -167,6 +171,7 @@ async function notify(env: Env, origin: string, id: number, d: Input, files: Sto
 
 async function handleInquiry(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
   const ip = request.headers.get('cf-connecting-ip');
+  if (!env.INQUIRY_RATE_LIMIT) console.warn('INQUIRY_RATE_LIMIT binding missing: rate limiting skipped');
   if (env.INQUIRY_RATE_LIMIT && !(await env.INQUIRY_RATE_LIMIT.limit({ key: ip || 'unknown' })).success) {
     const res = json({ ok: false, error: 'rate_limited' }, 429);
     res.headers.set('retry-after', '60');
