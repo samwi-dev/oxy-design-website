@@ -47,10 +47,10 @@ export function withSecurityHeaders(res: Response, pathname: string): Response {
   h.set('x-frame-options', 'DENY');
   h.set('referrer-policy', 'strict-origin-when-cross-origin');
   h.set('permissions-policy', 'camera=(), microphone=(), geolocation=(), payment=(), usb=()');
-  // Keystatic's CSP is Report-Only for now: login + editing could not be checked
-  // on previews (no GitHub App secrets there). Enforce it once production shows
-  // no violations in the browser console while editing.
-  if (isKeystatic(pathname)) h.set('content-security-policy-report-only', KEYSTATIC_CSP);
+  // Keystatic's CSP is enforced. Keep 'unsafe-inline' in script-src: Keystatic
+  // renders inline island scripts. After changing directives, open /keystatic,
+  // log in and check the browser console for blocked resources.
+  if (isKeystatic(pathname)) h.set('content-security-policy', KEYSTATIC_CSP);
   else if (!h.has('content-security-policy')) h.set('content-security-policy', SITE_CSP);
   return out;
 }
