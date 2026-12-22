@@ -172,12 +172,22 @@ async function handleInquiry(request: Request, env: Env, ctx: ExecutionContext):
     res.headers.set('retry-after', '60');
     return res;
   }
+  // Size gate before anything is buffered: a multipart body needs a declared
+  // length (browsers always send one); the cap is the total upload limit plus
+  // 1 MB for the form fields and multipart framing.
+  const type = request.headers.get('content-type') || '';
+  const isJson = type.includes('application/json');
+  const length = Number(request.headers.get('content-length'));
+  if ((!isJson && !request.headers.get('content-length')) || length > UPLOAD.maxTotalBytes + 1024 * 1024)
+    return json({ ok: false, error: 'payload_too_large' }, 413);
   let raw: Record<string, unknown>;
   let files: File[] = [];
   try {
-    const type = request.headers.get('content-type') || '';
-    if (type.includes('application/json')) raw = await request.json();
-    else {
+    if (isJson) {
+      const body: unknown = await request.json();
+      if (!body || typeof body !== 'object' || Array.isArray(body)) return json({ ok: false, error: 'bad_request' }, 400);
+      raw = body as Record<string, unknown>;
+    } else {
       const form = await request.formData();
       files = form.getAll('files').filter((f): f is File => typeof f !== 'string' && f.size > 0);
       form.delete('files');
