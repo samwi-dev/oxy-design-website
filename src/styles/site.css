@@ -591,7 +591,6 @@ html.lenis, html.lenis body { height: auto; }
 @media (max-width: 800px) {
   body:has(.hero) { --frame-full-min-h: 0px; }
   .frame-full.is-empty.hero { block-size: var(--section-h); }
-  .home-sec.section { padding-block: 0; }
   .home-sec .statement, .home-sec .process, body:has(.hero) .footer {
     min-block-size: var(--section-h);
     padding-block: var(--nav-clear) var(--pad-y);
@@ -651,7 +650,6 @@ html.lenis, html.lenis body { height: auto; }
    strips. */
 @media (min-width: 801px) {
   .frame-full.is-empty.hero { block-size: var(--section-h); min-block-size: 0; }
-  .home-sec.section { padding-block: 0; }
   .home-sec .statement, .home-sec .process, body:has(.hero) .footer {
     min-block-size: var(--section-h);
     padding-block: var(--nav-clear) var(--pad-y);
@@ -674,6 +672,55 @@ html.lenis, html.lenis body { height: auto; }
     margin-top: 30px;
     padding-block: var(--space-6) 50px;
   }
+}
+
+/* Home section 2: scroll-scrubbed bubbles behind the statement and process
+   (components/ScrubStage.astro). Section height = 4 screens, so the footage
+   scrubs over 3 screens of scroll: statement, bubbles only, process cards,
+   then the finished cluster alone. The stage is one screen, sticky. No blend
+   or filter on the canvas: the page colour is drawn into it. Text stays in the
+   side gutters (desktop) or above the cluster (portrait). */
+.scrub { display: grid; grid-template-columns: minmax(0, 1fr); background: var(--color-bg); }
+.scrub > * { grid-area: 1 / 1; }
+.scrub-stage { position: sticky; inset-block-start: 0; block-size: 100svh; align-self: start; overflow: clip; pointer-events: none; background: var(--color-bg); }
+.scrub-stage :is(picture, img, canvas) { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; max-inline-size: none; object-fit: cover; }
+.scrub-stage canvas { object-fit: contain; opacity: 0; }
+.scrub-stage.is-ready canvas { opacity: 1; }
+.scrub-stage.is-ready picture { visibility: hidden; }
+/* Posters are on white. brightness: decoded white can land at 253. */
+.scrub-stage picture { mix-blend-mode: multiply; }
+.scrub-stage img { filter: brightness(1.015); }
+.scrub-content { position: relative; inline-size: 100%; max-inline-size: none; }
+.scrub :is(.statement, .process) { text-shadow: 0 0 3px var(--color-bg), 0 0 3px var(--color-bg), 0 0 8px var(--color-bg), 0 0 14px var(--color-bg); }
+.scrub .statement { justify-items: start; text-align: start; gap: var(--space-4); }
+.scrub .statement h2 { font-size: var(--text-h3); max-inline-size: 100%; }
+.scrub .statement .sweep { background: none; color: var(--color-fg); animation: none; }
+.scrub .statement :is(h2 .tail, p) { color: var(--color-fg); }
+.scrub .statement p:not(.lbl) { font-size: var(--text-body); }
+.scrub .process article { display: flex; flex-direction: column; gap: var(--space-1); min-block-size: 0; padding: var(--space-2) 0 0; background: none; border-block-start: 1px solid var(--color-line-strong); border-radius: 0; }
+.scrub .process .figwrap { display: none; }
+.scrub .process h3 { font-size: var(--text-h4); }
+.scrub .process article p { color: var(--color-fg); }
+.scrub .process p:not(.lbl) { font-size: var(--text-small); line-height: 1.5; }
+@media (min-width: 801px) {
+  .scrub .statement { align-content: center; inline-size: clamp(16rem, 23vw, 24rem); }
+  .scrub .process { grid-template-columns: repeat(2, clamp(13rem, 19vw, 18rem)); grid-template-rows: none; justify-content: space-between; align-content: space-evenly; }
+  .scrub .process article:nth-child(odd) { grid-column: 1; }
+  .scrub .process article:nth-child(even) { grid-column: 2; }
+  .scrub .process article:nth-child(1) { grid-row: 1; }
+  .scrub .process article:nth-child(2) { grid-row: 2; }
+  .scrub .process article:nth-child(3) { grid-row: 3; }
+}
+@media (max-width: 800px) {
+  .scrub .statement { align-content: start; gap: var(--space-3); }
+  .scrub .process { grid-template-rows: none; align-content: start; gap: var(--space-4); }
+}
+@media (max-aspect-ratio: 1/1) {
+  .scrub-stage :is(img, canvas) { object-fit: contain; object-position: 50% 85%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scrub .process { margin-top: 100svh; }
+  .scrub-content { padding-block-end: 100svh; }
 }
 
 /* 7 Footer (all widths): columns and legal row sit at the bottom of the screen */

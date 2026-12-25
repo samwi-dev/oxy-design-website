@@ -39,5 +39,5 @@ test('HEAD, 304, methods, unknown keys', async () => {
   assert.equal(head.body, null);
   assert.equal((await run('/media/a/clip-v1.mp4', { headers: { 'if-none-match': '"e"' } })).status, 304);
   assert.equal((await run('/media/a/clip-v1.mp4', { method: 'POST' })).status, 405);
-  for (const p of ['/media/', '/media/inquiries/1/1-a.pdf', '/media/a/../clip-v1.mp4', '/media/a/nope.mp4']) assert.equal((await serveMedia(new Request('https://x/'), p, bucket)).status, 404, p);
+  for (const p of ['/media/', '/media/inquiries/1/1-a.pdf', '/media/a/../clip-v1.mp4', '/media/a/nope.mp4', '/media/a/nope.bin']) assert.equal((await serveMedia(new Request('https://x/'), p, bucket)).status, 404, p);
 });
