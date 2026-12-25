@@ -95,6 +95,7 @@ const work = (lang: Lang) =>
       }),
       client: fields.text({ label: '客戶 Client' }),
       brand: fields.text({ label: '品牌 Brand（選填）', description: '對應「品牌 Brands」的名稱，作品頁「全部」以品牌 logo 呈現；留空則用客戶欄位。' }),
+      link: fields.url({ label: '產品連結 Link（選填）', description: '顯示在作品頁「客戶」下方；留空不顯示。' }),
       role: fields.text({ label: '角色 Role' }),
       services: fields.multiselect({
         label: '服務標籤 Services（可複選）',

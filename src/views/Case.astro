@@ -22,7 +22,7 @@ const next = all[(idx + 1) % all.length];
 
   <div class="wrap">
     <dl class="meta">
-      <div><dt class="lbl">{t(lang, 'client')}</dt><dd>{d.client}</dd></div>
+      <div><dt class="lbl">{t(lang, 'client')}</dt><dd>{d.client}{d.link && <><br /><a href={d.link} rel="noopener" target="_blank">{d.link.replace(/^https?:\/\/|\/$/g, '')} ↗</a></>}</dd></div>
       {d.year && <div><dt class="lbl">{t(lang, 'year')}</dt><dd>{d.year}</dd></div>}
       {d.role && <div><dt class="lbl">{t(lang, 'role')}</dt><dd>{d.role}</dd></div>}
       {d.services.length > 0 && <div><dt class="lbl">{t(lang, 'services')}</dt><dd><ul class="tags">{d.services.map((v) => <li>{serviceLabel(v, lang)}</li>)}</ul></dd></div>}
