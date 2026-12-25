@@ -29,61 +29,89 @@ gallery:
     fit: contain
     caption: '[ Fig. 01 ] AORUS × Intel Lite Backpack'
     after: 0
+  - slot: inline-m
+    src: /images/works/aorus-lite-backpack/front-left.webp
+    alt: '深藍攝影棚中背包的斜前方視角，正面是線條圖樣，側面有提把'
+    focus: 50% 50%
+    fit: cover
+    caption: '[ Fig. 02 ] 斜前方'
+    after: 1
   - slot: full
     src: /images/works/aorus-lite-backpack/studio-front.webp
     alt: '深藍攝影棚中的背包正面'
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 02 ] 正面圖樣'
+    caption: '[ Fig. 03 ] 正面圖樣'
     after: 1
   - slot: inline-m
     src: /images/works/aorus-lite-backpack/logo-plate.webp
     alt: '金屬標誌牌特寫，刻有 AORUS 標誌與 intel 字樣，旁邊是羅紋織帶提把'
     focus: 50% 50%
     fit: contain
-    caption: '[ Fig. 03 ] 標誌牌'
+    caption: '[ Fig. 04 ] 標誌牌'
     after: 2
   - slot: inline-s
     src: /images/works/aorus-lite-backpack/studio-side.webp
     alt: '背包側面，可見側提把與加墊肩帶'
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 04 ] 側面'
+    caption: '[ Fig. 05 ] 側面'
     after: 2
   - slot: inline-s
     src: /images/works/aorus-lite-backpack/top.webp
     alt: '由上方俯視背包，前景是頂部提把'
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 05 ] 頂部提把'
+    caption: '[ Fig. 06 ] 頂部提把'
     after: 2
   - slot: full
     src: /images/works/aorus-lite-backpack/studio-back.webp
     alt: '深藍攝影棚中的背包背面，兩條肩帶與側提把'
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 06 ] 背面與肩帶'
+    caption: '[ Fig. 07 ] 背面與肩帶'
     after: 2
   - slot: inline-m
     src: /images/works/aorus-lite-backpack/side-open.webp
     alt: '拉開各隔層的背包側面，其中一層是紅橘色內裡'
     focus: 50% 50%
     fit: contain
-    caption: '[ Fig. 07 ] 分層隔間'
+    caption: '[ Fig. 08 ] 分層隔間'
     after: 3
   - slot: inline-m
     src: /images/works/aorus-lite-backpack/main-open.webp
     alt: '主隔層整片打開：一側是兩個拉鍊網袋，內裡印有等高線圖樣與 AORUS 字樣'
     focus: 50% 50%
     fit: contain
-    caption: '[ Fig. 08 ] 主隔層'
+    caption: '[ Fig. 09 ] 主隔層'
     after: 3
-  - slot: inline-m
+  - slot: inline-s
+    src: /images/works/aorus-lite-backpack/render-interior.webp
+    alt: '背包正面拉開的渲染圖，可見固定帶後的筆電、筆插與網袋'
+    focus: 50% 50%
+    fit: cover
+    caption: '[ Fig. 10 ] 打開示意（渲染圖）'
+    after: 3
+  - slot: inline-s
+    src: /images/works/aorus-lite-backpack/render-exploded.webp
+    alt: '背包各部件上下分開排列的渲染圖，由頂部提把到肩帶'
+    focus: 50% 50%
+    fit: cover
+    caption: '[ Fig. 11 ] 分解示意（渲染圖）'
+    after: 3
+  - slot: inline-s
+    src: /images/works/aorus-lite-backpack/side-light.webp
+    alt: '深藍攝影棚中的背包側面，左側是肩帶，右側線條圖樣反射著光'
+    focus: 50% 50%
+    fit: cover
+    caption: '[ Fig. 12 ] 側面光影'
+    after: 4
+  - slot: inline-s
     src: /images/works/aorus-lite-backpack/low-angle.webp
     alt: '低角度看平放的背包，圖樣反射著光'
     focus: 50% 50%
     fit: cover
-    caption: '[ Fig. 09 ] 低角度'
+    caption: '[ Fig. 13 ] 低角度'
     after: 4
 ---
 
