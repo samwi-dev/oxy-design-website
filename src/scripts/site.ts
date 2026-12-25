@@ -2,6 +2,8 @@
 // Pages swap via Astro's ClientRouter, so this module runs once: document-level
 // listeners are delegated, and per-page setup runs on every astro:page-load.
 
+import './scrub';
+
 // ---- Taipei studio time --------------------------------------------------
 const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Taipei', hour: '2-digit', minute: '2-digit', hour12: false });
 const tick = () => document.querySelectorAll<HTMLTimeElement>('[data-taipei]').forEach((el) => (el.textContent = fmt.format(new Date())));

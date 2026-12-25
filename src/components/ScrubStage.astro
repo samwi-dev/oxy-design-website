@@ -1,0 +1,23 @@
+---
+// Scroll-scrubbed background for a tall section: a sticky full-bleed stage whose
+// video time follows the section's scroll position. The footage is graded to a
+// white background and multiplied onto the page colour, so it has no visible
+// edge. R2 holds <base>-{desktop,mobile}.mp4 (mobile = 8:9 crop for portrait
+// screens, GOP 4 for seeking); posters are <poster>-{desktop,mobile}-{first,last}.webp.
+// Playback logic: scripts/scrub.ts (imported by site.ts).
+// Reduced motion: no video request, no scrubbing, the last frame as a still.
+interface Props { base: string; poster: string }
+const { base, poster } = Astro.props;
+const portrait = '(max-aspect-ratio: 1/1)';
+const reduce = '(prefers-reduced-motion: reduce)';
+---
+<div class="scrub-stage" data-scrub={base} aria-hidden="true">
+  <picture>
+    <source media={`${reduce} and ${portrait}`} srcset={`${poster}-mobile-last.webp`} />
+    <source media={reduce} srcset={`${poster}-desktop-last.webp`} />
+    <source media={portrait} srcset={`${poster}-mobile-first.webp`} />
+    <img src={`${poster}-desktop-first.webp`} alt="" loading="lazy" decoding="async" />
+  </picture>
+  <video muted playsinline preload="none" tabindex="-1" disablepictureinpicture></video>
+</div>
+

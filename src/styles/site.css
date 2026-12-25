@@ -591,7 +591,6 @@ html.lenis, html.lenis body { height: auto; }
 @media (max-width: 800px) {
   body:has(.hero) { --frame-full-min-h: 0px; }
   .frame-full.is-empty.hero { block-size: var(--section-h); }
-  .home-sec.section { padding-block: 0; }
   .home-sec .statement, .home-sec .process, body:has(.hero) .footer {
     min-block-size: var(--section-h);
     padding-block: var(--nav-clear) var(--pad-y);
@@ -651,7 +650,6 @@ html.lenis, html.lenis body { height: auto; }
    strips. */
 @media (min-width: 801px) {
   .frame-full.is-empty.hero { block-size: var(--section-h); min-block-size: 0; }
-  .home-sec.section { padding-block: 0; }
   .home-sec .statement, .home-sec .process, body:has(.hero) .footer {
     min-block-size: var(--section-h);
     padding-block: var(--nav-clear) var(--pad-y);
@@ -674,6 +672,31 @@ html.lenis, html.lenis body { height: auto; }
     margin-top: 30px;
     padding-block: var(--space-6) 50px;
   }
+}
+
+/* Home section 2: scroll-scrubbed bubbles behind the statement and process
+   (components/ScrubStage.astro). Section height = 4 screens, so the video
+   scrubs over 3 screens of scroll: statement, bubbles only, process cards,
+   then the finished cluster alone. The stage is one screen, sticky. */
+.scrub { display: grid; grid-template-columns: minmax(0, 1fr); isolation: isolate; background: var(--color-bg); }
+.scrub > * { grid-area: 1 / 1; }
+.scrub-stage { position: sticky; inset-block-start: 0; block-size: 100svh; align-self: start; overflow: clip; mix-blend-mode: multiply; pointer-events: none; }
+.scrub-stage :is(picture, img, video) { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; max-inline-size: none; object-fit: cover; }
+/* brightness: decoded white can land at 253; clip it so no box edge shows. */
+.scrub-stage :is(img, video) { filter: brightness(1.015); }
+.scrub-stage video { opacity: 0; }
+.scrub-stage.is-ready video { opacity: 1; }
+.scrub-stage.is-ready picture { visibility: hidden; }
+@media (max-aspect-ratio: 1/1) { .scrub-stage :is(img, video) { object-fit: contain; } }
+.scrub-content { position: relative; inline-size: 100%; }
+/* Glass cards, so the footage stays visible behind the process step. */
+.scrub .process article { background: rgb(238 235 226 / .55); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+/* Soft page-colour halo keeps the statement readable over the bubble outlines. */
+.scrub .statement { position: relative; isolation: isolate; text-shadow: 0 0 6px var(--color-bg), 0 0 18px var(--color-bg); }
+.scrub .statement::before { content: ""; position: absolute; inset: 8% 0; z-index: -1; background: radial-gradient(closest-side, rgb(246 244 236 / .92), rgb(246 244 236 / .8) 60%, transparent); }
+@media (prefers-reduced-motion: no-preference) {
+  .scrub .process { margin-top: 100svh; }
+  .scrub-content { padding-block-end: 100svh; }
 }
 
 /* 7 Footer (all widths): columns and legal row sit at the bottom of the screen */
