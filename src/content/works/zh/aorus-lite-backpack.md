@@ -74,7 +74,7 @@ gallery:
     fit: contain
     caption: '[ Fig. 08 ] 主隔層'
     after: 3
-  - slot: inline-s
+  - slot: inline-m
     src: /images/works/aorus-lite-backpack/low-angle.webp
     alt: '低角度看平放的背包，圖樣反射著光'
     focus: 50% 50%

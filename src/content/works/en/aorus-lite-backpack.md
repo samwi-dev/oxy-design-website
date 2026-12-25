@@ -74,7 +74,7 @@ gallery:
     fit: contain
     caption: '[ Fig. 08 ] Main compartment'
     after: 3
-  - slot: inline-s
+  - slot: inline-m
     src: /images/works/aorus-lite-backpack/low-angle.webp
     alt: 'The backpack lying back, seen from a low angle with the graphic catching the light'
     focus: 50% 50%
