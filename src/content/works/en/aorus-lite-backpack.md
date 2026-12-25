@@ -2,8 +2,12 @@
 title: AORUS × Intel Lite Backpack
 summary: A black laptop backpack with a tonal AORUS graphic across the front, co-branded with Intel. It takes laptops up to 16 inches and opens flat at the main compartment.
 order: 14
+year: 2025
 category: bags
 client: AORUS
+role: Product production
+services:
+  - product-production
 featured: true
 cover:
   src: /images/works/aorus-lite-backpack/studio-front.webp

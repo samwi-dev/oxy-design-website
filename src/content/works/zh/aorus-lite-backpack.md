@@ -2,8 +2,12 @@
 title: AORUS × Intel Lite Backpack
 summary: 黑色筆電後背包，正面是同色調的 AORUS 線條圖樣，AORUS 與 Intel 聯名。可收納 16 吋以下筆電，主隔層可整片打開。
 order: 14
+year: 2025
 category: bags
 client: AORUS
+role: 產品生產
+services:
+  - product-production
 featured: true
 cover:
   src: /images/works/aorus-lite-backpack/studio-front.webp
