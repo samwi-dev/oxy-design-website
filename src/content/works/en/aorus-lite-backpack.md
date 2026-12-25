@@ -13,10 +13,10 @@ cover:
   focus_mobile: 50% 50%
 hero:
   src: /images/works/aorus-lite-backpack/hero-v1-poster.webp
-  src_mobile: /images/works/aorus-lite-backpack/hero-v1-poster-mobile.webp
+  src_mobile: /images/works/aorus-lite-backpack/hero-v2-poster-mobile.webp
   alt: 'Film of the AORUS backpack: the whole bag from the front, close-ups of the line graphic and zippers, then the main compartment opening with a laptop inside'
   focus: 50% 50%
-  video: /media/aorus-lite-backpack/hero-v1
+  video: /media/aorus-lite-backpack/hero-v2
 gallery:
   - slot: inline-m
     src: /images/works/aorus-lite-backpack/front-angle.webp
@@ -36,7 +36,7 @@ gallery:
     src: /images/works/aorus-lite-backpack/logo-plate.webp
     alt: 'Close-up of the metal plate carrying the AORUS mark and the intel wordmark, beside a ribbed webbing handle'
     focus: 50% 50%
-    fit: cover
+    fit: contain
     caption: '[ Fig. 03 ] Logo plate'
     after: 2
   - slot: inline-s

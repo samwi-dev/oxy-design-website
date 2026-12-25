@@ -13,10 +13,10 @@ cover:
   focus_mobile: 50% 50%
 hero:
   src: /images/works/aorus-lite-backpack/hero-v1-poster.webp
-  src_mobile: /images/works/aorus-lite-backpack/hero-v1-poster-mobile.webp
+  src_mobile: /images/works/aorus-lite-backpack/hero-v2-poster-mobile.webp
   alt: 'AORUS 後背包影片：背包正面全貌、線條圖樣與拉鍊特寫，接著打開主隔層，裡面放著一台筆電'
   focus: 50% 50%
-  video: /media/aorus-lite-backpack/hero-v1
+  video: /media/aorus-lite-backpack/hero-v2
 gallery:
   - slot: inline-m
     src: /images/works/aorus-lite-backpack/front-angle.webp
@@ -36,7 +36,7 @@ gallery:
     src: /images/works/aorus-lite-backpack/logo-plate.webp
     alt: '金屬標誌牌特寫，刻有 AORUS 標誌與 intel 字樣，旁邊是羅紋織帶提把'
     focus: 50% 50%
-    fit: cover
+    fit: contain
     caption: '[ Fig. 03 ] 標誌牌'
     after: 2
   - slot: inline-s
