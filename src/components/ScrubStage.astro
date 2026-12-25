@@ -1,11 +1,10 @@
 ---
-// Scroll-scrubbed background for a tall section: a sticky full-bleed stage whose
-// video time follows the section's scroll position. The footage is graded to a
-// white background and multiplied onto the page colour, so it has no visible
-// edge. R2 holds <base>-{desktop,mobile}.mp4 (mobile = 8:9 crop for portrait
-// screens, GOP 4 for seeking); posters are <poster>-{desktop,mobile}-{first,last}.webp.
-// Playback logic: scripts/scrub.ts (imported by site.ts).
-// Reduced motion: no video request, no scrubbing, the last frame as a still.
+// Scroll-scrubbed background for a tall section: a sticky full-bleed stage
+// showing the frame that matches the section's scroll position
+// (scripts/scrub.ts, imported by site.ts). R2 holds <base>-{desktop,mobile}.bin,
+// a pack of 181 WebP stills on white (8:9 crop around the subject); posters are
+// <poster>-{desktop,mobile}-{first,last}.webp.
+// Reduced motion: no pack request, no scrubbing, the last frame as a still.
 interface Props { base: string; poster: string }
 const { base, poster } = Astro.props;
 const portrait = '(max-aspect-ratio: 1/1)';
@@ -18,6 +17,6 @@ const reduce = '(prefers-reduced-motion: reduce)';
     <source media={portrait} srcset={`${poster}-mobile-first.webp`} />
     <img src={`${poster}-desktop-first.webp`} alt="" loading="lazy" decoding="async" />
   </picture>
-  <video muted playsinline preload="none" tabindex="-1" disablepictureinpicture></video>
+  <canvas></canvas>
 </div>
 
