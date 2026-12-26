@@ -246,10 +246,10 @@ figure.case-hero.light .overlay { color: var(--color-fg); }
 figure.case-hero.light .lbl { color: var(--color-fg-3); }
 /* Hero video: covers the still (tokens.css sizes and focuses both alike). */
 .frame-full video[data-hero-video] { position: absolute; inset: 0; }
-/* Whole-frame hero (7:4 footage that must not be cut): a normal cover hero on
-   viewports between 3:2 and 21:10; elsewhere the full frame at its own ratio
-   with the title below it. */
-@media (max-aspect-ratio: 149/100), (min-aspect-ratio: 211/100) {
+/* Whole-frame hero (7:4 footage that must not be cut on landscape screens): a
+   normal cover hero between 3:2 and 21:10 and on upright screens (which get the
+   portrait crop); elsewhere the full frame with the title below it. */
+@media (min-aspect-ratio: 101/100) and (max-aspect-ratio: 149/100), (min-aspect-ratio: 211/100) {
   figure.frame-full.case-hero.whole { display: grid; block-size: auto; min-block-size: 0; padding-block-start: var(--nav-clear); background: none; }
   figure.case-hero.whole > picture, figure.case-hero.whole > video[data-hero-video] { grid-area: 1 / 1; position: relative; }
   figure.case-hero.whole img, figure.case-hero.whole video { block-size: auto; aspect-ratio: 7 / 4; }

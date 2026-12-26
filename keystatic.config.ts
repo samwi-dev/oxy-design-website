@@ -107,7 +107,7 @@ const work = (lang: Lang) =>
       hero: coverFields('works', '案例頁主視覺 Case hero（選填；不影響列表縮圖）', {
         pale: fields.checkbox({ label: '淺色照片 Pale photo（標題加陰影）' }),
         light: fields.checkbox({ label: '白底主視覺 Light hero（標題用深色字，無陰影）' }),
-        whole: fields.checkbox({ label: '影片不裁切 Whole frame（超出 3:2–21:10 的螢幕整格顯示，標題放下方）' }),
+        whole: fields.checkbox({ label: '影片不裁切 Whole frame（橫向且超出 3:2–21:10 的螢幕整格顯示，標題放下方；直向螢幕照常裁切）' }),
         video: fields.text({ label: '影片 Video（選填）', description: '/media/… 路徑，不含 -desktop.mp4 等結尾；上面的圖片放影片首幀。見 docs/media-specs.md' }),
       }),
       gallery: galleryField('works'),

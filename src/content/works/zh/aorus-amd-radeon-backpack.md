@@ -17,6 +17,7 @@ cover:
   focus_mobile: 50% 50%
 hero:
   src: /images/works/aorus-amd-radeon-backpack/hero-v1-poster.webp
+  src_mobile: /images/works/aorus-amd-radeon-backpack/hero-v1-poster-mobile.webp
   alt: 'AORUS × AMD Radeon 後背包影片：標誌特寫、灰色背包的側面與背面、拉開的主倉、模特兒背著與提著背包，最後是整包畫面'
   focus: 50% 50%
   video: /media/aorus-amd-radeon-backpack/hero-v1
