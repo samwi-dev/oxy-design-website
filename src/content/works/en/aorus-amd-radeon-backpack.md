@@ -84,15 +84,9 @@ gallery:
 
 ## Grey, two marks
 
-A grey backpack with a grid pattern on its surface. The AORUS and AMD Radeon marks sit side by side low on the front, and a zipper runs down the side.
-
 ## Carry
 
-The back has a top handle, two shoulder straps and a dark centre panel. In the photos it is held by the top handle and worn on one shoulder.
-
 ## Inside
-
-The main compartment unzips to a dark lining with a sleeve pocket.
 
 ## Specs
 
