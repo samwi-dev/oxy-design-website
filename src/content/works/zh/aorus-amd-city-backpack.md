@@ -28,63 +28,63 @@ gallery:
     focus: 50% 50%
     fit: cover
     caption: '[ Fig. 01 ] 側面'
-    after: 0
+    after: 1
   - slot: inline-m
     src: /images/works/aorus-amd-city-backpack/back.webp
     alt: '後背包背面，兩條肩帶與深色中央背板'
     focus: 50% 50%
     fit: cover
     caption: '[ Fig. 02 ] 背面'
-    after: 0
+    after: 2
   - slot: inline-m
     src: /images/works/aorus-amd-city-backpack/side-handle.webp
     alt: '後背包另一側，側邊有提把'
     focus: 50% 50%
     fit: cover
     caption: '[ Fig. 03 ] 側提把'
-    after: 0
+    after: 2
   - slot: inline-m
     src: /images/works/aorus-amd-city-backpack/model-man.webp
     alt: '穿黑色服裝、雙手插口袋的模特兒背著後背包'
     focus: 50% 50%
     fit: cover
     caption: '[ Fig. 04 ] 背負'
-    after: 0
+    after: 2
   - slot: inline-m
     src: /images/works/aorus-amd-city-backpack/model-woman.webp
     alt: '戴墨鏡、穿銀色外套的模特兒側身背著後背包'
     focus: 50% 50%
     fit: cover
     caption: '[ Fig. 05 ] 側身背負'
-    after: 0
+    after: 2
   - slot: full-whole
     src: /images/works/aorus-amd-city-backpack/pair-close.webp
     alt: '兩位模特兒的背影，各背一個後背包'
     focus: 50% 50%
     fit: cover
     caption: '[ Fig. 06 ] 雙人'
-    after: 0
+    after: 2
   - slot: full-whole
     src: /images/works/aorus-amd-city-backpack/pair-apart.webp
     alt: '兩位模特兒分站兩側，各背一個後背包'
     focus: 50% 50%
     fit: cover
     caption: '[ Fig. 07 ] 分立'
-    after: 0
+    after: 2
   - slot: full-whole
     src: /images/works/aorus-amd-city-backpack/pair-walk.webp
     alt: '兩位模特兒並肩向前走'
     focus: 50% 50%
     fit: cover
     caption: '[ Fig. 08 ] 行走'
-    after: 0
+    after: 2
   - slot: full-whole
     src: /images/works/aorus-amd-city-backpack/float-rock.webp
     alt: '後背包飄浮在深色岩石上方，背景為酸綠色光'
     focus: 50% 50%
     fit: cover
     caption: '[ Fig. 09 ] 岩石上方'
-    after: 0
+    after: 3
   - slot: full
     src: /images/works/aorus-amd-city-backpack/float-v1-poster.webp
     video: /media/aorus-amd-city-backpack/float-v1
@@ -92,22 +92,34 @@ gallery:
     focus: 50% 50%
     fit: cover
     caption: '[ Fig. 10 ] 漂浮影片'
-    after: 0
+    after: 3
   - slot: full-whole
     src: /images/works/aorus-amd-city-backpack/float-reach.webp
     alt: '飄浮的模特兒在深色岩石間伸手去拿後背包'
     focus: 50% 50%
     fit: cover
     caption: '[ Fig. 11 ] 伸手'
-    after: 0
+    after: 3
   - slot: full-whole
     src: /images/works/aorus-amd-city-backpack/float-pair.webp
     alt: '兩位飄浮的模特兒在深色岩石間伸手去拿後背包'
     focus: 50% 50%
     fit: cover
     caption: '[ Fig. 12 ] 雙人伸手'
-    after: 0
+    after: 3
 ---
+
+## 橄欖綠
+
+包身是橄欖綠色，搭配黑色拉鍊。正面印有 AORUS 與 AMD Radeon 標誌。
+
+## 背負
+
+背面有兩條肩帶，頂部與側邊各有提把。模特兒將它背在背上。
+
+## 漂浮場景
+
+後背包在酸綠色光中飄浮於深色岩石之間，模特兒伸手去拿。影片中，它在岩石上方飄浮轉動。
 
 ## 規格
 
