@@ -23,7 +23,10 @@ const MOTION = '(prefers-reduced-motion: no-preference)';
 const DESKTOP: Record<string, string> = { '/media/deck-pod-mini/hero-v2': '/media/deck-pod-mini/hero-v3-1080' };
 const desktop = video ? DESKTOP[video] ?? `${video}-desktop` : '';
 // Phones get a true portrait crop of the 4K master (no blur fill) where one exists.
-const MOBILE: Record<string, string> = { '/media/deck-pod-mini/hero-v2': '/media/deck-pod-mini/hero-v4-mobile' };
+const MOBILE: Record<string, string> = {
+  '/media/deck-pod-mini/hero-v2': '/media/deck-pod-mini/hero-v4-mobile',
+  '/media/aorus-amd-radeon-backpack/hero-v1': '/media/aorus-amd-radeon-backpack/hero-v2-mobile', // 614x768, centred shot by shot
+};
 const mobile = video ? MOBILE[video] ?? `${video}-mobile` : '';
 const videoSources = [
   ...['webm', 'mp4'].map((type) => ({ type, src: `${mobile}.${type}`, media: narrow.map((q) => `${MOTION} and ${q}`).join(', ') })),
