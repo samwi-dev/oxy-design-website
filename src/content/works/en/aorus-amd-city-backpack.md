@@ -106,15 +106,9 @@ gallery:
 
 ## Olive green
 
-The bag is olive green with black zippers. The AORUS and AMD Radeon marks sit on the front.
-
 ## Carry
 
-The back has two shoulder straps, with a handle on top and another on one side. The models wear it on their backs.
-
 ## Floating scenes
-
-The bag floats above a dark rock against lime green light.
 
 ## Specs
 
