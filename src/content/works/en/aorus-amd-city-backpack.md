@@ -101,14 +101,12 @@ gallery:
     focus: 50% 50%
     fit: cover
     caption: '[ Fig. 11 ] Above the rock'
-    after: 3
+    after: 2
 ---
 
 ## Olive green
 
 ## Carry
-
-## Floating scenes
 
 ## Specs
 

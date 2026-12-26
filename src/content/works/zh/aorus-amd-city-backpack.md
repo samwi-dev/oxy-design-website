@@ -101,14 +101,12 @@ gallery:
     focus: 50% 50%
     fit: cover
     caption: '[ Fig. 11 ] 岩石上方'
-    after: 3
+    after: 2
 ---
 
 ## 橄欖綠
 
 ## 背負
-
-## 漂浮場景
 
 ## 規格
 
