@@ -1,0 +1,73 @@
+---
+title: AORUS × AMD Radeon Backpack
+summary: A grey backpack with the AORUS and AMD Radeon marks on the front.
+order: 15
+year: 2025
+category: bags
+client: AORUS
+role: Product production
+services:
+  - product-production
+featured: true
+cover:
+  src: /images/works/aorus-amd-radeon-backpack/front-angle.webp
+  src_mobile: /images/works/aorus-amd-radeon-backpack/front-angle-portrait.webp
+  alt: The grey AORUS × AMD Radeon backpack at a three-quarter angle against a dark teal backdrop
+  focus: 50% 50%
+  focus_mobile: 50% 50%
+hero:
+  src: /images/works/aorus-amd-radeon-backpack/front-angle.webp
+  src_mobile: /images/works/aorus-amd-radeon-backpack/front-angle-portrait.webp
+  alt: The grey AORUS × AMD Radeon backpack at a three-quarter angle against a dark teal backdrop
+  focus: 50% 50%
+gallery:
+  - slot: full
+    src: /images/works/aorus-amd-radeon-backpack/side.webp
+    alt: 'The grey backpack from the side, a zipper running down it, with bands of blue light behind'
+    focus: 50% 50%
+    fit: cover
+    caption: '[ Fig. 01 ] Side'
+    after: 0
+  - slot: inline-m
+    src: /images/works/aorus-amd-radeon-backpack/back.webp
+    alt: 'The back of the backpack, with two shoulder straps and a dark centre panel'
+    focus: 50% 50%
+    fit: cover
+    caption: '[ Fig. 02 ] Back'
+    after: 0
+  - slot: inline-m
+    src: /images/works/aorus-amd-radeon-backpack/main-open.webp
+    alt: 'The main compartment unzipped, showing the dark lining and a sleeve pocket'
+    focus: 50% 50%
+    fit: cover
+    caption: '[ Fig. 03 ] Main compartment'
+    after: 0
+  - slot: inline-m
+    src: /images/works/aorus-amd-radeon-backpack/logo.webp
+    alt: 'Close-up of the AORUS and AMD Radeon marks on the fabric'
+    focus: 50% 50%
+    fit: cover
+    caption: '[ Fig. 04 ] Logo detail'
+    after: 0
+  - slot: inline-m
+    src: /images/works/aorus-amd-radeon-backpack/model-full.webp
+    alt: 'A model in a black leather coat holding the grey backpack by its top handle'
+    focus: 50% 50%
+    fit: cover
+    caption: '[ Fig. 05 ] Carried by hand'
+    after: 0
+  - slot: inline-m
+    src: /images/works/aorus-amd-radeon-backpack/model-carry.webp
+    alt: 'A model in sunglasses holding the backpack up in front of the body'
+    focus: 50% 50%
+    fit: cover
+    caption: '[ Fig. 06 ] In hand'
+    after: 0
+  - slot: inline-m
+    src: /images/works/aorus-amd-radeon-backpack/model-light.webp
+    alt: 'A model in sunglasses with the backpack on one shoulder, a band of blue light across it'
+    focus: 50% 50%
+    fit: cover
+    caption: '[ Fig. 07 ] On the shoulder'
+    after: 0
+---
