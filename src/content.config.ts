@@ -23,7 +23,7 @@ const image = z.object({
 const gallery = z
   .array(
     z.object({
-      slot: z.enum(['full', 'inline-m', 'inline-s']).default('inline-m'),
+      slot: z.enum(['full', 'inline-m', 'inline-s', 'row-s']).default('inline-m'),
       src: z.string().optional().nullable(),
       video: z.string().optional().nullable(), // /media/... base path; src is then the poster
       alt: z.string().default(''),

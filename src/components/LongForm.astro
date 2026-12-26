@@ -7,7 +7,7 @@ import FrameVideo from './FrameVideo.astro';
 import FrameInline from './FrameInline.astro';
 import { t, type Lang } from '../lib/i18n';
 import { splitSections } from '../lib/works';
-type G = { slot: 'full' | 'inline-m' | 'inline-s'; src?: string | null; video?: string | null; alt: string; focus: string; fit: 'cover' | 'contain'; caption?: string | null; after: number };
+type G = { slot: 'full' | 'inline-m' | 'inline-s' | 'row-s'; src?: string | null; video?: string | null; alt: string; focus: string; fit: 'cover' | 'contain'; caption?: string | null; after: number };
 export interface Props {
   lang: Lang;
   html: string;
@@ -21,7 +21,7 @@ const sections = splitSections(bodyHtml);
 const headings = Astro.props.headings.filter((h) => h.depth === 2);
 // Build the reading sequence: paper chunks of text + explanatory figures,
 // broken by full-bleed showcase frames. Two consecutive inline-s = a pair.
-type Item = { html: string } | { fig: G } | { pair: [G, G] };
+type Item = { html: string } | { fig: G } | { pair: [G, G] } | { row: G[] };
 type Chunk = { kind: 'paper'; items: Item[] } | { kind: 'full'; g: G };
 const chunks: Chunk[] = [];
 const paper = () => {
@@ -39,6 +39,11 @@ sections.forEach((html, i) => {
     const g = figs[k];
     if (g.slot === 'full') chunks.push({ kind: 'full', g });
     else if (g.slot === 'inline-s' && figs[k + 1]?.slot === 'inline-s') paper().push({ pair: [g, figs[++k]] });
+    else if (g.slot === 'row-s') {
+      const row = [g];
+      while (figs[k + 1]?.slot === 'row-s') row.push(figs[++k]);
+      paper().push({ row });
+    }
     else paper().push({ fig: g });
   }
 });
@@ -72,6 +77,10 @@ if (!chunks.length || chunks[0].kind !== 'paper') chunks.unshift({ kind: 'paper'
                 : 'pair' in it ? (
                   <div class="frame-pair">
                     {it.pair.map((g) => <FrameInline size="s" src={g.src} alt={g.alt} focus={g.focus} fit={g.fit} caption={g.caption} />)}
+                  </div>
+                ) : 'row' in it ? (
+                  <div class="frame-row">
+                    {it.row.map((g) => <FrameInline size="s" src={g.src} alt={g.alt} focus={g.focus} fit={g.fit} caption={g.caption} />)}
                   </div>
                 ) : (
                   <FrameInline size={it.fig.slot === 'inline-s' ? 's' : 'm'} src={it.fig.src} alt={it.fig.alt} focus={it.fig.focus} fit={it.fig.fit} caption={it.fig.caption} />
