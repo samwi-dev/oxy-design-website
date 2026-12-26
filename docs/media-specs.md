@@ -46,4 +46,3 @@
 - **案例頁 hero 影片**：`hero.video`，檔案 `<名稱>-v1-desktop.{mp4,webm}`（≤ 5 MB）與 `-mobile`（≤ 2 MB，≤ 800px 或直立視窗用）。`hero.src`／`src_mobile` 放影片首幀（載入中、減少動態、自動播放被擋時顯示）。產品要完整入鏡時，不要靠 cover 裁切：把 16:9 畫面整格放進較高的畫布（桌機 1920×1200、手機 1080×2400），上下延伸背景。頁面一開就載入並自動播放。超過 30 秒改用 Cloudflare Stream。
 - **首頁清單卡片影片**：`Home.astro` 的 `STRIP_VIDEO`，檔案 `<名稱>-v1-768`（1344×768）與 `-720`（≤ 800px 用；900×1600 直式畫布，上下延伸背景，展開時不裁到產品）。收合狀態就播放、展開不重播；減少動態時只顯示 poster。
 - 畫面內不放銷售字眼（價格、促銷、購買按鈕等）。
-- **首頁第 2 段捲動影像**（`ScrubStage.astro`）：不用 `<video>`（逐格尋幀會卡），改 canvas 播 181 張 WebP（原片每 2 格取 1）。裁中央 8:9，背景用 curves 拉成純白（頁面色由 canvas 畫入）。打包成 `<名稱>-desktop.bin`（1200×1350，≤ 6 MB）與 `-mobile.bin`（720×810，≤ 2.5 MB）：uint32 header 長度 + JSON `{w,h,sizes}` + 串接 WebP。首／末幀 poster 放 `public/images/home/`。

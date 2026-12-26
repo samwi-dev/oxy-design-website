@@ -4,8 +4,8 @@
 // Keys carry a version (-v1), so responses are cached for a year: to change a
 // video, upload it under a new key.
 
-const TYPES: Record<string, string> = { mp4: 'video/mp4', webm: 'video/webm', bin: 'application/octet-stream' }; // bin: frame packs
-const KEY = /^[a-z0-9-]+(\/[a-z0-9-]+)*\.(mp4|webm|bin)$/;
+const TYPES: Record<string, string> = { mp4: 'video/mp4', webm: 'video/webm' };
+const KEY = /^[a-z0-9-]+(\/[a-z0-9-]+)*\.(mp4|webm)$/;
 
 // One "bytes=a-b" / "a-" / "-n" range. null: ignore the header (send all);
 // 'bad': unsatisfiable (416).
