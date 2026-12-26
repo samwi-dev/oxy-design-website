@@ -21,7 +21,7 @@ hero:
   alt: 'AORUS × AMD Radeon 後背包影片：標誌特寫、灰色背包的側面與背面、拉開的主倉、模特兒背著與提著背包，最後是整包畫面'
   focus: 50% 50%
   video: /media/aorus-amd-radeon-backpack/hero-v1
-  whole: true
+  pale: true
 gallery:
   - slot: full-whole
     src: /images/works/aorus-amd-radeon-backpack/front-angle.webp

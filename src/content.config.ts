@@ -54,7 +54,7 @@ const works = defineCollection({
     cover: image.optional(),
     // case page title photo; cover stays the thumbnail / og:image. pale: light photo, shadow the title.
     // video: /media/... base path played over the still (src = the video's first frame).
-    hero: image.extend({ pale: z.boolean().default(false), light: z.boolean().default(false), whole: z.boolean().default(false), video: z.string().optional().nullable() }).optional(),
+    hero: image.extend({ pale: z.boolean().default(false), light: z.boolean().default(false), video: z.string().optional().nullable() }).optional(),
     gallery,
     // Optional 3D model (CLO 3D export, .glb) shown with <model-viewer> on the case study.
     glb: z.string().nullable().optional(),

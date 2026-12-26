@@ -21,7 +21,7 @@ hero:
   alt: 'Film of the AORUS × AMD Radeon backpack: close-ups of the logos, the grey bag from the side and back, the main compartment unzipped, a model wearing and holding it, then the whole bag'
   focus: 50% 50%
   video: /media/aorus-amd-radeon-backpack/hero-v1
-  whole: true
+  pale: true
 gallery:
   - slot: full-whole
     src: /images/works/aorus-amd-radeon-backpack/front-angle.webp

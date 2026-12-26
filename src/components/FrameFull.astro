@@ -2,7 +2,7 @@
 // Showcase slot: 100% x 100svh, edge to edge, no radius. Focus from content.
 // No image: renders a plain dark block holding the overlay (if any), or nothing.
 export interface Props {
-  image?: { src?: string | null; src_mobile?: string | null; alt?: string; focus?: string; focus_mobile?: string | null; video?: string | null; whole?: boolean; fit?: 'cover' | 'contain' } | null;
+  image?: { src?: string | null; src_mobile?: string | null; alt?: string; focus?: string; focus_mobile?: string | null; video?: string | null; fit?: 'cover' | 'contain' } | null;
   eager?: boolean;
   shade?: boolean;
   class?: string;
@@ -17,9 +17,7 @@ const hasOverlay = Astro.slots.has('default');
 // video, upright tablets take the portrait files too: a cover crop of the wide
 // ones would cut the product.
 const video = image?.video;
-// A `whole` hero keeps the full frame on small landscape screens too, so only
-// upright ones get its portrait crop.
-const narrow = image?.whole ? ['(max-aspect-ratio: 1/1)'] : video ? ['(max-width: 800px)', '(max-aspect-ratio: 1/1)'] : ['(max-width: 800px)'];
+const narrow = video ? ['(max-width: 800px)', '(max-aspect-ratio: 1/1)'] : ['(max-width: 800px)'];
 const MOTION = '(prefers-reduced-motion: no-preference)';
 // Desktop file override (1080p, downscaled from the 4K master); default is <video>-desktop.
 const DESKTOP: Record<string, string> = { '/media/deck-pod-mini/hero-v2': '/media/deck-pod-mini/hero-v3-1080' };
