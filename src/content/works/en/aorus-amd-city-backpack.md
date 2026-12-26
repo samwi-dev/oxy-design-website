@@ -22,8 +22,8 @@ hero:
   focus: 80% 50%
   focus_mobile: 50% 50%
 gallery:
-  - slot: full-whole
-    src: /images/works/aorus-amd-city-backpack/side.webp
+  - slot: inline-m
+    src: /images/works/aorus-amd-city-backpack/side-column.webp
     alt: 'The olive green backpack from the side, with zippers and a shoulder strap'
     focus: 50% 50%
     fit: cover
