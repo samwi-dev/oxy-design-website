@@ -113,6 +113,27 @@ gallery:
     fit: cover
     caption: '[ Fig. 13 ] Low angle'
     after: 4
+  - slot: full
+    src: /images/works/aorus-lite-backpack/grey-front.webp
+    alt: 'A grey backpack seen from the front, a square print with AERO lettering on the front panel'
+    focus: 50% 50%
+    fit: contain
+    caption: '[ Fig. 14 ] Grey AERO, front'
+    after: 4
+  - slot: full
+    src: /images/works/aorus-lite-backpack/grey-compartments.webp
+    alt: 'The grey backpack from the side with its compartments unzipped, one lined in black and one in dark green'
+    focus: 50% 50%
+    fit: contain
+    caption: '[ Fig. 15 ] Grey AERO, open compartments'
+    after: 4
+  - slot: full
+    src: /images/works/aorus-lite-backpack/grey-side-plate.webp
+    alt: 'Close-up of the side of the grey backpack: a metal plate marked AERO, webbing handles, zippers and mesh padding'
+    focus: 50% 50%
+    fit: contain
+    caption: '[ Fig. 16 ] Grey AERO, side plate'
+    after: 4
 ---
 
 ## Black on black
