@@ -1,6 +1,7 @@
 ---
 title: AORUS × AMD Radeon Backpack
 summary: A grey backpack with the AORUS and AMD Radeon marks on the front.
+hide_summary: true
 order: 15
 year: 2025
 category: bags

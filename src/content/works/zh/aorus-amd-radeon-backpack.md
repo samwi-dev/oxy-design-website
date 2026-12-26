@@ -1,6 +1,7 @@
 ---
 title: AORUS × AMD Radeon Backpack
 summary: 灰色後背包，正面印有 AORUS 與 AMD Radeon 標誌。
+hide_summary: true
 order: 15
 year: 2025
 category: bags
