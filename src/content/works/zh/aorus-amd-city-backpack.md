@@ -1,6 +1,7 @@
 ---
 title: AORUS × AMD City Backpack
 summary: 橄欖綠後背包，正面印有 AORUS 與 AMD Radeon 標誌。
+hide_summary: true
 order: 16
 year: 2026
 category: bags

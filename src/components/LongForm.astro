@@ -48,7 +48,8 @@ sections.forEach((html, i) => {
     else paper().push({ fig: g });
   }
 });
-if (!chunks.length || chunks[0].kind !== 'paper') chunks.unshift({ kind: 'paper', items: [] });
+// The leading sheet holds the summary and contents list; skip it when there is neither.
+if (!chunks.length || (chunks[0].kind !== 'paper' && (summary || headings.length > 1))) chunks.unshift({ kind: 'paper', items: [] });
 ---
   <div class="case-body">
     {chunks.map((c, ci) =>

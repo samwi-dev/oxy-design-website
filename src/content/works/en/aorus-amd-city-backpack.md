@@ -1,6 +1,7 @@
 ---
 title: AORUS × AMD City Backpack
 summary: An olive green backpack with the AORUS and AMD Radeon marks on the front.
+hide_summary: true
 order: 16
 year: 2026
 category: bags
