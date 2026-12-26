@@ -2,7 +2,6 @@
 import Base from '../layouts/Base.astro';
 import FrameFull from '../components/FrameFull.astro';
 import FrameInline from '../components/FrameInline.astro';
-import ScrubStage from '../components/ScrubStage.astro';
 import { t, href, catLabel, type Lang } from '../lib/i18n';
 import { getWorks, getPage, slugOf, pad } from '../lib/works';
 import { responsive, fullSizes, FULL } from '../lib/img';
@@ -102,24 +101,21 @@ const stripStyle = (w: (typeof featured)[number]) => {
     </FrameFull>
   )}
 
-  <section class="home-sec scrub">
-    <ScrubStage base="/media/home-scrub-bubbles/seq-v2" poster="/images/home/scrub-v1" />
-    <div class="wrap scrub-content">
-      <div class="statement" data-reveal>
-        <p class="lbl brk">{page.statement_label}</p>
-        <h2><span class="sweep">{page.statement_lead}</span> <span class="tail">{page.statement_tail}</span></h2>
-        <p>{page.statement_body}</p>
-      </div>
-      <div class="process">
-        {page.process?.map((p, i) => (
-          <article data-reveal style={`--i:${i}`}>
-            <FrameInline size="s" src={p.image?.src} alt={p.image?.alt} focus={p.image?.focus} />
-            <p class="lbl">{pad(i + 1)}</p>
-            <h3>{p.title}</h3>
-            <p>{p.text}</p>
-          </article>
-        ))}
-      </div>
+  <section class="section wrap home-sec">
+    <div class="statement" data-reveal>
+      <p class="lbl brk">{page.statement_label}</p>
+      <h2><span class="sweep">{page.statement_lead}</span> <span class="tail">{page.statement_tail}</span></h2>
+      <p>{page.statement_body}</p>
+    </div>
+    <div class="process">
+      {page.process?.map((p, i) => (
+        <article data-reveal style={`--i:${i}`}>
+          <FrameInline size="s" src={p.image?.src} alt={p.image?.alt} focus={p.image?.focus} />
+          <p class="lbl">{pad(i + 1)}</p>
+          <h3>{p.title}</h3>
+          <p>{p.text}</p>
+        </article>
+      ))}
     </div>
   </section>
 
