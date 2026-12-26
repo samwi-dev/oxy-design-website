@@ -6,6 +6,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 import Lenis from 'lenis';
+import { scrubClamp } from './scrub';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -25,7 +26,22 @@ export function init(): () => void {
         return;
       }
 
-      lenis = new Lenis({ lerp: 0.12, anchors: true }); // the modal opts out with data-lenis-prevent
+      lenis = new Lenis({
+        lerp: 0.12,
+        anchors: true, // the modal opts out with data-lenis-prevent
+        // The home bubble section holds wheel input until its last frame is drawn.
+        virtualScroll: (d) => {
+          const { event } = d;
+          if (event.type !== 'wheel' || (event as WheelEvent).ctrlKey || (event.target as Element).closest('[data-lenis-prevent], dialog')) return true;
+          const from = lenis!.targetScroll;
+          const to = scrubClamp(from, from + d.deltaY);
+          if (to === from + d.deltaY) return true;
+          d.deltaY = to - from;
+          if (d.deltaY) return true;
+          event.preventDefault();
+          return false;
+        },
+      });
       lenis.on('scroll', ScrollTrigger.update);
       gsap.ticker.add(raf);
       gsap.ticker.lagSmoothing(0);

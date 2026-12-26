@@ -680,8 +680,9 @@ html.lenis, html.lenis body { height: auto; }
    then the finished cluster alone. The stage is one screen, sticky. No blend
    or filter on the canvas: the page colour is drawn into it. Text stays in the
    side gutters (desktop) or above the cluster (portrait). */
-.scrub { display: grid; grid-template-columns: minmax(0, 1fr); background: var(--color-bg); }
-.scrub > * { grid-area: 1 / 1; }
+.scrub { background: var(--color-bg); }
+.scrub-pin { display: grid; grid-template-columns: minmax(0, 1fr); }
+.scrub-pin > * { grid-area: 1 / 1; }
 .scrub-stage { position: sticky; inset-block-start: 0; block-size: 100svh; align-self: start; overflow: clip; pointer-events: none; background: var(--color-bg); }
 .scrub-stage :is(picture, img, canvas) { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; max-inline-size: none; object-fit: cover; }
 .scrub-stage canvas { object-fit: contain; opacity: 0; }
@@ -722,6 +723,19 @@ html.lenis, html.lenis body { height: auto; }
   .scrub .process { margin-top: 100svh; }
   .scrub-content { padding-block-end: 100svh; }
 }
+
+/* Pinned (scrub.ts adds .is-pinned once frames draw): the whole screen holds
+   still for 3 screens of scroll, statement and process cards take turns by
+   data-phase. lvh covers a hidden mobile address bar, content tracks dvh. */
+.scrub.is-pinned { block-size: 400lvh; }
+.scrub.is-pinned .scrub-pin { position: sticky; inset-block-start: 0; block-size: 100lvh; grid-template-rows: 100%; }
+.scrub.is-pinned .scrub-stage { position: relative; block-size: 100%; }
+.scrub.is-pinned .scrub-stage :is(picture, img, canvas) { block-size: 100dvh; }
+.scrub.is-pinned .scrub-content { display: grid; grid-template-rows: 100%; block-size: 100dvh; min-block-size: 0; margin: 0; padding-block: 0; }
+.scrub.is-pinned .scrub-content > * { grid-area: 1 / 1; margin: 0; min-block-size: 0; block-size: 100%; transition: opacity .3s linear, visibility .3s; }
+.scrub.is-pinned:not([data-phase="intro"]) .scrub-content > .statement,
+.scrub.is-pinned:not([data-phase="steps"]) .scrub-content > .process { opacity: 0; visibility: hidden; }
+@media (max-height: 500px) { .scrub.is-pinned .scrub-content > .process { padding-block-start: var(--nav-clear); } }
 
 /* 7 Footer (all widths): columns and legal row sit at the bottom of the screen */
 body:has(.hero) .footer { display: flex; flex-direction: column; }
