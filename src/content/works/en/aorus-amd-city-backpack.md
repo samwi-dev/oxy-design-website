@@ -94,7 +94,7 @@ gallery:
     caption: '[ Fig. 10 ] Floating film'
     after: 3
   - slot: full-whole
-    src: /images/works/aorus-amd-city-backpack/float-reach.webp
+    src: /images/works/aorus-amd-city-backpack/float-reach-v2.webp
     alt: 'A model floating and reaching for the backpack among dark rocks'
     focus: 50% 50%
     fit: cover

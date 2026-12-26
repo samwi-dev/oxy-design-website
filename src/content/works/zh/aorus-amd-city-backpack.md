@@ -94,7 +94,7 @@ gallery:
     caption: '[ Fig. 10 ] 漂浮影片'
     after: 3
   - slot: full-whole
-    src: /images/works/aorus-amd-city-backpack/float-reach.webp
+    src: /images/works/aorus-amd-city-backpack/float-reach-v2.webp
     alt: '飄浮的模特兒在深色岩石間伸手去拿後背包'
     focus: 50% 50%
     fit: cover
