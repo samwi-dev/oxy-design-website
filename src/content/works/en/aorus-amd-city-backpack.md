@@ -101,13 +101,6 @@ gallery:
     fit: cover
     caption: '[ Fig. 11 ] Above the rock'
     after: 3
-  - slot: full-whole
-    src: /images/works/aorus-amd-city-backpack/float-reach-v2.webp
-    alt: 'A model floating and reaching for the backpack among dark rocks'
-    focus: 50% 50%
-    fit: cover
-    caption: '[ Fig. 12 ] Reach'
-    after: 3
 ---
 
 ## Olive green
@@ -120,7 +113,7 @@ The back has two shoulder straps, with a handle on top and another on one side. 
 
 ## Floating scenes
 
-The bag floats among dark rocks against lime green light, and a model reaches for it.
+The bag floats above a dark rock against lime green light.
 
 ## Specs
 

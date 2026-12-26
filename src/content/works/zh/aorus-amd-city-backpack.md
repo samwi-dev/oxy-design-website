@@ -101,13 +101,6 @@ gallery:
     fit: cover
     caption: '[ Fig. 11 ] 岩石上方'
     after: 3
-  - slot: full-whole
-    src: /images/works/aorus-amd-city-backpack/float-reach-v2.webp
-    alt: '飄浮的模特兒在深色岩石間伸手去拿後背包'
-    focus: 50% 50%
-    fit: cover
-    caption: '[ Fig. 12 ] 伸手'
-    after: 3
 ---
 
 ## 橄欖綠
@@ -120,7 +113,7 @@ gallery:
 
 ## 漂浮場景
 
-後背包在酸綠色光中飄浮於深色岩石之間，一位模特兒伸手去拿。
+後背包在酸綠色光中飄浮於深色岩石上方。
 
 ## 規格
 
