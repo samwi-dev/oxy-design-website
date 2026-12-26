@@ -307,6 +307,13 @@
   inline-size: min(100%, var(--measure));
 }
 .frame-pair > .frame-inline-s { inline-size: 100%; }
+/* Row of colorway thumbnails: three equal columns inside the measure */
+.frame-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--grid-gap);
+  inline-size: min(100%, var(--measure));
+}
 
 /* CASE 02 full-image presentation: never crop or add a letterbox block.
    Center the unmodified image inside the existing frame. */
@@ -333,7 +340,7 @@
   .frame-contain img { object-position: 50% 50%; }
   /* Explanatory: full text-column width, ratio kept; pairs stack. */
   .frame-inline-s { inline-size: 100%; }
-  .frame-pair { grid-template-columns: 1fr; }
+  .frame-pair, .frame-row { grid-template-columns: 1fr; }
 }
 
 /* zh-TW pages: swap family + loosen leading/tracking for Han text */

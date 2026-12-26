@@ -270,7 +270,7 @@ figure.case-hero.pale .lbl { text-shadow: 0 0 2px rgb(11 11 10), 0 0 6px rgb(11 
 .prose h2::before { content: "[ " counter(sec, decimal-leading-zero) " ]"; display: block; font-family: var(--font-mono); font-size: var(--text-label); letter-spacing: var(--tracking-label); color: var(--color-fg-3); margin-bottom: var(--space-3); }
 .prose a { color: var(--color-link); text-underline-offset: 3px; }
 .prose blockquote { border-left: 2px solid var(--color-accent); padding-left: var(--space-4); font-size: var(--text-h4); }
-.prose figure, .prose .frame-pair { margin-block: var(--space-7); }
+.prose figure, .prose .frame-pair, .prose .frame-row { margin-block: var(--space-7); }
 /* Spec tables: label column in mono; a header row with no text is hidden. */
 .prose table { width: 100%; border-collapse: collapse; border-bottom: var(--border-dashed); }
 .prose thead:not(:has(th:not(:empty))) { display: none; }
@@ -379,7 +379,7 @@ figure.case-hero.pale .lbl { text-shadow: 0 0 2px rgb(11 11 10), 0 0 6px rgb(11 
 /* ---- 404 -------------------------------------------------------------- */
 .nf { min-block-size: 80svh; display: grid; align-content: center; gap: var(--space-5); }
 .nf h1 { font-size: var(--text-display); line-height: var(--leading-display); }
-.frame-pair .frame-inline-s { inline-size: 100%; }
+.frame-pair .frame-inline-s, .frame-row .frame-inline-s { inline-size: 100%; }
 
 /* ---- Journal ---------------------------------------------------------- */
 .journal-list { list-style: none; padding: 0; margin-block: var(--space-7) var(--space-9); }
