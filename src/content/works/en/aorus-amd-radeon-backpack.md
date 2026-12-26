@@ -49,7 +49,7 @@ gallery:
     fit: cover
     caption: '[ Fig. 04 ] Logo detail'
     after: 0
-  - slot: inline-m
+  - slot: full-whole
     src: /images/works/aorus-amd-radeon-backpack/model-full.webp
     alt: 'A model in a black leather coat holding the grey backpack by its top handle'
     focus: 50% 50%

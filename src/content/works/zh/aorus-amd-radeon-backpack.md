@@ -49,7 +49,7 @@ gallery:
     fit: cover
     caption: '[ Fig. 04 ] 標誌細節'
     after: 0
-  - slot: inline-m
+  - slot: full-whole
     src: /images/works/aorus-amd-radeon-backpack/model-full.webp
     alt: '穿黑色皮衣的模特兒手提灰色後背包'
     focus: 50% 50%

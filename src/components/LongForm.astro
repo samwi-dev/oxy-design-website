@@ -2,12 +2,13 @@
 // Editorial long-form on the paper reading sheet: Markdown body split at each
 // H2, gallery figures placed by `after`; full-slot images break out edge to
 // edge between paper sheets. Shared by case studies and journal posts.
+import FrameWhole from './FrameWhole.astro';
 import FrameFull from './FrameFull.astro';
 import FrameVideo from './FrameVideo.astro';
 import FrameInline from './FrameInline.astro';
 import { t, type Lang } from '../lib/i18n';
 import { splitSections } from '../lib/works';
-type G = { slot: 'full' | 'inline-m' | 'inline-s' | 'row-s'; src?: string | null; video?: string | null; alt: string; focus: string; fit: 'cover' | 'contain'; caption?: string | null; after: number };
+type G = { slot: 'full' | 'full-whole' | 'inline-m' | 'inline-s' | 'row-s'; src?: string | null; video?: string | null; alt: string; focus: string; fit: 'cover' | 'contain'; caption?: string | null; after: number };
 export interface Props {
   lang: Lang;
   html: string;
@@ -37,7 +38,7 @@ sections.forEach((html, i) => {
   const figs = gallery.filter((g) => Math.min(g.after, lastSection) === i);
   for (let k = 0; k < figs.length; k++) {
     const g = figs[k];
-    if (g.slot === 'full') chunks.push({ kind: 'full', g });
+    if (g.slot === 'full' || g.slot === 'full-whole') chunks.push({ kind: 'full', g });
     else if (g.slot === 'inline-s' && figs[k + 1]?.slot === 'inline-s') paper().push({ pair: [g, figs[++k]] });
     else if (g.slot === 'row-s') {
       const row = [g];
@@ -53,6 +54,8 @@ if (!chunks.length || chunks[0].kind !== 'paper') chunks.unshift({ kind: 'paper'
     {chunks.map((c, ci) =>
       c.kind === 'full' && c.g.video ? (
         <FrameVideo base={c.g.video} poster={c.g.src!} alt={c.g.alt} caption={c.g.caption} />
+      ) : c.kind === 'full' && c.g.slot === 'full-whole' ? (
+        <FrameWhole src={c.g.src!} alt={c.g.alt} caption={c.g.caption} />
       ) : c.kind === 'full' ? (
         <FrameFull image={c.g} shade={!!c.g.caption}>
           {c.g.caption && <div><span class="chip"><span class="lbl xs">{c.g.caption}</span></span></div>}

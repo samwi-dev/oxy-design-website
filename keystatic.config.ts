@@ -40,9 +40,10 @@ const galleryField = (dir: string) =>
     fields.object({
       slot: fields.select({
         label: '版位 Slot',
-        description: 'full = 滿版展示圖；inline-m = 文字欄內說明圖 3:2；inline-s = 小圖 4:3，連續兩張自動並排；row-s = 配色小圖，連續的排成一列三欄',
+        description: 'full = 滿版展示圖；full-whole = 滿版但依原比例完整顯示；inline-m = 文字欄內說明圖 3:2；inline-s = 小圖 4:3，連續兩張自動並排；row-s = 配色小圖，連續的排成一列三欄',
         options: [
           { label: 'full（滿版 showcase）', value: 'full' },
+          { label: 'full-whole（滿版原比例 · 不裁切）', value: 'full-whole' },
           { label: 'inline-m（說明圖 680 · 3:2）', value: 'inline-m' },
           { label: 'inline-s（小圖 332 · 4:3）', value: 'inline-s' },
           { label: 'row-s（配色小圖 · 三欄一列）', value: 'row-s' },
