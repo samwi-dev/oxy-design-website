@@ -71,3 +71,9 @@ gallery:
     caption: '[ Fig. 07 ] On the shoulder'
     after: 0
 ---
+
+## Specs
+
+| | |
+|---|---|
+| Size | 520 × 370 × 170 mm |
