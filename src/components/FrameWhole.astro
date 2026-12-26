@@ -1,0 +1,17 @@
+---
+// Full-bleed still shown at its own ratio (gallery slot "full-whole"): edge to
+// edge, never cropped. The caption sits below so it cannot cover the picture.
+import { responsive, FULL } from '../lib/img';
+export interface Props { src: string; alt?: string; caption?: string | null }
+const { src, alt = '', caption } = Astro.props;
+const r = responsive(src, FULL);
+---
+<figure class="frame-whole">
+  <img src={r.src} srcset={r.srcset} sizes={r.srcset ? '100vw' : undefined} width={r.width} height={r.height} alt={alt} loading="lazy" decoding="async" />
+  {caption && <figcaption class="wrap lbl xs">{caption}</figcaption>}
+</figure>
+<style>
+  .frame-whole { margin: 0; padding-block-end: var(--space-3); }
+  img { display: block; inline-size: 100%; block-size: auto; }
+  figcaption { padding-block-start: var(--space-3); }
+</style>

@@ -1,0 +1,83 @@
+---
+title: AORUS × AMD Radeon Backpack
+summary: 灰色後背包，正面印有 AORUS 與 AMD Radeon 標誌。
+order: 15
+year: 2025
+category: bags
+client: AORUS
+role: 產品生產
+services:
+  - product-production
+featured: true
+cover:
+  src: /images/works/aorus-amd-radeon-backpack/front-angle.webp
+  src_mobile: /images/works/aorus-amd-radeon-backpack/front-angle-portrait.webp
+  alt: 灰色 AORUS × AMD Radeon 後背包斜前方視角，背景為藍綠色
+  focus: 50% 50%
+  focus_mobile: 50% 50%
+hero:
+  src: /images/works/aorus-amd-radeon-backpack/front-angle.webp
+  src_mobile: /images/works/aorus-amd-radeon-backpack/front-angle-portrait.webp
+  alt: 灰色 AORUS × AMD Radeon 後背包斜前方視角，背景為藍綠色
+  focus: 50% 50%
+gallery:
+  - slot: full
+    src: /images/works/aorus-amd-radeon-backpack/side.webp
+    alt: '灰色後背包側面，一道拉鍊往下延伸，背景有藍色光帶'
+    focus: 50% 50%
+    fit: cover
+    caption: '[ Fig. 01 ] 側面'
+    after: 0
+  - slot: inline-m
+    src: /images/works/aorus-amd-radeon-backpack/back.webp
+    alt: '後背包背面，兩條肩帶與深色中央背板'
+    focus: 50% 50%
+    fit: cover
+    caption: '[ Fig. 02 ] 背面'
+    after: 0
+  - slot: inline-m
+    src: /images/works/aorus-amd-radeon-backpack/main-open.webp
+    alt: '主倉拉開，可見深色內裡與夾層口袋'
+    focus: 50% 50%
+    fit: cover
+    caption: '[ Fig. 03 ] 主倉'
+    after: 0
+  - slot: inline-m
+    src: /images/works/aorus-amd-radeon-backpack/logo.webp
+    alt: '布料上的 AORUS 與 AMD Radeon 標誌特寫'
+    focus: 50% 50%
+    fit: cover
+    caption: '[ Fig. 04 ] 標誌細節'
+    after: 0
+  - slot: full-whole
+    src: /images/works/aorus-amd-radeon-backpack/model-full.webp
+    alt: '穿黑色皮衣的模特兒手提灰色後背包'
+    focus: 50% 50%
+    fit: cover
+    caption: '[ Fig. 05 ] 手提'
+    after: 0
+  - slot: inline-m
+    src: /images/works/aorus-amd-radeon-backpack/model-carry.webp
+    alt: '戴墨鏡的模特兒將後背包提在身前'
+    focus: 50% 50%
+    fit: cover
+    caption: '[ Fig. 06 ] 提在手上'
+    after: 0
+  - slot: inline-m
+    src: /images/works/aorus-amd-radeon-backpack/model-light.webp
+    alt: '戴墨鏡的模特兒單肩背著後背包，一道藍色光帶橫過包身'
+    focus: 50% 50%
+    fit: cover
+    caption: '[ Fig. 07 ] 上肩'
+    after: 0
+---
+
+## 規格
+
+| | |
+|---|---|
+| 尺寸 | 520 × 370 × 170 mm |
+| 容量 | 38 L |
+| 重量 | 1000 g |
+| 筆電 | 16 吋以下 |
+| 顏色 | 灰色 |
