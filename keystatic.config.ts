@@ -51,6 +51,7 @@ const galleryField = (dir: string) =>
         defaultValue: 'inline-m',
       }),
       src: img('圖片 Image', dir),
+      src_mobile: img('手機裁切圖 Mobile crop（選填，只限 full-whole）', dir),
       video: fields.text({ label: '影片 Video（選填，只限 full）', description: '/media/… 路徑，不含 -768.mp4 等結尾；上面的圖片當封面。見 docs/media-specs.md' }),
       alt: fields.text({ label: '替代文字 Alt text' }),
       focus: focusField('焦點 Focus'),

@@ -25,6 +25,7 @@ const gallery = z
     z.object({
       slot: z.enum(['full', 'full-whole', 'inline-m', 'inline-s', 'row-s']).default('inline-m'),
       src: z.string().optional().nullable(),
+      src_mobile: z.string().optional().nullable(), // full-whole only: phone crop for <= 800px
       video: z.string().optional().nullable(), // /media/... base path; src is then the poster
       alt: z.string().default(''),
       focus,
