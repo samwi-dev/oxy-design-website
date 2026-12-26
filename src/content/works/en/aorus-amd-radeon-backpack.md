@@ -30,7 +30,7 @@ gallery:
     fit: cover
     caption: '[ Fig. 01 ] Three-quarter view'
     after: 0
-  - slot: full
+  - slot: inline-m
     src: /images/works/aorus-amd-radeon-backpack/side.webp
     alt: 'The grey backpack from the side, a zipper running down it, with bands of blue light behind'
     focus: 50% 50%

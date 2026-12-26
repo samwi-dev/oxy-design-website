@@ -30,7 +30,7 @@ gallery:
     fit: cover
     caption: '[ Fig. 01 ] 斜前方'
     after: 0
-  - slot: full
+  - slot: inline-m
     src: /images/works/aorus-amd-radeon-backpack/side.webp
     alt: '灰色後背包側面，一道拉鍊往下延伸，背景有藍色光帶'
     focus: 50% 50%
