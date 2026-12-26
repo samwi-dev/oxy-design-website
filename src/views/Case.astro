@@ -15,7 +15,7 @@ const next = all[(idx + 1) % all.length];
 <Base lang={lang} title={d.title} description={d.summary} image={d.cover?.src ?? undefined}>
   {/* Optional hero photo; without one, the plain ivory frame (reserved for a
        future animation). d.cover feeds the Work list thumbnail and og:image. */}
-  <FrameFull image={d.hero} eager shade={!!d.hero?.src} class={d.hero?.src ? (d.hero.light ? 'case-hero light' : d.hero.pale ? 'case-hero pale' : 'case-hero') : 'case-hero on-light'}>
+  <FrameFull image={d.hero} eager shade={!!d.hero?.src} class={d.hero?.src ? (d.hero.whole ? 'case-hero whole' : d.hero.light ? 'case-hero light' : d.hero.pale ? 'case-hero pale' : 'case-hero') : 'case-hero on-light'}>
     <p class="lbl brk">{t(lang, 'case')} {pad(d.order)} · {catLabel(d.category, lang)}</p>
     <h1 data-split>{d.heading ? d.heading.trim().split('\n').map((line, i) => <>{i > 0 && <> <br /></>}{line}</>) : d.title}</h1>
   </FrameFull>
