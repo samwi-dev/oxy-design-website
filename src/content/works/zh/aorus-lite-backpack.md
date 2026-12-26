@@ -118,18 +118,21 @@ gallery:
     alt: '灰色後背包正面，前片是帶有 AERO 字母的方形印花'
     focus: 50% 50%
     fit: contain
+    caption: '[ Fig. 14 ] 灰色正面'
     after: 4
   - slot: row-s
     src: /images/works/aorus-lite-backpack/grey-compartments.webp
     alt: '灰色後背包側面，隔層拉開，一層黑色內裡、一層深綠色內裡'
     focus: 50% 50%
     fit: contain
+    caption: '[ Fig. 15 ] 灰色，綠色內裡'
     after: 4
   - slot: row-s
     src: /images/works/aorus-lite-backpack/grey-side-plate.webp
     alt: '灰色後背包側面特寫：刻有 AERO 的金屬牌、織帶提把、拉鍊與網布襯墊'
     focus: 50% 50%
     fit: contain
+    caption: '[ Fig. 16 ] 灰色側面'
     after: 4
 ---
 
