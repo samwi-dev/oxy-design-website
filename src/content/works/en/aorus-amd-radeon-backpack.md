@@ -77,3 +77,7 @@ gallery:
 | | |
 |---|---|
 | Size | 520 × 370 × 170 mm |
+| Capacity | 38 L |
+| Weight | 1000 g |
+| Laptop | Up to 16 inches |
+| Colour | Grey |
