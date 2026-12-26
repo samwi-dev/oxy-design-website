@@ -88,6 +88,7 @@ const work = (lang: Lang) =>
       }),
       heading: fields.text({ label: '案例頁大標分行（選填）', description: '只影響案例頁大標；每行一段。留空用標題。', multiline: true }),
       summary: fields.text({ label: '摘要 Summary', multiline: true }),
+      hide_summary: fields.checkbox({ label: '案例頁不顯示摘要（仍用於搜尋與分享描述）' }),
       order: fields.integer({ label: '排序 Order（小的在前）', defaultValue: 99 }),
       year: fields.integer({ label: '年份 Year', defaultValue: new Date().getFullYear() }),
       category: fields.select({

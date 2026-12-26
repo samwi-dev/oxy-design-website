@@ -43,6 +43,7 @@ const works = defineCollection({
     title: z.string(),
     heading: z.string().optional(), // case page h1 only, one line per line; else the title
     summary: z.string().default(''),
+    hide_summary: z.boolean().default(false), // summary stays as meta description only
     order: z.number().default(99),
     year: z.number().nullable().optional(), // empty until the owner fills it in
     category: z.enum(CATEGORY_VALUES), // list lives in src/content/settings/categories.json

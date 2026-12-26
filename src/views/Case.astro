@@ -38,7 +38,7 @@ const next = all[(idx + 1) % all.length];
     </div>
   )}
 
-  <LongForm lang={lang} html={work.rendered?.html ?? ''} headings={work.rendered?.metadata?.headings ?? []} gallery={d.gallery} summary={d.summary} />
+  <LongForm lang={lang} html={work.rendered?.html ?? ''} headings={work.rendered?.metadata?.headings ?? []} gallery={d.gallery} summary={d.hide_summary ? undefined : d.summary} />
 
   {all.length > 1 && (
     <nav class="prevnext" data-surface="dark" aria-label={lang === 'zh' ? '其他作品' : 'More work'}>
