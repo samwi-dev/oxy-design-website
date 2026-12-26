@@ -11,13 +11,13 @@ services:
 featured: true
 cover:
   src: /images/works/aorus-amd-city-backpack/front-angle.webp
-  src_mobile: /images/works/aorus-amd-city-backpack/front-angle-portrait.webp
+  src_mobile: /images/works/aorus-amd-city-backpack/front-angle-crop.webp
   alt: 'The olive green AORUS × AMD City Backpack at a three-quarter angle against a grey-green backdrop'
   focus: 50% 50%
   focus_mobile: 50% 50%
 hero:
   src: /images/works/aorus-amd-city-backpack/front-angle.webp
-  src_mobile: /images/works/aorus-amd-city-backpack/front-angle-portrait.webp
+  src_mobile: /images/works/aorus-amd-city-backpack/front-angle-crop.webp
   alt: 'The olive green AORUS × AMD City Backpack at a three-quarter angle against a grey-green backdrop'
   focus: 80% 50%
   focus_mobile: 50% 50%

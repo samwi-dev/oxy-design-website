@@ -11,13 +11,13 @@ services:
 featured: true
 cover:
   src: /images/works/aorus-amd-city-backpack/front-angle.webp
-  src_mobile: /images/works/aorus-amd-city-backpack/front-angle-portrait.webp
+  src_mobile: /images/works/aorus-amd-city-backpack/front-angle-crop.webp
   alt: '橄欖綠 AORUS × AMD City Backpack 後背包斜前方視角，背景為灰綠色'
   focus: 50% 50%
   focus_mobile: 50% 50%
 hero:
   src: /images/works/aorus-amd-city-backpack/front-angle.webp
-  src_mobile: /images/works/aorus-amd-city-backpack/front-angle-portrait.webp
+  src_mobile: /images/works/aorus-amd-city-backpack/front-angle-crop.webp
   alt: '橄欖綠 AORUS × AMD City Backpack 後背包斜前方視角，背景為灰綠色'
   focus: 80% 50%
   focus_mobile: 50% 50%
