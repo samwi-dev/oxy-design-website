@@ -113,6 +113,11 @@ const stripStyle = (w: (typeof featured)[number]) => {
     </FrameFull>
   )}
 
+  {/* 15 s cut of the case films, in case-number order. See docs/media-specs.md. */}
+  <div class="montage">
+    <video data-video="/media/home-montage/montage-v1" data-sizes="desktop mobile" data-poster="/images/home/montage-v1-poster.webp" data-poster-mobile="/images/home/montage-v1-poster-mobile.webp" data-defer muted loop playsinline preload="none" aria-hidden="true"></video>
+  </div>
+
   <section class="section wrap home-sec">
     <div class="statement" data-reveal>
       <p class="lbl brk">{page.statement_label}</p>

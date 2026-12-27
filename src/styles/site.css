@@ -246,6 +246,9 @@ figure.case-hero.light .overlay { color: var(--color-fg); }
 figure.case-hero.light .lbl { color: var(--color-fg-3); }
 /* Hero video: covers the still (tokens.css sizes and focuses both alike). */
 .frame-full video[data-hero-video] { position: absolute; inset: 0; }
+/* Home montage under the hero: edge to edge, never taller than one screen. */
+.montage video { inline-size: 100%; aspect-ratio: 16 / 9; max-block-size: 100svh; object-fit: cover; background: var(--color-bg-2); }
+@media (max-width: 800px) { .montage video { aspect-ratio: 4 / 5; } }
 /* Pale hero photo: keep the ivory title readable without a shade or box. */
 figure.case-hero.pale .overlay { filter: drop-shadow(0 0 1px rgb(11 11 10 / .9)) drop-shadow(0 0 3px rgb(11 11 10 / .6)) drop-shadow(0 0 18px rgb(11 11 10 / .6)); }
 figure.case-hero.pale .lbl { text-shadow: 0 0 2px rgb(11 11 10), 0 0 6px rgb(11 11 10 / .9); } /* 12px mono needs more */

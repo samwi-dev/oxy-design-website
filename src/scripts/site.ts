@@ -339,14 +339,16 @@ function initVideos() {
     if (!v.childElementCount) {
       v.muted = true;
       v.autoplay = false; // playback is driven by the `seen` observer below
-      // A video inside a button (home card) gets no controls: poster only when still.
-      const inButton = !!v.closest('button');
-      v.controls = still && !inButton;
+      // A video inside a button (home card) or the home montage gets no controls: poster only when still.
+      const posterOnly = !!v.closest('button') || v.hasAttribute('data-defer');
+      v.controls = still && !posterOnly;
       v.poster = (size === 720 && v.dataset.posterMobile) || v.dataset.poster!;
-      if (still && inButton) return;
+      if (still && posterOnly) return;
+      // Files are <base>-768/-720, or the two suffixes named in data-sizes (desktop, phone).
+      const suffix = v.dataset.sizes?.split(' ')[size === 720 ? 1 : 0] ?? size;
       for (const type of ['webm', 'mp4']) {
         const src = document.createElement('source');
-        src.src = `${(size === 720 && v.dataset.videoMobile) || v.dataset.video}-${size}.${type}`;
+        src.src = `${(size === 720 && v.dataset.videoMobile) || v.dataset.video}-${suffix}.${type}`;
         src.type = `video/${type}`;
         v.append(src);
       }
@@ -355,13 +357,19 @@ function initVideos() {
       if (!still && v.hasAttribute('data-seen')) v.play().catch(() => {});
     }
   }), { rootMargin: '50% 0px' });
+  // data-defer (right under the hero): nothing is requested until it is scrolled into view.
+  const onScreen = new IntersectionObserver((entries, o) => entries.forEach((e) => {
+    if (!e.isIntersecting) return;
+    o.unobserve(e.target);
+    near.observe(e.target);
+  }), { rootMargin: '0px 0px -10% 0px' });
   const seen = new IntersectionObserver((entries) => entries.forEach((e) => {
     const v = e.target as HTMLVideoElement;
     v.toggleAttribute('data-seen', e.isIntersecting);
     if (!e.isIntersecting) v.pause();
     else if (!still) v.play().catch(() => {}); // blocked (e.g. low power mode): the poster stays
   }));
-  document.querySelectorAll('video[data-video]').forEach((v) => { near.observe(v); seen.observe(v); });
+  document.querySelectorAll('video[data-video]').forEach((v) => { (v.hasAttribute('data-defer') ? onScreen : near).observe(v); seen.observe(v); });
 }
 
 document.addEventListener('astro:page-load', () => {
