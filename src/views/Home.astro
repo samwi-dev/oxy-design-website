@@ -96,6 +96,14 @@ const STRIP_VIDEO: Record<string, { base: string; baseMobile?: string; poster: s
     focus: ['50% 50%', '66% 50%', '50% 40%', '50% 40%'], // open phone view leans right so the logo stays in
   },
 };
+// Hero montage. Sources are gated on motion being allowed (reduced motion keeps
+// the poster and downloads no video); upright screens take the portrait cut.
+const NARROW = '(max-width: 800px), (max-aspect-ratio: 1/1)';
+const MOTION = '(prefers-reduced-motion: no-preference)';
+const MONTAGE = [
+  ...['webm', 'mp4'].map((type) => ({ type, src: `/media/home-montage/montage-v2-portrait.${type}`, media: NARROW.split(', ').map((q) => `${MOTION} and ${q}`).join(', ') })),
+  ...['webm', 'mp4'].map((type) => ({ type, src: `/media/home-montage/montage-v1-desktop.${type}`, media: MOTION })),
+];
 const stripStyle = (w: (typeof featured)[number]) => {
   const c = w.data.cover!;
   const v = STRIP_VIDEO[slugOf(w)];
@@ -106,6 +114,16 @@ const stripStyle = (w: (typeof featured)[number]) => {
 <Base lang={lang} title="Oxy design" description={page.statement_body} tagline={page.tagline} footerCta image={page.hero?.src ?? undefined}>
   {(
     <FrameFull image={page.hero} eager shade class="hero">
+      {/* 15 s cut of the case films behind the headline (docs/media-specs.md). A hero photo, if set, replaces it. */}
+      <Fragment slot="media">
+        <picture>
+          <source media={NARROW} srcset="/images/home/montage-v2-poster-mobile.webp" />
+          <img src="/images/home/montage-v1-poster.webp" alt="" fetchpriority="high" />
+        </picture>
+        <video data-hero-video autoplay muted loop playsinline preload="auto" aria-hidden="true">
+          {MONTAGE.map((v) => <source src={v.src} type={`video/${v.type}`} media={v.media} />)}
+        </video>
+      </Fragment>
       <div class="hero-row">
         <h1 class="display hero-lines">{page.headline.split('\n').map((l, i) => <span style={`--i:${i}`}><span>{l}</span></span>)}</h1>
         <span class="lbl scroll-cue">{t(lang, 'scroll')} ↓</span>
