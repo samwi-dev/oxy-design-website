@@ -18,9 +18,10 @@ const msgs = {
   too_large: t(lang, 'errFileSize'),
   total_too_large: t(lang, 'errFileTotal'),
   too_many: t(lang, 'errFileCount'),
+  ...(SITE.googleClientId && { google: t(lang, 'errGoogle') }),
 };
 ---
-<form class="inq" data-inquiry-form data-lang={lang} data-msgs={JSON.stringify(msgs)} data-sitekey={SITE.turnstileSiteKey} data-upload={JSON.stringify(UPLOAD)} novalidate>
+<form class="inq" data-inquiry-form data-lang={lang} data-msgs={JSON.stringify(msgs)} data-sitekey={SITE.turnstileSiteKey} data-upload={JSON.stringify(UPLOAD)} data-google={SITE.googleClientId || undefined} novalidate>
   <div class="inq-panel">
     <slot name="head" />
     <div data-fields>
@@ -28,6 +29,15 @@ const msgs = {
         <input name="name" autocomplete="name" required maxlength="120" id={`${id}-name`} /></label>
       <label class="fld"><span class="label">{t(lang, 'email')}</span>
         <input name="email" type="email" autocomplete="email" required maxlength="200" id={`${id}-email`} /></label>
+      {SITE.googleClientId && (
+        <div class="gsi" data-gsi hidden>
+          <div data-gsi-button></div>
+          <p class="gsi-signed" data-gsi-signed hidden>
+            <span role="status">{t(lang, 'googleFilled')}</span>
+            <button class="lbl brk" type="button" data-gsi-manual>{t(lang, 'googleManual')}</button>
+          </p>
+        </div>
+      )}
       <label class="fld"><span class="label">{t(lang, 'company')}<span>{t(lang, 'optional')}</span></span>
         <input name="company" autocomplete="organization" maxlength="200" id={`${id}-company`} /></label>
       <div class="fld" role="radiogroup" aria-labelledby={`${id}-type-l`}>

@@ -349,6 +349,14 @@ figure.case-hero.pale .lbl { text-shadow: 0 0 2px rgb(11 11 10), 0 0 6px rgb(11 
 .files .err:empty { display: none; }
 .files .err.ok { color: var(--color-fg-3); }
 @media (prefers-reduced-motion: no-preference) { .files .drop { transition: border-color .15s, background-color .15s; } }
+.gsi { padding-top: var(--space-3); }
+.gsi [data-gsi-button] { min-block-size: 44px; }
+.gsi iframe { color-scheme: light; }
+.gsi-signed { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px var(--space-3); color: var(--color-fg-3); font-size: var(--text-small); }
+.gsi-signed[hidden] { display: none; }
+.gsi-signed button { background: none; border: 0; padding: 4px 0; cursor: pointer; color: var(--color-fg); }
+.gsi-signed button:hover { color: var(--color-link); }
+.gsi-signed button:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
 .ts { min-block-size: 65px; padding-top: var(--space-3); }
 .send { inline-size: 100%; block-size: 44px; }
 .form-error { color: var(--color-danger); font-size: var(--text-small); }

@@ -4,7 +4,8 @@
 // then hands everything except /api/* and /keystatic to the assets layer.
 //
 // /keystatic, /api/keystatic/*: Keystatic admin (GitHub mode), rendered by Astro.
-// POST /api/inquiry: validate -> verify Turnstile -> insert into D1 -> store files in
+// POST /api/inquiry: validate -> verify Turnstile -> verify the optional Google ID
+// token (its email replaces the typed one) -> insert into D1 -> store files in
 // R2 -> optional email. JSON (text only) or multipart with up to 5 "files" fields.
 // Bindings / env (wrangler.jsonc + Worker secrets; locally .dev.vars):
 //   ASSETS                static assets (./dist)
@@ -24,6 +25,8 @@
 
 import { handle } from '@astrojs/cloudflare/handler';
 import { UPLOAD, ATTACH_EXTS, allowedName, extOf } from '../src/lib/uploads';
+import { SITE } from '../src/lib/site';
+import { verifyGoogleToken } from './google';
 import { MIME, LINK_TTL, magicOk, safeName, serveFile, signedFileUrl } from './files';
 import { withSecurityHeaders } from './headers';
 import { serveMedia } from './media';
@@ -52,13 +55,14 @@ const LIMITS = { name: 120, email: 200, company: 200, message: 5000, page: 300 }
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
 
-type Input = { name: string; email: string; company: string; inquiry_type: string; message: string; lang: 'zh' | 'en'; page: string; token: string };
+type Input = { name: string; email: string; company: string; inquiry_type: string; message: string; lang: 'zh' | 'en'; page: string; token: string; google: string };
 
 function validate(raw: Record<string, unknown>): { data?: Input; errors?: Record<string, string> } {
   const s = (k: string) => (typeof raw[k] === 'string' ? (raw[k] as string).trim() : '');
   const data: Input = {
     name: s('name'),
     email: s('email'),
+    google: s('google_credential'),
     company: s('company'),
     inquiry_type: s('inquiry_type') || 'other',
     message: s('message'),
@@ -68,12 +72,15 @@ function validate(raw: Record<string, unknown>): { data?: Input; errors?: Record
   };
   const errors: Record<string, string> = {};
   if (!data.name) errors.name = 'required';
-  if (!data.email) errors.email = 'required';
-  else if (!EMAIL_RE.test(data.email)) errors.email = 'invalid';
+  // With a Google credential the typed address is ignored (see handleInquiry).
+  if (!data.google) {
+    if (!data.email) errors.email = 'required';
+    else if (!EMAIL_RE.test(data.email)) errors.email = 'invalid';
+  }
   if (!data.message) errors.message = 'required';
   for (const k of ['name', 'company'] as const) if (CONTROL_RE.test(data[k])) errors[k] = 'invalid';
   if (!(TYPES as readonly string[]).includes(data.inquiry_type)) errors.inquiry_type = 'invalid';
-  for (const k of ['name', 'email', 'company', 'message'] as const) if (data[k].length > LIMITS[k]) errors[k] = 'too_long';
+  for (const k of ['name', 'email', 'company', 'message'] as const) if (!(k === 'email' && data.google)) if (data[k].length > LIMITS[k]) errors[k] = 'too_long';
   return Object.keys(errors).length ? { errors } : { data };
 }
 
@@ -145,7 +152,7 @@ async function notify(env: Env, origin: string, id: number, d: Input, files: Sto
   const text = [
     `#${id} ${d.inquiry_type} (${d.lang})`,
     `Name: ${d.name}`,
-    `Email: ${d.email}`,
+    `Email: ${d.email}${d.google ? ' (Google sign-in)' : ''}`,
     `Company: ${d.company || '-'}`,
     `Page: ${d.page || '-'}`,
     ...(files.length ? [`Files: ${files.map((f) => `${f.filename} (${kb(f.size)})`).join(', ')}`] : []),
@@ -211,6 +218,19 @@ async function handleInquiry(request: Request, env: Env, ctx: ExecutionContext):
   if (!data.token) return json({ ok: false, error: 'turnstile_missing' }, 400);
   const ts = await verifyTurnstile(env.TURNSTILE_SECRET_KEY, data.token, ip);
   if (!ts.success) return json({ ok: false, error: 'turnstile_failed', codes: ts['error-codes'] }, 403);
+
+  // Never trust the client's address when it claims a Google sign-in.
+  if (data.google) {
+    let email: string | null;
+    try {
+      email = await verifyGoogleToken(data.google, SITE.googleClientId);
+    } catch (e) {
+      console.error('google verify unavailable', (e as Error).message);
+      return json({ ok: false, error: 'google_unavailable' }, 503);
+    }
+    if (!email || !EMAIL_RE.test(email) || email.length > LIMITS.email) return json({ ok: false, error: 'google_invalid' }, 401);
+    data.email = email;
+  }
 
   const row = await env.DB.prepare(
     `INSERT INTO inquiries (name, email, company, inquiry_type, message, lang, page, ip, user_agent)
