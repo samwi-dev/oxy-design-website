@@ -89,6 +89,12 @@ const STRIP_VIDEO: Record<string, { base: string; baseMobile?: string; poster: s
     posterMobile: '/images/works/aorus-amd-radeon-backpack/home-hero-v1-poster-mobile.webp',
     focus: ['50% 50%', '50% 50%', '50% 60%', '50% 60%'], // collapsed strip sits on the bag in every shot
   },
+  'aorus-amd-city-backpack': {
+    base: '/media/aorus-amd-city-backpack/home-hero-v1', // the hero film; 768 = 1344x768; 720 = 4:5 crop (576x720) on the bag
+    poster: '/images/works/aorus-amd-city-backpack/home-hero-v1-poster.webp',
+    posterMobile: '/images/works/aorus-amd-city-backpack/home-hero-v1-poster-mobile.webp',
+    focus: ['50% 50%', '50% 50%', '50% 40%', '50% 40%'], // collapsed strip sits on the bag
+  },
 };
 const stripStyle = (w: (typeof featured)[number]) => {
   const c = w.data.cover!;
