@@ -45,5 +45,5 @@
 - 行為：`autoplay muted loop playsinline preload="metadata"`，接近視窗才載入；系統設「減少動態」時不自動播放，改顯示控制列。
 - **案例頁 hero 影片**：`hero.video`，檔案 `<名稱>-v1-desktop.{mp4,webm}`（≤ 5 MB）與 `-mobile`（≤ 2 MB，≤ 800px 或直立視窗用）。`hero.src`／`src_mobile` 放影片首幀（載入中、減少動態、自動播放被擋時顯示）。產品要完整入鏡時，不要靠 cover 裁切：把 16:9 畫面整格放進較高的畫布（桌機 1920×1200、手機 1080×2400），上下延伸背景。頁面一開就載入並自動播放。超過 30 秒改用 Cloudflare Stream。
 - **首頁清單卡片影片**：`Home.astro` 的 `STRIP_VIDEO`，檔案 `<名稱>-v1-768`（1344×768）與 `-720`（≤ 800px 用；900×1600 直式畫布，上下延伸背景，展開時不裁到產品）。收合狀態就播放、展開不重播；減少動態時只顯示 poster。
-- **首頁蒙太奇**（hero 正下方）：各案例影片依案例編號硬切成 15 秒、無音軌、24 fps。檔案 `home-montage/montage-v1-desktop`（1920×1080，≤ 5 MB）與 `-mobile-v2`（720×900，4:5 直接裁切，≤ 2 MB），封面在 `public/images/home/`。捲到畫面內才下載；減少動態時只顯示封面。換片要用新檔名（`-v2`）。
+- **首頁蒙太奇**（hero 背景，填滿整個主視覺、`object-fit: cover`）：各案例影片依案例編號硬切成 15 秒、無音軌、24 fps。檔案 `home-montage/montage-v1-desktop`（1920×1080，≤ 5 MB）與 `montage-v2-portrait`（720×1560 直式直接裁切，≤ 800px 或直立視窗用，≤ 2 MB），封面（首幀）在 `public/images/home/`。開頁即自動播放；減少動態時只顯示封面、不下載影片。換片要用新檔名。
 - 畫面內不放銷售字眼（價格、促銷、購買按鈕等）。
