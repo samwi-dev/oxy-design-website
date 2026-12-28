@@ -12,6 +12,7 @@
     "check": "astro check",
     "test:retention": "node --test scripts/retention-test.mjs",
     "test:media": "node --test scripts/media-test.mjs",
+    "test:chat": "node --test scripts/chat-test.mjs",
     "deploy:dry": "wrangler deploy --dry-run --outdir .wrangler/dry-run",
     "images": "node scripts/images.mjs"
   },
