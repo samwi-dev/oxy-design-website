@@ -10,7 +10,7 @@ const zh = lang === 'zh';
 const mail = `mailto:${SITE.email}`;
 // The Google sign-in sentence shows only while the feature is configured.
 const google = !!SITE.googleClientId;
-const updated = google ? '2026-12-28' : '2026-12-11';
+const updated = '2026-12-28';
 ---
 <Base lang={lang} title={t(lang, 'privacy')} description={zh ? '氧氣設計有限公司如何處理洽詢表單的個人資料。' : 'How Oxy Design LTD handles personal data sent through the inquiry form.'}>
   <div class="wrap page-head">
@@ -43,7 +43,7 @@ const updated = google ? '2026-12-28' : '2026-12-11';
             <h2>你的權利</h2>
             <p>你可以查詢、閱覽、取得副本、更正、停止使用或刪除你的資料。寄信到 <a href={mail}>{SITE.email}</a>，我們會在合理期間內處理。</p>
             <h2>Cookie 與追蹤</h2>
-            <p>本網站不使用追蹤或廣告 Cookie，也沒有網站分析工具。表單的 Cloudflare Turnstile 驗證只用來判斷是否為機器人。</p>
+            <p>本網站不使用追蹤或廣告 Cookie；我們以 Cloudflare Web Analytics 統計造訪量，它不會在你的瀏覽器儲存任何資料。表單的 Cloudflare Turnstile 驗證只用來判斷是否為機器人。</p>
           </>
         ) : (
           <>
@@ -62,7 +62,7 @@ const updated = google ? '2026-12-28' : '2026-12-11';
             <h2>Your rights</h2>
             <p>You can ask to see, get a copy of, correct, stop the use of, or delete your data. Email <a href={mail}>{SITE.email}</a> and we will handle it within a reasonable time.</p>
             <h2>Cookies and tracking</h2>
-            <p>This site sets no tracking or advertising cookies and runs no analytics. The Cloudflare Turnstile check on the form is used only to tell people from bots.</p>
+            <p>This site sets no tracking or advertising cookies; we count visits with Cloudflare Web Analytics, which stores nothing in your browser. The Cloudflare Turnstile check on the form is used only to tell people from bots.</p>
           </>
         )}
       </div>
