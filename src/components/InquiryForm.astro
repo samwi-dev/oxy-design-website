@@ -23,7 +23,7 @@ const msgs = {
   ...(SITE.googleClientId && { google: t(lang, 'errGoogle') }),
 };
 ---
-<form class="inq" data-inquiry-form data-lang={lang} data-msgs={JSON.stringify(msgs)} data-sitekey={SITE.turnstileSiteKey} data-upload={JSON.stringify(UPLOAD)} data-google={SITE.googleClientId || undefined} novalidate>
+<form class="inq" data-inquiry-form data-lang={lang} data-msgs={JSON.stringify(msgs)} data-sitekey={SITE.turnstileSiteKey} data-upload={JSON.stringify(UPLOAD)} data-google={SITE.googleClientId || undefined} data-locked novalidate>
   <div class="inq-panel">
     <slot name="head" />
     <div data-fields>
@@ -49,6 +49,8 @@ const msgs = {
           )}
         </div>
       )}
+      {/* Shown once name + email are in (scripts/site.ts); always shown without JavaScript. */}
+      <div data-more>
       <label class="fld"><span class="label">{t(lang, 'company')}<span>{t(lang, 'optional')}</span></span>
         <input name="company" autocomplete="organization" maxlength="200" id={`${id}-company`} /></label>
       <div class="fld" role="radiogroup" aria-labelledby={`${id}-type-l`}>
@@ -75,6 +77,7 @@ const msgs = {
       <div class="ts" data-turnstile></div>
       <p class="form-error" data-form-error role="alert" hidden></p>
       <p class="consent">{t(lang, 'consent')} <a href={href(lang, '/privacy/')} target="_blank" rel="noopener">{t(lang, 'privacyNotice')}</a>{lang === 'zh' ? '。' : '.'}</p>
+      </div>
     </div>
     <div class="sent-note" data-sent hidden tabindex="-1">
       <p class="lbl brk">{t(lang, 'sent')}</p>

@@ -71,6 +71,7 @@ function signedIn(form: HTMLFormElement, credential: string) {
     wrap.classList.remove('invalid');
     wrap.querySelector('.err')?.remove();
   }
+  email.dispatchEvent(new Event('input', { bubbles: true })); // may reveal the rest of the form
   form.querySelector<HTMLElement>('[data-gsi-button]')!.hidden = true;
   form.querySelector<HTMLElement>('[data-gsi-signed]')!.hidden = false;
   form.querySelector<HTMLButtonElement>('[data-gsi-manual]')!.focus();

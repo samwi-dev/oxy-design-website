@@ -365,6 +365,12 @@ figure.case-hero.pale .lbl { text-shadow: 0 0 2px rgb(11 11 10), 0 0 6px rgb(11 
 .gsi-signed button:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
 .ts { min-block-size: 65px; padding-top: var(--space-3); }
 .send { inline-size: 100%; block-size: 44px; }
+/* Name + email first: the rest of the form waits (only when scripts run). */
+@media (scripting: enabled) { .inq[data-locked] [data-more], .inq[data-locked] .send { display: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .inq[data-revealed] [data-more], .inq[data-revealed] .send { animation: inq-reveal .25s ease-out; }
+}
+@keyframes inq-reveal { from { opacity: 0; transform: translateY(-6px); } }
 .form-error { color: var(--color-danger); font-size: var(--text-small); }
 .consent { padding-top: var(--space-3); color: var(--color-fg-3); font-size: var(--text-small); }
 .consent a { color: var(--color-fg-2); text-underline-offset: 3px; }
