@@ -359,6 +359,9 @@ figure.case-hero.pale .lbl { text-shadow: 0 0 2px rgb(11 11 10), 0 0 6px rgb(11 
 .gsi-signed button:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
 .ts { min-block-size: 65px; padding-top: var(--space-3); }
 .send { inline-size: 100%; block-size: 44px; }
+.inq-chat { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.inq-chat .lbl { flex: 1 0 100%; padding: var(--space-2) var(--space-1) 0; }
+.inq-chat .btn { flex: 1; min-block-size: 44px; border: 1px solid var(--color-line-strong); }
 .form-error { color: var(--color-danger); font-size: var(--text-small); }
 .consent { padding-top: var(--space-3); color: var(--color-fg-3); font-size: var(--text-small); }
 .consent a { color: var(--color-fg-2); text-underline-offset: 3px; }

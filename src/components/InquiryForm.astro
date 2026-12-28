@@ -1,9 +1,11 @@
 ---
 import { t, href, INQUIRY_TYPES, type Lang } from '../lib/i18n';
 import { SITE } from '../lib/site';
+import { chatLinks } from '../lib/chat';
 import { ACCEPT, UPLOAD } from '../lib/uploads';
 export interface Props { lang: Lang; id: string }
 const { lang, id } = Astro.props;
+const chats = chatLinks(SITE.chat);
 const msgs = {
   required: t(lang, 'errRequired'),
   email: t(lang, 'errEmail'),
@@ -71,4 +73,10 @@ const msgs = {
     </div>
   </div>
   <button class="btn accent send" type="submit" data-submit><span data-label>{t(lang, 'send')}</span><span class="ar">→</span></button>
+  {chats.length > 0 && (
+    <div class="inq-chat" role="group" aria-labelledby={`${id}-chat-l`}>
+      <span class="lbl" id={`${id}-chat-l`}>{t(lang, 'orChat')}</span>
+      {chats.map((c) => <a class="btn" href={c.url} target="_blank" rel="noopener noreferrer" aria-label={`${c.label}${t(lang, 'newTab')}`}>{c.label}<span class="ar" aria-hidden="true">↗</span></a>)}
+    </div>
+  )}
 </form>
