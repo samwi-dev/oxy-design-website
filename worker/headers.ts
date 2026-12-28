@@ -8,13 +8,17 @@ import { SITE } from '../src/lib/site';
 // Turnstile: script + iframe from challenges.cloudflare.com.
 // <model-viewer> (case pages with a .glb): Draco / Basis decoders from
 // www.gstatic.com (script + wasm, run in blob: workers).
+// Web Analytics: Cloudflare injects the beacon at the edge from
+// static.cloudflareinsights.com; it reports to /cdn-cgi/rum on our own origin,
+// so connect-src 'self' already covers it.
+// https://developers.cloudflare.com/web-analytics/faq/
 // Google sign-in on the inquiry form: added only when a client ID is configured.
 // https://developers.google.com/identity/gsi/web/guides/get-google-api-clientid
 const gsi = (src: string) => (SITE.googleClientId ? ` https://accounts.google.com/gsi/${src}` : '');
 
 const SITE_CSP = [
   "default-src 'self'",
-  "script-src 'self' https://challenges.cloudflare.com https://www.gstatic.com 'wasm-unsafe-eval'" + gsi('client'),
+  "script-src 'self' https://challenges.cloudflare.com https://www.gstatic.com https://static.cloudflareinsights.com 'wasm-unsafe-eval'" + gsi('client'),
   "style-src 'self' 'unsafe-inline'" + gsi('style'),
   "img-src 'self' data: blob:",
   "font-src 'self'",
