@@ -365,6 +365,14 @@ figure.case-hero.pale .lbl { text-shadow: 0 0 2px rgb(11 11 10), 0 0 6px rgb(11 
 .gsi-signed button:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
 .ts { min-block-size: 65px; padding-top: var(--space-3); }
 .send { inline-size: 100%; block-size: 44px; }
+.fld .ok { color: var(--color-accent); line-height: 0; margin-inline-start: auto; }
+.fld .ok[hidden] { display: none; }
+.confirm { padding-top: var(--space-3); }
+.confirm .btn { inline-size: 100%; min-block-size: 44px; justify-content: center; border: 1px solid var(--color-line-strong); }
+.confirm .btn[hidden] { display: none; }
+.confirm .btn[aria-disabled="true"], .confirm .btn[aria-disabled="true"]:hover { background: transparent; border-color: transparent; color: var(--color-fg-3); cursor: default; }
+.confirm .err { color: var(--color-danger); font-size: var(--text-small); }
+.confirm .err:empty { display: none; }
 /* Name + email first: the rest of the form waits (only when scripts run). */
 @media (scripting: enabled) { .inq[data-locked] [data-more], .inq[data-locked] .send { display: none; } }
 @media (prefers-reduced-motion: no-preference) {

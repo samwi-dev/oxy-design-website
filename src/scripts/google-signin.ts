@@ -50,7 +50,10 @@ export function googleSignOut(form: HTMLFormElement, keep = false) {
   if (!state.delete(form)) return;
   const email = form.elements.namedItem('email') as HTMLInputElement;
   email.readOnly = false;
-  if (!keep) email.value = '';
+  if (!keep) {
+    email.value = '';
+    email.dispatchEvent(new Event('input', { bubbles: true })); // drops its check
+  }
   form.querySelector<HTMLElement>('[data-gsi-button]')!.hidden = false;
   form.querySelector<HTMLElement>('[data-gsi-signed]')!.hidden = true;
   window.google?.accounts.id.disableAutoSelect();
@@ -71,7 +74,8 @@ function signedIn(form: HTMLFormElement, credential: string) {
     wrap.classList.remove('invalid');
     wrap.querySelector('.err')?.remove();
   }
-  email.dispatchEvent(new Event('input', { bubbles: true })); // may reveal the rest of the form
+  // Signing in counts as confirming, when both fields are filled.
+  form.dispatchEvent(new Event('inquiry:signed-in'));
   form.querySelector<HTMLElement>('[data-gsi-button]')!.hidden = true;
   form.querySelector<HTMLElement>('[data-gsi-signed]')!.hidden = false;
   form.querySelector<HTMLButtonElement>('[data-gsi-manual]')!.focus();

@@ -12,6 +12,9 @@ const msgs = {
   generic: t(lang, 'errGeneric'),
   turnstile: t(lang, 'errTurnstile'),
   rate_limited: t(lang, 'errRateLimited'),
+  confirm: t(lang, 'confirm'),
+  confirmed: t(lang, 'confirmed'),
+  confirmFirst: t(lang, 'confirmFirst'),
   sending: t(lang, 'sending'),
   uploading: t(lang, 'uploading'),
   remove: t(lang, 'fileRemove'),
@@ -27,10 +30,14 @@ const msgs = {
   <div class="inq-panel">
     <slot name="head" />
     <div data-fields>
-      <label class="fld"><span class="label">{t(lang, 'name')}</span>
+      <label class="fld"><span class="label">{t(lang, 'name')}<span class="ok" data-ok role="img" aria-label={t(lang, 'confirmed')} hidden><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2" /></svg></span></span>
         <input name="name" autocomplete="name" required maxlength="120" id={`${id}-name`} /></label>
-      <label class="fld"><span class="label">{t(lang, 'email')}</span>
+      <label class="fld"><span class="label">{t(lang, 'email')}<span class="ok" data-ok role="img" aria-label={t(lang, 'confirmed')} hidden><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2" /></svg></span></span>
         <input name="email" type="email" autocomplete="email" required maxlength="200" id={`${id}-email`} /></label>
+      <div class="confirm">
+        <button class="btn" type="button" data-confirm hidden>{t(lang, 'confirm')}</button>
+        <p class="err" data-confirm-error aria-live="polite"></p>
+      </div>
       {(SITE.googleClientId || chats.length > 0) && (
         <div class="quick" role="group" aria-label={t(lang, 'quickContact')}>
           {SITE.googleClientId && (
@@ -49,7 +56,7 @@ const msgs = {
           )}
         </div>
       )}
-      {/* Shown once name + email are in (scripts/site.ts); always shown without JavaScript. */}
+      {/* Shown once name + email are confirmed (scripts/inquiry-gate.ts); always shown without JavaScript. */}
       <div data-more>
       <label class="fld"><span class="label">{t(lang, 'company')}<span>{t(lang, 'optional')}</span></span>
         <input name="company" autocomplete="organization" maxlength="200" id={`${id}-company`} /></label>

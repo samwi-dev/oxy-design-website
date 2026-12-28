@@ -1,6 +1,7 @@
 // Client behaviour: Taipei clock, mobile menu, inquiry modal + form, motion loader.
 // Pages swap via Astro's ClientRouter, so this module runs once: document-level
 // listeners are delegated, and per-page setup runs on every astro:page-load.
+import { EMAIL_RE, initGate } from './inquiry-gate';
 import { googleCredential, googleSignOut, renderGoogle } from './google-signin';
 
 // ---- Taipei studio time --------------------------------------------------
@@ -61,26 +62,6 @@ function setError(field: Element | null, msg: string) {
     e.textContent = msg;
     wrap.appendChild(e);
   }
-}
-
-// Company, message, files, Turnstile and Send stay hidden (CSS, [data-locked])
-// until name + a valid email are in; once shown they stay shown.
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-function initGate(form: HTMLFormElement) {
-  const name = form.elements.namedItem('name') as HTMLInputElement;
-  const email = form.elements.namedItem('email') as HTMLInputElement;
-  const check = () => {
-    if (!form.hasAttribute('data-locked') || !name.value.trim() || !EMAIL_RE.test(email.value.trim())) return;
-    form.removeAttribute('data-locked');
-    form.setAttribute('data-revealed', '');
-    setError(name, '');
-    setError(email, '');
-    // A modal form that is not open yet gets Turnstile from openModal.
-    if (!form.closest('[data-modal]:not([data-open])')) renderTurnstile(form);
-  };
-  // input covers typing and paste; change and focusin catch autofill.
-  for (const type of ['input', 'change', 'focusin']) form.addEventListener(type, check);
-  check(); // values the browser restored
 }
 
 // ---- Inquiry attachments: drop zone, file picker, paste --------------------
@@ -176,14 +157,15 @@ function initForm(form: HTMLFormElement) {
   const slot = form.querySelector<HTMLElement>('[data-turnstile]')!;
   if (!form.closest('[data-modal]')) { renderTurnstile(form); renderGoogle(form); }
   const files = initFiles(form, msgs);
-  initGate(form);
+  // A modal form that is not open yet gets Turnstile from openModal.
+  const gate = initGate(form, msgs, setError, () => { if (!form.closest('[data-modal]:not([data-open])')) renderTurnstile(form); });
 
   form.addEventListener('submit', async (ev) => {
     ev.preventDefault();
     const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
+    if (!gate.confirmed()) return gate.prompt();
     let ok = true;
-    const locked = form.hasAttribute('data-locked');
-    for (const k of locked ? ['name', 'email'] : ['name', 'email', 'message']) {
+    for (const k of ['name', 'email', 'message']) {
       const el = form.elements.namedItem(k);
       const bad = !String(data[k] ?? '').trim();
       setError(el as Element, bad ? msgs.required : '');
@@ -194,7 +176,6 @@ function initForm(form: HTMLFormElement) {
       ok = false;
     }
     formError.hidden = true;
-    if (locked) return;
     if (!slot.dataset.token) { formError.textContent = msgs.turnstile; formError.hidden = false; ok = false; }
     if (!ok) return;
 
