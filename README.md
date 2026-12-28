@@ -178,6 +178,7 @@ Cloudflare 專案已建立：Worker `oxy-design-website`，連結 GitHub repo，
    - **預覽不用設**：沒有 `PUBLIC_TURNSTILE_SITE_KEY` 時，`src/lib/site.ts` 自動用 Cloudflare 一定通過的測試 site key；`wrangler.jsonc` 的 `previews.vars` 放公開的測試 secret `1x0000000000000000000000000000000AA`。所以預覽網址的表單可以完整送出，寫進 `inquiries-preview`。（測試金鑰是公開文件裡的，不是機密；正式 secret 絕不寫進 repo。）
 3. Email 通知（選用）：Resend 申請 API key、驗證寄件網域後，新增 **Secret** `RESEND_API_KEY`，以及一般變數 `NOTIFY_TO`（多個用逗號）、`NOTIFY_FROM`。沒設就只存 D1、不寄信。`wrangler.jsonc` 有 `keep_vars: true`，後台設的變數不會被部署覆蓋。
    **附件**：表單可附最多 5 個檔（單檔 10 MB、合計 25 MB；圖片、PDF、AI/EPS/SVG、ZIP、XLSX、DOCX，清單在 `src/lib/uploads.ts`），可拖放、選檔或 Ctrl/⌘+V 貼上。檔案存在私有 R2 bucket（正式 `oxy-inquiry-uploads`、預覽 `oxy-inquiry-uploads-preview`，binding `UPLOADS`，key `inquiries/<洽詢 id>/<序號>-<檔名>`），D1 `inquiry_files` 記錄，並作為附件寄給 `NOTIFY_TO`。下載：`npx wrangler r2 object get oxy-inquiry-uploads/<key> --remote --file <本機檔名>`。端對端測試：`node scripts/inquiry-upload-test.mjs <網址>`（需測試金鑰的 Turnstile）。
+   **Google 一鍵登入（選用）**：洽詢表單可用 Google 帳號帶入 Email；不登入照樣可手動填寫。只需要公開的 OAuth **Client ID**（不需要 client secret）：貼進 `src/lib/site.ts` 的 `GOOGLE_CLIENT_ID`（或建置變數 `PUBLIC_GOOGLE_CLIENT_ID`），空白＝功能關閉、不載入任何 Google 程式。Google Cloud 端的「Authorized JavaScript origins」要加 `https://oxydesigns.com`、要測試的預覽網址，本機則加 `http://localhost` 與 `http://localhost:8788`。Worker 端驗證在 `worker/google.ts`（`npm run test:google`）。
 4. 建置用 Node 版本由 repo 的 `.node-version` 決定（Astro 7 需要 22.23.4 以上），不用另設。
 5. 自訂網域：Worker → Settings → Domains & Routes → 加 `oxydesigns.com`。
 

@@ -1,6 +1,8 @@
 // Client behaviour: Taipei clock, mobile menu, inquiry modal + form, motion loader.
 // Pages swap via Astro's ClientRouter, so this module runs once: document-level
 // listeners are delegated, and per-page setup runs on every astro:page-load.
+import { EMAIL_RE, initGate } from './inquiry-gate';
+import { googleCredential, googleSignOut, renderGoogle } from './google-signin';
 
 // ---- Taipei studio time --------------------------------------------------
 const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Taipei', hour: '2-digit', minute: '2-digit', hour12: false });
@@ -35,7 +37,8 @@ function loadTurnstile() {
 }
 async function renderTurnstile(form: HTMLFormElement) {
   const slot = form.querySelector<HTMLElement>('[data-turnstile]');
-  if (!slot || slot.dataset.rendered) return;
+  // Not while the slot is hidden: the reveal calls this again.
+  if (!slot || slot.dataset.rendered || form.hasAttribute('data-locked')) return;
   slot.dataset.rendered = '1';
   await loadTurnstile();
   slot.dataset.widget = window.turnstile!.render(slot, {
@@ -152,12 +155,15 @@ function initForm(form: HTMLFormElement) {
   const label = submit.querySelector('[data-label]')!;
   const formError = form.querySelector<HTMLElement>('[data-form-error]')!;
   const slot = form.querySelector<HTMLElement>('[data-turnstile]')!;
-  if (!form.closest('[data-modal]')) renderTurnstile(form);
+  if (!form.closest('[data-modal]')) { renderTurnstile(form); renderGoogle(form); }
   const files = initFiles(form, msgs);
+  // A modal form that is not open yet gets Turnstile from openModal.
+  const gate = initGate(form, msgs, setError, () => { if (!form.closest('[data-modal]:not([data-open])')) renderTurnstile(form); });
 
   form.addEventListener('submit', async (ev) => {
     ev.preventDefault();
     const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
+    if (!gate.confirmed()) return gate.prompt();
     let ok = true;
     for (const k of ['name', 'email', 'message']) {
       const el = form.elements.namedItem(k);
@@ -165,7 +171,7 @@ function initForm(form: HTMLFormElement) {
       setError(el as Element, bad ? msgs.required : '');
       if (bad) ok = false;
     }
-    if (data.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
+    if (data.email && !EMAIL_RE.test(data.email.trim())) {
       setError(form.elements.namedItem('email') as Element, msgs.email);
       ok = false;
     }
@@ -179,6 +185,8 @@ function initForm(form: HTMLFormElement) {
     const fileError = form.querySelector<HTMLElement>('[data-file-error]')!;
     try {
       const fields = { ...data, lang: form.dataset.lang!, page: location.pathname, 'cf-turnstile-response': slot.dataset.token! };
+      const credential = googleCredential(form);
+      if (credential) Object.assign(fields, { google_credential: credential });
       let body: BodyInit = JSON.stringify(fields);
       if (files.length) {
         // Multipart only when there are files; text-only stays JSON.
@@ -205,8 +213,12 @@ function initForm(form: HTMLFormElement) {
       const sent = form.querySelector<HTMLElement>('[data-sent]')!;
       sent.hidden = false;
       sent.focus();
+      googleSignOut(form);
     } catch (e) {
-      formError.textContent = (e as Error).message === 'rate_limited' ? msgs.rate_limited : msgs.generic;
+      const code = (e as Error).message;
+      // Rejected Google token: unlock the field (address kept) so it can be sent as typed.
+      if (code === 'google_invalid' || code === 'google_unavailable') googleSignOut(form, true);
+      formError.textContent = code.startsWith('google_') ? msgs.google : code === 'rate_limited' ? msgs.rate_limited : msgs.generic;
       formError.hidden = false;
       if (slot.dataset.widget) { window.turnstile?.reset(slot.dataset.widget); delete slot.dataset.token; }
     } finally {
@@ -226,6 +238,7 @@ function openModal(push = true) {
   modal.setAttribute('data-open', '');
   if (push && location.hash !== '#inquiry') history.pushState(null, '', '#inquiry');
   renderTurnstile(modal.querySelector('form')!);
+  renderGoogle(modal.querySelector('form')!);
   modal.querySelector<HTMLElement>('input, textarea')?.focus();
   sheet()?.removeAttribute('data-open');
   menuBtn()?.setAttribute('aria-expanded', 'false');

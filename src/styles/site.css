@@ -349,8 +349,36 @@ figure.case-hero.pale .lbl { text-shadow: 0 0 2px rgb(11 11 10), 0 0 6px rgb(11 
 .files .err:empty { display: none; }
 .files .err.ok { color: var(--color-fg-3); }
 @media (prefers-reduced-motion: no-preference) { .files .drop { transition: border-color .15s, background-color .15s; } }
+/* Google sign-in + chat links: one group between Email and Company. The chat
+   buttons copy the look of Google's "outline / large" button (40px, 4px). */
+.quick { display: grid; gap: 6px; inline-size: 100%; max-inline-size: 400px; margin-inline: auto; padding-block: var(--space-3); border-bottom: var(--border-dashed); }
+.quick-chat { display: flex; gap: 8px; }
+.quick-chat a { flex: 1; display: grid; place-items: center; block-size: 40px; background: #fff; border: 1px solid #dadce0; border-radius: 4px; color: #3c4043; font-size: 14px; font-weight: var(--weight-medium, 500); text-decoration: none; }
+.quick-chat a:hover { background: #f8faff; border-color: #d2e3fc; }
+.quick-chat a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.gsi [data-gsi-button] { min-block-size: 44px; }
+.gsi iframe { color-scheme: light; }
+.gsi-signed { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px var(--space-3); color: var(--color-fg-3); font-size: var(--text-small); }
+.gsi-signed[hidden] { display: none; }
+.gsi-signed button { background: none; border: 0; padding: 4px 0; cursor: pointer; color: var(--color-fg); }
+.gsi-signed button:hover { color: var(--color-link); }
+.gsi-signed button:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
 .ts { min-block-size: 65px; padding-top: var(--space-3); }
 .send { inline-size: 100%; block-size: 44px; }
+.fld .ok { color: var(--color-accent); line-height: 0; margin-inline-start: auto; }
+.fld .ok[hidden] { display: none; }
+.confirm { padding-top: var(--space-3); }
+.confirm .btn { inline-size: 100%; min-block-size: 44px; justify-content: center; border: 1px solid var(--color-line-strong); }
+.confirm .btn[hidden] { display: none; }
+.confirm .btn[aria-disabled="true"], .confirm .btn[aria-disabled="true"]:hover { background: transparent; border-color: transparent; color: var(--color-fg-3); cursor: default; }
+.confirm .err { color: var(--color-danger); font-size: var(--text-small); }
+.confirm .err:empty { display: none; }
+/* Name + email first: the rest of the form waits (only when scripts run). */
+@media (scripting: enabled) { .inq[data-locked] [data-more], .inq[data-locked] .send { display: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .inq[data-revealed] [data-more], .inq[data-revealed] .send { animation: inq-reveal .25s ease-out; }
+}
+@keyframes inq-reveal { from { opacity: 0; transform: translateY(-6px); } }
 .form-error { color: var(--color-danger); font-size: var(--text-small); }
 .consent { padding-top: var(--space-3); color: var(--color-fg-3); font-size: var(--text-small); }
 .consent a { color: var(--color-fg-2); text-underline-offset: 3px; }
