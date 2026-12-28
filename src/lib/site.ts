@@ -2,7 +2,7 @@
 // email in the footer Contact column and on the Inquiry / Studio contact blocks.
 // OAuth client ID for "Sign in with Google" on the inquiry form. Public value (no
 // client secret is used). Paste it between the quotes; empty = the feature is off.
-const GOOGLE_CLIENT_ID = '';
+const GOOGLE_CLIENT_ID = '433447846123-i70hfjh43q5qb7ht0ls0c2s6q15khvsq.apps.googleusercontent.com';
 
 export const SITE = {
   domain: 'oxydesigns.com',
