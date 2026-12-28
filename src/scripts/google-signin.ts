@@ -87,6 +87,7 @@ export async function renderGoogle(form: HTMLFormElement) {
     id = await load(clientId, lang);
   } catch {
     delete box.dataset.rendered; // blocked or offline: typing still works
+    box.hidden = true;
     return;
   }
   active = (credential) => signedIn(form, credential);

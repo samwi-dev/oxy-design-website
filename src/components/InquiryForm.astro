@@ -31,13 +31,22 @@ const msgs = {
         <input name="name" autocomplete="name" required maxlength="120" id={`${id}-name`} /></label>
       <label class="fld"><span class="label">{t(lang, 'email')}</span>
         <input name="email" type="email" autocomplete="email" required maxlength="200" id={`${id}-email`} /></label>
-      {SITE.googleClientId && (
-        <div class="gsi" data-gsi hidden>
-          <div data-gsi-button></div>
-          <p class="gsi-signed" data-gsi-signed hidden>
-            <span role="status">{t(lang, 'googleFilled')}</span>
-            <button class="lbl brk" type="button" data-gsi-manual>{t(lang, 'googleManual')}</button>
-          </p>
+      {(SITE.googleClientId || chats.length > 0) && (
+        <div class="quick" role="group" aria-label={t(lang, 'quickContact')}>
+          {SITE.googleClientId && (
+            <div class="gsi" data-gsi>
+              <div data-gsi-button></div>
+              <p class="gsi-signed" data-gsi-signed hidden>
+                <span role="status">{t(lang, 'googleFilled')}</span>
+                <button class="lbl brk" type="button" data-gsi-manual>{t(lang, 'googleManual')}</button>
+              </p>
+            </div>
+          )}
+          {chats.length > 0 && (
+            <div class="quick-chat">
+              {chats.map((c) => <a href={c.url} target="_blank" rel="noopener noreferrer" aria-label={`${c.label}${t(lang, 'newTab')}`}>{c.label}</a>)}
+            </div>
+          )}
         </div>
       )}
       <label class="fld"><span class="label">{t(lang, 'company')}<span>{t(lang, 'optional')}</span></span>
@@ -73,10 +82,4 @@ const msgs = {
     </div>
   </div>
   <button class="btn accent send" type="submit" data-submit><span data-label>{t(lang, 'send')}</span><span class="ar">→</span></button>
-  {chats.length > 0 && (
-    <div class="inq-chat" role="group" aria-labelledby={`${id}-chat-l`}>
-      <span class="lbl" id={`${id}-chat-l`}>{t(lang, 'orChat')}</span>
-      {chats.map((c) => <a class="btn" href={c.url} target="_blank" rel="noopener noreferrer" aria-label={`${c.label}${t(lang, 'newTab')}`}>{c.label}<span class="ar" aria-hidden="true">↗</span></a>)}
-    </div>
-  )}
 </form>

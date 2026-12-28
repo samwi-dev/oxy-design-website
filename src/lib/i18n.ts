@@ -74,7 +74,7 @@ const dict = {
   message: { zh: '訊息', en: 'Message' },
   optional: { zh: '選填', en: 'Optional' },
   send: { zh: '送出洽詢', en: 'Send inquiry' },
-  orChat: { zh: '或直接聊', en: 'Or chat with us' },
+  quickContact: { zh: 'Google 登入與聊天', en: 'Google sign-in and chat' },
   newTab: { zh: '（另開分頁）', en: ' (opens in a new tab)' },
   sending: { zh: '傳送中', en: 'Sending' },
   sent: { zh: '已送出', en: 'Sent' },
