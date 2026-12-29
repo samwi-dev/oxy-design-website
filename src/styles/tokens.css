@@ -151,6 +151,7 @@
   --nav-clear: 3.5rem;                     /* 56: fixed nav (8 + 40 + 8) */
   --pad-y: var(--space-5);                 /* bottom breathing room per section */
   --strip-min: 3.25rem;                    /* floor of a collapsed case strip (52: 44px tap target + air) */
+  --process-thumb-w: 40%;                  /* process card image column */
 
   /* ---- Radius / borders ---------------------------------------------- */
   --radius-sm: 2px;

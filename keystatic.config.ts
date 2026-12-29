@@ -165,6 +165,21 @@ const home = (lang: Lang) =>
       statement_lead: fields.text({ label: '宣言前句 Statement (first clause)' }),
       statement_tail: fields.text({ label: '宣言後句 Statement (second clause, 50%)' }),
       statement_body: fields.text({ label: '宣言內文 Statement body', multiline: true }),
+      process: fields.array(
+        fields.object({
+          title: fields.text({ label: '標題 Title' }),
+          text: fields.text({ label: '內文 Text', multiline: true }),
+          image: fields.object(
+            {
+              src: img('圖片 Image（4:3）', 'home'),
+              alt: fields.text({ label: 'Alt' }),
+              focus: focusField('焦點 Focus'),
+            },
+            { label: '圖片 Image' },
+          ),
+        }),
+        { label: '流程 Process（建議 3 張）', itemLabel: (p) => p.fields.title.value },
+      ),
     },
   });
 
@@ -220,13 +235,14 @@ const pairs = (label: string) =>
     { label, itemLabel: (p) => p.fields.title.value },
   );
 
-const servicesSection = (lang: Lang) =>
+const servicesPage = (lang: Lang) =>
   singleton({
-    label: L(lang, '首頁服務區塊（中文）', 'Home services (English)'),
+    label: L(lang, '服務頁（中文）', 'Services (English)'),
     path: `src/content/pages/${lang}/services`,
     format: { data: 'json' },
     schema: {
-      title: fields.text({ label: '區塊標題 Section title' }),
+      title: fields.text({ label: '標題 Title' }),
+      intro: fields.text({ label: '一句話 Intro' }),
       items: fields.array(
         fields.object({
           name: fields.text({ label: '名稱 Name' }),
@@ -282,5 +298,5 @@ export default config({
   singletons: {
     categories: listSettings('作品分類 Categories', 'categories', '分類（單選；順序即篩選按鈕順序）'),
     services: listSettings('服務標籤 Services', 'services', '服務標籤（可複選；順序即標籤順序）'),
-    homeEn: home('en'), homeZh: home('zh'), aboutEn: about('en'), aboutZh: about('zh'), servicesEn: servicesSection('en'), servicesZh: servicesSection('zh') },
+    homeEn: home('en'), homeZh: home('zh'), aboutEn: about('en'), aboutZh: about('zh'), servicesEn: servicesPage('en'), servicesZh: servicesPage('zh') },
 });

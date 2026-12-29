@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import FrameFull from '../components/FrameFull.astro';
+import FrameInline from '../components/FrameInline.astro';
 import { t, href, catLabel, type Lang } from '../lib/i18n';
 import { getWorks, getPage, slugOf, pad } from '../lib/works';
 import { responsive, fullSizes, FULL } from '../lib/img';
@@ -8,7 +9,6 @@ export interface Props { lang: Lang }
 const { lang } = Astro.props;
 const page = await getPage(lang, 'home');
 const all = await getWorks(lang);
-const services = await getPage(lang, 'services');
 const featured = all.filter((w) => w.data.featured);
 const n = featured.length;
 const total = all.length; // case numbers are the real `order`, so the denominator is all works
@@ -137,21 +137,15 @@ const stripStyle = (w: (typeof featured)[number]) => {
       <h2><span class="sweep">{page.statement_lead}</span> <span class="tail">{page.statement_tail}</span></h2>
       <p>{page.statement_body}</p>
     </div>
-    <div id="services" class="services">
-      <h2 class="lbl brk">{services.title}</h2>
-      <div class="svc-cols">
-        {services.items?.map((s, i) => (
-          <article data-reveal style={`--i:${i}`}>
-            <p class="lbl">{pad(i + 1)}</p>
-            <h3>{s.name}</h3>
-            <p>{s.intro}</p>
-            <h4 class="lbl">{t(lang, 'deliver')}</h4>
-            <ul>{s.deliver.map((d) => <li><b>{d.title}</b> <span>{d.text}</span></li>)}</ul>
-            <h4 class="lbl">{t(lang, 'howWeWork')}</h4>
-            <ol>{s.steps.map((d, n) => <li><span class="lbl">{n + 1}</span><b>{d.title}</b> <span>{d.text}</span></li>)}</ol>
-          </article>
-        ))}
-      </div>
+    <div class="process">
+      {page.process?.map((p, i) => (
+        <article data-reveal style={`--i:${i}`}>
+          <FrameInline size="s" src={p.image?.src} alt={p.image?.alt} focus={p.image?.focus} />
+          <p class="lbl">{pad(i + 1)}</p>
+          <h3>{p.title}</h3>
+          <p>{p.text}</p>
+        </article>
+      ))}
     </div>
   </section>
 

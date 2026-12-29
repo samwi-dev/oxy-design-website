@@ -76,6 +76,8 @@ const brands = defineCollection({
   }),
 });
 
+const processItem = z.object({ title: z.string(), text: z.string(), image: image.optional() });
+
 const pair = z.object({ title: z.string(), text: z.string() });
 
 // One service column in the home page section (#services).
@@ -86,7 +88,7 @@ const serviceItem = z.object({
   steps: z.array(pair),
 });
 
-// Page copy per language: src/content/pages/{zh,en}/{home,about,services}.json
+// Page copy (Home / About / Services) per language: src/content/pages/{zh,en}/{home,about,services}.json
 const pages = defineCollection({
   loader: glob({ pattern: '{zh,en}/*.json', base: './src/content/pages' }),
   schema: z.object({
@@ -98,6 +100,7 @@ const pages = defineCollection({
     statement_lead: z.string().optional(),
     statement_tail: z.string().optional(),
     statement_body: z.string().optional(),
+    process: z.array(processItem).optional(),
     // about
     title: z.string().optional(),
     intro: z.string().optional(),
