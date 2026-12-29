@@ -20,7 +20,7 @@ export async function getPosts(lang: Lang) {
 export const fmtDate = (d: Date, lang: Lang) =>
   lang === 'zh' ? `${d.getUTCFullYear()}.${pad(d.getUTCMonth() + 1)}.${pad(d.getUTCDate())}` : d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' });
 
-export async function getPage(lang: Lang, name: 'home' | 'about') {
+export async function getPage(lang: Lang, name: 'home' | 'about' | 'services') {
   const all = await getCollection('pages');
   return all.find((p) => p.id === `${lang}/${name}`)!.data;
 }

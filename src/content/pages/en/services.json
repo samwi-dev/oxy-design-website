@@ -1,0 +1,214 @@
+{
+  "title": "Services",
+  "intro": "Research, development and production stay with one team.",
+  "items": [
+    {
+      "slug": "strategy",
+      "name": "Strategy",
+      "intro": "Work out what is worth solving before drawing.",
+      "image": {
+        "src": "/images/works/deck-pod-mini/dock-bottle.webp",
+        "focus": "50% 50%",
+        "focus_mobile": "35% 50%",
+        "alt": "Hands packing a bottle into a deck bag on a wooden dock"
+      },
+      "deliver": [
+        {
+          "title": "User research",
+          "text": "Walk with the people who will use it."
+        },
+        {
+          "title": "Problem definition",
+          "text": "Find the one thing worth solving."
+        },
+        {
+          "title": "Product direction",
+          "text": "Decide what to make, and for whom."
+        },
+        {
+          "title": "Brand",
+          "text": "A product that reads as yours."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Observe",
+          "text": "Watch how it is used today."
+        },
+        {
+          "title": "Define",
+          "text": "Name the problem to solve."
+        },
+        {
+          "title": "Set direction",
+          "text": "Agree what gets designed."
+        }
+      ],
+      "related": [
+        "decknavi",
+        "gear-tub",
+        "rainstopper-classic",
+        "mesh-book-pouch"
+      ]
+    },
+    {
+      "slug": "design",
+      "name": "Design",
+      "intro": "Bags, soft goods and everyday carry, designed around use.",
+      "image": {
+        "src": "/images/works/rainstopper-touchscreen/hero.webp",
+        "focus": "50% 60%",
+        "focus_mobile": "55% 50%",
+        "alt": "A gloved hand using the touchscreen pocket of a tank bag on a motorcycle"
+      },
+      "deliver": [
+        {
+          "title": "Product design",
+          "text": "Form, function and carry."
+        },
+        {
+          "title": "Patterns",
+          "text": "Shapes that can be sewn."
+        },
+        {
+          "title": "Materials",
+          "text": "Chosen for how it will be used."
+        },
+        {
+          "title": "3D prototyping",
+          "text": "Previewed in CLO 3D."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Sketch",
+          "text": "Put the direction into shapes."
+        },
+        {
+          "title": "Develop",
+          "text": "Pattern and material together."
+        },
+        {
+          "title": "Sample",
+          "text": "Make it and try it."
+        },
+        {
+          "title": "Refine",
+          "text": "Back in users’ hands, round after round."
+        }
+      ],
+      "related": [
+        "gear-tub",
+        "decknavi",
+        "rainstopper-touchscreen",
+        "mesh-book-pouch"
+      ]
+    },
+    {
+      "slug": "engineering",
+      "name": "Engineering",
+      "intro": "Decisions on paper that hold up on the factory floor.",
+      "image": {
+        "src": "/images/works/paddle-clutch/hero.webp",
+        "focus": "50% 60%",
+        "focus_mobile": "50% 50%",
+        "alt": "Hands fastening the buckle of a paddle holder on a workbench"
+      },
+      "deliver": [
+        {
+          "title": "Pattern development",
+          "text": "Drawn with the sewing in mind."
+        },
+        {
+          "title": "Prototypes",
+          "text": "Physical samples to test."
+        },
+        {
+          "title": "3D models",
+          "text": "Fit and structure in CLO 3D."
+        },
+        {
+          "title": "Tech packs",
+          "text": "What the factory builds from."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Pattern",
+          "text": "Turn the design into parts."
+        },
+        {
+          "title": "Prototype",
+          "text": "Sew the sample."
+        },
+        {
+          "title": "Test and adjust",
+          "text": "Fix what use reveals."
+        },
+        {
+          "title": "Specify",
+          "text": "Write it into the tech pack."
+        }
+      ],
+      "related": [
+        "paddle-bag",
+        "paddle-clutch",
+        "deck-pod-2",
+        "deck-pod-mini"
+      ]
+    },
+    {
+      "slug": "manufacturing",
+      "name": "Manufacturing",
+      "intro": "From tech pack until the first batch ships.",
+      "image": {
+        "src": "/images/works/aorus-amd-city-backpack/pair-close.webp",
+        "focus": "50% 50%",
+        "focus_mobile": "66% 50%",
+        "alt": "Two people wearing olive green backpacks"
+      },
+      "deliver": [
+        {
+          "title": "OEM / ODM",
+          "text": "Your design or ours, into production."
+        },
+        {
+          "title": "Sampling",
+          "text": "Samples checked before the run."
+        },
+        {
+          "title": "Production management",
+          "text": "Factory liaison along the way."
+        },
+        {
+          "title": "Inspection",
+          "text": "Checked before it leaves."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Hand over",
+          "text": "Tech pack to the factory."
+        },
+        {
+          "title": "Sample",
+          "text": "Confirm the factory sample."
+        },
+        {
+          "title": "Produce",
+          "text": "Follow the run."
+        },
+        {
+          "title": "Inspect and ship",
+          "text": "Until the first batch is out."
+        }
+      ],
+      "related": [
+        "airy-tote",
+        "moonquake-book-pouch",
+        "aorus-lite-backpack",
+        "aorus-amd-city-backpack"
+      ]
+    }
+  ]
+}

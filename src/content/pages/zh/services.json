@@ -1,0 +1,214 @@
+{
+  "title": "服務",
+  "intro": "研究、開發到量產，一個團隊從頭跟到尾。",
+  "items": [
+    {
+      "slug": "strategy",
+      "name": "策略",
+      "intro": "動手畫之前，先找出值得解決的事。",
+      "image": {
+        "src": "/images/works/deck-pod-mini/dock-bottle.webp",
+        "focus": "50% 50%",
+        "focus_mobile": "35% 50%",
+        "alt": "在木棧板上把水瓶收進甲板包"
+      },
+      "deliver": [
+        {
+          "title": "使用者研究",
+          "text": "跟著使用者走一段路。"
+        },
+        {
+          "title": "問題定義",
+          "text": "找出真正要解決的那一件事。"
+        },
+        {
+          "title": "產品方向",
+          "text": "決定做什麼、做給誰。"
+        },
+        {
+          "title": "品牌",
+          "text": "讓產品看得出是你的。"
+        }
+      ],
+      "steps": [
+        {
+          "title": "觀察",
+          "text": "看現在怎麼被使用。"
+        },
+        {
+          "title": "定義",
+          "text": "說清楚要解決的問題。"
+        },
+        {
+          "title": "定方向",
+          "text": "確認要設計什麼。"
+        }
+      ],
+      "related": [
+        "decknavi",
+        "gear-tub",
+        "rainstopper-classic",
+        "mesh-book-pouch"
+      ]
+    },
+    {
+      "slug": "design",
+      "name": "設計",
+      "intro": "包袋、軟件與隨身用品，從使用方式出發。",
+      "image": {
+        "src": "/images/works/rainstopper-touchscreen/hero.webp",
+        "focus": "50% 60%",
+        "focus_mobile": "55% 50%",
+        "alt": "戴手套的手在機車油箱包的觸控袋上操作"
+      },
+      "deliver": [
+        {
+          "title": "產品設計",
+          "text": "造型、功能與背負。"
+        },
+        {
+          "title": "版型",
+          "text": "車得出來的形狀。"
+        },
+        {
+          "title": "材料",
+          "text": "依使用情境挑選。"
+        },
+        {
+          "title": "3D 打樣",
+          "text": "用 CLO 3D 先看樣子。"
+        }
+      ],
+      "steps": [
+        {
+          "title": "草圖",
+          "text": "把方向畫成形狀。"
+        },
+        {
+          "title": "開發",
+          "text": "版型與材料一起推。"
+        },
+        {
+          "title": "打樣",
+          "text": "做出來試。"
+        },
+        {
+          "title": "修正",
+          "text": "一輪一輪回到使用者手上。"
+        }
+      ],
+      "related": [
+        "gear-tub",
+        "decknavi",
+        "rainstopper-touchscreen",
+        "mesh-book-pouch"
+      ]
+    },
+    {
+      "slug": "engineering",
+      "name": "工程開發",
+      "intro": "讓圖面上的決定，在工廠裡也站得住。",
+      "image": {
+        "src": "/images/works/paddle-clutch/hero.webp",
+        "focus": "50% 60%",
+        "focus_mobile": "50% 50%",
+        "alt": "在工作台上扣起船槳固定帶的扣具"
+      },
+      "deliver": [
+        {
+          "title": "版型開發",
+          "text": "下筆時就想好怎麼車。"
+        },
+        {
+          "title": "打樣",
+          "text": "拿得到手的實體樣品。"
+        },
+        {
+          "title": "3D 模型",
+          "text": "用 CLO 3D 檢查版型與結構。"
+        },
+        {
+          "title": "規格書",
+          "text": "工廠照著做的依據。"
+        }
+      ],
+      "steps": [
+        {
+          "title": "版型",
+          "text": "把設計拆成裁片。"
+        },
+        {
+          "title": "打樣",
+          "text": "車出樣品。"
+        },
+        {
+          "title": "測試修改",
+          "text": "把用出來的問題改掉。"
+        },
+        {
+          "title": "定規格",
+          "text": "寫進規格書。"
+        }
+      ],
+      "related": [
+        "paddle-bag",
+        "paddle-clutch",
+        "deck-pod-2",
+        "deck-pod-mini"
+      ]
+    },
+    {
+      "slug": "manufacturing",
+      "name": "生產",
+      "intro": "從規格書到第一批貨出門。",
+      "image": {
+        "src": "/images/works/aorus-amd-city-backpack/pair-close.webp",
+        "focus": "50% 50%",
+        "focus_mobile": "66% 50%",
+        "alt": "兩個人背著橄欖綠後背包"
+      },
+      "deliver": [
+        {
+          "title": "OEM / ODM",
+          "text": "你的設計或我們的，做成量產品。"
+        },
+        {
+          "title": "打樣確認",
+          "text": "量產前先看樣品。"
+        },
+        {
+          "title": "量產管理",
+          "text": "過程中對接工廠。"
+        },
+        {
+          "title": "驗貨",
+          "text": "出貨前檢查。"
+        }
+      ],
+      "steps": [
+        {
+          "title": "交付",
+          "text": "規格書交給工廠。"
+        },
+        {
+          "title": "樣品",
+          "text": "確認工廠樣品。"
+        },
+        {
+          "title": "量產",
+          "text": "跟進生產。"
+        },
+        {
+          "title": "驗貨出貨",
+          "text": "直到第一批貨出門。"
+        }
+      ],
+      "related": [
+        "airy-tote",
+        "moonquake-book-pouch",
+        "aorus-lite-backpack",
+        "aorus-amd-city-backpack"
+      ]
+    }
+  ]
+}
