@@ -165,21 +165,6 @@ const home = (lang: Lang) =>
       statement_lead: fields.text({ label: '宣言前句 Statement (first clause)' }),
       statement_tail: fields.text({ label: '宣言後句 Statement (second clause, 50%)' }),
       statement_body: fields.text({ label: '宣言內文 Statement body', multiline: true }),
-      process: fields.array(
-        fields.object({
-          title: fields.text({ label: '標題 Title' }),
-          text: fields.text({ label: '內文 Text', multiline: true }),
-          image: fields.object(
-            {
-              src: img('圖片 Image（4:3）', 'home'),
-              alt: fields.text({ label: 'Alt' }),
-              focus: focusField('焦點 Focus'),
-            },
-            { label: '圖片 Image' },
-          ),
-        }),
-        { label: '流程 Process（建議 3 張）', itemLabel: (p) => p.fields.title.value },
-      ),
     },
   });
 
@@ -235,31 +220,19 @@ const pairs = (label: string) =>
     { label, itemLabel: (p) => p.fields.title.value },
   );
 
-const servicesPage = (lang: Lang) =>
+const servicesSection = (lang: Lang) =>
   singleton({
-    label: L(lang, '服務頁（中文）', 'Services (English)'),
+    label: L(lang, '首頁服務區塊（中文）', 'Home services (English)'),
     path: `src/content/pages/${lang}/services`,
     format: { data: 'json' },
     schema: {
-      title: fields.text({ label: '總覽標題 Overview title' }),
-      intro: fields.text({ label: '總覽一句話 Overview intro' }),
+      title: fields.text({ label: '區塊標題 Section title' }),
       items: fields.array(
         fields.object({
-          slug: fields.text({ label: '網址代號 Slug（不要改）' }),
           name: fields.text({ label: '名稱 Name' }),
           intro: fields.text({ label: '一句話 Intro' }),
-          image: fields.object(
-            {
-              src: fields.text({ label: '圖片路徑 Image path（/images/works/...）' }),
-              alt: fields.text({ label: '替代文字 Alt text' }),
-              focus: focusField('焦點 Focus'),
-              focus_mobile: fields.text({ label: '手機焦點 Mobile focus', description: FOCUS_HINT }),
-            },
-            { label: '主圖 Hero' },
-          ),
           deliver: pairs('交付內容 What we deliver'),
           steps: pairs('工作方式 How we work'),
-          related: fields.array(fields.text({ label: '作品代號 Work slug' }), { label: '相關作品 Related projects', itemLabel: (p) => p.value }),
         }),
         { label: '服務 Services', itemLabel: (p) => p.fields.name.value },
       ),
@@ -309,5 +282,5 @@ export default config({
   singletons: {
     categories: listSettings('作品分類 Categories', 'categories', '分類（單選；順序即篩選按鈕順序）'),
     services: listSettings('服務標籤 Services', 'services', '服務標籤（可複選；順序即標籤順序）'),
-    homeEn: home('en'), homeZh: home('zh'), aboutEn: about('en'), aboutZh: about('zh'), servicesEn: servicesPage('en'), servicesZh: servicesPage('zh') },
+    homeEn: home('en'), homeZh: home('zh'), aboutEn: about('en'), aboutZh: about('zh'), servicesEn: servicesSection('en'), servicesZh: servicesSection('zh') },
 });

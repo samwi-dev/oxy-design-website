@@ -13,6 +13,11 @@ setInterval(tick, 15_000);
 const menuBtn = () => document.querySelector<HTMLButtonElement>('[data-menu]');
 const sheet = () => document.getElementById('menu-sheet');
 document.addEventListener('click', (e) => {
+  // A same-page anchor (Services) does not navigate away, so close the sheet here.
+  if ((e.target as Element).closest('#menu-sheet a')) {
+    menuBtn()?.setAttribute('aria-expanded', 'false');
+    sheet()?.removeAttribute('data-open');
+  }
   const btn = (e.target as Element).closest<HTMLButtonElement>('[data-menu]');
   if (!btn) return;
   const open = btn.getAttribute('aria-expanded') !== 'true';

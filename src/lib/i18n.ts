@@ -57,8 +57,6 @@ const dict = {
   services: { zh: '服務', en: 'Services' },
   deliver: { zh: '交付內容', en: 'What we deliver' },
   howWeWork: { zh: '工作方式', en: 'How we work' },
-  related: { zh: '相關作品', en: 'Related projects' },
-  otherServices: { zh: '其他服務', en: 'Other services' },
   contents: { zh: '目錄', en: 'Contents' },
   sections: { zh: '段', en: 'sections' },
   previous: { zh: '上一個', en: 'Previous' },

@@ -76,17 +76,14 @@ const brands = defineCollection({
   }),
 });
 
-const processItem = z.object({ title: z.string(), text: z.string(), image: image.optional() });
+const pair = z.object({ title: z.string(), text: z.string() });
 
-// One service page (/services/<slug>/). image.src is a path to existing work media.
+// One service column in the home page section (#services).
 const serviceItem = z.object({
-  slug: z.string(),
   name: z.string(),
   intro: z.string(),
-  image,
-  deliver: z.array(processItem),
-  steps: z.array(processItem),
-  related: z.array(z.string()), // work slugs
+  deliver: z.array(pair),
+  steps: z.array(pair),
 });
 
 // Page copy per language: src/content/pages/{zh,en}/{home,about,services}.json
@@ -101,7 +98,6 @@ const pages = defineCollection({
     statement_lead: z.string().optional(),
     statement_tail: z.string().optional(),
     statement_body: z.string().optional(),
-    process: z.array(processItem).optional(),
     // about
     title: z.string().optional(),
     intro: z.string().optional(),

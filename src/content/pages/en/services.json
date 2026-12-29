@@ -1,17 +1,9 @@
 {
   "title": "Services",
-  "intro": "Research, development and production stay with one team.",
   "items": [
     {
-      "slug": "design",
       "name": "Design",
       "intro": "Bags, soft goods and everyday carry, designed around use.",
-      "image": {
-        "src": "/images/works/rainstopper-touchscreen/hero.webp",
-        "focus": "50% 60%",
-        "focus_mobile": "55% 50%",
-        "alt": "A gloved hand using the touchscreen pocket of a tank bag on a motorcycle"
-      },
       "deliver": [
         {
           "title": "Product design",
@@ -47,24 +39,11 @@
           "title": "Refine",
           "text": "Back in users’ hands, round after round."
         }
-      ],
-      "related": [
-        "gear-tub",
-        "decknavi",
-        "rainstopper-touchscreen",
-        "mesh-book-pouch"
       ]
     },
     {
-      "slug": "engineering",
       "name": "Engineering",
       "intro": "Decisions on paper that hold up on the factory floor.",
-      "image": {
-        "src": "/images/works/paddle-clutch/hero.webp",
-        "focus": "50% 60%",
-        "focus_mobile": "50% 50%",
-        "alt": "Hands fastening the buckle of a paddle holder on a workbench"
-      },
       "deliver": [
         {
           "title": "Pattern development",
@@ -100,24 +79,11 @@
           "title": "Specify",
           "text": "Write it into the tech pack."
         }
-      ],
-      "related": [
-        "paddle-bag",
-        "paddle-clutch",
-        "deck-pod-2",
-        "deck-pod-mini"
       ]
     },
     {
-      "slug": "manufacturing",
       "name": "Manufacturing",
       "intro": "From tech pack until the first batch ships.",
-      "image": {
-        "src": "/images/works/aorus-amd-city-backpack/pair-close.webp",
-        "focus": "50% 50%",
-        "focus_mobile": "66% 50%",
-        "alt": "Two people wearing olive green backpacks"
-      },
       "deliver": [
         {
           "title": "OEM / ODM",
@@ -153,12 +119,6 @@
           "title": "Inspect and ship",
           "text": "Until the first batch is out."
         }
-      ],
-      "related": [
-        "airy-tote",
-        "moonquake-book-pouch",
-        "aorus-lite-backpack",
-        "aorus-amd-city-backpack"
       ]
     }
   ]

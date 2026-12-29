@@ -1,8 +1,0 @@
----
-import V from '../../../../views/Service.astro';
-import { getPage } from '../../../../lib/works';
-export async function getStaticPaths() {
-  return (await getPage('zh', 'services')).items!.map((s) => ({ params: { slug: s.slug } }));
-}
----
-<V lang="zh" slug={Astro.params.slug!} />

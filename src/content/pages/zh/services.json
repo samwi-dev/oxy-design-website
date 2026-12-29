@@ -1,17 +1,9 @@
 {
   "title": "服務",
-  "intro": "研究、開發到量產，一個團隊從頭跟到尾。",
   "items": [
     {
-      "slug": "design",
       "name": "設計",
       "intro": "包袋、軟件與隨身用品，從使用方式出發。",
-      "image": {
-        "src": "/images/works/rainstopper-touchscreen/hero.webp",
-        "focus": "50% 60%",
-        "focus_mobile": "55% 50%",
-        "alt": "戴手套的手在機車油箱包的觸控袋上操作"
-      },
       "deliver": [
         {
           "title": "產品設計",
@@ -47,24 +39,11 @@
           "title": "修正",
           "text": "一輪一輪回到使用者手上。"
         }
-      ],
-      "related": [
-        "gear-tub",
-        "decknavi",
-        "rainstopper-touchscreen",
-        "mesh-book-pouch"
       ]
     },
     {
-      "slug": "engineering",
       "name": "工程開發",
       "intro": "讓圖面上的決定，在工廠裡也站得住。",
-      "image": {
-        "src": "/images/works/paddle-clutch/hero.webp",
-        "focus": "50% 60%",
-        "focus_mobile": "50% 50%",
-        "alt": "在工作台上扣起船槳固定帶的扣具"
-      },
       "deliver": [
         {
           "title": "版型開發",
@@ -100,24 +79,11 @@
           "title": "定規格",
           "text": "寫進規格書。"
         }
-      ],
-      "related": [
-        "paddle-bag",
-        "paddle-clutch",
-        "deck-pod-2",
-        "deck-pod-mini"
       ]
     },
     {
-      "slug": "manufacturing",
       "name": "生產",
       "intro": "從規格書到第一批貨出門。",
-      "image": {
-        "src": "/images/works/aorus-amd-city-backpack/pair-close.webp",
-        "focus": "50% 50%",
-        "focus_mobile": "66% 50%",
-        "alt": "兩個人背著橄欖綠後背包"
-      },
       "deliver": [
         {
           "title": "OEM / ODM",
@@ -153,12 +119,6 @@
           "title": "驗貨出貨",
           "text": "直到第一批貨出門。"
         }
-      ],
-      "related": [
-        "airy-tote",
-        "moonquake-book-pouch",
-        "aorus-lite-backpack",
-        "aorus-amd-city-backpack"
       ]
     }
   ]
