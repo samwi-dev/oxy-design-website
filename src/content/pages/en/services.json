@@ -3,55 +3,6 @@
   "intro": "Research, development and production stay with one team.",
   "items": [
     {
-      "slug": "strategy",
-      "name": "Strategy",
-      "intro": "Work out what is worth solving before drawing.",
-      "image": {
-        "src": "/images/works/deck-pod-mini/dock-bottle.webp",
-        "focus": "50% 50%",
-        "focus_mobile": "35% 50%",
-        "alt": "Hands packing a bottle into a deck bag on a wooden dock"
-      },
-      "deliver": [
-        {
-          "title": "User research",
-          "text": "Walk with the people who will use it."
-        },
-        {
-          "title": "Problem definition",
-          "text": "Find the one thing worth solving."
-        },
-        {
-          "title": "Product direction",
-          "text": "Decide what to make, and for whom."
-        },
-        {
-          "title": "Brand",
-          "text": "A product that reads as yours."
-        }
-      ],
-      "steps": [
-        {
-          "title": "Observe",
-          "text": "Watch how it is used today."
-        },
-        {
-          "title": "Define",
-          "text": "Name the problem to solve."
-        },
-        {
-          "title": "Set direction",
-          "text": "Agree what gets designed."
-        }
-      ],
-      "related": [
-        "decknavi",
-        "gear-tub",
-        "rainstopper-classic",
-        "mesh-book-pouch"
-      ]
-    },
-    {
       "slug": "design",
       "name": "Design",
       "intro": "Bags, soft goods and everyday carry, designed around use.",
