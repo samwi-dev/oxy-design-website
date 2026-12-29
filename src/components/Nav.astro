@@ -13,6 +13,7 @@ const cur = (p: string) => (path.startsWith(href(lang, p)) ? 'page' : undefined)
   </div>
   <nav class="pill nav-mid" aria-label={lang === 'zh' ? '主選單' : 'Main'}>
     <a href={href(lang, '/work/')} aria-current={cur('/work/')}>{t(lang, 'work')}</a>
+    <a href={href(lang, '/services/')} aria-current={cur('/services/')}>{t(lang, 'services')}</a>
     <a href={href(lang, '/about/')} aria-current={cur('/about/')}>{t(lang, 'studio')}</a>
     <a href={href(lang, '/journal/')} aria-current={cur('/journal/')}>{t(lang, 'journal')}</a>
   </nav>
@@ -27,6 +28,7 @@ const cur = (p: string) => (path.startsWith(href(lang, p)) ? 'page' : undefined)
   </div>
   <div class="menu-sheet" id="menu-sheet" data-surface="dark">
     <a href={href(lang, '/work/')}>{t(lang, 'work')}</a>
+    <a href={href(lang, '/services/')}>{t(lang, 'services')}</a>
     <a href={href(lang, '/about/')}>{t(lang, 'studio')}</a>
     <a href={href(lang, '/journal/')}>{t(lang, 'journal')}</a>
     <a href={href(lang, '/inquiry/')} data-inquiry>{t(lang, 'inquiry')}</a>

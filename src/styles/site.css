@@ -89,6 +89,8 @@ h1 { font-weight: var(--weight-h1); letter-spacing: var(--tracking-display); }
 .menu-btn { display: none; }
 .menu-sheet { display: none; }
 
+/* Narrow desktop: drop the clock so the centred links clear the right pills. */
+@media (max-width: 920px) { .nav .clock { display: none; } }
 @media (max-width: 800px) {
   .nav-mid, .nav-inq { display: none; }
   .tagline-panel { display: none; }
@@ -716,4 +718,26 @@ body:has(.hero) .footer-base { margin-top: var(--space-5); }
   body:has(.hero) .footer-cta h2 { font-size: var(--text-h3); margin-top: var(--space-2); }
   body:has(.hero) .footer-cta { padding-bottom: var(--space-3); }
   body:has(.hero) .footer-base { margin-top: var(--space-3); }
+}
+
+/* ---- Services ---------------------------------------------------------- */
+.svc-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--grid-gap); padding-bottom: var(--space-9); }
+.svc-cols article { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-4); background: var(--color-bg-1); border-radius: var(--radius); }
+.svc-cols h2 { font-size: var(--text-h3); }
+.svc-cols p:not(.lbl), .svc-cols li { color: var(--color-fg-2); font-size: var(--text-body); }
+.svc-cols h3 { margin: var(--space-3) 0 0; padding-top: var(--space-3); border-top: var(--border-dashed); }
+.svc-cols ul, .svc-cols ol { list-style: none; padding: 0; display: grid; gap: var(--space-1); }
+.svc-cols ol .lbl { margin-inline-end: var(--space-2); }
+.svc-cols b { font-weight: var(--weight-medium); color: var(--color-fg); }
+@media (max-width: 800px) {
+  .svc-cols { grid-template-columns: minmax(0, 1fr); }
+}
+/* Home: compact services block right above the footer card. */
+.home-svc { display: grid; justify-items: start; gap: var(--space-4); padding-block: var(--space-8); }
+.home-svc ul { list-style: none; padding: 0; justify-self: stretch; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--grid-gap); }
+.home-svc li { display: grid; align-content: start; gap: var(--space-2); padding-top: var(--space-4); border-top: var(--border-dashed); }
+.home-svc h3 { font-size: var(--text-h3); }
+.home-svc li p:not(.lbl) { color: var(--color-fg-2); font-size: var(--text-body); }
+@media (max-width: 800px) {
+  .home-svc ul { grid-template-columns: minmax(0, 1fr); }
 }

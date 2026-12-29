@@ -1,0 +1,126 @@
+{
+  "title": "Services",
+  "intro": "Research, development and production stay with one team.",
+  "items": [
+    {
+      "name": "Design",
+      "intro": "Bags, soft goods and everyday carry, designed around use.",
+      "deliver": [
+        {
+          "title": "Product design",
+          "text": "Form, function and carry."
+        },
+        {
+          "title": "Patterns",
+          "text": "Shapes that can be sewn."
+        },
+        {
+          "title": "Materials",
+          "text": "Chosen for how it will be used."
+        },
+        {
+          "title": "3D prototyping",
+          "text": "Previewed in CLO 3D."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Sketch",
+          "text": "Put the direction into shapes."
+        },
+        {
+          "title": "Develop",
+          "text": "Pattern and material together."
+        },
+        {
+          "title": "Sample",
+          "text": "Make it and try it."
+        },
+        {
+          "title": "Refine",
+          "text": "Back in users’ hands, round after round."
+        }
+      ]
+    },
+    {
+      "name": "Evaluation",
+      "intro": "Decisions on paper that hold up on the factory floor.",
+      "deliver": [
+        {
+          "title": "Pattern development",
+          "text": "Drawn with the sewing in mind."
+        },
+        {
+          "title": "Prototypes",
+          "text": "Physical samples to test."
+        },
+        {
+          "title": "3D models",
+          "text": "Fit and structure in CLO 3D."
+        },
+        {
+          "title": "Tech packs",
+          "text": "What the factory builds from."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Pattern",
+          "text": "Turn the design into parts."
+        },
+        {
+          "title": "Prototype",
+          "text": "Sew the sample."
+        },
+        {
+          "title": "Test and adjust",
+          "text": "Fix what use reveals."
+        },
+        {
+          "title": "Specify",
+          "text": "Write it into the tech pack."
+        }
+      ]
+    },
+    {
+      "name": "Manufacturing",
+      "intro": "From tech pack until the first batch ships.",
+      "deliver": [
+        {
+          "title": "OEM / ODM",
+          "text": "Your design or ours, into production."
+        },
+        {
+          "title": "Sampling",
+          "text": "Samples checked before the run."
+        },
+        {
+          "title": "Production management",
+          "text": "Factory liaison along the way."
+        },
+        {
+          "title": "Inspection",
+          "text": "Checked before it leaves."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Hand over",
+          "text": "Tech pack to the factory."
+        },
+        {
+          "title": "Sample",
+          "text": "Confirm the factory sample."
+        },
+        {
+          "title": "Produce",
+          "text": "Follow the run."
+        },
+        {
+          "title": "Inspect and ship",
+          "text": "Until the first batch is out."
+        }
+      ]
+    }
+  ]
+}

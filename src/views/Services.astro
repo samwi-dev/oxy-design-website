@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import { t, type Lang } from '../lib/i18n';
+import { getPage, pad } from '../lib/works';
+export interface Props { lang: Lang }
+const { lang } = Astro.props;
+const p = await getPage(lang, 'services');
+---
+<Base lang={lang} title={p.title ?? t(lang, 'services')} description={p.intro} footerCta>
+  <div class="wrap page-head">
+    <p class="lbl brk">{t(lang, 'services')}</p>
+    <h1 data-split>{p.title}</h1>
+    <p>{p.intro}</p>
+  </div>
+  <div class="wrap svc-cols">
+    {p.items?.map((s, i) => (
+      <article>
+        <p class="lbl">{pad(i + 1)}</p>
+        <h2>{s.name}</h2>
+        <p>{s.intro}</p>
+        <h3 class="lbl">{t(lang, 'deliver')}</h3>
+        <ul>{s.deliver.map((d) => <li><b>{d.title}</b> <span>{d.text}</span></li>)}</ul>
+        <h3 class="lbl">{t(lang, 'howWeWork')}</h3>
+        <ol>{s.steps.map((d, n) => <li><span class="lbl">{n + 1}</span><b>{d.title}</b> <span>{d.text}</span></li>)}</ol>
+      </article>
+    ))}
+  </div>
+</Base>

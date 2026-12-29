@@ -229,6 +229,32 @@ const listSettings = (label: string, file: string, hint: string) =>
     },
   });
 
+const pairs = (label: string) =>
+  fields.array(
+    fields.object({ title: fields.text({ label: '標題 Title' }), text: fields.text({ label: '內文 Text' }) }),
+    { label, itemLabel: (p) => p.fields.title.value },
+  );
+
+const servicesPage = (lang: Lang) =>
+  singleton({
+    label: L(lang, '服務頁（中文）', 'Services (English)'),
+    path: `src/content/pages/${lang}/services`,
+    format: { data: 'json' },
+    schema: {
+      title: fields.text({ label: '標題 Title' }),
+      intro: fields.text({ label: '一句話 Intro' }),
+      items: fields.array(
+        fields.object({
+          name: fields.text({ label: '名稱 Name' }),
+          intro: fields.text({ label: '一句話 Intro' }),
+          deliver: pairs('交付內容 What we deliver'),
+          steps: pairs('工作方式 How we work'),
+        }),
+        { label: '服務 Services', itemLabel: (p) => p.fields.name.value },
+      ),
+    },
+  });
+
 const about = (lang: Lang) =>
   singleton({
     label: L(lang, '關於（中文）', 'About (English)'),
@@ -264,7 +290,7 @@ export default config({
     navigation: {
       'Works 作品': ['worksEn', 'worksZh', 'brands', 'categories', 'services'],
       'Journal 誌': ['journalEn', 'journalZh'],
-      'Pages 頁面': ['homeEn', 'homeZh', 'aboutEn', 'aboutZh'],
+      'Pages 頁面': ['homeEn', 'homeZh', 'aboutEn', 'aboutZh', 'servicesEn', 'servicesZh'],
     },
   },
   // English is the default language (site root /); Chinese lives at /zh/.
@@ -272,5 +298,5 @@ export default config({
   singletons: {
     categories: listSettings('作品分類 Categories', 'categories', '分類（單選；順序即篩選按鈕順序）'),
     services: listSettings('服務標籤 Services', 'services', '服務標籤（可複選；順序即標籤順序）'),
-    homeEn: home('en'), homeZh: home('zh'), aboutEn: about('en'), aboutZh: about('zh') },
+    homeEn: home('en'), homeZh: home('zh'), aboutEn: about('en'), aboutZh: about('zh'), servicesEn: servicesPage('en'), servicesZh: servicesPage('zh') },
 });
