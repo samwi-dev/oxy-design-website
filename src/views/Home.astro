@@ -9,6 +9,7 @@ export interface Props { lang: Lang }
 const { lang } = Astro.props;
 const page = await getPage(lang, 'home');
 const all = await getWorks(lang);
+const services = await getPage(lang, 'services');
 const featured = all.filter((w) => w.data.featured);
 const n = featured.length;
 const total = all.length; // case numbers are the real `order`, so the denominator is all works
@@ -193,6 +194,20 @@ const stripStyle = (w: (typeof featured)[number]) => {
       </FrameFull>
     ))}
     </div>
+  </section>
+
+  <section aria-labelledby="svc-h" class="wrap home-svc">
+    <h2 id="svc-h" class="lbl brk">{t(lang, 'services')}</h2>
+    <ul>
+      {services.items?.map((s, i) => (
+        <li data-reveal style={`--i:${i}`}>
+          <h3>{s.name}</h3>
+          <p>{s.intro}</p>
+          <p class="lbl">{s.deliver.map((d) => d.title).join(' · ')}</p>
+        </li>
+      ))}
+    </ul>
+    <a class="btn solid" href={href(lang, '/services/')}>{t(lang, 'allServices')}<span class="ar">→</span></a>
   </section>
 
 </Base>
