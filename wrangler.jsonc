@@ -52,9 +52,16 @@
     { "binding": "MEDIA", "bucket_name": "oxy-media" }
   ],
 
-  // POST /api/inquiry: 5 requests per 60 s per client IP (429 beyond that).
+  // POST /api/inquiry: 5 requests per 60 s per client (IPv4 address or IPv6 /64),
+  // 429 beyond that. This binding is the approximate first line; the exact count
+  // is the InquiryLimiter Durable Object below (worker/rate-limit.ts).
   // namespace_id is any account-unique number; previews use their own below.
   "ratelimits": [{ "name": "INQUIRY_RATE_LIMIT", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }],
+
+  // SQLite Durable Object (free plan). Reached through ctx.exports, so there is
+  // no binding to declare and every Worker Preview gets its own namespace.
+  // `wrangler deploy` applies this; `wrangler versions upload` cannot.
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["InquiryLimiter"] }],
 
   // Worker Previews (`npx wrangler preview`, the non-production deploy command):
   // every branch / PR gets its own preview, writing to a separate D1 database

@@ -13,7 +13,9 @@
 //   UPLOADS               R2 bucket for attachments (private); optional: without it
 //                         only images and PDFs survive, as email attachments
 //   MEDIA                 R2 bucket "oxy-media" (private), served at /media/*
-//   INQUIRY_RATE_LIMIT    Workers Rate Limiting binding (5 POSTs / 60 s per IP)
+//   INQUIRY_RATE_LIMIT    Workers Rate Limiting binding, approximate first line
+//   InquiryLimiter        Durable Object (ctx.exports), exact count: 5 POSTs /
+//                         60 s per IPv4 address or IPv6 /64 (worker/rate-limit.ts)
 //   TURNSTILE_SECRET_KEY  required (test key in .dev.vars.example)
 //   FILE_LINK_SECRET      HMAC key for /api/files download links (AI, EPS, SVG,
 //                         ZIP, XLSX, DOCX are linked, not attached); optional:
@@ -31,6 +33,9 @@ import { MIME, LINK_TTL, magicOk, safeName, serveFile, signedFileUrl } from './f
 import { withSecurityHeaders } from './headers';
 import { serveMedia } from './media';
 import { purgeExpired } from './retention';
+import { allowInquiry, type InquiryLimiter } from './rate-limit';
+
+export { InquiryLimiter } from './rate-limit';
 
 interface Env {
   ASSETS: Fetcher;
@@ -178,8 +183,8 @@ async function notify(env: Env, origin: string, id: number, d: Input, files: Sto
 
 async function handleInquiry(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
   const ip = request.headers.get('cf-connecting-ip');
-  if (!env.INQUIRY_RATE_LIMIT) console.warn('INQUIRY_RATE_LIMIT binding missing: rate limiting skipped');
-  if (env.INQUIRY_RATE_LIMIT && !(await env.INQUIRY_RATE_LIMIT.limit({ key: ip || 'unknown' })).success) {
+  const objects = (ctx.exports as unknown as { InquiryLimiter: DurableObjectNamespace<InquiryLimiter> }).InquiryLimiter;
+  if (!(await allowInquiry(env.INQUIRY_RATE_LIMIT, objects, ip, env.TURNSTILE_SECRET_KEY || ''))) {
     const res = json({ ok: false, error: 'rate_limited' }, 429);
     res.headers.set('retry-after', '60');
     return res;
