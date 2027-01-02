@@ -1,0 +1,8 @@
+// Local test only (scripts/rate-limit-test.mjs); never deployed.
+{
+  "name": "rate-limit-fixture",
+  "main": "rate-limit-fixture.ts",
+  "compatibility_date": "2026-12-01",
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["InquiryLimiter"] }],
+  "ratelimits": [{ "name": "INQUIRY_RATE_LIMIT", "namespace_id": "9001", "simple": { "limit": 1000, "period": 60 } }]
+}

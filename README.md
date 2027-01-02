@@ -30,6 +30,7 @@ src/
 public/models/works/       作品 3D 模型 .glb（Keystatic 上傳時自動建立）
 public/images/             圖片（Keystatic 上傳時自動建立 works/、journal/、home/、about/；目前沒有任何圖）
 worker/index.ts            Worker 入口：/api/inquiry（驗證 → Turnstile → 寫入 D1 → 選擇性寄信）、Keystatic 後台路由，其餘交給靜態資源
+worker/rate-limit.ts       /api/inquiry 限流：每個 IPv4 或 IPv6 /64 每 60 秒 5 次。Rate Limiting binding 只是概略的第一道，精確計數在 Durable Object（不存 IP，逾 60 秒即刪）。測試：npm run test:rate-limit
 worker/retention.ts        每日排程：刪除 365 天前的洽詢與附件（見「洽詢資料保存期限」）
 worker/wrangler.build.jsonc  建置用設定（Astro Cloudflare adapter 讀；只有名稱、入口、日期）
 wrangler.jsonc             部署設定（main = dist/server/entry.mjs、靜態資源 dist/client、404、D1 binding、預覽、build 指令）
